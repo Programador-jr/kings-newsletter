@@ -4,6 +4,7 @@ const { createSessionToken } = require('../lib/admin-auth');
 const editorial = require('../lib/api-handlers/admin/editorial');
 const control = require('../api/control');
 const vercel = require('../vercel.json');
+const { normalizeNewsCategory, CATEGORIES } = require('../lib/news-categories');
 
 const { sanitizeNewsStory, mergeDigest, mergeWeekly, EditorialError } = editorial;
 
@@ -127,4 +128,16 @@ test('weekly merge edits sections and stories in place', () => {
   assert.equal(merged.sections[0].stories[0].title, 'B');
   assert.equal(merged.sections[0].stories[0].imageUrl, 'https://img/x.png');
   assert.throws(() => mergeWeekly(current, { title: 'Semana', sections: [] }), /seções mudou/);
+});
+
+
+test('newsletter categories are normalized to the fixed editorial taxonomy', () => {
+  assert.deepEqual(CATEGORIES, [
+    'Política', 'Economia', 'Justiça e Segurança', 'Ciência e Tecnologia', 'Saúde',
+    'Meio Ambiente', 'Mundo', 'Sociedade', 'Esportes', 'Brasil'
+  ]);
+  assert.equal(normalizeNewsCategory('Ciência, Tecnologia e Espaço'), 'Ciência e Tecnologia');
+  assert.equal(normalizeNewsCategory('Infraestrutura e Serviços Públicos'), 'Brasil');
+  assert.equal(normalizeNewsCategory('Geopolítica e Conflitos'), 'Mundo');
+  assert.equal(normalizeNewsCategory('Economia e Mercados'), 'Economia');
 });
