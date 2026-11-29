@@ -5,7 +5,6 @@ const { ensureEdition } = require('../lib/edition-numbering');
 const { uploadImageFromUrl } = require('../lib/r2');
 const { isBearerAuthorized } = require('../lib/bearer-auth');
 const { setPublicCache } = require('../lib/public-cache');
-const { normalizeNewsCategory } = require('../lib/news-categories');
 
 // Leituras públicas ficam na CDN: uma edição nova aparece em até 5 minutos,
 // e o Mongo deixa de ser consultado a cada visita da home e do arquivo.
@@ -82,7 +81,7 @@ function publishedDateStages() {
 function normalizeStory(story, editionDate) {
   return {
     editionDate,
-    category: normalizeNewsCategory(story.category),
+    category: String(story.category || '').trim(),
     title: String(story.title || '').trim(),
     summary: String(story.summary || '').trim(),
     context: String(story.context || '').trim(),
