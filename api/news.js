@@ -55,15 +55,11 @@ function publishedDateStages() {
                     then: { $dateFromString: { dateString: '$$publishedAt', format: '%d/%m/%Y', timezone: 'America/Rio_Branco', onError: null, onNull: null } }
                   },
                   {
-                    case: { $regexMatch: { input: '$publishedAt', regex: /^\d{2}\/\d{2}\/\d{4}\s+\d{2}:\d{2}(?::\d{2})?$/ } },
-                    then: { $dateFromString: { dateString: '$publishedAt', format: '%d/%m/%Y %H:%M', timezone: 'America/Rio_Branco', onError: null, onNull: null } }
-                  },
-                  {
-                    case: { $regexMatch: { input: '$publishedAt', regex: /^\d{4}-\d{2}-\d{2}$/ } },
-                    then: { $dateFromString: { dateString: '$publishedAt', format: '%Y-%m-%d', timezone: 'America/Rio_Branco', onError: null, onNull: null } }
+                    case: { $regexMatch: { input: '$$publishedAt', regex: /^\d{4}-\d{2}-\d{2}$/ } },
+                    then: { $dateFromString: { dateString: '$$publishedAt', format: '%Y-%m-%d', timezone: 'America/Rio_Branco', onError: null, onNull: null } }
                   }
                 ],
-                default: { $dateFromString: { dateString: '$publishedAt', onError: null, onNull: null } }
+                default: { $dateFromString: { dateString: '$$publishedAt', onError: null, onNull: null } }
               }
             }
           }
