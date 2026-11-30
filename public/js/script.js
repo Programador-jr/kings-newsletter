@@ -110,23 +110,14 @@ window.addEventListener('site:navigation-ready', bindNavigationSearch);
 const formatDate = (value) => {
   if (!value) return "";
 
-  const raw = String(value).trim();
-  const localMatch = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?$/);
-  if (localMatch) {
-    const [, day, month, year, hour = "00", minute = "00", second = "00"] = localMatch;
-    const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute), Number(second)));
-    const valid = date.getUTCDate() === Number(day)
-      && date.getUTCMonth() === Number(month) - 1
-      && date.getUTCFullYear() === Number(year)
-      && Number(hour) <= 23
-      && Number(minute) <= 59
-      && Number(second) <= 59;
-    return valid ? day + '/' + month + '/' + year : "";
+  const match = String(value).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  if (match) {
+    return match[1] + '/' + match[2] + '/' + match[3];
   }
 
-  const date = new Date(raw);
+  const date = new Date(value);
+
   return Number.isNaN(date.getTime()) ? "" : new Intl.DateTimeFormat("pt-BR", {
-    timeZone: "America/Rio_Branco",
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -405,17 +396,10 @@ function createStoryCard(story, featured = false, index = 0) {
     else image.loading = 'lazy';
     image.decoding = 'async';
     image.referrerPolicy = 'strict-origin-when-cross-origin';
-    let retriedWithoutReferrer = false;
     image.addEventListener('error', () => {
-      if (!retriedWithoutReferrer) {
-        retriedWithoutReferrer = true;
-        image.referrerPolicy = 'no-referrer';
-        image.src = imageUrl;
-        return;
-      }
       image.remove();
       article.classList.add('has-no-image');
-    });
+    }, { once: true });
     article.append(image);
   }
 
