@@ -255,118 +255,76 @@
     canvas.width = CARD_W;
     canvas.height = CARD_H;
     const ctx = canvas.getContext('2d');
-    const bg = token('--card-bg', '#ffffff');
-    const text = token('--text-main', '#1c2d2a');
-    const muted = token('--text-muted', '#536762');
-    const primary = token('--primary', '#0b766b');
-    const border = token('--border', '#d8e5e1');
-    const pad = 96;
+
+    // Identidade fixa da King's Newsletter: verde institucional, dourado e marfim.
+    const green = '#064E46';
+    const gold = '#F5C518';
+    const ivory = '#F8F6EF';
+    const pad = 88;
     const width = CARD_W - pad * 2;
 
-    ctx.fillStyle = bg;
+    ctx.fillStyle = green;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
-    ctx.fillStyle = primary;
-    ctx.fillRect(0, 0, CARD_W, 18);
 
-    let y = photo ? 110 : pad + 40;
+    // Cabeçalho editorial com coroa e assinatura da publicação.
+    ctx.fillStyle = gold;
+    ctx.beginPath();
+    ctx.moveTo(pad, 105);
+    ctx.lineTo(pad + 10, 48);
+    ctx.lineTo(pad + 42, 78);
+    ctx.lineTo(pad + 68, 34);
+    ctx.lineTo(pad + 94, 78);
+    ctx.lineTo(pad + 126, 48);
+    ctx.lineTo(pad + 136, 105);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillRect(pad + 8, 111, 120, 9);
+
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = primary;
-    ctx.font = '700 28px "Inter", system-ui, sans-serif';
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
-    ctx.fillText(SITE_NAME.toUpperCase(), pad, y);
-    if (story.kicker) {
-      ctx.fillStyle = muted;
-      ctx.font = '600 24px "Inter", system-ui, sans-serif';
-      if ('letterSpacing' in ctx) ctx.letterSpacing = '1px';
-      const kicker = truncate(story.kicker, 40);
-      ctx.fillText(kicker, CARD_W - pad - ctx.measureText(kicker).width, y);
-    }
+    ctx.fillStyle = ivory;
+    ctx.font = '700 42px "Playfair Display", Georgia, serif';
+    ctx.fillText("KING'S", pad + 164, 78);
+    ctx.fillStyle = gold;
+    ctx.font = '600 22px "Inter", system-ui, sans-serif';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '5px';
+    ctx.fillText('NEWSLETTER', pad + 166, 112);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
 
+    ctx.fillStyle = gold;
+    ctx.fillRect(pad, 155, width, 3);
+
+    let titleTop;
     if (photo) {
-      const photoTop = y + 30;
-      const photoH = 420;
-      drawCover(ctx, photo, pad, photoTop, width, photoH, 18);
-      y = photoTop + photoH;
-      if (story.image.credit) {
-        ctx.fillStyle = muted;
-        ctx.font = '400 20px "Inter", system-ui, sans-serif';
-        const credit = 'Foto: ' + truncate(story.image.credit, 70);
-        ctx.fillText(credit, CARD_W - pad - ctx.measureText(credit).width, y + 32);
-        y += 32;
-      }
-      y += 60;
+      const photoTop = 184;
+      const photoH = 690;
+      drawCover(ctx, photo, pad, photoTop, width, photoH, 10);
+      titleTop = photoTop + photoH + 76;
     } else {
-      y += 120;
-    }
-    if (story.category) {
-      ctx.font = '700 26px "Inter", system-ui, sans-serif';
-      const label = clean(story.category).toUpperCase();
-      const labelW = ctx.measureText(label).width + 40;
-      ctx.fillStyle = primary;
-      ctx.globalAlpha = 0.12;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(pad, y - 38, labelW, 54, 27);
-      else ctx.rect(pad, y - 38, labelW, 54);
-      ctx.fill();
-      ctx.globalAlpha = 1;
-      ctx.fillText(label, pad + 20, y - 1);
-      y += photo ? 66 : 100;
+      // Mantém a arte utilizável quando a origem da fotografia bloqueia CORS.
+      titleTop = 300;
     }
 
-    // Com foto, o título fica menor e com menos linhas para caber o resumo.
-    const titleMax = photo ? 58 : 76;
-    const titleMin = photo ? 46 : 58;
-    const titleFit = photo ? 3 : 4;
-    ctx.fillStyle = text;
-    let titleSize = titleMax;
-    let titleLines;
-    do {
+    ctx.fillStyle = gold;
+    ctx.fillRect(pad, titleTop - 28, 116, 7);
+
+    const titleAreaBottom = CARD_H - 88;
+    const availableHeight = titleAreaBottom - titleTop;
+    const maxLines = Math.max(2, Math.min(6, Math.floor(availableHeight / 62)));
+    let titleSize = photo ? 68 : 76;
+    let titleLines = [];
+    while (titleSize >= 46) {
       ctx.font = '700 ' + titleSize + 'px "Playfair Display", Georgia, serif';
-      titleLines = wrapLines(ctx, story.title, width, photo ? 4 : 6);
-      if (titleLines.length <= titleFit || titleSize <= titleMin) break;
-      titleSize -= 6;
-    } while (titleSize > titleMin);
-    const titleLead = Math.round(titleSize * 1.18);
-    titleLines.forEach(line => {
-      y += titleLead;
-      ctx.fillText(line, pad, y);
+      titleLines = wrapLines(ctx, story.title, width, maxLines);
+      if (titleLines.length * Math.round(titleSize * 1.16) <= availableHeight || titleSize === 46) break;
+      titleSize -= 4;
+    }
+
+    ctx.fillStyle = ivory;
+    ctx.textBaseline = 'top';
+    const lineHeight = Math.round(titleSize * 1.16);
+    titleLines.forEach((line, index) => {
+      ctx.fillText(line, pad, titleTop + index * lineHeight);
     });
-
-    y += photo ? 34 : 56;
-    ctx.fillStyle = primary;
-    ctx.fillRect(pad, y, 120, 8);
-    y += photo ? 16 : 30;
-
-    const footerTop = CARD_H - (photo ? 72 : pad) - 110;
-    const summary = prose(story.summary);
-    if (summary) {
-      ctx.fillStyle = muted;
-      ctx.font = (photo ? '400 30px' : '400 34px') + ' "Inter", system-ui, sans-serif';
-      const lead = photo ? 46 : 52;
-      const room = Math.max(0, Math.floor((footerTop - 40 - y) / lead));
-      wrapLines(ctx, summary, width, Math.min(room, 9)).forEach(line => {
-        y += lead;
-        ctx.fillText(line, pad, y);
-      });
-    }
-
-    ctx.fillStyle = border;
-    ctx.fillRect(pad, footerTop, width, 2);
-    ctx.fillStyle = text;
-    ctx.font = '700 30px "Inter", system-ui, sans-serif';
-    ctx.fillText('Leia a notícia completa', pad, footerTop + 62);
-    ctx.fillStyle = primary;
-    ctx.font = '600 28px "Inter", system-ui, sans-serif';
-    let host = SITE_HOST;
-    try { host = new URL(story.url).host.replace(/^www\./, '') || SITE_HOST; } catch { /* mantém o domínio */ }
-    ctx.fillText(host, pad, footerTop + 106);
-    if (story.source) {
-      ctx.fillStyle = muted;
-      ctx.font = '400 24px "Inter", system-ui, sans-serif';
-      const source = 'Fonte: ' + truncate(story.source, 36);
-      ctx.fillText(source, CARD_W - pad - ctx.measureText(source).width, footerTop + 106);
-    }
 
     const blob = await new Promise(resolve => {
       try {
