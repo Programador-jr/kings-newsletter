@@ -206,7 +206,7 @@
       const url = new URL(src, window.location.href);
       // As imagens publicadas pela API usam a chave R2 news/<hash>.<ext>.
       // A rota /media encaminha esse caminho ao mesmo bucket, em same-origin.
-      if (/^\\/news\\/[a-z0-9._-]+$/i.test(url.pathname)) {
+      if (/^\/news\/[a-z0-9._-]+$/i.test(url.pathname)) {
         return window.location.origin + '/media' + url.pathname + url.search;
       }
     } catch {
