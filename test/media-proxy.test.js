@@ -16,7 +16,7 @@ function createResponse() {
 
 const environment = { R2_PUBLIC_BASE_URL: 'https://media.example.com/' };
 
-test('media proxy forwards catalog images from the public R2 bucket', async () => {
+test('media proxy forwards news images from the public R2 bucket', async () => {
   const requested = [];
   const proxy = createMediaProxy({
     environment,
@@ -30,9 +30,9 @@ test('media proxy forwards catalog images from the public R2 bucket', async () =
   });
   const response = createResponse();
 
-  await proxy({ params: { path: ['personalities', 'portraits', 'ayn-rand.webp'] } }, response);
+  await proxy({ params: { path: ['news', '0123456789abcdef.jpg'] } }, response);
 
-  assert.deepEqual(requested, ['https://media.example.com/personalities/portraits/ayn-rand.webp']);
+  assert.deepEqual(requested, ['https://media.example.com/news/0123456789abcdef.jpg']);
   assert.equal(response.statusCode, 200);
   assert.equal(response.headers['content-type'], 'image/webp');
   assert.deepEqual([...response.body], [1, 2, 3]);
@@ -42,7 +42,7 @@ test('media proxy only serves known media folders', async () => {
   let called = false;
   const proxy = createMediaProxy({ environment, fetchImpl: async () => { called = true; } });
 
-  for (const path of [['api', 'news'], ['personalities', '..', 'secret'], ['.env']]) {
+  for (const path of [['api', 'news'], ['news', '..', 'secret'], ['.env']]) {
     const response = createResponse();
     await proxy({ params: { path } }, response);
     assert.equal(response.statusCode, 404);

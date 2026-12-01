@@ -1239,39 +1239,86 @@ dialog.share-dialog[open] {
   outline-offset: 2px;
 }
 
+/* Prévia do cartão: a página de jornal sobre uma "mesa", com sombra de papel. */
 .share-image {
+  position: relative;
   display: grid;
   place-items: center;
   margin-bottom: 1rem;
-  padding: 0.75rem;
+  padding: 1.25rem 1rem;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: color-mix(in srgb, var(--primary) 3%, var(--card-bg, var(--bg-container)));
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--text-main) 4%, transparent), transparent 70%),
+    color-mix(in srgb, var(--text-main) 9%, var(--card-bg, var(--bg-container)));
+  overflow: hidden;
 }
 
 .share-image-preview {
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: min(46vh, 380px);
+  max-height: min(52vh, 440px);
   aspect-ratio: 4 / 5;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 1px;
+  background: #efe8d8;
+  box-shadow:
+    0 1px 1px rgba(40, 30, 10, 0.18),
+    0 6px 14px rgba(40, 30, 10, 0.18),
+    0 18px 36px -12px rgba(40, 30, 10, 0.35);
+  transform: rotate(-0.6deg);
+  animation: share-paper-in 320ms ease-out;
+}
+
+@keyframes share-paper-in {
+  from { opacity: 0; transform: translateY(8px) rotate(-1.4deg); }
 }
 
 .share-image-preview:not([src]) {
   display: none;
 }
 
-.share-image.is-loading {
-  min-height: 12rem;
+/* Enquanto o cartão é gerado: folha em branco com linhas de texto pulsando. */
+.share-image.is-loading::before {
+  content: "";
+  width: min(100%, calc(min(52vh, 440px) * 0.8));
+  aspect-ratio: 4 / 5;
+  border-radius: 1px;
+  background:
+    linear-gradient(#cfc6b2, #cfc6b2) 8% 6% / 84% 7% no-repeat,
+    linear-gradient(#ddd5c3, #ddd5c3) 8% 17% / 84% 1.5% no-repeat,
+    linear-gradient(#cfc6b2, #cfc6b2) 8% 26% / 80% 5% no-repeat,
+    linear-gradient(#cfc6b2, #cfc6b2) 8% 33% / 60% 5% no-repeat,
+    linear-gradient(#ddd5c3, #ddd5c3) 8% 52% / 52% 30% no-repeat,
+    linear-gradient(#ddd5c3, #ddd5c3) 92% 47% / 30% 2% no-repeat,
+    linear-gradient(#ddd5c3, #ddd5c3) 92% 53% / 30% 2% no-repeat,
+    linear-gradient(#ddd5c3, #ddd5c3) 92% 59% / 30% 2% no-repeat,
+    #efe8d8;
+  box-shadow: 0 6px 14px rgba(40, 30, 10, 0.16);
+  animation: share-paper-pulse 1.1s ease-in-out infinite alternate;
 }
 
 .share-image.is-loading::after {
-  content: "Gerando imagem…";
+  content: "Montando a primeira página…";
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0;
+  right: 0;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  text-align: center;
+}
+
+@keyframes share-paper-pulse {
+  to { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-image-preview,
+  .share-image.is-loading::before {
+    animation: none;
+  }
 }
 
 .share-targets {
@@ -1396,6 +1443,14 @@ html body .share-target:disabled {
   html body .share-target {
     min-height: 64px;
     font-size: 0.7rem;
+  }
+
+  .share-image {
+    padding: 1rem 0.75rem;
+  }
+
+  .share-image-preview {
+    max-height: min(50dvh, 420px);
   }
 }
 
