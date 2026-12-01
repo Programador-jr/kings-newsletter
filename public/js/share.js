@@ -190,7 +190,8 @@
     await Promise.all([
       document.fonts.load('700 76px "Playfair Display"'),
       document.fonts.load('400 34px "Inter"'),
-      document.fonts.load('700 26px "Inter"')
+      document.fonts.load('700 26px "Inter"'),
+      document.fonts.load('900 56px "Font Awesome 6 Free"')
     ]).catch(() => {});
   };
 
@@ -256,75 +257,100 @@
     canvas.height = CARD_H;
     const ctx = canvas.getContext('2d');
 
-    // Identidade fixa da King's Newsletter: verde institucional, dourado e marfim.
-    const green = '#064E46';
-    const gold = '#F5C518';
-    const ivory = '#F8F6EF';
-    const pad = 88;
+    // Página de jornal: papel de jornal acinzentado, tinta preta e regras editoriais.
+    const paper = '#e8e6de';
+    const ink = '#171715';
+    const mutedInk = '#55534d';
+    const pad = 72;
     const width = CARD_W - pad * 2;
 
-    ctx.fillStyle = green;
+    ctx.fillStyle = paper;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-    // Cabeçalho editorial com coroa e assinatura da publicação.
-    ctx.fillStyle = gold;
-    ctx.beginPath();
-    ctx.moveTo(pad, 105);
-    ctx.lineTo(pad + 10, 48);
-    ctx.lineTo(pad + 42, 78);
-    ctx.lineTo(pad + 68, 34);
-    ctx.lineTo(pad + 94, 78);
-    ctx.lineTo(pad + 126, 48);
-    ctx.lineTo(pad + 136, 105);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillRect(pad + 8, 111, 120, 9);
+    // Textura discreta de fibras/impressão, sem transformar o papel em um fundo chapado.
+    ctx.save();
+    ctx.fillStyle = 'rgba(55, 48, 35, 0.035)';
+    for (let i = 0; i < 1550; i += 1) {
+      const x = (i * 197) % CARD_W;
+      const y = (i * 313 + (i % 17) * 29) % CARD_H;
+      ctx.fillRect(x, y, 1 + (i % 3), 1);
+    }
+    ctx.restore();
+
+    // Filete externo e cabeçalho com a mesma marca da navbar:
+    // coroa Font Awesome + KING'S em Playfair + NEWSLETTER em caixa alta.
+    ctx.strokeStyle = 'rgba(23, 23, 21, 0.28)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(28, 28, CARD_W - 56, CARD_H - 56);
 
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = ivory;
-    ctx.font = '700 42px "Playfair Display", Georgia, serif';
-    ctx.fillText("KING'S", pad + 164, 78);
-    ctx.fillStyle = gold;
-    ctx.font = '600 22px "Inter", system-ui, sans-serif';
+    ctx.fillStyle = ink;
+    ctx.font = '900 52px "Font Awesome 6 Free"';
+    ctx.fillText('\uf521', pad, 116);
+
+    ctx.font = '700 48px "Playfair Display", Georgia, serif';
+    ctx.fillText("KING'S", pad + 72, 112);
+
+    ctx.fillStyle = mutedInk;
+    ctx.font = '600 21px "Inter", Arial, sans-serif';
     if ('letterSpacing' in ctx) ctx.letterSpacing = '5px';
-    ctx.fillText('NEWSLETTER', pad + 166, 112);
+    ctx.fillText('NEWSLETTER', pad + 75, 148);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
 
-    ctx.fillStyle = gold;
-    ctx.fillRect(pad, 155, width, 3);
+    // Cabeçalho de jornal com regra dupla, sem bloco de cor ou ornamento de marca.
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(pad, 180);
+    ctx.lineTo(CARD_W - pad, 180);
+    ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad, 188);
+    ctx.lineTo(CARD_W - pad, 188);
+    ctx.stroke();
 
-    let titleTop;
-    if (photo) {
-      const photoTop = 184;
-      const photoH = 690;
-      drawCover(ctx, photo, pad, photoTop, width, photoH, 10);
-      titleTop = photoTop + photoH + 76;
-    } else {
-      // Mantém a arte utilizável quando a origem da fotografia bloqueia CORS.
-      titleTop = 300;
-    }
-
-    ctx.fillStyle = gold;
-    ctx.fillRect(pad, titleTop - 28, 116, 7);
-
-    const titleAreaBottom = CARD_H - 88;
-    const availableHeight = titleAreaBottom - titleTop;
-    const maxLines = Math.max(2, Math.min(6, Math.floor(availableHeight / 62)));
-    let titleSize = photo ? 68 : 76;
+    const titleTop = 224;
+    const maxTitleHeight = photo ? 370 : 700;
+    const maxLines = photo ? 5 : 8;
+    let titleSize = photo ? 78 : 88;
     let titleLines = [];
-    while (titleSize >= 46) {
+    let lineHeight = 0;
+
+    while (titleSize >= 48) {
       ctx.font = '700 ' + titleSize + 'px "Playfair Display", Georgia, serif';
       titleLines = wrapLines(ctx, story.title, width, maxLines);
-      if (titleLines.length * Math.round(titleSize * 1.16) <= availableHeight || titleSize === 46) break;
+      lineHeight = Math.round(titleSize * 1.12);
+      if (titleLines.length * lineHeight <= maxTitleHeight || titleSize === 48) break;
       titleSize -= 4;
     }
 
-    ctx.fillStyle = ivory;
+    ctx.fillStyle = ink;
     ctx.textBaseline = 'top';
-    const lineHeight = Math.round(titleSize * 1.16);
     titleLines.forEach((line, index) => {
       ctx.fillText(line, pad, titleTop + index * lineHeight);
     });
+
+    if (photo) {
+      const photoTop = titleTop + titleLines.length * lineHeight + 38;
+      const photoBottom = CARD_H - 76;
+      const photoHeight = photoBottom - photoTop;
+      if (photoHeight > 0) {
+        // Fotografia retangular, como imagem principal de uma primeira página impressa.
+        drawCover(ctx, photo, pad, photoTop, width, photoHeight, 0);
+        ctx.strokeStyle = 'rgba(23, 23, 21, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(pad, photoTop, width, photoHeight);
+      }
+    } else {
+      // Se a origem bloquear CORS, preserva a manchete em uma página de jornal sem foto.
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pad, titleTop + titleLines.length * lineHeight + 36);
+      ctx.lineTo(CARD_W - pad, titleTop + titleLines.length * lineHeight + 36);
+      ctx.stroke();
+    }
 
     const blob = await new Promise(resolve => {
       try {
