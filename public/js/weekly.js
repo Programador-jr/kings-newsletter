@@ -405,6 +405,18 @@
     }
   };
 
+  // Link para o explicador do King's Economy ligado ao tema (Selic, inflação, dólar, impostos).
+  const renderExplainer = story => {
+    const explainer = story && story.explainer;
+    if (!explainer || !/^[a-z0-9-]+$/.test(String(explainer.slug || '')) || !explainer.title) return null;
+    const box = el('p', 'story-explainer');
+    box.append(icon('fa-lightbulb'), el('strong', '', 'Para entender: '));
+    const link = el('a', '', explainer.title);
+    link.href = '/economy/explica/' + explainer.slug;
+    box.append(link);
+    return box;
+  };
+
   const renderSource = story => {
     const url = safeUrl(story.url);
     if (!story.source && !url) return null;
@@ -440,6 +452,8 @@
       }
       textBlocks(context).forEach(node => block.append(node));
     }
+    const explainerBox = renderExplainer(story);
+    if (explainerBox) block.append(explainerBox);
     const source = renderSource(story);
     if (source) block.append(source);
     if (window.KingsShare) {

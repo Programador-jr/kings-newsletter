@@ -3,6 +3,7 @@ const DailyDigest = require('../lib/daily-digest');
 const Edition = require('../lib/edition');
 const { editionKey, editionDateVariants } = require('../lib/digest-schedule');
 const { calendarDateKey } = require('../lib/news-date');
+const { explainerFor } = require('../lib/explainer-links');
 
 // Só resumos já enviados aos assinantes são públicos; rascunhos e aprovados ficam no admin.
 const PUBLISHED = { status: 'sent' };
@@ -67,6 +68,7 @@ const toPublicStory = story => {
     summary: text(story.summary),
     context: text(story.context),
     contextLabel: text(story.contextLabel).length <= 80 ? text(story.contextLabel) : '',
+    explainer: explainerFor(story),
     source: text(story.source),
     url: safeUrl(story.articleUrl || story.url),
     image

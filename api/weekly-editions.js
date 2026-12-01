@@ -1,5 +1,6 @@
 const { connectDatabase } = require('../lib/db');
 const WeeklyEdition = require('../lib/weekly-edition');
+const { explainerFor } = require('../lib/explainer-links');
 
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PUBLISHED = { status: 'published' };
@@ -51,6 +52,7 @@ const toPublicEdition = edition => ({
       summary: text(story.summary),
       context: text(story.context),
       contextLabel: text(story.contextLabel),
+      explainer: explainerFor(story),
       source: text(story.source),
       url: text(story.url),
       imageUrl: text(story.imageUrl)
