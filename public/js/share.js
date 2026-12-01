@@ -195,14 +195,30 @@
     ]).catch(() => {});
   };
 
-  /* Foto da notícia. Só entra no cartão se o servidor de origem liberar CORS
-     (Wikimedia e a maioria dos bancos de imagem liberam); senão o canvas
-     ficaria "contaminado" e não exportaria o PNG, então o cartão sai sem foto. */
+  /* As fotos das notícias ficam no R2. Carregá-las pelo domínio da newsletter
+     usa a rota /media já existente e evita que a política CORS do bucket
+     contamine o canvas e impeça a exportação do PNG. */
   const imageCache = new Map();
 
+  const imageSourceForCanvas = src => {
+    if (!src) return '';
+    try {
+      const url = new URL(src, window.location.href);
+      // As imagens publicadas pela API usam a chave R2 news/<hash>.<ext>.
+      // A rota /media encaminha esse caminho ao mesmo bucket, em same-origin.
+      if (/^\\/news\\/[a-z0-9._-]+$/i.test(url.pathname)) {
+        return window.location.origin + '/media' + url.pathname + url.search;
+      }
+    } catch {
+      // Mantém a URL original para que o carregamento reporte a falha normalmente.
+    }
+    return src;
+  };
+
   const loadImage = src => {
-    if (!src) return Promise.resolve(null);
-    if (imageCache.has(src)) return imageCache.get(src);
+    const imageSrc = imageSourceForCanvas(src);
+    if (!imageSrc) return Promise.resolve(null);
+    if (imageCache.has(imageSrc)) return imageCache.get(imageSrc);
     const promise = new Promise(resolve => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
@@ -226,7 +242,7 @@
         window.clearTimeout(timer);
         resolve(null);
       };
-      img.src = src;
+      img.src = imageSrc;
     });
     imageCache.set(src, promise);
     // Falha ou demora não fica em cache: a próxima abertura tenta de novo.
