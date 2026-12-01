@@ -1245,3 +1245,33 @@
     width: 100%;
   }
 }
+
+/* "Para entender": link para o explicador do King's Economy (resumo diário e semanal). */
+.story-explainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 1rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.story-explainer i {
+  color: var(--primary);
+}
+
+.story-explainer strong {
+  color: var(--primary);
+}
+
+.story-explainer a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
