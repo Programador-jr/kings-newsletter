@@ -244,9 +244,9 @@
       };
       img.src = imageSrc;
     });
-    imageCache.set(src, promise);
+    imageCache.set(imageSrc, promise);
     // Falha ou demora não fica em cache: a próxima abertura tenta de novo.
-    promise.then(img => { if (!img) imageCache.delete(src); });
+    promise.then(img => { if (!img) imageCache.delete(imageSrc); });
     return promise;
   };
 
