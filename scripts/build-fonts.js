@@ -1,7 +1,10 @@
 // Gera as fontes servidas pelo próprio site, no lugar do Google Fonts e do
 // Font Awesome completo do cdnjs:
 //   public/fonts/*.woff2  — Inter (variável), Playfair Display 700 e o
-//                           Font Awesome reduzido aos ícones usados
+//                           Font Awesome reduzido aos ícones usados, mais a
+//                           Playfair Display 400 (normal e itálico) que o
+//                           cartão de compartilhamento carrega sob demanda
+//                           (public/js/share.js), fora do fonts.css
 //   public/css/fonts.css  — @font-face + classes dos ícones usados
 //
 // Rode de novo sempre que um ícone novo (fa-*) entrar no HTML/JS/JSON:
@@ -22,6 +25,9 @@ const FA = path.join(ROOT, 'node_modules', '@fortawesome', 'fontawesome-free');
 const INTER = path.join(ROOT, 'node_modules', '@fontsource-variable', 'inter');
 const PLAYFAIR = path.join(ROOT, 'node_modules', '@fontsource', 'playfair-display');
 const TEXT_SUBSETS = ['latin', 'latin-ext'];
+// Texto corrido do cartão-jornal: registrado via FontFace só ao gerar a imagem,
+// para não mudar o peso da Playfair usada no resto do site.
+const CARD_FONTS = ['playfair-display-latin-400-normal.woff2', 'playfair-display-latin-400-italic.woff2'];
 
 function walk(directory, extensions, files = []) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -136,6 +142,8 @@ async function main() {
   for (const old of fs.readdirSync(FONTS_DIR)) {
     if (/^fa-(solid|regular)-\d+\.[0-9a-f]+\.woff2$/.test(old)) fs.unlinkSync(path.join(FONTS_DIR, old));
   }
+
+  CARD_FONTS.forEach(file => copyFont(PLAYFAIR, file));
 
   const tokens = usedIconTokens();
   const icons = iconCss(tokens);

@@ -152,10 +152,14 @@
   const CARD_W = 1080;
   const CARD_H = 1350;
 
-  const token = (name, fallback) => {
-    const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return value || fallback;
-  };
+  const HEAD_FONT = '"Playfair Display", Georgia, "Times New Roman", serif';
+  const TEXT_FONT = '"Kings Card Serif", Georgia, "Times New Roman", serif';
+  const SANS_FONT = '"Inter", Arial, sans-serif';
+
+  // Paleta de jornal impresso: papel creme envelhecido e tinta quase preta.
+  const PAPER = '#efe8d8';
+  const INK = '#1b1a17';
+  const MUTED_INK = '#4d4a42';
 
   const wrapLines = (ctx, text, maxWidth, maxLines) => {
     const words = clean(text).split(' ').filter(Boolean);
@@ -177,17 +181,36 @@
     if (line) lines.push(line);
     const truncated = lines.length > maxLines || lines.join(' ').length < clean(text).length;
     const result = lines.slice(0, maxLines);
-    if (truncated && result.length) {
-      let last = result[result.length - 1];
-      while (last && ctx.measureText(last + '…').width > maxWidth) last = last.replace(/\s*\S+$/, '');
-      result[result.length - 1] = last.replace(/[,;:.\s]+$/, '') + '…';
-    }
+    if (truncated && result.length) result[result.length - 1] = withEllipsis(ctx, result[result.length - 1], maxWidth);
     return result;
+  };
+
+  const withEllipsis = (ctx, text, maxWidth) => {
+    let last = text;
+    while (last && ctx.measureText(last + '…').width > maxWidth) last = last.replace(/\s*\S+$/, '');
+    return last.replace(/[,;:.\s]+$/, '') + '…';
+  };
+
+  /* A Playfair 400 (normal e itálico) do texto corrido fica fora do fonts.css
+     para não alterar o peso da Playfair no resto do site: é registrada aqui,
+     com outro nome de família, só quando o cartão é gerado. */
+  let cardFontsReady = null;
+  const registerCardFonts = () => {
+    if (cardFontsReady) return cardFontsReady;
+    if (typeof FontFace !== 'function' || !document.fonts?.add) return Promise.resolve();
+    const faces = [
+      ['normal', '/fonts/playfair-display-latin-400-normal.woff2'],
+      ['italic', '/fonts/playfair-display-latin-400-italic.woff2']
+    ].map(([style, url]) => new FontFace('Kings Card Serif', 'url("' + url + '") format("woff2")', { style, weight: '400' }));
+    cardFontsReady = Promise.all(faces.map(face => face.load().then(loaded => document.fonts.add(loaded))))
+      .catch(() => { cardFontsReady = null; });
+    return cardFontsReady;
   };
 
   const loadFonts = async () => {
     if (!document.fonts?.load) return;
     await Promise.all([
+      registerCardFonts(),
       document.fonts.load('700 76px "Playfair Display"'),
       document.fonts.load('400 34px "Inter"'),
       document.fonts.load('700 26px "Inter"'),
@@ -250,20 +273,257 @@
     return promise;
   };
 
-  // Desenha a foto cobrindo a área (corte central), com cantos arredondados.
-  const drawCover = (ctx, img, x, y, w, h, radius) => {
+  // Pseudoaleatório com semente: a textura do papel sai igual a cada geração.
+  const seeded = seed => () => {
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+
+  const hashOf = text => [...String(text)].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) | 0, 7);
+
+  // Texto com espaçamento entre letras desenhado à mão (ctx.letterSpacing
+  // ainda não existe em todos os navegadores).
+  const spacedWidth = (ctx, text, spacing) => [...text].reduce((sum, char) => sum + ctx.measureText(char).width + spacing, -spacing);
+
+  const drawSpaced = (ctx, text, x, y, spacing, align = 'left') => {
+    const total = spacedWidth(ctx, text, spacing);
+    let cursor = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
+    const previousAlign = ctx.textAlign;
+    ctx.textAlign = 'left';
+    [...text].forEach(char => {
+      ctx.fillText(char, cursor, y);
+      cursor += ctx.measureText(char).width + spacing;
+    });
+    ctx.textAlign = previousAlign;
+    return total;
+  };
+
+  const rule = (ctx, x1, x2, y, weight) => {
+    ctx.fillStyle = INK;
+    ctx.fillRect(x1, Math.round(y), x2 - x1, weight);
+  };
+
+  const editionNumberOf = story => {
+    const match = clean(story.kicker).match(/(?:n[º°o.]|#)\s*0*(\d+)/i);
+    return match ? match[1] : '';
+  };
+
+  // Data da edição: da etiqueta (dd/mm/aaaa) ou do permalink (?date= / ?data=).
+  const editionDateOf = story => {
+    const candidates = [clean(story.kicker)];
+    try {
+      const url = new URL(story.url, window.location.origin);
+      candidates.push(url.searchParams.get('date') || '', url.searchParams.get('data') || '');
+    } catch { /* permalink inválido: só a etiqueta */ }
+    for (const value of candidates) {
+      let match = value.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      let date = null;
+      if (match) date = new Date(Number(match[3]), Number(match[2]) - 1, Number(match[1]), 12);
+      else if ((match = value.match(/(\d{4})-(\d{2})-(\d{2})/))) date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12);
+      if (date && !Number.isNaN(date.getTime())) return date;
+    }
+    return null;
+  };
+
+  const longDate = date => new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  }).format(date);
+
+  // Primeira frase do resumo vira a linha fina; o restante segue nas colunas.
+  const splitDeck = summary => {
+    const text = clean(summary);
+    if (!text) return ['', ''];
+    const match = text.match(/^(.{40,220}?[.!?])\s+(?=[A-ZÀ-Ý0-9"“])/);
+    if (match) return [match[1], text.slice(match[0].length)];
+    if (text.length <= 220) return [text, ''];
+    return [truncate(text, 200), ''];
+  };
+
+  /* Quebra os parágrafos em linhas para colunas de largura fixa. As primeiras
+     linhas do primeiro parágrafo abrem espaço para a capitular. */
+  const layoutColumnText = (ctx, paragraphs, colWidth, dropCap) => {
+    const lines = [];
+    paragraphs.forEach((paragraph, pIndex) => {
+      const words = clean(paragraph).split(' ').filter(Boolean);
+      if (pIndex === 0 && dropCap) {
+        words.shift();
+        if (dropCap.rest) words.unshift(dropCap.rest);
+      }
+      let line = [];
+      let indent = pIndex > 0 ? 26 : 0;
+      const offsetNow = () => (pIndex === 0 && dropCap && lines.length < dropCap.lines ? dropCap.width : indent);
+      const push = last => {
+        const offset = offsetNow();
+        lines.push({ words: line, offset, width: colWidth - offset, last });
+        indent = 0;
+        line = [];
+      };
+      words.forEach(word => {
+        if (line.length && ctx.measureText([...line, word].join(' ')).width > colWidth - offsetNow()) push(false);
+        line.push(word);
+      });
+      if (line.length) push(true);
+    });
+    return lines;
+  };
+
+  // Linha justificada; se os espaços ficarem largos demais, alinha à esquerda.
+  const drawTextLine = (ctx, line, x, y) => {
+    const text = line.words.join(' ');
+    const startX = x + line.offset;
+    if (line.last || line.words.length < 2) {
+      ctx.fillText(text, startX, y);
+      return;
+    }
+    const wordsWidth = line.words.reduce((sum, word) => sum + ctx.measureText(word).width, 0);
+    const gap = (line.width - wordsWidth) / (line.words.length - 1);
+    if (gap > ctx.measureText(' ').width * 2.6) {
+      ctx.fillText(text, startX, y);
+      return;
+    }
+    let cursor = startX;
+    line.words.forEach(word => {
+      ctx.fillText(word, cursor, y);
+      cursor += ctx.measureText(word).width + gap;
+    });
+  };
+
+  /* Texto corrido em colunas (com capitular, fio vertical entre colunas e
+     reticências se não couber). Procura o maior corpo de letra que caiba. */
+  const drawColumns = (ctx, paragraphs, box) => {
+    const { x, y, width, height, columns, gutter } = box;
+    if (!paragraphs.length || height < 60) return 0;
+    const colWidth = (width - gutter * (columns - 1)) / columns;
+    let chosen = null;
+    for (let size = box.maxSize || 26; size >= (box.minSize || 19); size -= 1) {
+      const lineHeight = Math.round(size * 1.4);
+      const maxLines = Math.floor(height / lineHeight);
+      if (maxLines < 3) continue;
+      ctx.font = '700 ' + Math.round(lineHeight * 3 - size * 0.42) + 'px ' + HEAD_FONT;
+      const first = clean(paragraphs[0]);
+      const capLetter = first.charAt(0);
+      const capWidth = /[A-Za-zÀ-ÿ0-9]/.test(capLetter) ? ctx.measureText(capLetter).width + 10 : 0;
+      ctx.font = '400 ' + size + 'px ' + TEXT_FONT;
+      const firstWord = first.split(' ')[0] || '';
+      const dropCap = capWidth ? { letter: capLetter, rest: firstWord.slice(1), lines: 3, width: capWidth } : null;
+      const lines = layoutColumnText(ctx, paragraphs, colWidth, dropCap);
+      chosen = { size, lineHeight, maxLines, lines, dropCap };
+      if (lines.length <= maxLines * columns) break;
+    }
+    if (!chosen) return 0;
+    const { size, lineHeight, maxLines, dropCap } = chosen;
+    let { lines } = chosen;
+    const capacity = maxLines * columns;
+    if (lines.length > capacity) {
+      lines = lines.slice(0, capacity);
+      const last = lines[capacity - 1];
+      ctx.font = '400 ' + size + 'px ' + TEXT_FONT;
+      const text = withEllipsis(ctx, last.words.join(' ') + ' …', last.width);
+      lines[capacity - 1] = { ...last, words: text.split(' '), last: true };
+    }
+    // Colunas equilibradas: o texto curto se divide por igual.
+    const perColumn = Math.min(maxLines, Math.max(Math.ceil(lines.length / columns), dropCap ? Math.min(dropCap.lines, lines.length) : 0));
+    ctx.textBaseline = 'alphabetic';
+    for (let col = 0; col < columns; col += 1) {
+      const colLines = lines.slice(col * perColumn, (col + 1) * perColumn);
+      if (!colLines.length) break;
+      const colX = x + col * (colWidth + gutter);
+      ctx.fillStyle = INK;
+      ctx.font = '400 ' + size + 'px ' + TEXT_FONT;
+      colLines.forEach((line, index) => drawTextLine(ctx, line, colX, y + size + index * lineHeight));
+      if (col > 0) {
+        ctx.fillStyle = 'rgba(27, 26, 23, 0.4)';
+        ctx.fillRect(Math.round(colX - gutter / 2), y, 1, perColumn * lineHeight - lineHeight * 0.3);
+      }
+    }
+    if (dropCap) {
+      ctx.fillStyle = INK;
+      ctx.font = '700 ' + Math.round(lineHeight * 3 - size * 0.42) + 'px ' + HEAD_FONT;
+      ctx.fillText(dropCap.letter, x - 2, y + size + lineHeight * 2);
+    }
+    return perColumn * lineHeight;
+  };
+
+  // Foto cobrindo a área (corte central), com tratamento de impressão em papel.
+  const drawPrintedPhoto = (ctx, img, x, y, w, h) => {
     const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
     const sw = w / scale;
     const sh = h / scale;
     const sx = (img.naturalWidth - sw) / 2;
     const sy = (img.naturalHeight - sh) / 2;
     ctx.save();
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(x, y, w, h, radius);
-    else ctx.rect(x, y, w, h);
-    ctx.clip();
+    if ('filter' in ctx) ctx.filter = 'grayscale(0.35) sepia(0.18) contrast(1.06) brightness(0.97)';
     ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
     ctx.restore();
+    // Tinta absorvida pelo papel: a cor do papel "multiplica" a foto.
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = 'rgba(239, 232, 216, 0.55)';
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(27, 26, 23, 0.7)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
+  };
+
+  const drawPaper = (ctx, seed) => {
+    ctx.fillStyle = PAPER;
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+    const random = seeded(seed);
+    // Fibras e pontos de impressão.
+    for (let i = 0; i < 9000; i += 1) {
+      const dark = random() < 0.7;
+      ctx.fillStyle = dark ? 'rgba(80, 64, 36, ' + (0.03 + random() * 0.05) + ')' : 'rgba(255, 252, 244, ' + (0.15 + random() * 0.25) + ')';
+      ctx.fillRect(random() * CARD_W, random() * CARD_H, 1 + random() * 1.6, 1 + random() * 1.2);
+    }
+    ctx.strokeStyle = 'rgba(90, 72, 40, 0.06)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 140; i += 1) {
+      const x = random() * CARD_W;
+      const y = random() * CARD_H;
+      const angle = random() * Math.PI;
+      const length = 6 + random() * 18;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
+      ctx.stroke();
+    }
+  };
+
+  // Bordas amareladas e a dobra horizontal do jornal, por cima de tudo.
+  const drawAging = ctx => {
+    const vignette = ctx.createRadialGradient(CARD_W / 2, CARD_H / 2, CARD_H * 0.35, CARD_W / 2, CARD_H / 2, CARD_H * 0.78);
+    vignette.addColorStop(0, 'rgba(150, 115, 55, 0)');
+    vignette.addColorStop(1, 'rgba(150, 115, 55, 0.2)');
+    ctx.save();
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+    const fold = Math.round(CARD_H * 0.5);
+    const shade = ctx.createLinearGradient(0, fold - 26, 0, fold + 34);
+    shade.addColorStop(0, 'rgba(120, 100, 70, 0)');
+    shade.addColorStop(0.42, 'rgba(120, 100, 70, 0.09)');
+    shade.addColorStop(0.5, 'rgba(120, 100, 70, 0.16)');
+    shade.addColorStop(1, 'rgba(120, 100, 70, 0)');
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, fold - 26, CARD_W, 60);
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255, 253, 246, 0.35)';
+    ctx.fillRect(0, fold + 2, CARD_W, 1);
+  };
+
+  // Código de barras de banca, gerado a partir da edição.
+  const drawBarcode = (ctx, x, y, w, h, seed) => {
+    const random = seeded(seed);
+    ctx.fillStyle = INK;
+    let cursor = x;
+    while (cursor < x + w - 3) {
+      const bar = random() < 0.35 ? 3 : random() < 0.5 ? 2 : 1;
+      ctx.fillRect(Math.round(cursor), y, bar, h);
+      cursor += bar + 1 + Math.floor(random() * 3);
+    }
   };
 
   const drawCard = async story => {
@@ -272,118 +532,146 @@
     canvas.width = CARD_W;
     canvas.height = CARD_H;
     const ctx = canvas.getContext('2d');
+    const pad = 64;
+    const right = CARD_W - pad;
+    const width = right - pad;
+    const seed = hashOf(story.title);
+    const edition = editionNumberOf(story);
+    const date = editionDateOf(story);
 
-    // Página de jornal: papel de jornal acinzentado, tinta preta e regras editoriais.
-    const paper = '#e8e6de';
-    const ink = '#171715';
-    const mutedInk = '#55534d';
-    const pad = 72;
-    const width = CARD_W - pad * 2;
-
-    ctx.fillStyle = paper;
-    ctx.fillRect(0, 0, CARD_W, CARD_H);
-
-    // Textura discreta de fibras/impressão, sem transformar o papel em um fundo chapado.
-    ctx.save();
-    ctx.fillStyle = 'rgba(55, 48, 35, 0.035)';
-    for (let i = 0; i < 1550; i += 1) {
-      const x = (i * 197) % CARD_W;
-      const y = (i * 313 + (i % 17) * 29) % CARD_H;
-      ctx.fillRect(x, y, 1 + (i % 3), 1);
-    }
-    ctx.restore();
-
-    // Filete externo e cabeçalho com a mesma marca da navbar:
-    // coroa Font Awesome + KING'S em Playfair + NEWSLETTER em caixa alta.
-    ctx.strokeStyle = 'rgba(23, 23, 21, 0.28)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(28, 28, CARD_W - 56, CARD_H - 56);
-
+    drawPaper(ctx, seed);
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = ink;
-    ctx.font = '900 52px "Font Awesome 6 Free"';
-    ctx.fillText('\uf521', pad, 116);
 
-    ctx.font = '700 48px "Playfair Display", Georgia, serif';
-    ctx.fillText("KING'S", pad + 72, 112);
+    // Orelhas acima do cabeçalho.
+    ctx.fillStyle = MUTED_INK;
+    ctx.font = '600 15px ' + SANS_FONT;
+    drawSpaced(ctx, edition ? 'EDIÇÃO Nº ' + edition : 'EDIÇÃO DIGITAL', pad, 66, 3);
+    drawSpaced(ctx, SITE_HOST.toUpperCase(), right, 66, 3, 'right');
+    ctx.font = 'italic 400 18px ' + TEXT_FONT;
+    ctx.textAlign = 'center';
+    ctx.fillText('Notícias com contexto e fonte', CARD_W / 2, 66);
+    ctx.textAlign = 'left';
+    rule(ctx, pad, right, 82, 1);
 
-    ctx.fillStyle = mutedInk;
-    ctx.font = '600 21px "Inter", Arial, sans-serif';
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '5px';
-    ctx.fillText('NEWSLETTER', pad + 75, 148);
-    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    // Nome do jornal: coroa + King's Newsletter, como na navbar.
+    let mastSize = 104;
+    const crownGap = 22;
+    let mastWidth = 0;
+    let crownWidth = 0;
+    while (mastSize > 60) {
+      ctx.font = '700 ' + mastSize + 'px ' + HEAD_FONT;
+      mastWidth = ctx.measureText("King's Newsletter").width;
+      ctx.font = '900 ' + Math.round(mastSize * 0.62) + 'px "Font Awesome 6 Free"';
+      crownWidth = ctx.measureText('').width;
+      if (mastWidth + crownWidth + crownGap <= width - 20) break;
+      mastSize -= 4;
+    }
+    const mastLeft = (CARD_W - (mastWidth + crownWidth + crownGap)) / 2;
+    const mastBaseline = 186;
+    ctx.fillStyle = INK;
+    ctx.font = '900 ' + Math.round(mastSize * 0.62) + 'px "Font Awesome 6 Free"';
+    ctx.fillText('', mastLeft, mastBaseline - mastSize * 0.08);
+    ctx.font = '700 ' + mastSize + 'px ' + HEAD_FONT;
+    ctx.fillText("King's Newsletter", mastLeft + crownWidth + crownGap, mastBaseline);
 
-    // Cabeçalho de jornal com regra dupla, sem bloco de cor ou ornamento de marca.
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(pad, 180);
-    ctx.lineTo(CARD_W - pad, 180);
-    ctx.stroke();
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(pad, 188);
-    ctx.lineTo(CARD_W - pad, 188);
-    ctx.stroke();
+    // Linha de data entre fios duplos.
+    rule(ctx, pad, right, 214, 4);
+    rule(ctx, pad, right, 222, 1);
+    ctx.fillStyle = INK;
+    ctx.font = '600 15px ' + SANS_FONT;
+    const dateText = date ? longDate(date).toUpperCase() : 'EDIÇÃO DIGITAL';
+    drawSpaced(ctx, dateText, pad, 250, 2);
+    drawSpaced(ctx, (story.category || 'Primeira página').toUpperCase(), right, 250, 2, 'right');
+    rule(ctx, pad, right, 264, 1);
+    rule(ctx, pad, right, 269, 4);
 
-    const titleTop = 224;
-    const excerptText = truncate(prose(story.summary), 260);
-    const excerpt = excerptText
-      ? (/[…\u2026]$/.test(excerptText) ? excerptText : excerptText.replace(/[.!?;,\s]+$/, '') + '…')
-      : '';
-    const maxTitleHeight = photo ? (excerpt ? 320 : 370) : 620;
-    const maxLines = photo ? 5 : 8;
-    let titleSize = photo ? 78 : 88;
+    // Manchete.
+    const [deck, bodyStart] = splitDeck(prose(story.summary));
+    const context = prose(story.context);
+    const paragraphs = [bodyStart, context ? clean((story.contextLabel || 'Contexto').replace(/[?:]\s*$/, '')) + ': ' + context : '']
+      .map(clean).filter(Boolean);
+    const titleTop = 300;
+    // Sem foto, a manchete ocupa mais da página, como numa capa só de texto.
+    const maxTitleHeight = photo ? 300 : 470;
+    let titleSize = photo ? 80 : 112;
     let titleLines = [];
-    let lineHeight = 0;
-
-    while (titleSize >= 48) {
-      ctx.font = '700 ' + titleSize + 'px "Playfair Display", Georgia, serif';
-      titleLines = wrapLines(ctx, story.title, width, maxLines);
-      lineHeight = Math.round(titleSize * 1.12);
-      if (titleLines.length * lineHeight <= maxTitleHeight || titleSize === 48) break;
+    let titleLineHeight = 0;
+    while (titleSize >= 46) {
+      ctx.font = '700 ' + titleSize + 'px ' + HEAD_FONT;
+      titleLines = wrapLines(ctx, story.title, width, 6);
+      titleLineHeight = Math.round(titleSize * 1.08);
+      if (titleLines.length * titleLineHeight <= maxTitleHeight || titleSize <= 46) break;
       titleSize -= 4;
     }
-
-    ctx.fillStyle = ink;
-    ctx.textBaseline = 'top';
+    ctx.fillStyle = INK;
     titleLines.forEach((line, index) => {
-      ctx.fillText(line, pad, titleTop + index * lineHeight);
+      ctx.fillText(line, pad, titleTop + titleSize * 0.92 + index * titleLineHeight);
     });
+    let cursor = titleTop + titleLines.length * titleLineHeight + 16;
 
-    let contentBottom = titleTop + titleLines.length * lineHeight;
-    if (excerpt) {
-      const excerptTop = contentBottom + 24;
-      ctx.fillStyle = mutedInk;
-      ctx.font = '400 30px "Inter", Arial, sans-serif';
-      const excerptLines = wrapLines(ctx, excerpt, width, 3);
-      const excerptLineHeight = 42;
-      excerptLines.forEach((line, index) => {
-        ctx.fillText(line, pad, excerptTop + index * excerptLineHeight);
-      });
-      contentBottom = excerptTop + excerptLines.length * excerptLineHeight;
+    // Linha fina em itálico.
+    if (deck) {
+      ctx.font = 'italic 400 30px ' + TEXT_FONT;
+      ctx.fillStyle = MUTED_INK;
+      const deckLines = wrapLines(ctx, deck, width, 3);
+      deckLines.forEach((line, index) => ctx.fillText(line, pad, cursor + 34 + index * 40));
+      cursor += 18 + deckLines.length * 40;
     }
 
-    if (photo) {
-      const photoTop = contentBottom + 32;
-      const photoBottom = CARD_H - 76;
-      const photoHeight = photoBottom - photoTop;
-      if (photoHeight > 0) {
-        // Fotografia retangular, como imagem principal de uma primeira página impressa.
-        drawCover(ctx, photo, pad, photoTop, width, photoHeight, 0);
-        ctx.strokeStyle = 'rgba(23, 23, 21, 0.55)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(pad, photoTop, width, photoHeight);
+    // Crédito da fonte.
+    if (story.source) {
+      ctx.fillStyle = INK;
+      ctx.font = '700 14px ' + SANS_FONT;
+      drawSpaced(ctx, 'FONTE: ' + story.source.toUpperCase(), pad, cursor + 34, 2);
+      cursor += 34;
+    }
+    cursor += 26;
+    rule(ctx, pad, right, cursor, 1);
+    cursor += 24;
+
+    // Rodapé.
+    const footerTop = CARD_H - pad - 52;
+    const contentBottom = footerTop - 22;
+
+    const regionHeight = contentBottom - cursor;
+    if (photo && regionHeight > 160) {
+      const credit = clean(story.image?.credit);
+      const captionHeight = credit ? 30 : 0;
+      const textParagraphs = paragraphs.length ? paragraphs : [];
+      const gutter = 36;
+      const photoWidth = textParagraphs.length ? Math.round((width - gutter) * 0.6) : width;
+      const photoHeight = regionHeight - captionHeight;
+      drawPrintedPhoto(ctx, photo, pad, cursor, photoWidth, photoHeight);
+      if (credit) {
+        ctx.fillStyle = MUTED_INK;
+        ctx.font = 'italic 400 17px ' + TEXT_FONT;
+        ctx.fillText(ctx.measureText(credit).width > photoWidth ? withEllipsis(ctx, credit, photoWidth) : credit, pad, cursor + photoHeight + 24);
       }
-    } else {
-      // Se a origem bloquear CORS, preserva manchete e chamada editorial sem foto.
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(pad, contentBottom + 36);
-      ctx.lineTo(CARD_W - pad, contentBottom + 36);
-      ctx.stroke();
+      if (textParagraphs.length) {
+        const textX = pad + photoWidth + gutter;
+        ctx.fillStyle = 'rgba(27, 26, 23, 0.4)';
+        ctx.fillRect(Math.round(textX - gutter / 2), cursor, 1, regionHeight);
+        drawColumns(ctx, textParagraphs, { x: textX, y: cursor, width: right - textX, height: regionHeight, columns: 1, gutter: 0, maxSize: 24, minSize: 19 });
+      }
+    } else if (paragraphs.length) {
+      drawColumns(ctx, paragraphs, { x: pad, y: cursor, width, height: regionHeight, columns: 2, gutter: 40, maxSize: 30, minSize: 20 });
     }
+
+    // Rodapé: chamada para o site e código de barras de banca.
+    rule(ctx, pad, right, footerTop, 1);
+    rule(ctx, pad, right, footerTop + 5, 3);
+    ctx.fillStyle = INK;
+    ctx.font = '700 17px ' + SANS_FONT;
+    drawSpaced(ctx, 'LEIA A MATÉRIA COMPLETA', pad, footerTop + 38, 2);
+    ctx.font = 'italic 400 22px ' + TEXT_FONT;
+    ctx.fillStyle = MUTED_INK;
+    ctx.fillText(SITE_HOST, pad, footerTop + 64);
+    drawBarcode(ctx, right - 150, footerTop + 20, 150, 32, seed + Number(edition || 0));
+    ctx.font = '500 11px ' + SANS_FONT;
+    ctx.fillStyle = INK;
+    drawSpaced(ctx, ('KN ' + (edition || '000').padStart(4, '0') + ' ' + String(Math.abs(seed) % 1000000).padStart(6, '0')), right - 75, footerTop + 66, 3, 'center');
+
+    drawAging(ctx);
 
     const blob = await new Promise(resolve => {
       try {
@@ -580,7 +868,7 @@
     if (!current) return;
     const isImage = format === 'image';
     ui.radios.forEach(radio => { radio.checked = radio.value === format; });
-    ui.formats.hidden = isImage;
+    // O seletor de formato continua visível para o leitor poder voltar ao texto.
     ui.textWrap.hidden = isImage;
     ui.imageWrap.hidden = !isImage;
     ui.linksTitle.hidden = isImage;
@@ -656,7 +944,7 @@
 
     const imageWrap = el('div', 'share-image');
     const imagePreview = el('img', 'share-image-preview');
-    imagePreview.alt = 'Prévia do cartão da notícia';
+    imagePreview.alt = 'Prévia da notícia como primeira página de jornal';
     imageWrap.append(imagePreview);
 
     const linksTitle = el('p', 'share-legend', 'Onde compartilhar');
