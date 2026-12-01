@@ -327,7 +327,11 @@
     ctx.stroke();
 
     const titleTop = 224;
-    const maxTitleHeight = photo ? 370 : 700;
+    const excerptText = truncate(prose(story.summary), 260);
+    const excerpt = excerptText
+      ? (/[…\u2026]$/.test(excerptText) ? excerptText : excerptText.replace(/[.!?;,\s]+$/, '') + '…')
+      : '';
+    const maxTitleHeight = photo ? (excerpt ? 320 : 370) : 620;
     const maxLines = photo ? 5 : 8;
     let titleSize = photo ? 78 : 88;
     let titleLines = [];
@@ -347,8 +351,21 @@
       ctx.fillText(line, pad, titleTop + index * lineHeight);
     });
 
+    let contentBottom = titleTop + titleLines.length * lineHeight;
+    if (excerpt) {
+      const excerptTop = contentBottom + 24;
+      ctx.fillStyle = mutedInk;
+      ctx.font = '400 30px "Inter", Arial, sans-serif';
+      const excerptLines = wrapLines(ctx, excerpt, width, 3);
+      const excerptLineHeight = 42;
+      excerptLines.forEach((line, index) => {
+        ctx.fillText(line, pad, excerptTop + index * excerptLineHeight);
+      });
+      contentBottom = excerptTop + excerptLines.length * excerptLineHeight;
+    }
+
     if (photo) {
-      const photoTop = titleTop + titleLines.length * lineHeight + 38;
+      const photoTop = contentBottom + 32;
       const photoBottom = CARD_H - 76;
       const photoHeight = photoBottom - photoTop;
       if (photoHeight > 0) {
@@ -359,12 +376,12 @@
         ctx.strokeRect(pad, photoTop, width, photoHeight);
       }
     } else {
-      // Se a origem bloquear CORS, preserva a manchete em uma página de jornal sem foto.
+      // Se a origem bloquear CORS, preserva manchete e chamada editorial sem foto.
       ctx.strokeStyle = ink;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(pad, titleTop + titleLines.length * lineHeight + 36);
-      ctx.lineTo(CARD_W - pad, titleTop + titleLines.length * lineHeight + 36);
+      ctx.moveTo(pad, contentBottom + 36);
+      ctx.lineTo(CARD_W - pad, contentBottom + 36);
       ctx.stroke();
     }
 
