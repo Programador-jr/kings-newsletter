@@ -227,11 +227,13 @@
     if (!src) return '';
     try {
       const url = new URL(src, window.location.href);
-      // As imagens publicadas pela API usam a chave R2 news/<hash>.<ext>.
-      // A rota /media encaminha esse caminho ao mesmo bucket, em same-origin.
-      if (/^\/news\/[a-z0-9._-]+$/i.test(url.pathname)) {
-        return window.location.origin + '/media' + url.pathname + url.search;
-      }
+      if (url.origin === window.location.origin) return url.href;
+      // Fotos no R2 (news/<hash>.<ext>, external/...): a rota /media encaminha
+      // o caminho ao mesmo bucket, em same-origin.
+      if (/\.r2\.dev$/i.test(url.hostname)) return window.location.origin + '/media' + url.pathname + url.search;
+      // Fotos de arquivo em sites de terceiros não enviam CORS: passam pelo
+      // repasse do próprio site para não bloquear a exportação do PNG.
+      if (url.protocol === 'https:') return window.location.origin + '/api/share-image?url=' + encodeURIComponent(url.href);
     } catch {
       // Mantém a URL original para que o carregamento reporte a falha normalmente.
     }
