@@ -15,7 +15,8 @@ const handlers = {
   'page/weekly': require('../lib/api-handlers/public-data/edition-page').weekly,
   'worker/config': require('../lib/api-handlers/worker/config'),
   'worker/heartbeat': require('../lib/api-handlers/worker/heartbeat'),
-  'updates/active': require('../lib/api-handlers/updates/active')
+  'updates/active': require('../lib/api-handlers/updates/active'),
+  'share-image': require('../lib/api-handlers/public-data/share-image')
 };
 
 module.exports = function controlHandler(req, res) {

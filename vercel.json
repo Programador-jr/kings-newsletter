@@ -165,6 +165,10 @@
       "destination": "/api/control?route=updates/active"
     },
     {
+      "source": "/api/share-image",
+      "destination": "/api/control?route=share-image"
+    },
+    {
       "source": "/api/worker/config",
       "destination": "/api/control?route=worker/config"
     },

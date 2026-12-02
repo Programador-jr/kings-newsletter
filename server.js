@@ -63,6 +63,7 @@ app.all('/api/admin/digests', require('./lib/api-handlers/admin/digests'));
 app.all('/api/admin/email-banner', require('./lib/api-handlers/admin/email-banner'));
 app.all('/api/admin/editorial', require('./lib/api-handlers/admin/editorial'));
 app.get('/api/updates/active', require('./lib/api-handlers/updates/active'));
+app.get('/api/share-image', require('./lib/api-handlers/public-data/share-image'));
 app.get('/api/worker/config', require('./lib/api-handlers/worker/config'));
 app.post('/api/worker/heartbeat', require('./lib/api-handlers/worker/heartbeat'));
 app.get('/api/camara-deputados', require('./lib/api-handlers/public-data/camara-deputados'));
