@@ -1074,27 +1074,49 @@
     });
 
     dialog.addEventListener('close', () => {
-      document.body.classList.remove('modal-open');
+      unlockScroll();
       imageToken += 1;
       releaseImage();
       setStatus('');
       if (opener) {
         opener.setAttribute('aria-expanded', 'false');
-        if (opener.isConnected) opener.focus();
+        // preventScroll: devolver o foco não pode rolar a página para o botão.
+        if (opener.isConnected) opener.focus({ preventScroll: true });
       }
       opener = null;
     });
   };
 
+  /* Trava a rolagem sem perder o lugar: body.modal-open vira position: fixed,
+     então o deslocamento atual entra em --history-scroll-lock-top e volta ao
+     fechar. Sem isso o leitor caía no topo da página ao compartilhar. */
+  let lockedScrollY = null;
+  const lockScroll = () => {
+    if (lockedScrollY !== null) return;
+    lockedScrollY = window.scrollY;
+    document.body.style.setProperty('--history-scroll-lock-top', '-' + lockedScrollY + 'px');
+    document.body.classList.add('modal-open');
+  };
+  const unlockScroll = () => {
+    if (lockedScrollY === null) return;
+    const y = lockedScrollY;
+    lockedScrollY = null;
+    document.body.classList.remove('modal-open');
+    document.body.style.removeProperty('--history-scroll-lock-top');
+    window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+  };
+
   const open = (story, trigger) => {
     if (!dialog) build();
+    // Se o app de destino tirar a aba da memória, o leitor volta a este ponto.
+    window.KingsReadingPosition?.markShared();
     current = story;
     opener = trigger || null;
     ui.storyTitle.textContent = story.title;
     setStatus('');
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
-    document.body.classList.add('modal-open');
+    lockScroll();
     if (opener) opener.setAttribute('aria-expanded', 'true');
     update();
     const checked = ui.radios.find(radio => radio.checked);
