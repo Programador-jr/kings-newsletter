@@ -8,6 +8,8 @@ test('liga a matéria ao explicador pelo tema', () => {
   assert.equal(explainerFor({ category: 'Economia', title: 'IPCA de outubro desacelera' }).slug, 'inflacao-pessoal');
   assert.equal(explainerFor({ title: 'Dólar fecha em alta com tensão externa' }).slug, 'dolar');
   assert.equal(explainerFor({ summary: 'A reforma tributária entra em nova fase em 2027.' }).slug, 'impostos');
+  assert.equal(explainerFor({ title: 'PIB cresce 0,5% no segundo trimestre' }).slug, 'pib');
+  assert.equal(explainerFor({ title: 'Desemprego cai para 5,1%, menor da série' }).slug, 'desemprego');
 });
 
 test('não liga quando o tema não aparece em categoria, título ou resumo', () => {
