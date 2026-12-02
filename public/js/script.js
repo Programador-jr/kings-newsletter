@@ -336,6 +336,8 @@ window.loadArchiveEdition = function(date) {
       const shared = window.location.hash && String(date) === dateParam
         ? document.getElementById(window.location.hash.slice(1))
         : null;
+      // Ao recarregar, o ponto de leitura salvo (reading-position.js) tem prioridade.
+      if (window.KingsReadingPosition?.restoring) return;
       if (shared) shared.scrollIntoView({ block: 'start' });
       else if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
     })
