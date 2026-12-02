@@ -412,7 +412,9 @@
     const box = el('p', 'story-explainer');
     box.append(icon('fa-lightbulb'), el('strong', '', 'Para entender: '));
     const link = el('a', '', explainer.title);
-    link.href = '/economy/explica/' + explainer.slug;
+    // Caminho vem da API (Economy ou Sports); só aceita os dois formatos conhecidos.
+    const path = String(explainer.path || '');
+    link.href = /^\/(economy|sports)\/explica\/[a-z0-9-]+$/.test(path) ? path : '/economy/explica/' + explainer.slug;
     box.append(link);
     return box;
   };
@@ -579,6 +581,37 @@
     return pager;
   };
 
+  // "Termo da semana": verbete do glossário do King's Sports, buscado depois que a
+  // edição já está na tela. Falhou ou demorou, a edição segue sem o bloco.
+  const TERM_URL = '/sports/termo-da-semana.json';
+  const renderTermOfWeek = async container => {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+      const response = await fetch(TERM_URL, { signal: controller.signal });
+      clearTimeout(timer);
+      if (!response.ok) return;
+      const term = await response.json();
+      if (!term || typeof term.term !== 'string' || typeof term.definition !== 'string') return;
+      const url = safeUrl(term.url);
+      const box = el('aside', 'weekly-term');
+      box.setAttribute('aria-label', 'Termo da semana');
+      box.append(el('span', 'eyebrow', 'Termo da semana'));
+      box.append(el('h3', '', term.term));
+      box.append(el('p', '', term.definition));
+      if (typeof term.example === 'string' && term.example) box.append(el('p', 'weekly-term-example', 'Exemplo: ' + term.example));
+      if (url) {
+        const link = el('a', '', 'Entenda no King\'s Sports');
+        link.href = url;
+        link.append(icon('fa-arrow-right'));
+        box.append(link);
+      }
+      container.append(box);
+    } catch {
+      // Sem rede ou resposta inválida: nada a mostrar.
+    }
+  };
+
   const renderEdition = (edition, editions) => {
     const sections = sectionsOf(edition);
     renderHero(edition);
@@ -619,6 +652,10 @@
       section.append(items);
       content.append(section);
     }
+
+    const termSlot = el('div', 'weekly-term-slot');
+    content.append(termSlot);
+    renderTermOfWeek(termSlot);
 
     content.append(el('p', 'weekly-signoff', SIGN_OFF));
 

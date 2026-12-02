@@ -374,7 +374,9 @@
     const box = el('p', 'story-explainer');
     box.append(icon('fa-lightbulb'), el('strong', '', 'Para entender: '));
     const link = el('a', '', explainer.title);
-    link.href = '/economy/explica/' + explainer.slug;
+    // Caminho vem da API (Economy ou Sports); só aceita os dois formatos conhecidos.
+    const path = String(explainer.path || '');
+    link.href = /^\/(economy|sports)\/explica\/[a-z0-9-]+$/.test(path) ? path : '/economy/explica/' + explainer.slug;
     box.append(link);
     return box;
   };

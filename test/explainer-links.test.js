@@ -37,3 +37,29 @@ test('o e-mail mostra "Para entender" com link absoluto só quando há APP_URL',
   const withoutUrl = renderDigestEmail(digest, { mode: 'test' });
   assert.doesNotMatch(withoutUrl.html, /Para entender:/);
 });
+
+test('matérias de Esportes levam aos explicadores do King\'s Sports', () => {
+  const penaltis = explainerFor({ category: 'Esportes', title: 'Flamengo vence nos pênaltis e avança na Libertadores' });
+  assert.equal(penaltis.slug, 'mata-mata-e-penaltis');
+  assert.equal(penaltis.path, '/sports/explica/mata-mata-e-penaltis');
+  assert.equal(explainerFor({ category: 'Esportes', title: 'Gol anulado pelo VAR' }).slug, 'var');
+  assert.equal(explainerFor({ category: 'Esportes', title: 'Grêmio entra no Z4' }).slug, 'rebaixamento-e-vagas');
+});
+
+test('termos de futebol fora de Esportes não levam ao Sports', () => {
+  assert.equal(explainerFor({ category: 'Política', title: 'Câmara discute impedimento de ministro' }), null);
+  assert.equal(explainerFor({ category: 'Justiça e Segurança', title: 'STJD julga recurso' }), null);
+});
+
+test('explicadores da Economy ganham caminho completo', () => {
+  assert.equal(explainerFor({ title: 'Copom mantém a Selic' }).path, '/economy/explica/selic');
+});
+
+test('o e-mail usa o caminho do Sports quando a matéria é de Esportes', () => {
+  const digest = {
+    editionDate: '02/12/2026',
+    stories: [{ category: 'Esportes', title: 'Gol anulado pelo VAR', summary: 'Lance revisado.', context: '', articleUrl: 'https://example.com/a' }]
+  };
+  const email = renderDigestEmail(digest, { appUrl: 'https://kingsnewsletter.com', mode: 'test' });
+  assert.match(email.html, /https:\/\/kingsnewsletter\.com\/sports\/explica\/var/);
+});

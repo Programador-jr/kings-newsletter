@@ -1246,7 +1246,7 @@
   }
 }
 
-/* "Para entender": link para o explicador do King's Economy (resumo diário e semanal). */
+/* "Para entender": link para o explicador do King's Economy ou do King's Sports (resumo diário e semanal). */
 .story-explainer {
   display: flex;
   flex-wrap: wrap;
@@ -1274,4 +1274,43 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.15em;
+}
+
+/* "Termo da semana": verbete do glossário do King's Sports, no fim da edição semanal. */
+.weekly-term {
+  margin: 2rem 0 0;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.1));
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  background: var(--tint);
+}
+
+.weekly-term h3 {
+  margin: 0.35rem 0 0.4rem;
+}
+
+.weekly-term p {
+  margin: 0 0 0.5rem;
+}
+
+.weekly-term .weekly-term-example {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.weekly-term a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.weekly-term .eyebrow {
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
