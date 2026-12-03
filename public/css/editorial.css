@@ -987,3 +987,15 @@
     transform: none;
   }
 }
+
+
+/* Ícone vetorial do King's Sports: não depende do subconjunto de Font Awesome. */
+.family-tile-icon-sports svg {
+  width: 1.45rem;
+  height: 1.45rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
