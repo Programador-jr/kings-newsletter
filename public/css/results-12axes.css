@@ -176,7 +176,7 @@
 
 .results-page .quiz-results .section-heading h2 {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.5rem, 2.6vw, 1.9rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -198,7 +198,7 @@
 
 .results-subheading h3 {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.2rem;
   line-height: 1.25;
 }
@@ -271,7 +271,7 @@
 .quiz-profile-name {
   margin: 0.15rem 0 0;
   color: var(--affinity-ink);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.75rem, 3.4vw, 2.5rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
@@ -315,7 +315,7 @@
 .quiz-profile-ring strong {
   display: block;
   color: var(--affinity-ink);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.5rem;
   line-height: 1.05;
 }
@@ -347,7 +347,7 @@
 
 .quiz-profile-quote-mark {
   color: var(--affinity-ink);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2.8rem;
   line-height: 0.8;
   opacity: 0.5;
@@ -622,7 +622,7 @@
 
 .quiz-distinction-card > h3 {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.3rem;
   line-height: 1.2;
 }
@@ -634,7 +634,7 @@
 .quiz-distinction-big {
   margin: 0 0 0.35rem;
   color: var(--primary);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2.4rem;
   line-height: 1;
 }
@@ -833,7 +833,7 @@
 
 .quiz-match-title h4 {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.15rem;
   line-height: 1.25;
 }
@@ -1133,7 +1133,7 @@
   place-items: center;
   background: linear-gradient(145deg, color-mix(in srgb, var(--book-area, var(--primary)) 55%, #17211f), #18211f 72%);
   color: rgb(255 255 255 / 78%);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 3.4rem;
   font-weight: 700;
 }
@@ -1171,7 +1171,7 @@
 
 .quiz-book-cover-title {
   margin: 0 0 0.3rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.12rem;
   line-height: 1.2;
   text-wrap: pretty;
@@ -1282,7 +1282,7 @@
 
 .quiz-value-card h3 {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.05rem;
   line-height: 1.25;
 }
@@ -1450,7 +1450,7 @@
 .quiz-compass-sentence {
   margin: 0;
   color: var(--text-main);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.5rem, 2.6vw, 2rem);
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -1870,7 +1870,7 @@
 
 .quiz-compare-subtitle {
   margin: 1.5rem 0 0.75rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.2rem;
   line-height: 1.25;
 }
@@ -1903,7 +1903,7 @@
 
 .quiz-compare-readout-card h4 {
   margin: 0.35rem 0 0.3rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.02rem;
   line-height: 1.3;
 }
@@ -2102,7 +2102,7 @@
 .quiz-analysis-index {
   flex: 0 0 auto;
   color: var(--primary);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.45rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -2110,7 +2110,7 @@
 
 .quiz-analysis-head h3 {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.2rem, 2.2vw, 1.45rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -2321,7 +2321,7 @@
 
 .quiz-analysis-gov-lead {
   margin: 0 0 0.85rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.1rem, 2vw, 1.4rem);
   line-height: 1.35;
   letter-spacing: -0.02em;
@@ -2426,7 +2426,7 @@
 
 .quiz-analysis-timeline time {
   color: var(--primary);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.2;
@@ -2464,7 +2464,7 @@
   border-radius: 8px;
   background: color-mix(in srgb, var(--primary) 10%, var(--card-bg));
   color: var(--primary);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
   font-size: 1rem;
   flex-shrink: 0;
@@ -2485,7 +2485,7 @@
 }
 
 .quiz-analysis-timeline-info strong {
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 0.95rem;
   line-height: 1.25;
   word-break: break-word;
@@ -2817,7 +2817,7 @@
 
 .results-page .quiz-help-dialog-header h2 {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.7rem, 4vw, 2.35rem);
   font-weight: 700;
   line-height: 1.15;
@@ -2883,7 +2883,7 @@
   align-items: center;
   gap: 0.55rem;
   margin: 0 0 0.7rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.15rem;
   line-height: 1.25;
 }
@@ -3612,7 +3612,7 @@ body.quiz-modal-open {
 
 .results-page .quiz-help-dialog-header h2 {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.55rem, 4vw, 2.2rem);
   line-height: 1.15;
 }

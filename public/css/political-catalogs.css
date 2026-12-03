@@ -412,7 +412,7 @@
 .political-catalog-page .catalog-part-head h2 {
   margin: 0;
   color: var(--text-main);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.25rem;
 }
 
@@ -510,7 +510,7 @@
   min-height: 2.5em;
   margin: .8rem 0 .25rem;
   color: var(--text-main);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.16rem;
   line-height: 1.25;
 }
@@ -615,7 +615,7 @@
 
 .political-catalog-page .catalog-quiz-cta h2 {
   margin: .25rem 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
 }
 
 .political-catalog-page .catalog-quiz-cta p {
@@ -686,7 +686,7 @@
   border-radius: 8px;
   background: color-mix(in srgb, var(--fam, var(--primary)) 10%, var(--card-bg));
   color: var(--fam, var(--primary));
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2.4rem;
   font-weight: 700;
 }
@@ -705,7 +705,7 @@
 
 .political-catalog-page .catalog-personality-card h3 {
   margin: .2rem 0 .35rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.08rem;
   line-height: 1.25;
 }
@@ -1070,7 +1070,7 @@
   border-radius: 7px;
   background: color-mix(in srgb, var(--fam, var(--primary)) 10%, var(--card-bg));
   color: var(--fam, var(--primary));
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2rem;
   font-weight: 700;
 }
@@ -1094,7 +1094,7 @@
   border-radius: 7px;
   background: var(--bg-body);
   color: var(--fam, var(--primary));
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2rem;
   font-weight: 750;
 }

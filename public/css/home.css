@@ -129,7 +129,7 @@ body.subscription-popup-open {
 }
 
 .hero h1 {
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 3rem;
   line-height: 1.1;
   margin-bottom: 1rem;
@@ -179,7 +179,7 @@ body.subscription-popup-open {
 }
 
 .subscription-section h2 {
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.8rem;
   line-height: 1.25;
   margin-bottom: 0.75rem;
@@ -389,7 +389,7 @@ body.subscription-popup-open {
 .home-civic-teaser h2 {
   max-width: 700px;
   margin: 0.35rem 0 0.55rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.55rem;
   line-height: 1.2;
 }
@@ -466,7 +466,7 @@ body.subscription-popup-open {
 
 .home-page .home-section-heading h2 {
   margin: 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.6rem, 3vw, 2rem);
   line-height: 1.2;
 }

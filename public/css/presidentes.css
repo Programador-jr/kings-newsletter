@@ -100,7 +100,7 @@
 
 .mandate-card h3 {
   margin: .35rem 0 .2rem;
-  font-family: "Playfair Display",serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.55rem;
   line-height: 1.2;
 }
@@ -202,7 +202,7 @@
 
 .empty-state h3 {
   margin: 0 0 .45rem;
-  font-family: "Playfair Display",serif;
+  font-family: "Space Grotesk", sans-serif;
   color: var(--text-main);
 }
 

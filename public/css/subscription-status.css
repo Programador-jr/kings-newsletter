@@ -22,7 +22,7 @@
 
 .subscription-status h1 {
   max-width: 650px;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(2rem, 5vw, 3.2rem);
   line-height: 1.1;
   margin-bottom: 1rem;

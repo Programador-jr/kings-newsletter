@@ -314,7 +314,7 @@ main :is(a, button, input, select, textarea):focus-visible {
 
 .detail-header h2 {
   margin: 0.35rem 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.7rem, 4vw, 2.35rem);
   line-height: 1.15;
 }
@@ -1139,7 +1139,7 @@ dialog.share-dialog[open] {
 
 .share-dialog-title {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.45rem;
   line-height: 1.2;
 }

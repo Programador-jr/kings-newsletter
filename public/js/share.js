@@ -152,9 +152,9 @@
   const CARD_W = 1080;
   const CARD_H = 1350;
 
-  const HEAD_FONT = '"Playfair Display", Georgia, "Times New Roman", serif';
-  const TEXT_FONT = '"Kings Card Serif", Georgia, "Times New Roman", serif';
-  const SANS_FONT = '"Inter", Arial, sans-serif';
+  const HEAD_FONT = '"Space Grotesk", Arial, sans-serif';
+  const TEXT_FONT = '"IBM Plex Sans", Arial, sans-serif';
+  const SANS_FONT = '"IBM Plex Sans", Arial, sans-serif';
 
   // Paleta de jornal impresso: papel creme envelhecido e tinta quase preta.
   const PAPER = '#efe8d8';
@@ -191,29 +191,12 @@
     return last.replace(/[,;:.\s]+$/, '') + '…';
   };
 
-  /* A Playfair 400 (normal e itálico) do texto corrido fica fora do fonts.css
-     para não alterar o peso da Playfair no resto do site: é registrada aqui,
-     com outro nome de família, só quando o cartão é gerado. */
-  let cardFontsReady = null;
-  const registerCardFonts = () => {
-    if (cardFontsReady) return cardFontsReady;
-    if (typeof FontFace !== 'function' || !document.fonts?.add) return Promise.resolve();
-    const faces = [
-      ['normal', '/fonts/playfair-display-latin-400-normal.woff2'],
-      ['italic', '/fonts/playfair-display-latin-400-italic.woff2']
-    ].map(([style, url]) => new FontFace('Kings Card Serif', 'url("' + url + '") format("woff2")', { style, weight: '400' }));
-    cardFontsReady = Promise.all(faces.map(face => face.load().then(loaded => document.fonts.add(loaded))))
-      .catch(() => { cardFontsReady = null; });
-    return cardFontsReady;
-  };
-
   const loadFonts = async () => {
     if (!document.fonts?.load) return;
     await Promise.all([
-      registerCardFonts(),
-      document.fonts.load('700 76px "Playfair Display"'),
-      document.fonts.load('400 34px "Inter"'),
-      document.fonts.load('700 26px "Inter"'),
+      document.fonts.load('700 76px "Space Grotesk"'),
+      document.fonts.load('400 34px "IBM Plex Sans"'),
+      document.fonts.load('700 26px "IBM Plex Sans"'),
       document.fonts.load('900 56px "Font Awesome 6 Free"')
     ]).catch(() => {});
   };

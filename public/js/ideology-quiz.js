@@ -2910,9 +2910,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return section;
   };
 
-  const CARD_SERIF = "'Playfair Display', Georgia, serif";
-  const CARD_SANS = "Inter, 'Segoe UI', Arial, sans-serif";
-  const CARD_SANS_MEASURE = "'Segoe UI', Arial, sans-serif";
+  const CARD_SERIF = "'Space Grotesk', Arial, sans-serif";
+  const CARD_SANS = "'IBM Plex Sans', 'Segoe UI', Arial, sans-serif";
+  const CARD_SANS_MEASURE = "'IBM Plex Sans', 'Segoe UI', Arial, sans-serif";
   const CARD_TEXT = "#101010";
 
   const cardNode = (name, attributes = {}) => {

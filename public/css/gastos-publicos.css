@@ -272,7 +272,7 @@ html body main .spend-stage-track button:hover .lab-icon {
 .spend-quiz-question {
   margin: .2rem 0;
   color: var(--text-main);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.15rem, 2.6vw, 1.4rem);
   line-height: 1.35;
 }

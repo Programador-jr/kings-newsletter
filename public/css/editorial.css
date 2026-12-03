@@ -20,7 +20,7 @@
 
 .page-hero h1 {
   margin: 0.35rem 0 1rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(2.25rem, 5vw, 3.7rem);
   line-height: 1.08;
   letter-spacing: -1.5px;
@@ -58,7 +58,7 @@
 .page-section h2,
 .sources-section h2 {
   margin: 0.35rem 0 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2rem;
   line-height: 1.2;
 }
@@ -121,7 +121,7 @@
 
 .method-card h2 {
   margin: 0 0 0.25rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.05rem;
 }
 
@@ -152,7 +152,7 @@
 
 .cta-banner h2 {
   margin: 0.25rem 0 0.45rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.35rem;
 }
 
@@ -366,7 +366,7 @@
 .accent-note > strong:first-child:has(+ :is(p, ul, ol)) {
   display: block;
   margin-bottom: 0.5rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.05rem;
 }
 
@@ -875,7 +875,7 @@
 
 .family-section h2 {
   margin: 0.3rem 0 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.5rem;
   line-height: 1.2;
 }
@@ -936,7 +936,7 @@
   display: block;
   margin-bottom: 0.3rem;
   color: var(--text-main);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.2rem;
 }
 

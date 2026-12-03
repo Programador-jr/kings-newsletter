@@ -15,7 +15,7 @@
   border-radius: 8px;
   background: var(--bg-body);
   color: var(--primary);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.6rem;
   font-weight: 700;
 }
@@ -54,7 +54,7 @@
   border-radius: 8px;
   background: var(--bg-body);
   color: var(--primary);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.6rem;
   font-weight: 700;
 }

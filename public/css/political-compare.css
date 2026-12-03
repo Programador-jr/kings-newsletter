@@ -231,7 +231,7 @@
 .compare-name {
   margin: 0;
   color: var(--text-main);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.02rem;
   line-height: 1.25;
   overflow-wrap: anywhere;
@@ -557,7 +557,7 @@
 
 .compare-section-head h3 {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.3rem, 2.2vw, 1.6rem);
   line-height: 1.2;
   letter-spacing: -.015em;
@@ -678,7 +678,7 @@
 
 .compare-pair-score {
   color: var(--primary);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.6rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -770,7 +770,7 @@
 
 .compare-common-copy h4 {
   margin: .1rem 0 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.28rem;
   line-height: 1.25;
 }
@@ -838,7 +838,7 @@
 
 .compare-ideology-copy h4 {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.05rem;
   line-height: 1.25;
 }
@@ -1031,7 +1031,7 @@
 .compare-axis-dialog-heading h2 {
   margin: 0;
   color: var(--text-main);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.7rem, 4vw, 2.35rem);
   line-height: 1.15;
   letter-spacing: -.02em;
@@ -1085,7 +1085,7 @@
   gap: .55rem;
   margin: 0 0 .7rem;
   color: var(--text-main);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.15rem;
   line-height: 1.25;
 }
@@ -1282,7 +1282,7 @@
 
 .compare-readout-card h4 {
   margin: .15rem 0 .4rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1rem;
   line-height: 1.3;
 }
@@ -1410,7 +1410,7 @@
 
 .compare-near-title h4 {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.12rem;
   line-height: 1.25;
 }
@@ -1531,7 +1531,7 @@
 
 .compare-value-family-title h4 {
   margin: 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: .95rem;
   line-height: 1.25;
 }
@@ -1890,7 +1890,7 @@
 
 .compare-explainer-grid h3 {
   margin: 0 0 .4rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1rem;
   line-height: 1.3;
 }

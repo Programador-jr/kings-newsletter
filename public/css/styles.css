@@ -1,4 +1,7 @@
 :root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
   --bg-body: #edf4f1;
   --bg-container: #ffffff;
   --text-main: #1c2d2a;
@@ -88,7 +91,7 @@ html {
 }
 
 body {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   background: var(--bg-body);
   color: var(--text-main);
   display: flex;
@@ -147,7 +150,7 @@ body {
 }
 
 .logo-top {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: 1px;
@@ -279,7 +282,7 @@ main h4 {
 }
 
 .about h2 {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: 2rem;
   margin: 0.5rem 0 1rem;
 }
@@ -325,7 +328,7 @@ main h4 {
   align-items: center;
   gap: 0.55rem;
   color: var(--text-main);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 700;
   text-decoration: none;
@@ -820,7 +823,7 @@ main h4 {
 }
 
 .site-sidebar-header strong {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
   font-size: 1.25rem;
 }
 
@@ -1859,7 +1862,7 @@ body.sidebar-open {
 
 .site-update-panel h2 {
   margin: -0.35rem 0 0;
-  font: 700 1.2rem/1.25 "Playfair Display", serif;
+  font: 700 1.2rem/1.25 "Space Grotesk", sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -2564,7 +2567,7 @@ body.sidebar-open {
 body {
   background: var(--bg-body);
   color: var(--text-main);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 .container {
@@ -2591,7 +2594,7 @@ main h3 {
 .logo-top,
 main h1,
 main h2 {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-display);
 }
 
 .logo-bottom {
@@ -2740,13 +2743,13 @@ main[tabindex="-1"]:focus {
 
 .site-update-brand-copy strong {
   color: var(--text-main);
-  font: 700 11px Inter, sans-serif;
+  font: 700 11px IBM Plex Sans, sans-serif;
   letter-spacing: 0.07em;
 }
 
 .site-update-brand-copy small {
   color: var(--text-muted);
-  font: 700 9px Inter, sans-serif;
+  font: 700 9px IBM Plex Sans, sans-serif;
   letter-spacing: 0.12em;
 }
 
@@ -3086,4 +3089,11 @@ main[tabindex="-1"]:focus {
   .site-bottom-nav button {
     transition: none;
   }
+}
+
+
+/* Tipografia editorial da King's Newsletter */
+:where(time, .timestamp, .edition-number, .reading-time, .edition-meta, .metadata, .eyebrow, [data-mono]) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
