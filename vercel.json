@@ -85,10 +85,6 @@
       "destination": "https://kings-legis.vercel.app/brand/:path*"
     },
     {
-      "source": "/partidos/:path+",
-      "destination": "https://kings-legis.vercel.app/legis/partidos/:path+"
-    },
-    {
       "source": "/favicon.png",
       "destination": "https://kings-legis.vercel.app/favicon.png"
     },
