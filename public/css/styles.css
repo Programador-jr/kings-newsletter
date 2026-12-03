@@ -422,6 +422,17 @@ main h4 {
   font-size: 0.85rem;
 }
 
+.footer-family a > i svg {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .footer-family strong,
 .footer-family small {
   display: block;
