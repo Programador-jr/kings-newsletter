@@ -377,6 +377,11 @@
   ],
   "redirects": [
     {
+      "source": "/partido",
+      "destination": "/partidos",
+      "permanent": true
+    },
+    {
       "source": "/sports",
       "destination": "/sports/",
       "permanent": true
