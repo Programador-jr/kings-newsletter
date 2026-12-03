@@ -41,3 +41,12 @@ test('the /partidos catalog stays in Newsletter and nested party profiles go to 
   assert.equal(profiles.destination, 'https://kings-legis.vercel.app/legis/partidos/:path+');
   assert.ok(catalog < config.rewrites.indexOf(profiles), 'rota base deve ser declarada antes dos perfis');
 });
+
+test('singular party route permanently redirects to the Newsletter party catalog', () => {
+  const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  assert.ok(config.redirects.some(rule =>
+    rule.source === '/partido' &&
+    rule.destination === '/partidos' &&
+    rule.permanent === true
+  ));
+});
