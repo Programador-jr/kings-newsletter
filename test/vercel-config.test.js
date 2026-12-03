@@ -32,3 +32,12 @@ test('static cache rules leave HTML pages revalidating and cache shared assets',
   assert.match(staticCacheControl('/data/political-catalog.json'), /max-age=3600/);
   assert.match(staticCacheControl('/fonts/inter-latin-400.woff2'), /immutable/);
 });
+test('the /partidos catalog stays in Newsletter and nested party profiles go to Legis', () => {
+  const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  const catalog = config.rewrites.findIndex(rule => rule.source === '/partidos' && rule.destination === '/partidos.html');
+  const profiles = config.rewrites.find(rule => rule.source === '/partidos/:path+');
+  assert.ok(catalog >= 0, 'a rota /partidos deve servir o catálogo da Newsletter');
+  assert.ok(profiles, 'perfis de partido devem aceitar ao menos um segmento');
+  assert.equal(profiles.destination, 'https://kings-legis.vercel.app/legis/partidos/:path+');
+  assert.ok(catalog < config.rewrites.indexOf(profiles), 'rota base deve ser declarada antes dos perfis');
+});
