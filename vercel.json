@@ -77,12 +77,16 @@
   ],
   "rewrites": [
     {
+      "source": "/partidos",
+      "destination": "/partidos.html"
+    },
+    {
       "source": "/brand/:path*",
       "destination": "https://kings-legis.vercel.app/brand/:path*"
     },
     {
-      "source": "/partidos/:path*",
-      "destination": "https://kings-legis.vercel.app/partidos/:path*"
+      "source": "/partidos/:path+",
+      "destination": "https://kings-legis.vercel.app/legis/partidos/:path+"
     },
     {
       "source": "/favicon.png",
@@ -289,10 +293,6 @@
     {
       "source": "/paises",
       "destination": "/paises.html"
-    },
-    {
-      "source": "/partidos",
-      "destination": "/partidos.html"
     },
     {
       "source": "/comparar",
