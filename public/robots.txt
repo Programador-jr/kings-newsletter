@@ -19,3 +19,5 @@ Allow: /api/gastometro
 Sitemap: https://kingsnewsletter.com/sitemap.xml
 Sitemap: https://kingsnewsletter.com/sitemap-edicoes.xml
 Sitemap: https://kingsnewsletter.com/sports/sitemap.xml
+Sitemap: https://kingsnewsletter.com/economy/sitemap.xml
+Sitemap: https://kingsnewsletter.com/legis/sitemap.xml
