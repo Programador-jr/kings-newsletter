@@ -58,14 +58,21 @@ test('robots.txt lets crawlers render public data but keeps admin APIs blocked',
   }
   assert.match(robots, /^Disallow: \/api\/$/m);
   assert.doesNotMatch(robots, /^Allow: \/api\/admin/m);
-  assert.match(robots, /^Sitemap: https:\/\/kingsnewsletter\.com\/sitemap-edicoes\.xml$/m);
+  assert.deepEqual([...robots.matchAll(/^Sitemap: (.+)$/gm)].map(match => match[1]), [
+    'https://kingsnewsletter.com/sitemap.xml'
+  ]);
 });
 
-test('static sitemap lists every indexable page', () => {
+test('central sitemap index references every module and the Newsletter static sitemap', () => {
   const sitemap = fs.readFileSync(path.join(PUBLIC, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /<sitemapindex\s/);
+  for (const child of ['sitemap-newsletter.xml', 'sitemap-edicoes.xml', 'sports/sitemap.xml', 'economy/sitemap.xml', 'legis/sitemap.xml']) {
+    assert.ok(sitemap.includes(`<loc>${SITE}/${child}</loc>`), `${child} ausente do índice central`);
+  }
+  const newsletterSitemap = fs.readFileSync(path.join(PUBLIC, 'sitemap-newsletter.xml'), 'utf8');
   for (const name of pages.filter(page => !NOINDEX.has(page))) {
     const canonical = name === 'index.html' ? `${SITE}/` : `${SITE}/${name.replace(/\.html$/, '')}`;
-    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), `${name} fora do sitemap.xml`);
+    assert.ok(newsletterSitemap.includes(`<loc>${canonical}</loc>`), `${name} fora do sitemap-newsletter.xml`);
   }
 });
 
