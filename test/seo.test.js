@@ -60,67 +60,7 @@ test('robots.txt lets crawlers render public data but keeps admin APIs blocked',
   assert.doesNotMatch(robots, /^Allow: \/api\/admin/m);
   assert.match(robots, /^Sitemap: https:\/\/kingsnewsletter\.com\/sitemap-edicoes\.xml$/m);
   for (const module of ['sports', 'economy', 'legis']) {
-    assert.match(robots, new RegExp(`^Sitemap: https:\\/\\/kingsnewsletter\\.com\\/${module}\\/sitemap\\.xmlconst assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const { test } = require('node:test');
-const control = require('../api/control');
-const vercel = require('../vercel.json');
-const { renderSitemap } = require('../lib/api-handlers/public-data/sitemap-editions');
-
-const PUBLIC = path.join(__dirname, '..', 'public');
-const SITE = 'https://kingsnewsletter.com';
-const PARTIALS = new Set(['footer.html', 'navigation.html', 'admin.html']);
-const NOINDEX = new Set(['404.html', 'results-12axes.html', 'subscription-status.html']);
-// O canonical destas muda com ?date/?data/?slug e é definido por seo-meta.js.
-const DYNAMIC = new Set(['editions.html', 'resumo-diario.html', 'weekly.html']);
-
-const pages = fs.readdirSync(PUBLIC).filter(name => name.endsWith('.html') && !PARTIALS.has(name));
-const headOf = name => fs.readFileSync(path.join(PUBLIC, name), 'utf8').split('</head>')[0].split('<head>')[1];
-const meta = (head, attr, key) => head.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
-
-test('every public page has a title and a search description of sane length', () => {
-  for (const name of pages) {
-    const head = headOf(name);
-    const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
-    const description = meta(head, 'name', 'description');
-    assert.ok(title && title.length <= 80, `${name}: título ausente ou longo`);
-    assert.ok(description && description.length >= 50 && description.length <= 165, `${name}: descrição fora de 50–165 caracteres`);
-    assert.match(head, /^\s*<meta charset="utf-8">/, `${name}: charset deve ser a primeira tag do head`);
-  }
-});
-
-test('indexable pages declare canonical, Open Graph, Twitter and valid JSON-LD', () => {
-  for (const name of pages.filter(page => !NOINDEX.has(page))) {
-    const head = headOf(name);
-    if (DYNAMIC.has(name)) assert.match(head, /src="\/js\/seo-meta\.js"/, `${name}: falta seo-meta.js`);
-    else assert.match(head, new RegExp(`<link rel="canonical" href="${SITE}/`), `${name}: falta canonical`);
-    for (const key of ['og:title', 'og:description', 'og:image', 'og:image:alt']) {
-      assert.ok(meta(head, 'property', key), `${name}: falta ${key}`);
-    }
-    for (const key of ['twitter:card', 'twitter:title', 'twitter:image']) {
-      assert.ok(meta(head, 'name', key), `${name}: falta ${key}`);
-    }
-    const blocks = [...head.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
-    assert.ok(blocks.length, `${name}: falta JSON-LD`);
-    blocks.forEach(block => assert.doesNotThrow(() => JSON.parse(block[1]), `${name}: JSON-LD inválido`));
-  }
-});
-
-test('noindex pages stay out of search', () => {
-  for (const name of NOINDEX) {
-    assert.equal(meta(headOf(name), 'name', 'robots'), 'noindex,follow', name);
-  }
-});
-
-test('robots.txt lets crawlers render public data but keeps admin APIs blocked', () => {
-  const robots = fs.readFileSync(path.join(PUBLIC, 'robots.txt'), 'utf8');
-  for (const api of ['/api/news', '/api/daily-digests', '/api/weekly-editions']) {
-    assert.match(robots, new RegExp(`^Allow: ${api}$`, 'm'));
-  }
-  assert.match(robots, /^Disallow: \/api\/$/m);
-  assert.doesNotMatch(robots, /^Allow: \/api\/admin/m);
-, 'm'));
+    assert.ok(robots.includes('Sitemap: https://kingsnewsletter.com/' + module + '/sitemap.xml'), module);
   }
 });
 
