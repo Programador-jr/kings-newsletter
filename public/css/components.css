@@ -162,7 +162,7 @@ body.modal-open {
 
 /* Shared editorial cards, controls, and disclosure components. */
 
-html body main article:not(:where(.detail-panel-dialog)),
+html body main article:not(:where(.detail-panel-dialog, .legal)),
 html body main :is([class~="card"], [class$="-card"], [class*="-card "]):not([class*="-cards"]):not([class*="-card-"]):not(:where( .books-page .atlas-card, .political-catalog-page .catalog-idea-card, .political-catalog-page .atlas-card )) {
   border: 1px solid var(--card-border);
   border-radius: 12px;
@@ -171,7 +171,7 @@ html body main :is([class~="card"], [class$="-card"], [class*="-card "]):not([cl
   transition: border-color 180ms ease, box-shadow 220ms ease, background-color 180ms ease;
 }
 
-html body main article:not(:where(.detail-panel-dialog)):is(:hover, :focus-within),
+html body main article:not(:where(.detail-panel-dialog, .legal)):is(:hover, :focus-within),
 html body main :is([class~="card"], [class$="-card"], [class*="-card "]):not([class*="-cards"]):not([class*="-card-"]):not(:where( .books-page .atlas-card, .political-catalog-page .catalog-idea-card, .political-catalog-page .atlas-card )):is(:hover, :focus-within) {
   border-color: color-mix(in srgb, var(--primary) 48%, var(--card-border));
   box-shadow: 0 8px 22px rgba(16, 36, 32, 0.075);
@@ -204,7 +204,7 @@ html body main .cta-button:hover {
   color: var(--bg-body);
 }
 
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion)) {
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion)) {
   overflow: hidden;
   border: 1px solid var(--card-border);
   border-radius: 12px;
@@ -213,15 +213,15 @@ html body main details:not(.accordion-item):not(.constitution-accordion):not(.hi
   transition: border-color 180ms ease, box-shadow 220ms ease;
 }
 
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion)):is(:hover, [open]) {
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion)):is(:hover, [open]) {
   border-color: color-mix(in srgb, var(--primary) 48%, var(--border));
 }
 
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion))[open] {
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion))[open] {
   box-shadow: 0 7px 20px rgba(16, 36, 32, 0.075);
 }
 
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion)) > summary {
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion)) > summary {
   padding: 0.95rem 1.1rem;
   border-radius: inherit;
   color: var(--text-main);
@@ -231,20 +231,20 @@ html body main details:not(.accordion-item):not(.constitution-accordion):not(.hi
   transition: background-color 180ms ease;
 }
 
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion)) > summary:hover,
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion))[open] > summary {
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion)) > summary:hover,
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion))[open] > summary {
   background: color-mix(in srgb, var(--primary) 5%, var(--card-bg));
 }
 
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion))[open] > summary {
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion))[open] > summary {
   border-bottom: 1px solid var(--border);
 }
 
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion)) > summary::-webkit-details-marker {
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion)) > summary::-webkit-details-marker {
   display: none;
 }
 
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion)) > summary:not(:has(i, svg, [class*="icon"]))::after {
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion)) > summary:not(:has(i, svg, [class*="icon"]))::after {
   content: "⌄";
   margin-left: 1rem;
   color: var(--text-muted);
@@ -252,7 +252,7 @@ html body main details:not(.accordion-item):not(.constitution-accordion):not(.hi
   transition: transform 180ms ease, color 180ms ease;
 }
 
-html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .atlas-filter-accordion, .results-accordion))[open] > summary:not(:has(i, svg, [class*="icon"]))::after {
+html body main details:not(.accordion-item):not(.constitution-accordion):not(.history-topic-accordion):not(:where(.weekly-toc-panel, .legal-toc-panel, .atlas-filter-accordion, .results-accordion))[open] > summary:not(:has(i, svg, [class*="icon"]))::after {
   color: var(--primary);
   transform: rotate(180deg);
 }
@@ -1184,6 +1184,33 @@ dialog.share-dialog[open] {
   gap: 0.5rem;
 }
 
+.share-image-styles,
+.share-image-color-modes {
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.share-image-color-modes[hidden] {
+  display: none;
+}
+
+.share-image-style-options,
+.share-image-color-mode-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.share-image-color-note {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
 .share-format {
   position: relative;
   display: flex;
@@ -1278,6 +1305,26 @@ dialog.share-dialog[open] {
   display: none;
 }
 
+.share-image[data-style="editorial"] {
+  background: var(--bg-container);
+}
+
+.share-image[data-style="editorial"][data-color-mode="original"] {
+  background: var(--bg-container);
+}
+
+.share-image[data-style="editorial"] .share-image-preview {
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  background: var(--bg-container);
+  box-shadow: 0 3px 12px rgba(27, 45, 41, 0.16);
+  transform: none;
+}
+
+.share-image[data-style="editorial"][data-color-mode="original"] .share-image-preview {
+  background: var(--bg-container);
+}
+
 /* Enquanto o cartão é gerado: folha em branco com linhas de texto pulsando. */
 .share-image.is-loading::before {
   content: "";
@@ -1298,6 +1345,68 @@ dialog.share-dialog[open] {
   animation: share-paper-pulse 1.1s ease-in-out infinite alternate;
 }
 
+.share-image[data-style="editorial"].is-loading::before {
+  width: min(100%, calc(min(52vh, 440px) * 0.75));
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--primary), var(--primary)) 0 0 / 100% 1.5% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--primary) 12%, var(--bg-container)), color-mix(in srgb, var(--primary) 12%, var(--bg-container))) 10% 12% / 80% 6% no-repeat,
+    linear-gradient(var(--border), var(--border)) 10% 56% / 80% 1% no-repeat,
+    var(--bg-container);
+  box-shadow: 0 3px 12px rgba(27, 45, 41, 0.12);
+}
+
+.share-image[data-style="editorial"][data-color-mode="original"].is-loading::before {
+  background:
+    linear-gradient(#075b52, #075b52) 0 0 / 100% 1.5% no-repeat,
+    linear-gradient(#e3ecea, #e3ecea) 10% 12% / 80% 6% no-repeat,
+    linear-gradient(#d9e3e1, #d9e3e1) 10% 56% / 80% 1% no-repeat,
+    #fff;
+}
+
+:root[data-theme="dark"] .share-image[data-style="newspaper"].is-loading::before {
+  background:
+    linear-gradient(var(--primary), var(--primary)) 8% 6% / 84% 7% no-repeat,
+    linear-gradient(var(--border), var(--border)) 8% 17% / 84% 1.5% no-repeat,
+    linear-gradient(var(--primary), var(--primary)) 8% 26% / 80% 5% no-repeat,
+    linear-gradient(var(--primary), var(--primary)) 8% 33% / 60% 5% no-repeat,
+    linear-gradient(var(--border), var(--border)) 8% 52% / 52% 30% no-repeat,
+    linear-gradient(var(--border), var(--border)) 92% 47% / 30% 2% no-repeat,
+    linear-gradient(var(--border), var(--border)) 92% 53% / 30% 2% no-repeat,
+    linear-gradient(var(--border), var(--border)) 92% 59% / 30% 2% no-repeat,
+    var(--bg-container);
+}
+
+:root[data-theme="dark"] .share-image[data-style="newspaper"][data-color-mode="original"].is-loading::before {
+  background:
+    linear-gradient(#efe8d8, #efe8d8) 8% 6% / 84% 7% no-repeat,
+    linear-gradient(#756e60, #756e60) 8% 17% / 84% 1.5% no-repeat,
+    linear-gradient(#efe8d8, #efe8d8) 8% 26% / 80% 5% no-repeat,
+    linear-gradient(#efe8d8, #efe8d8) 8% 33% / 60% 5% no-repeat,
+    linear-gradient(#756e60, #756e60) 8% 52% / 52% 30% no-repeat,
+    linear-gradient(#756e60, #756e60) 92% 47% / 30% 2% no-repeat,
+    linear-gradient(#756e60, #756e60) 92% 53% / 30% 2% no-repeat,
+    linear-gradient(#756e60, #756e60) 92% 59% / 30% 2% no-repeat,
+    #10100d;
+}
+
+:root[data-theme="dark"] .share-image[data-style="editorial"][data-color-mode="original"] {
+  background: #000;
+}
+
+:root[data-theme="dark"] .share-image[data-style="editorial"][data-color-mode="original"] .share-image-preview {
+  background: #000;
+}
+
+:root[data-theme="dark"] .share-image[data-style="editorial"][data-color-mode="original"].is-loading::before {
+  background:
+    linear-gradient(#34a89a, #34a89a) 0 0 / 100% 1.5% no-repeat,
+    linear-gradient(#13231f, #13231f) 10% 12% / 80% 6% no-repeat,
+    linear-gradient(#30363d, #30363d) 10% 56% / 80% 1% no-repeat,
+    #000;
+}
+
 .share-image.is-loading::after {
   content: "Montando a primeira página…";
   position: absolute;
@@ -1308,6 +1417,10 @@ dialog.share-dialog[open] {
   font-size: 0.78rem;
   font-weight: 600;
   text-align: center;
+}
+
+.share-image[data-style="editorial"].is-loading::after {
+  content: "Montando cartão editorial…";
 }
 
 @keyframes share-paper-pulse {
@@ -1451,6 +1564,10 @@ html body .share-target:disabled {
 
   .share-image-preview {
     max-height: min(50dvh, 420px);
+  }
+
+  .share-image[data-style="editorial"].is-loading::before {
+    width: min(100%, calc(min(50dvh, 420px) * 0.75));
   }
 }
 

@@ -1,9 +1,9 @@
-/* Compartilhar notícia — botão por matéria e painel (<dialog>) com destino
-   e formato. Usado pelas edições, pelo resumo diário e pelas semanais.
+/* Compartilhar notícias e edições — botão e painel (<dialog>) com destino
+   e formato. `kind: 'edition'` identifica o compartilhamento de uma edição.
 
      const button = window.KingsShare.button({
        title, summary, context, contextLabel, source, sourceUrl,
-       category, kicker, url   // url = permalink da notícia na newsletter
+       category, kicker, kind, url
      });
 
    Formatos: só o link; título + link; título, resumo e link (texto pronto
@@ -14,6 +14,16 @@
   const SITE_NAME = "King's Newsletter";
   const SITE_HOST = 'kingsnewsletter.com';
   const FORMAT_KEY = 'kn-share-format';
+  const IMAGE_STYLE_KEY = 'kn-share-image-style';
+  const IMAGE_COLOR_MODE_KEY = 'kn-share-image-color-mode';
+  const IMAGE_STYLES = [
+    ['newspaper', 'Jornal'],
+    ['editorial', 'Editorial']
+  ];
+  const IMAGE_COLOR_MODES = [
+    ['theme', 'Seguir tema'],
+    ['original', 'Design original']
+  ];
   const FORMATS = [
     ['link', 'Só o link'],
     ['title', 'Título + link'],
@@ -87,8 +97,38 @@
     }
   };
 
+  const readImageStyle = () => {
+    try {
+      const saved = localStorage.getItem(IMAGE_STYLE_KEY);
+      return IMAGE_STYLES.some(([key]) => key === saved) ? saved : 'newspaper';
+    } catch {
+      return 'newspaper';
+    }
+  };
+
+  // Cada estilo guarda a própria escolha de cores. O Jornal começa no design
+  // original (papel creme); o Editorial começa seguindo o tema.
+  const IMAGE_COLOR_MODE_DEFAULTS = { newspaper: 'original', editorial: 'theme' };
+  const imageColorModeKey = style => (style === 'editorial' ? IMAGE_COLOR_MODE_KEY : IMAGE_COLOR_MODE_KEY + '-' + style);
+  const readImageColorMode = style => {
+    try {
+      const saved = localStorage.getItem(imageColorModeKey(style));
+      return IMAGE_COLOR_MODES.some(([key]) => key === saved) ? saved : IMAGE_COLOR_MODE_DEFAULTS[style];
+    } catch {
+      return IMAGE_COLOR_MODE_DEFAULTS[style];
+    }
+  };
+
   const saveFormat = value => {
     try { localStorage.setItem(FORMAT_KEY, value); } catch { /* armazenamento indisponível */ }
+  };
+
+  const saveImageStyle = value => {
+    try { localStorage.setItem(IMAGE_STYLE_KEY, value); } catch { /* armazenamento indisponível */ }
+  };
+
+  const saveImageColorMode = (style, value) => {
+    try { localStorage.setItem(imageColorModeKey(style), value); } catch { /* armazenamento indisponível */ }
   };
 
   const slugify = value => clean(value).normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -157,9 +197,87 @@
   const SANS_FONT = '"IBM Plex Sans", Arial, sans-serif';
 
   // Paleta de jornal impresso: papel creme envelhecido e tinta quase preta.
+  // É o design original do Jornal; em "Seguir tema" ele usa os tokens do site.
   const PAPER = '#efe8d8';
   const INK = '#1b1a17';
   const MUTED_INK = '#4d4a42';
+  const NEWSPAPER_PALETTE = {
+    primary: INK,
+    paper: PAPER,
+    text: INK,
+    muted: MUTED_INK,
+    border: INK,
+    separator: 'rgba(27, 26, 23, 0.4)',
+    photoOverlay: 'rgba(239, 232, 216, 0.55)',
+    photoBorder: 'rgba(27, 26, 23, 0.7)'
+  };
+  const getNewspaperPalette = colorMode => {
+    if (colorMode === 'original') return NEWSPAPER_PALETTE;
+    const theme = getImagePalette('theme', 'newspaper');
+    return {
+      ...theme,
+      paper: theme.dark ? theme.surface : PAPER,
+      separator: theme.border,
+      photoOverlay: theme.dark ? 'rgba(0, 0, 0, 0.16)' : 'rgba(239, 232, 216, 0.55)',
+      photoBorder: theme.border
+    };
+  };
+  const ORIGINAL_PALETTES = {
+    editorial: {
+      light: {
+        dark: false,
+        primary: '#075b52',
+        surface: '#ffffff',
+        paper: '#ffffff',
+        text: '#20302d',
+        muted: '#647671',
+        border: '#d9e3e1',
+        photoSurface: '#e7eeec',
+        softSurface: '#e3ecea'
+      },
+      dark: {
+        dark: true,
+        primary: '#34a89a',
+        surface: '#000000',
+        paper: '#000000',
+        text: '#ffffff',
+        muted: '#a1a6af',
+        border: '#30363d',
+        photoSurface: '#111111',
+        softSurface: '#13231f'
+      }
+    }
+  };
+  const parseHex = value => {
+    const match = String(value).trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+    if (!match) return null;
+    const hex = match[1].length === 3 ? [...match[1]].map(char => char + char).join('') : match[1];
+    return [0, 2, 4].map(index => Number.parseInt(hex.slice(index, index + 2), 16));
+  };
+  const mixColors = (foreground, background, opacity) => {
+    const first = parseHex(foreground);
+    const second = parseHex(background);
+    if (!first || !second) return background;
+    return 'rgb(' + first.map((channel, index) => Math.round(channel * opacity + second[index] * (1 - opacity))).join(', ') + ')';
+  };
+  const getImagePalette = (colorMode, style) => {
+    const root = document.documentElement;
+    const styles = window.getComputedStyle(root);
+    const dark = root.getAttribute('data-theme') === 'dark';
+    if (colorMode === 'original') return ORIGINAL_PALETTES[style][dark ? 'dark' : 'light'];
+    const read = (token, fallback) => styles.getPropertyValue(token).trim() || fallback;
+    const surface = read('--bg-container', dark ? '#000000' : '#ffffff');
+    const primary = read('--primary', '#064e46');
+    return {
+      dark,
+      primary,
+      surface,
+      text: read('--text-main', dark ? '#ffffff' : '#1c2d2a'),
+      muted: read('--text-muted', dark ? '#a1a6af' : '#536762'),
+      border: read('--border', dark ? '#30363d' : '#d8e5e1'),
+      softSurface: mixColors(primary, surface, dark ? 0.25 : 0.1)
+    };
+  };
 
   const wrapLines = (ctx, text, maxWidth, maxLines) => {
     const words = clean(text).split(' ').filter(Boolean);
@@ -191,14 +309,48 @@
     return last.replace(/[,;:.\s]+$/, '') + '…';
   };
 
+  // Devolve o texto inteiro quando cabe; só corta com reticências se passar da largura.
+  const fitText = (ctx, text, maxWidth, spacing = 0) => {
+    const value = clean(text);
+    const widthOf = candidate => spacedWidth(ctx, candidate, spacing);
+    if (widthOf(value) <= maxWidth) return value;
+    let cut = value;
+    while (cut.length > 1 && widthOf(cut + '…') > maxWidth) cut = cut.slice(0, -1);
+    return cut.replace(/[,;:.\s]+$/, '') + '…';
+  };
+
+  // Rótulo do número e data da edição para o cabeçalho dos cartões editoriais.
+  const issueLine = story => {
+    const edition = editionNumberOf(story);
+    const date = editionDateOf(story);
+    const parts = [edition ? 'Edição #' + edition.padStart(3, '0') : 'Edição digital'];
+    if (date) parts.push(new Intl.DateTimeFormat('pt-BR').format(date));
+    return parts.join(' • ');
+  };
+
   const loadFonts = async () => {
     if (!document.fonts?.load) return;
     await Promise.all([
       document.fonts.load('700 76px "Space Grotesk"'),
+      document.fonts.load('700 60px "Playfair Display"'),
       document.fonts.load('400 34px "IBM Plex Sans"'),
-      document.fonts.load('700 26px "IBM Plex Sans"'),
-      document.fonts.load('900 56px "Font Awesome 6 Free"')
+      document.fonts.load('700 26px "IBM Plex Sans"')
     ]).catch(() => {});
+  };
+
+  const CROWN_URL = '/assets/brand/kings-newsletter-crown.png';
+
+  // Pinta uma imagem de uma cor só (silhueta) na cor pedida, mantendo a transparência.
+  const tintedImage = (img, w, h, color) => {
+    const layer = document.createElement('canvas');
+    layer.width = Math.max(1, Math.round(w));
+    layer.height = Math.max(1, Math.round(h));
+    const layerCtx = layer.getContext('2d');
+    layerCtx.drawImage(img, 0, 0, layer.width, layer.height);
+    layerCtx.globalCompositeOperation = 'source-in';
+    layerCtx.fillStyle = color;
+    layerCtx.fillRect(0, 0, layer.width, layer.height);
+    return layer;
   };
 
   /* As fotos das notícias ficam no R2. Carregá-las pelo domínio da newsletter
@@ -285,8 +437,8 @@
     return total;
   };
 
-  const rule = (ctx, x1, x2, y, weight) => {
-    ctx.fillStyle = INK;
+  const rule = (ctx, x1, x2, y, weight, palette) => {
+    ctx.fillStyle = weight > 1 ? palette.primary : palette.border;
     ctx.fillRect(x1, Math.round(y), x2 - x1, weight);
   };
 
@@ -377,7 +529,7 @@
 
   /* Texto corrido em colunas (com capitular, fio vertical entre colunas e
      reticências se não couber). Procura o maior corpo de letra que caiba. */
-  const drawColumns = (ctx, paragraphs, box) => {
+  const drawColumns = (ctx, paragraphs, box, palette) => {
     const { x, y, width, height, columns, gutter } = box;
     if (!paragraphs.length || height < 60) return 0;
     const colWidth = (width - gutter * (columns - 1)) / columns;
@@ -415,16 +567,16 @@
       const colLines = lines.slice(col * perColumn, (col + 1) * perColumn);
       if (!colLines.length) break;
       const colX = x + col * (colWidth + gutter);
-      ctx.fillStyle = INK;
+      ctx.fillStyle = palette.text;
       ctx.font = '400 ' + size + 'px ' + TEXT_FONT;
       colLines.forEach((line, index) => drawTextLine(ctx, line, colX, y + size + index * lineHeight));
       if (col > 0) {
-        ctx.fillStyle = 'rgba(27, 26, 23, 0.4)';
+        ctx.fillStyle = palette.separator || palette.border;
         ctx.fillRect(Math.round(colX - gutter / 2), y, 1, perColumn * lineHeight - lineHeight * 0.3);
       }
     }
     if (dropCap) {
-      ctx.fillStyle = INK;
+      ctx.fillStyle = palette.primary;
       ctx.font = '700 ' + Math.round(lineHeight * 3 - size * 0.42) + 'px ' + HEAD_FONT;
       ctx.fillText(dropCap.letter, x - 2, y + size + lineHeight * 2);
     }
@@ -432,7 +584,7 @@
   };
 
   // Foto cobrindo a área (corte central), com tratamento de impressão em papel.
-  const drawPrintedPhoto = (ctx, img, x, y, w, h) => {
+  const drawPrintedPhoto = (ctx, img, x, y, w, h, palette) => {
     const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
     const sw = w / scale;
     const sh = h / scale;
@@ -445,25 +597,31 @@
     // Tinta absorvida pelo papel: a cor do papel "multiplica" a foto.
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
-    ctx.fillStyle = 'rgba(239, 232, 216, 0.55)';
+    ctx.fillStyle = palette.photoOverlay;
     ctx.fillRect(x, y, w, h);
     ctx.restore();
-    ctx.strokeStyle = 'rgba(27, 26, 23, 0.7)';
+    ctx.strokeStyle = palette.photoBorder;
     ctx.lineWidth = 1;
     ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   };
 
-  const drawPaper = (ctx, seed) => {
-    ctx.fillStyle = PAPER;
+  const drawPaper = (ctx, seed, palette) => {
+    ctx.fillStyle = palette.paper;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
     const random = seeded(seed);
     // Fibras e pontos de impressão.
     for (let i = 0; i < 9000; i += 1) {
-      const dark = random() < 0.7;
-      ctx.fillStyle = dark ? 'rgba(80, 64, 36, ' + (0.03 + random() * 0.05) + ')' : 'rgba(255, 252, 244, ' + (0.15 + random() * 0.25) + ')';
+      const inkSpeck = random() < 0.7;
+      ctx.fillStyle = palette.dark
+        ? inkSpeck
+          ? 'rgba(255, 255, 255, ' + (0.015 + random() * 0.025) + ')'
+          : 'rgba(0, 0, 0, ' + (0.03 + random() * 0.04) + ')'
+        : inkSpeck
+          ? 'rgba(80, 64, 36, ' + (0.03 + random() * 0.05) + ')'
+          : 'rgba(255, 252, 244, ' + (0.15 + random() * 0.25) + ')';
       ctx.fillRect(random() * CARD_W, random() * CARD_H, 1 + random() * 1.6, 1 + random() * 1.2);
     }
-    ctx.strokeStyle = 'rgba(90, 72, 40, 0.06)';
+    ctx.strokeStyle = palette.dark ? 'rgba(255, 255, 255, 0.025)' : 'rgba(90, 72, 40, 0.06)';
     ctx.lineWidth = 1;
     for (let i = 0; i < 140; i += 1) {
       const x = random() * CARD_W;
@@ -478,7 +636,8 @@
   };
 
   // Bordas amareladas e a dobra horizontal do jornal, por cima de tudo.
-  const drawAging = ctx => {
+  const drawAging = (ctx, palette) => {
+    if (palette.dark) return;
     const vignette = ctx.createRadialGradient(CARD_W / 2, CARD_H / 2, CARD_H * 0.35, CARD_W / 2, CARD_H / 2, CARD_H * 0.78);
     vignette.addColorStop(0, 'rgba(150, 115, 55, 0)');
     vignette.addColorStop(1, 'rgba(150, 115, 55, 0.2)');
@@ -500,9 +659,9 @@
   };
 
   // Código de barras de banca, gerado a partir da edição.
-  const drawBarcode = (ctx, x, y, w, h, seed) => {
+  const drawBarcode = (ctx, x, y, w, h, seed, palette) => {
     const random = seeded(seed);
-    ctx.fillStyle = INK;
+    ctx.fillStyle = palette.text;
     let cursor = x;
     while (cursor < x + w - 3) {
       const bar = random() < 0.35 ? 3 : random() < 0.5 ? 2 : 1;
@@ -511,8 +670,9 @@
     }
   };
 
-  const drawCard = async story => {
-    const [photo] = await Promise.all([loadImage(story.image?.url), loadFonts()]);
+  const drawCard = async (story, colorMode) => {
+    const palette = getNewspaperPalette(colorMode);
+    const [photo, crown] = await Promise.all([loadImage(story.image?.url), loadImage(CROWN_URL), loadFonts()]);
     const canvas = document.createElement('canvas');
     canvas.width = CARD_W;
     canvas.height = CARD_H;
@@ -524,11 +684,11 @@
     const edition = editionNumberOf(story);
     const date = editionDateOf(story);
 
-    drawPaper(ctx, seed);
+    drawPaper(ctx, seed, palette);
     ctx.textBaseline = 'alphabetic';
 
     // Orelhas acima do cabeçalho.
-    ctx.fillStyle = MUTED_INK;
+    ctx.fillStyle = palette.muted;
     ctx.font = '600 15px ' + SANS_FONT;
     drawSpaced(ctx, edition ? 'EDIÇÃO Nº ' + edition : 'EDIÇÃO DIGITAL', pad, 66, 3);
     drawSpaced(ctx, SITE_HOST.toUpperCase(), right, 66, 3, 'right');
@@ -536,39 +696,42 @@
     ctx.textAlign = 'center';
     ctx.fillText('Notícias com contexto e fonte', CARD_W / 2, 66);
     ctx.textAlign = 'left';
-    rule(ctx, pad, right, 82, 1);
+    rule(ctx, pad, right, 82, 1, palette);
 
-    // Nome do jornal: coroa + King's Newsletter, como na navbar.
+    // Nome do jornal: coroa do logotipo + King's Newsletter, como na navbar.
     let mastSize = 104;
-    const crownGap = 22;
+    const crownGap = crown ? 20 : 0;
     let mastWidth = 0;
     let crownWidth = 0;
+    let crownHeight = 0;
     while (mastSize > 60) {
       ctx.font = '700 ' + mastSize + 'px ' + HEAD_FONT;
       mastWidth = ctx.measureText("King's Newsletter").width;
-      ctx.font = '900 ' + Math.round(mastSize * 0.62) + 'px "Font Awesome 6 Free"';
-      crownWidth = ctx.measureText('').width;
+      crownHeight = crown ? Math.round(mastSize * 0.86) : 0;
+      crownWidth = crown ? Math.round(crownHeight * crown.naturalWidth / crown.naturalHeight) : 0;
       if (mastWidth + crownWidth + crownGap <= width - 20) break;
       mastSize -= 4;
     }
     const mastLeft = (CARD_W - (mastWidth + crownWidth + crownGap)) / 2;
     const mastBaseline = 186;
-    ctx.fillStyle = INK;
-    ctx.font = '900 ' + Math.round(mastSize * 0.62) + 'px "Font Awesome 6 Free"';
-    ctx.fillText('', mastLeft, mastBaseline - mastSize * 0.08);
+    if (crown) {
+      ctx.drawImage(tintedImage(crown, crownWidth, crownHeight, palette.primary), mastLeft, mastBaseline - crownHeight + mastSize * 0.04);
+    }
+    ctx.fillStyle = palette.primary;
     ctx.font = '700 ' + mastSize + 'px ' + HEAD_FONT;
     ctx.fillText("King's Newsletter", mastLeft + crownWidth + crownGap, mastBaseline);
 
     // Linha de data entre fios duplos.
-    rule(ctx, pad, right, 214, 4);
-    rule(ctx, pad, right, 222, 1);
-    ctx.fillStyle = INK;
+    rule(ctx, pad, right, 214, 4, palette);
+    rule(ctx, pad, right, 222, 1, palette);
+    ctx.fillStyle = palette.text;
     ctx.font = '600 15px ' + SANS_FONT;
     const dateText = date ? longDate(date).toUpperCase() : 'EDIÇÃO DIGITAL';
     drawSpaced(ctx, dateText, pad, 250, 2);
+    ctx.fillStyle = palette.primary;
     drawSpaced(ctx, (story.category || 'Primeira página').toUpperCase(), right, 250, 2, 'right');
-    rule(ctx, pad, right, 264, 1);
-    rule(ctx, pad, right, 269, 4);
+    rule(ctx, pad, right, 264, 1, palette);
+    rule(ctx, pad, right, 269, 4, palette);
 
     // Manchete.
     const [deck, bodyStart] = splitDeck(prose(story.summary));
@@ -588,7 +751,7 @@
       if (titleLines.length * titleLineHeight <= maxTitleHeight || titleSize <= 46) break;
       titleSize -= 4;
     }
-    ctx.fillStyle = INK;
+    ctx.fillStyle = palette.text;
     titleLines.forEach((line, index) => {
       ctx.fillText(line, pad, titleTop + titleSize * 0.92 + index * titleLineHeight);
     });
@@ -597,7 +760,7 @@
     // Linha fina em itálico.
     if (deck) {
       ctx.font = 'italic 400 30px ' + TEXT_FONT;
-      ctx.fillStyle = MUTED_INK;
+      ctx.fillStyle = palette.muted;
       const deckLines = wrapLines(ctx, deck, width, 3);
       deckLines.forEach((line, index) => ctx.fillText(line, pad, cursor + 34 + index * 40));
       cursor += 18 + deckLines.length * 40;
@@ -605,13 +768,13 @@
 
     // Crédito da fonte.
     if (story.source) {
-      ctx.fillStyle = INK;
+      ctx.fillStyle = palette.primary;
       ctx.font = '700 14px ' + SANS_FONT;
       drawSpaced(ctx, 'FONTE: ' + story.source.toUpperCase(), pad, cursor + 34, 2);
       cursor += 34;
     }
     cursor += 26;
-    rule(ctx, pad, right, cursor, 1);
+    rule(ctx, pad, right, cursor, 1, palette);
     cursor += 24;
 
     // Rodapé.
@@ -626,37 +789,319 @@
       const gutter = 36;
       const photoWidth = textParagraphs.length ? Math.round((width - gutter) * 0.6) : width;
       const photoHeight = regionHeight - captionHeight;
-      drawPrintedPhoto(ctx, photo, pad, cursor, photoWidth, photoHeight);
+      drawPrintedPhoto(ctx, photo, pad, cursor, photoWidth, photoHeight, palette);
       if (credit) {
-        ctx.fillStyle = MUTED_INK;
+        ctx.fillStyle = palette.muted;
         ctx.font = 'italic 400 17px ' + TEXT_FONT;
         ctx.fillText(ctx.measureText(credit).width > photoWidth ? withEllipsis(ctx, credit, photoWidth) : credit, pad, cursor + photoHeight + 24);
       }
       if (textParagraphs.length) {
         const textX = pad + photoWidth + gutter;
-        ctx.fillStyle = 'rgba(27, 26, 23, 0.4)';
+        ctx.fillStyle = palette.border;
         ctx.fillRect(Math.round(textX - gutter / 2), cursor, 1, regionHeight);
-        drawColumns(ctx, textParagraphs, { x: textX, y: cursor, width: right - textX, height: regionHeight, columns: 1, gutter: 0, maxSize: 24, minSize: 19 });
+        drawColumns(ctx, textParagraphs, { x: textX, y: cursor, width: right - textX, height: regionHeight, columns: 1, gutter: 0, maxSize: 24, minSize: 19 }, palette);
       }
     } else if (paragraphs.length) {
-      drawColumns(ctx, paragraphs, { x: pad, y: cursor, width, height: regionHeight, columns: 2, gutter: 40, maxSize: 30, minSize: 20 });
+      drawColumns(ctx, paragraphs, { x: pad, y: cursor, width, height: regionHeight, columns: 2, gutter: 40, maxSize: 30, minSize: 20 }, palette);
     }
 
     // Rodapé: chamada para o site e código de barras de banca.
-    rule(ctx, pad, right, footerTop, 1);
-    rule(ctx, pad, right, footerTop + 5, 3);
-    ctx.fillStyle = INK;
+    rule(ctx, pad, right, footerTop, 1, palette);
+    rule(ctx, pad, right, footerTop + 5, 3, palette);
+    ctx.fillStyle = palette.primary;
     ctx.font = '700 17px ' + SANS_FONT;
-    drawSpaced(ctx, 'LEIA A MATÉRIA COMPLETA', pad, footerTop + 38, 2);
+    drawSpaced(ctx, story.kind === 'edition' ? 'LEIA A EDIÇÃO COMPLETA' : 'LEIA A MATÉRIA COMPLETA', pad, footerTop + 38, 2);
     ctx.font = 'italic 400 22px ' + TEXT_FONT;
-    ctx.fillStyle = MUTED_INK;
+    ctx.fillStyle = palette.muted;
     ctx.fillText(SITE_HOST, pad, footerTop + 64);
-    drawBarcode(ctx, right - 150, footerTop + 20, 150, 32, seed + Number(edition || 0));
+    drawBarcode(ctx, right - 150, footerTop + 20, 150, 32, seed + Number(edition || 0), palette);
     ctx.font = '500 11px ' + SANS_FONT;
-    ctx.fillStyle = INK;
+    ctx.fillStyle = palette.text;
     drawSpaced(ctx, ('KN ' + (edition || '000').padStart(4, '0') + ' ' + String(Math.abs(seed) % 1000000).padStart(6, '0')), right - 75, footerTop + 66, 3, 'center');
 
-    drawAging(ctx);
+    drawAging(ctx, palette);
+
+    const blob = await new Promise(resolve => {
+      try {
+        canvas.toBlob(result => resolve(result), 'image/png');
+      } catch {
+        resolve(null);
+      }
+    });
+    return { blob, photo: Boolean(photo) };
+  };
+
+  // Fundo, faixa de destaque e cabeçalho (marca + edição e data) dos cartões editoriais.
+  const drawEditorialHeader = (ctx, story, palette, width, height, pad) => {
+    ctx.fillStyle = palette.surface;
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = palette.primary;
+    ctx.fillRect(0, 0, width, 18);
+    ctx.font = '700 29px ' + SANS_FONT;
+    drawSpaced(ctx, SITE_NAME.toUpperCase(), pad, 108, 4);
+    ctx.fillStyle = palette.muted;
+    ctx.font = '600 25px ' + SANS_FONT;
+    ctx.textAlign = 'right';
+    ctx.fillText(issueLine(story), width - pad, 108);
+    ctx.textAlign = 'left';
+  };
+
+  const canvasBlob = canvas => new Promise(resolve => {
+    try {
+      canvas.toBlob(result => resolve(result), 'image/png');
+    } catch {
+      resolve(null);
+    }
+  });
+
+  /* Capa de edição (resumo diário ou semanal) no estilo editorial: em vez da
+     foto de uma notícia, traz o título da edição e a lista de manchetes. */
+  const drawEditionCard = async (story, colorMode) => {
+    const palette = getImagePalette(colorMode, 'editorial');
+    await loadFonts();
+    const width = 1080;
+    const height = 1440;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    const pad = 96;
+    const right = width - pad;
+    const contentWidth = right - pad;
+    const { primary, text, muted, border, softSurface } = palette;
+    const headlines = story.headlines || [];
+
+    drawEditorialHeader(ctx, story, palette, width, height, pad);
+    ctx.fillStyle = border;
+    ctx.fillRect(pad, 140, contentWidth, 2);
+
+    // Nome da publicação (ex.: O Dia em Perspectiva) como sobretítulo.
+    let cursor = 222;
+    ctx.fillStyle = primary;
+    ctx.font = '700 26px ' + SANS_FONT;
+    drawSpaced(ctx, fitText(ctx, (story.category || 'Edição').toUpperCase(), contentWidth, 3), pad, cursor, 3);
+    cursor += 40;
+
+    // Título da edição.
+    let titleSize = 64;
+    let titleLines = [];
+    while (titleSize >= 42) {
+      ctx.font = '700 ' + titleSize + 'px "Playfair Display", Georgia, serif';
+      titleLines = wrapLines(ctx, story.title, contentWidth, 4);
+      const fits = !titleLines.at(-1)?.endsWith('…') && titleLines.length * Math.round(titleSize * 1.08) <= 190;
+      if (fits || titleSize === 42) break;
+      titleSize -= 2;
+    }
+    const titleLineHeight = Math.round(titleSize * 1.08);
+    ctx.fillStyle = text;
+    titleLines.forEach((line, index) => ctx.fillText(line, pad, cursor + titleSize * 0.9 + index * titleLineHeight));
+    cursor += titleLines.length * titleLineHeight + 26;
+    ctx.fillStyle = primary;
+    ctx.fillRect(pad, cursor, 120, 8);
+    cursor += 54;
+
+    // Linha de apresentação da edição.
+    const intro = prose(story.intro);
+    if (intro) {
+      ctx.fillStyle = muted;
+      ctx.font = '400 28px ' + SANS_FONT;
+      const introLines = wrapLines(ctx, intro, contentWidth, 2);
+      introLines.forEach((line, index) => ctx.fillText(line, pad, cursor + index * 40));
+      cursor += introLines.length * 40 + 26;
+    }
+
+    // Manchetes numeradas, até onde couber antes do rodapé.
+    const footerTop = height - 220;
+    if (headlines.length) {
+      ctx.fillStyle = muted;
+      ctx.font = '700 22px ' + SANS_FONT;
+      drawSpaced(ctx, 'NESTA EDIÇÃO', pad, cursor, 3);
+      cursor += 28;
+      const itemTextX = pad + 82;
+      const itemWidth = right - itemTextX;
+      let shown = 0;
+      for (const headline of headlines) {
+        ctx.font = '600 29px ' + SANS_FONT;
+        const lines = wrapLines(ctx, headline.title, itemWidth, 2);
+        const itemHeight = 26 + (headline.category ? 26 : 0) + lines.length * 37 + 10;
+        const remaining = headlines.length - shown - 1;
+        const reserve = remaining > 0 ? 56 : 0;
+        if (cursor + itemHeight + reserve > footerTop - 24) break;
+        ctx.fillStyle = border;
+        ctx.fillRect(pad, cursor, contentWidth, 1);
+        let lineY = cursor + 26;
+        ctx.fillStyle = softSurface;
+        ctx.beginPath();
+        ctx.arc(pad + 28, lineY + 22, 28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = primary;
+        ctx.font = '700 26px ' + SANS_FONT;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(shown + 1), pad + 28, lineY + 31);
+        ctx.textAlign = 'left';
+        if (headline.category) {
+          ctx.font = '700 19px ' + SANS_FONT;
+          drawSpaced(ctx, fitText(ctx, headline.category.toUpperCase(), itemWidth, 1.5), itemTextX, lineY + 14, 1.5);
+          lineY += 26;
+        }
+        ctx.fillStyle = text;
+        ctx.font = '600 29px ' + SANS_FONT;
+        lines.forEach((line, index) => ctx.fillText(line, itemTextX, lineY + 30 + index * 37));
+        cursor += itemHeight;
+        shown += 1;
+      }
+      const hidden = headlines.length - shown;
+      if (hidden > 0) {
+        ctx.fillStyle = border;
+        ctx.fillRect(pad, cursor, contentWidth, 1);
+        ctx.fillStyle = primary;
+        ctx.font = '600 26px ' + SANS_FONT;
+        ctx.fillText('+ ' + hidden + (hidden === 1 ? ' notícia' : ' notícias') + ' na edição completa', pad, cursor + 44);
+      }
+    }
+
+    // Rodapé.
+    ctx.fillStyle = border;
+    ctx.fillRect(pad, footerTop, contentWidth, 2);
+    ctx.fillStyle = text;
+    ctx.font = '700 29px ' + SANS_FONT;
+    ctx.fillText('Leia a edição completa', pad, footerTop + 64);
+    ctx.fillStyle = primary;
+    ctx.font = '600 28px ' + SANS_FONT;
+    ctx.fillText(SITE_HOST, pad, footerTop + 108);
+    if (headlines.length) {
+      ctx.fillStyle = muted;
+      ctx.font = '400 24px ' + SANS_FONT;
+      ctx.textAlign = 'right';
+      ctx.fillText(headlines.length + (headlines.length === 1 ? ' notícia' : ' notícias'), right, footerTop + 108);
+      ctx.textAlign = 'left';
+    }
+
+    return { blob: await canvasBlob(canvas), photo: false };
+  };
+
+  const drawEditorialCard = async (story, colorMode) => {
+    if (story.kind === 'edition') return drawEditionCard(story, colorMode);
+    const palette = getImagePalette(colorMode, 'editorial');
+    const [photo] = await Promise.all([loadImage(story.image?.url), loadFonts()]);
+    const width = 1080;
+    const height = 1440;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    const pad = 96;
+    const right = width - pad;
+    const contentWidth = right - pad;
+    const { primary, text, muted, border, softSurface } = palette;
+    drawEditorialHeader(ctx, story, palette, width, height, pad);
+
+    const photoX = pad;
+    const photoY = 140;
+    const photoWidth = contentWidth;
+    const photoHeight = 425;
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(photoX + 18, photoY);
+    ctx.lineTo(photoX + photoWidth - 18, photoY);
+    ctx.quadraticCurveTo(photoX + photoWidth, photoY, photoX + photoWidth, photoY + 18);
+    ctx.lineTo(photoX + photoWidth, photoY + photoHeight - 18);
+    ctx.quadraticCurveTo(photoX + photoWidth, photoY + photoHeight, photoX + photoWidth - 18, photoY + photoHeight);
+    ctx.lineTo(photoX + 18, photoY + photoHeight);
+    ctx.quadraticCurveTo(photoX, photoY + photoHeight, photoX, photoY + photoHeight - 18);
+    ctx.lineTo(photoX, photoY + 18);
+    ctx.quadraticCurveTo(photoX, photoY, photoX + 18, photoY);
+    ctx.closePath();
+    ctx.clip();
+    if (photo) {
+      const scale = Math.max(photoWidth / photo.naturalWidth, photoHeight / photo.naturalHeight);
+      const sourceWidth = photoWidth / scale;
+      const sourceHeight = photoHeight / scale;
+      ctx.drawImage(
+        photo,
+        (photo.naturalWidth - sourceWidth) / 2,
+        (photo.naturalHeight - sourceHeight) / 2,
+        sourceWidth,
+        sourceHeight,
+        photoX,
+        photoY,
+        photoWidth,
+        photoHeight
+      );
+    } else {
+      ctx.fillStyle = palette.photoSurface || softSurface;
+      ctx.fillRect(photoX, photoY, photoWidth, photoHeight);
+      ctx.fillStyle = primary;
+      ctx.font = '700 28px ' + SANS_FONT;
+      ctx.textAlign = 'center';
+      ctx.fillText(SITE_NAME, width / 2, photoY + photoHeight / 2);
+      ctx.textAlign = 'left';
+    }
+    ctx.restore();
+
+    let cursor = photoY + photoHeight + 32;
+    if (story.image?.credit) {
+      ctx.fillStyle = muted;
+      ctx.font = '400 20px ' + SANS_FONT;
+      ctx.textAlign = 'right';
+      ctx.fillText(fitText(ctx, 'Foto: ' + story.image.credit, contentWidth), right, cursor);
+      ctx.textAlign = 'left';
+      cursor += 66;
+    } else {
+      cursor += 36;
+    }
+
+    const category = clean(story.category || 'NOTÍCIAS');
+    ctx.font = '700 24px ' + SANS_FONT;
+    const pillWidth = Math.min(contentWidth, spacedWidth(ctx, category.toUpperCase(), 0.4) + 44);
+    ctx.fillStyle = softSurface;
+    ctx.beginPath();
+    ctx.roundRect(pad, cursor - 34, pillWidth, 54, 27);
+    ctx.fill();
+    ctx.fillStyle = primary;
+    drawSpaced(ctx, fitText(ctx, category.toUpperCase(), pillWidth - 44, 0.4), pad + 22, cursor, 0.4);
+    cursor += 112;
+
+    const titleTop = cursor;
+    let titleSize = 58;
+    let titleLines = [];
+    while (titleSize >= 44) {
+      ctx.font = '700 ' + titleSize + 'px "Playfair Display", Georgia, serif';
+      titleLines = wrapLines(ctx, story.title, contentWidth, 4);
+      if (titleLines.length * Math.round(titleSize * 1.08) <= 270 || titleSize === 44) break;
+      titleSize -= 2;
+    }
+    ctx.fillStyle = text;
+    ctx.font = '700 ' + titleSize + 'px "Playfair Display", Georgia, serif';
+    const titleLineHeight = Math.round(titleSize * 1.08);
+    titleLines.forEach((line, index) => ctx.fillText(line, pad, titleTop + titleSize * 0.9 + index * titleLineHeight));
+    cursor = titleTop + titleLines.length * titleLineHeight + 28;
+    ctx.fillStyle = primary;
+    ctx.fillRect(pad, cursor, 120, 8);
+    cursor += 58;
+
+    const footerTop = height - 220;
+    const summaryLineLimit = Math.min(4, Math.max(1, Math.floor((footerTop - cursor - 24) / 46)));
+    ctx.fillStyle = muted;
+    ctx.font = '400 31px ' + SANS_FONT;
+    const summaryLines = wrapLines(ctx, prose(story.summary), contentWidth, summaryLineLimit);
+    summaryLines.forEach((line, index) => ctx.fillText(line, pad, cursor + index * 46));
+
+    ctx.fillStyle = border;
+    ctx.fillRect(pad, footerTop, contentWidth, 2);
+    ctx.fillStyle = text;
+    ctx.font = '700 29px ' + SANS_FONT;
+    ctx.fillText(story.kind === 'edition' ? 'Leia a edição completa' : 'Leia a notícia completa', pad, footerTop + 64);
+    ctx.fillStyle = primary;
+    ctx.font = '600 28px ' + SANS_FONT;
+    ctx.fillText(SITE_HOST, pad, footerTop + 108);
+    if (story.source) {
+      ctx.fillStyle = muted;
+      ctx.font = '400 24px ' + SANS_FONT;
+      ctx.textAlign = 'right';
+      ctx.fillText(fitText(ctx, 'Fonte: ' + story.source, contentWidth / 2), right, footerTop + 108);
+      ctx.textAlign = 'left';
+    }
 
     const blob = await new Promise(resolve => {
       try {
@@ -677,10 +1122,20 @@
   let current = null;
   let opener = null;
   let format = readFormat();
+  let imageStyle = readImageStyle();
+  const imageColorModes = { newspaper: readImageColorMode('newspaper'), editorial: readImageColorMode('editorial') };
   let imageBlob = null;
   let imageUrl = null;
   let imageToken = 0;
   let statusTimer = 0;
+
+  const hasCustomAppearance = () => {
+    const root = document.documentElement;
+    return (root.getAttribute('data-theme') || 'light') !== 'light'
+      || (root.getAttribute('data-palette') || 'green') !== 'green';
+  };
+  // Sem tema ou destaque personalizados, "seguir tema" e "original" seriam iguais: usa o original.
+  const effectiveImageColorMode = () => (hasCustomAppearance() ? imageColorModes[imageStyle] : IMAGE_COLOR_MODE_DEFAULTS[imageStyle]);
 
   const canNativeShare = () => typeof navigator.share === 'function';
 
@@ -828,7 +1283,8 @@
     ui.imagePreview.removeAttribute('src');
     ui.imageWrap.classList.add('is-loading');
     ui.imageActions.forEach(button => { button.disabled = true; });
-    const { blob, photo } = await drawCard(current);
+    const renderCard = imageStyle === 'editorial' ? drawEditorialCard : drawCard;
+    const { blob, photo } = await renderCard(current, effectiveImageColorMode());
     if (tokenNow !== imageToken || !dialog.open) return;
     ui.imageWrap.classList.remove('is-loading');
     if (!blob) {
@@ -852,7 +1308,12 @@
   const update = () => {
     if (!current) return;
     const isImage = format === 'image';
+    const colorMode = effectiveImageColorMode();
     ui.radios.forEach(radio => { radio.checked = radio.value === format; });
+    ui.imageStyleRadios.forEach(radio => { radio.checked = radio.value === imageStyle; });
+    // O Jornal tem cores fixas de papel impresso; só o Editorial segue o tema.
+    ui.imageColorModeFieldset.hidden = !hasCustomAppearance();
+    ui.imageColorModeRadios.forEach(radio => { radio.checked = radio.value === colorMode; });
     // O seletor de formato continua visível para o leitor poder voltar ao texto.
     ui.textWrap.hidden = isImage;
     ui.imageWrap.hidden = !isImage;
@@ -870,6 +1331,13 @@
     ui.copy.hidden = isImage;
     ui.native.hidden = isImage || !canNativeShare();
     if (isImage) {
+      ui.imageWrap.dataset.style = imageStyle;
+      ui.imageWrap.dataset.colorMode = colorMode;
+      ui.imagePreview.alt = current.kind === 'edition'
+        ? (imageStyle === 'editorial' ? 'Prévia da capa da edição com as manchetes' : 'Prévia da edição como primeira página de jornal')
+        : imageStyle === 'editorial'
+          ? 'Prévia da notícia como cartão editorial'
+          : 'Prévia da notícia como primeira página de jornal';
       ui.hint.textContent = 'Gerando o cartão…';
       void renderImage();
       return;
@@ -885,8 +1353,9 @@
 
     const head = el('div', 'share-dialog-head');
     const heading = el('div', 'share-dialog-heading');
-    heading.append(el('h2', 'share-dialog-title', 'Compartilhar notícia'));
-    heading.firstChild.id = 'share-dialog-title';
+    const dialogTitle = el('h2', 'share-dialog-title', 'Compartilhar notícia');
+    dialogTitle.id = 'share-dialog-title';
+    heading.append(dialogTitle);
     const storyTitle = el('p', 'share-dialog-story');
     storyTitle.id = 'share-dialog-story';
     heading.append(storyTitle);
@@ -928,9 +1397,59 @@
     textWrap.append(previewLabel, preview);
 
     const imageWrap = el('div', 'share-image');
+    const imageStyleFieldset = el('fieldset', 'share-image-styles');
+    imageStyleFieldset.append(el('legend', 'share-legend', 'Estilo da imagem'));
+    const imageStyleOptions = el('div', 'share-image-style-options');
+    const imageStyleRadios = IMAGE_STYLES.map(([value, label]) => {
+      const option = el('label', 'share-format');
+      const radio = el('input');
+      radio.type = 'radio';
+      radio.name = 'share-image-style';
+      radio.value = value;
+      radio.addEventListener('change', () => {
+        if (!radio.checked) return;
+        imageStyle = value;
+        saveImageStyle(value);
+        if (format === 'image') {
+          ui.imageWrap.dataset.style = value;
+          update();
+        }
+      });
+      option.append(radio, el('span', '', label));
+      imageStyleOptions.append(option);
+      return radio;
+    });
+    imageStyleFieldset.append(imageStyleOptions);
+    const imageColorModeFieldset = el('fieldset', 'share-image-color-modes');
+    imageColorModeFieldset.append(el('legend', 'share-legend', 'Cores da imagem'));
+    const imageColorModeOptions = el('div', 'share-image-color-mode-options');
+    const imageColorModeRadios = IMAGE_COLOR_MODES.map(([value, label]) => {
+      const option = el('label', 'share-format');
+      const radio = el('input');
+      radio.type = 'radio';
+      radio.name = 'share-image-color-mode';
+      radio.value = value;
+      radio.addEventListener('change', () => {
+        if (!radio.checked) return;
+        imageColorModes[imageStyle] = value;
+        saveImageColorMode(imageStyle, value);
+        if (format === 'image') {
+          ui.imageWrap.dataset.colorMode = value;
+          update();
+        }
+      });
+      option.append(radio, el('span', '', label));
+      imageColorModeOptions.append(option);
+      return radio;
+    });
+    const imageColorModeNote = el('p', 'share-image-color-note',
+      'Em “Seguir tema”, as cores da imagem mudam de acordo com a cor de destaque e o tema (claro ou escuro) que você escolheu no site.');
+    imageColorModeNote.id = 'share-image-color-note';
+    imageColorModeFieldset.setAttribute('aria-describedby', imageColorModeNote.id);
+    imageColorModeFieldset.append(imageColorModeOptions, imageColorModeNote);
     const imagePreview = el('img', 'share-image-preview');
     imagePreview.alt = 'Prévia da notícia como primeira página de jornal';
-    imageWrap.append(imagePreview);
+    imageWrap.append(imageStyleFieldset, imageColorModeFieldset, imagePreview);
 
     const linksTitle = el('p', 'share-legend', 'Onde compartilhar');
     linksTitle.id = 'share-targets-title';
@@ -969,7 +1488,7 @@
     document.body.append(dialog);
 
     ui = {
-      storyTitle, radios, formats, textWrap, preview, imageWrap, imagePreview, linksTitle, links, native, copy, imageBar,
+      dialogTitle, storyTitle, radios, formats, textWrap, preview, imageWrap, imagePreview, imageStyleRadios, imageColorModeFieldset, imageColorModeRadios, linksTitle, links, native, copy, imageBar,
       download, shareImage, copyImage, imageActions: [download, shareImage, copyImage], hint, status
     };
 
@@ -1095,6 +1614,7 @@
     window.KingsReadingPosition?.markShared();
     current = story;
     opener = trigger || null;
+    ui.dialogTitle.textContent = story.kind === 'edition' ? 'Compartilhar edição' : 'Compartilhar notícia';
     ui.storyTitle.textContent = story.title;
     setStatus('');
     if (typeof dialog.showModal === 'function') dialog.showModal();
@@ -1128,6 +1648,12 @@
       source: clean(data.source),
       category: clean(data.category),
       kicker: clean(data.kicker),
+      kind: data.kind === 'edition' ? 'edition' : 'news',
+      intro: data.intro || '',
+      headlines: (Array.isArray(data.headlines) ? data.headlines : [])
+        .map(item => (typeof item === 'string' ? { title: item } : item || {}))
+        .map(item => ({ title: clean(item.title), category: clean(item.category) }))
+        .filter(item => item.title),
       image: imageOf(data.image),
       url
     };
@@ -1139,13 +1665,13 @@
     trigger.type = 'button';
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.setAttribute('aria-expanded', 'false');
-    trigger.setAttribute('aria-label', 'Compartilhar: ' + story.title);
+    trigger.setAttribute('aria-label', (story.kind === 'edition' ? 'Compartilhar edição: ' : 'Compartilhar notícia: ') + story.title);
     trigger.append(svgIcon('share'), el('span', 'share-trigger-label', 'Compartilhar'));
     trigger.addEventListener('click', () => open(story, trigger));
     return trigger;
   };
 
-  /* Permalink: endereço da página + âncora da notícia, sem outros parâmetros. */
+  /* Permalink da página, com âncora opcional para uma matéria. */
   const permalink = (path, params, anchor) => {
     const url = new URL(path, window.location.origin);
     Object.entries(params || {}).forEach(([key, value]) => {

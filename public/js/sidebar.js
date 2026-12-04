@@ -243,8 +243,9 @@ const initializeUpdateNotice = async headerActions => {
     const mark = document.createElement('span');
     mark.className = 'site-update-mark';
     mark.setAttribute('aria-hidden', 'true');
-    const crown = document.createElement('i');
-    crown.className = 'fas fa-crown';
+    // Coroa do logotipo, pintada pela cor do selo (currentColor) via máscara.
+    const crown = document.createElement('span');
+    crown.className = 'site-update-crown';
     mark.append(crown);
     const brandCopy = document.createElement('span');
     brandCopy.className = 'site-update-brand-copy';
@@ -474,6 +475,8 @@ const initializeNavigation = () => {
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
     return path === "/index.html" ? "/" : path.replace(/\.html$/, "");
   };
+  // Destinos fixos da barra inferior do celular; o resto abre pelo botão do meio.
+  const primaryRoutes = ["/", "/resumo-diario", "/impostometro", "/historia"];
   const syncActiveLinks = () => {
     const activePath = currentCanonicalPath();
     [headerLinks, sidebarNav].forEach(container => {
@@ -486,7 +489,6 @@ const initializeNavigation = () => {
       });
     });
     const bottomNav = document.querySelector(".site-bottom-nav");
-    const primaryRoutes = ["/", "/editions", "/weekly", "/resumo-diario"];
     bottomNav?.querySelectorAll("[data-bottom-route]").forEach(link => {
       const route = link.dataset.bottomRoute;
       const isCurrentPage = route === activePath;
@@ -494,9 +496,100 @@ const initializeNavigation = () => {
       if (isCurrentPage) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
+    // Fora dos atalhos fixos, o botão do meio assume o ícone da seção aberta.
     const moreButton = bottomNav?.querySelector("#site-bottom-more");
+    const sectionLink = primaryRoutes.includes(activePath)
+      ? null
+      : sidebarNav?.querySelector(`a[href="${activePath}"]`);
     moreButton?.classList.toggle("active", !primaryRoutes.includes(activePath));
+    if (moreButton) {
+      moreButton.dataset.sectionIcon = sectionLink?.querySelector("i")?.className || "";
+      moreButton.dataset.sectionName = sectionLink?.textContent.trim() || "";
+      syncLauncherButton?.();
+    }
   };
+  // Lançador do celular: as seções que não cabem na barra, em botões quadrados, na tela toda.
+  const bottomMore = document.getElementById("site-bottom-more");
+  let launcher = null;
+  // Durante o fechamento o lançador ainda aparece, mas já conta como fechado.
+  let launcherOpen = false;
+  const launcherIsOpen = () => launcherOpen;
+  function syncLauncherButton() {
+    if (!bottomMore) return;
+    const open = launcherIsOpen();
+    const sectionIcon = bottomMore.dataset.sectionIcon;
+    const icon = bottomMore.querySelector("i") || bottomMore.appendChild(document.createElement("i"));
+    icon.setAttribute("aria-hidden", "true");
+    icon.className = open ? "fas fa-xmark" : (sectionIcon || "fas fa-plus");
+    bottomMore.classList.toggle("has-section", !open && Boolean(sectionIcon));
+    bottomMore.setAttribute("aria-expanded", String(open));
+    const sectionName = bottomMore.dataset.sectionName;
+    bottomMore.setAttribute("aria-label", open
+      ? "Fechar seções"
+      : sectionName ? `Abrir todas as seções (atual: ${sectionName})` : "Abrir todas as seções");
+  }
+  const buildLauncher = () => {
+    const element = document.createElement("div");
+    element.className = "site-launcher";
+    element.id = "site-launcher";
+    element.hidden = true;
+    element.setAttribute("role", "dialog");
+    element.setAttribute("aria-modal", "true");
+    element.setAttribute("aria-label", "Todas as seções");
+    document.body.append(element);
+    return element;
+  };
+  const renderLauncher = () => {
+    const activePath = currentCanonicalPath();
+    const links = [...(sidebarNav?.querySelectorAll(".site-sidebar-group a[href]") || [])].filter(link => {
+      const path = link.getAttribute("href").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+      return !primaryRoutes.includes(path);
+    });
+    // Os ícones de baixo aparecem primeiro, como se a grade subisse da barra.
+    const tiles = links.map((link, index) => {
+      const href = link.getAttribute("href");
+      const path = href.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+      const icon = link.querySelector("i")?.className || "fas fa-circle";
+      const name = link.textContent.trim();
+      const current = path === activePath ? ' aria-current="page"' : "";
+      const row = Math.floor((links.length - 1 - index) / 4);
+      const delay = 60 + row * 45 + (index % 4) * 12;
+      return `<a class="site-launcher-tile" href="${href}" style="--tile-delay:${delay}ms"${current}><span class="site-launcher-icon"><i class="${icon}" aria-hidden="true"></i></span><span class="site-launcher-name">${name}</span></a>`;
+    }).join("");
+    // Atalho para instalar o app, quando o navegador permite.
+    const installTile = window.KNInstall?.canInstall()
+      ? '<button type="button" class="site-launcher-tile site-launcher-install" style="--tile-delay:40ms"><span class="site-launcher-icon"><i class="fas fa-download" aria-hidden="true"></i></span><span class="site-launcher-name">Instalar app</span></button>'
+      : "";
+    launcher.innerHTML = `<nav class="site-launcher-grid" aria-label="Seções">${tiles}${installTile}</nav>`;
+    launcher.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false })));
+    launcher.querySelector(".site-launcher-install")?.addEventListener("click", () => {
+      setLauncherOpen(false, { restoreFocus: false });
+      window.KNInstall?.install();
+    });
+  };
+  let launcherCloseTimer = 0;
+  const setLauncherOpen = (open, { restoreFocus = true } = {}) => {
+    window.clearTimeout(launcherCloseTimer);
+    launcherOpen = Boolean(open);
+    if (open) {
+      launcher ||= buildLauncher();
+      renderLauncher();
+      launcher.hidden = false;
+      // Dois quadros depois, para a transição partir do estado inicial.
+      requestAnimationFrame(() => requestAnimationFrame(() => launcher.classList.add("is-open")));
+      document.documentElement.classList.add("site-launcher-active");
+      launcher.querySelector('[aria-current="page"], a')?.focus({ preventScroll: true });
+    } else if (launcher && !launcher.hidden) {
+      launcher.classList.remove("is-open");
+      document.documentElement.classList.remove("site-launcher-active");
+      // Some suavemente antes de sair da árvore de acessibilidade.
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      launcherCloseTimer = window.setTimeout(() => { launcher.hidden = true; }, reduceMotion ? 0 : 240);
+      if (restoreFocus) bottomMore?.focus();
+    }
+    syncLauncherButton();
+  };
+
   syncActiveLinks();
   window.addEventListener("site:catalog-change", syncActiveLinks);
 
@@ -517,7 +610,6 @@ const initializeNavigation = () => {
   const desktopSidebar = window.matchMedia("(min-width: 1100px)");
   // No celular, a bottom navbar substitui o hambúrguer e as preferências sobem para o topo.
   const mobileNavigation = window.matchMedia("(max-width: 768px)");
-  const bottomMore = document.getElementById("site-bottom-more");
   let desktopSidebarOpen = true;
   const syncThemeToggleLocation = () => {
     if (!headerActions) return;
@@ -536,9 +628,7 @@ const initializeNavigation = () => {
     }
     if (palettePicker) topPreferences.append(palettePicker);
   };
-  const syncBottomMore = () => {
-    bottomMore?.setAttribute("aria-expanded", String(!desktopSidebar.matches && sidebar.classList.contains("is-open")));
-  };
+  const syncBottomMore = () => {};
   const syncSidebarLayout = () => {
     const isDesktop = desktopSidebar.matches;
     const isOpen = isDesktop && desktopSidebarOpen;
@@ -567,7 +657,7 @@ const initializeNavigation = () => {
     document.body.classList.toggle("sidebar-open", isOpen && !isDesktop);
     syncBottomMore();
     if (isOpen) closeButton?.focus();
-    else (mobileNavigation.matches && bottomMore ? bottomMore : openButton).focus();
+    else openButton.focus();
   };
 
   syncThemeToggleLocation();
@@ -584,10 +674,17 @@ const initializeNavigation = () => {
   openButton.addEventListener("click", () => {
     setOpen(desktopSidebar.matches ? !sidebar.classList.contains("is-open") : true);
   });
-  bottomMore?.addEventListener("click", () => setOpen(!sidebar.classList.contains("is-open")));
+  bottomMore?.addEventListener("click", () => setLauncherOpen(!launcherIsOpen()));
+  mobileNavigation.addEventListener("change", () => {
+    if (!mobileNavigation.matches && launcherIsOpen()) setLauncherOpen(false, { restoreFocus: false });
+  });
   closeButton?.addEventListener("click", () => setOpen(false));
   backdrop.addEventListener("click", () => setOpen(false));
   document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && launcherIsOpen()) {
+      setLauncherOpen(false);
+      return;
+    }
     if (event.key === "Escape" && !desktopSidebar.matches && sidebar.classList.contains("is-open")) {
       setOpen(false);
     }
@@ -632,3 +729,24 @@ if (document.readyState === "loading") {
 } else {
   void mountSharedNavigation();
 }
+
+// PWA: o aviso de que o app pode ser instalado chega cedo, então é guardado aqui;
+// a interface de instalação (install-app.js) só carrega depois da página.
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  window.__knInstallPrompt = event;
+  window.dispatchEvent(new CustomEvent("kn:install-available"));
+});
+
+// PWA: registra o service worker depois do carregamento, para não competir com a página.
+window.addEventListener("load", () => {
+  if ("serviceWorker" in navigator && window.isSecureContext) {
+    navigator.serviceWorker.register("/sw.js").catch(error => {
+      console.warn("Service worker não registrado.", error);
+    });
+  }
+  const installScript = document.createElement("script");
+  installScript.src = "/js/install-app.js";
+  installScript.defer = true;
+  document.body.append(installScript);
+}, { once: true });

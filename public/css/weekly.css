@@ -70,6 +70,11 @@
   font-size: 0.8rem;
 }
 
+.weekly-hero-actions {
+  display: flex;
+  margin-top: 1rem;
+}
+
 /* ------------------------------------------------------------------ */
 /* Carregamento e erro                                                 */
 /* ------------------------------------------------------------------ */
@@ -312,6 +317,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+}
+
+.weekly-issue-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
 /* ------------------------------------------------------------------ */
@@ -935,6 +947,15 @@
   }
 
   .weekly-issue-footer .cta-button {
+    justify-content: center;
+  }
+
+  .weekly-issue-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .weekly-issue-actions > * {
     justify-content: center;
   }
 

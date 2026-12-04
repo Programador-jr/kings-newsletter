@@ -4,6 +4,9 @@
   --font-mono: "IBM Plex Mono", monospace;
   --bg-body: #edf4f1;
   --bg-container: #ffffff;
+  /* Só a barra inferior do celular: no claro é o mesmo branco; no escuro, um preto
+     levemente mais claro que o fundo, para a barra se destacar da página. */
+  --bg-container-bottom-navbar: #ffffff;
   --text-main: #1c2d2a;
   --text-muted: #536762;
   --primary: #0b766b;
@@ -34,6 +37,7 @@
 [data-theme="dark"] {
   --bg-body: #000000;
   --bg-container: #000000;
+  --bg-container-bottom-navbar: #121416;
   --text-main: #ffffff;
   --text-muted: #a1a6af;
   --primary: #6345ed;
@@ -143,29 +147,43 @@ body {
   text-decoration: none;
 }
 
+/* Logotipo: o desenho vem do PNG como máscara e a cor vem do destaque
+   escolhido (--primary), acompanhando a paleta e o tema claro/escuro. */
+.logo {
+  align-items: center;
+  line-height: 0;
+}
+
+.logo-img {
+  display: block;
+  width: 290px;
+  max-width: 100%;
+  aspect-ratio: 900 / 107;
+  background-color: var(--primary);
+  -webkit-mask: url("/assets/brand/kings-newsletter-logo.png") center / contain no-repeat;
+  mask: url("/assets/brand/kings-newsletter-logo.png") center / contain no-repeat;
+  transition: background-color 0.2s ease;
+}
+
+@media (max-width: 640px) {
+  .logo-img {
+    width: 230px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logo-img {
+    width: 190px;
+  }
+}
+
 .logo:focus-visible {
   border-radius: 4px;
   outline: 2px solid var(--primary);
   outline-offset: 5px;
 }
 
-.logo-top {
-  font-family: var(--font-display);
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 
-.logo-bottom {
-  font-size: 0.75rem;
-  letter-spacing: 4px;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
 
 .site-header nav {
   display: flex;
@@ -326,17 +344,13 @@ main h4 {
 .footer-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  color: var(--text-main);
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 700;
+  line-height: 0;
   text-decoration: none;
 }
 
-.footer-logo i {
-  color: var(--primary);
-  font-size: 1rem;
+/* Mesmo logotipo da navbar (máscara na cor de destaque), em tamanho menor. */
+.footer-logo .footer-logo-img {
+  width: 220px;
 }
 
 .footer-brand p {
@@ -552,14 +566,7 @@ main h4 {
     padding: 1.25rem 1rem;
   }
 
-  .logo-top {
-    font-size: 1.65rem;
-  }
 
-  .logo-bottom {
-    font-size: 0.68rem;
-    letter-spacing: 3px;
-  }
 
   .site-header nav ul {
     width: fit-content;
@@ -610,9 +617,6 @@ main h4 {
     gap: 0.75rem;
   }
 
-  .logo-top {
-    font-size: 1.45rem;
-  }
 
   .theme-toggle {
     gap: 0.5rem;
@@ -632,9 +636,6 @@ main h4 {
 }
 
 @media (max-width: 360px) {
-  .logo-top {
-    font-size: 1.3rem;
-  }
 
   .site-header nav a {
     font-size: 0.74rem;
@@ -1537,14 +1538,7 @@ body.sidebar-open {
     padding: 1rem 1.1rem;
   }
 
-  .site-header .logo-top {
-    font-size: 1.55rem;
-  }
 
-  .site-header .logo-bottom {
-    font-size: 0.65rem;
-    letter-spacing: 0.28rem;
-  }
 }
 
 @media (min-width: 1100px) {
@@ -1578,9 +1572,6 @@ body.sidebar-open {
     box-shadow: none;
   }
 
-  .site-header .logo-bottom {
-    color: var(--sidebar-muted);
-  }
 
   .site-header .sidebar-toggle {
     display: none;
@@ -2584,22 +2575,17 @@ body {
   box-shadow: none !important;
 }
 
-.logo-top,
 main h1,
 main h2,
 main h3 {
   color: var(--editorial-ink);
 }
 
-.logo-top,
 main h1,
 main h2 {
   font-family: var(--font-display);
 }
 
-.logo-bottom {
-  color: var(--text-muted);
-}
 
 main a:not(.cta-button):not(.button):not([class*="btn-"]) {
   text-decoration-thickness: 1px;
@@ -2732,8 +2718,13 @@ main[tabindex="-1"]:focus {
   color: #fff;
 }
 
-.site-update-mark i {
-  font-size: 15px;
+.site-update-crown {
+  display: block;
+  width: 21px;
+  aspect-ratio: 480 / 343;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/brand/kings-newsletter-crown.png") center / contain no-repeat;
+  mask: url("/assets/brand/kings-newsletter-crown.png") center / contain no-repeat;
 }
 
 .site-update-brand-copy {
@@ -2873,81 +2864,139 @@ main[tabindex="-1"]:focus {
     padding-bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
   }
 
+  /* Barra branca com cantos arredondados e um recorte no meio, onde encaixa o botão redondo. */
   .site-bottom-nav {
     position: fixed;
     inset: auto 0 0;
-    /* Acima do fundo escurecido, para o botão Mais também fechar o painel. */
-    z-index: 1001;
+    /* Acima do lançador, para o botão do meio também fechá-lo. */
+    z-index: 1003;
+    isolation: isolate;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.25rem;
+    grid-template-columns: 1fr 1fr 3.75rem 1fr 1fr;
+    align-items: center;
     min-height: 4.25rem;
-    padding: 0.4rem 0.45rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--border);
-    background: color-mix(in srgb, var(--bg-container) 92%, transparent);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 -5px 22px rgb(16 36 32 / 9%);
+    padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    /* Contorno fino e uma sombra curta acompanham o recorte. */
+    filter: drop-shadow(0 0 1px rgb(16 36 32 / 22%)) drop-shadow(0 -3px 10px rgb(16 36 32 / 10%));
+  }
+
+  .site-bottom-nav::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 1.4rem 1.4rem 0 0;
+    background: var(--bg-container-bottom-navbar);
+    content: "";
+    -webkit-mask:
+      linear-gradient(#000 0 0) left top / calc(50% - 47.5px) 100% no-repeat,
+      linear-gradient(#000 0 0) right top / calc(50% - 47.5px) 100% no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 40'%3E%3Cpath d='M0 0H10C18 0 21 3 24 9C28 20 37 28 48 28C59 28 68 20 72 9C75 3 78 0 86 0H96V40H0Z'/%3E%3C/svg%3E") center top / 96px 40px no-repeat,
+      linear-gradient(#000 0 0) center bottom / 96px calc(100% - 39px) no-repeat;
+    mask:
+      linear-gradient(#000 0 0) left top / calc(50% - 47.5px) 100% no-repeat,
+      linear-gradient(#000 0 0) right top / calc(50% - 47.5px) 100% no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 40'%3E%3Cpath d='M0 0H10C18 0 21 3 24 9C28 20 37 28 48 28C59 28 68 20 72 9C75 3 78 0 86 0H96V40H0Z'/%3E%3C/svg%3E") center top / 96px 40px no-repeat,
+      linear-gradient(#000 0 0) center bottom / 96px calc(100% - 39px) no-repeat;
   }
 
   [data-theme="dark"] .site-bottom-nav {
-    background: color-mix(in srgb, var(--bg-container) 90%, transparent);
-    box-shadow: 0 -5px 22px rgb(0 0 0 / 32%);
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 22%)) drop-shadow(0 -4px 12px rgb(0 0 0 / 55%));
   }
 
-  .site-bottom-nav a,
-  .site-bottom-nav button {
-    appearance: none;
-    -webkit-appearance: none;
+  .site-bottom-nav a {
     display: flex;
     min-width: 0;
     min-height: 3.35rem;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.28rem;
-    margin: 0;
+    gap: 0.3rem;
     padding: 0.35rem 0.15rem;
-    border: 1px solid transparent;
-    border-radius: 0.75rem;
-    background: transparent;
+    border-radius: 0.9rem;
     color: var(--text-muted);
-    font: inherit;
     text-decoration: none;
-    cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+    transition: color 160ms ease;
   }
 
-  .site-bottom-nav i {
-    font-size: 1.12rem;
+  .site-bottom-nav a i {
+    font-size: 1.2rem;
     line-height: 1;
+    transition: transform 200ms ease;
   }
 
-  .site-bottom-nav span {
+  /* Só o destino aberto mostra o nome, como no modelo. */
+  .site-bottom-nav a span {
+    display: none;
     max-width: 100%;
     overflow: hidden;
-    font-size: 0.66rem;
-    font-weight: 650;
+    font-size: 0.68rem;
+    font-weight: 700;
     line-height: 1.1;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .site-bottom-nav a:hover,
-  .site-bottom-nav button:hover,
-  .site-bottom-nav a.active,
-  .site-bottom-nav a[aria-current="page"],
-  .site-bottom-nav button.active,
-  .site-bottom-nav button[aria-expanded="true"] {
-    border-color: color-mix(in srgb, var(--primary) 18%, transparent);
-    background: color-mix(in srgb, var(--primary) 10%, var(--bg-container));
+  .site-bottom-nav a[aria-current="page"] {
     color: var(--primary);
+  }
+
+  .site-bottom-nav a[aria-current="page"] span {
+    display: block;
+  }
+
+  .site-bottom-nav a[aria-current="page"] i {
+    transform: translateY(-1px);
+  }
+
+  /* Botão do meio: + para abrir todas as seções, ou o ícone da seção aberta. */
+  .site-bottom-nav .site-bottom-more {
+    appearance: none;
+    -webkit-appearance: none;
+    display: grid;
+    place-items: center;
+    width: 2.85rem;
+    height: 2.85rem;
+    margin: -1.8rem auto 0;
+    padding: 0;
+    align-self: start;
+    border: 0;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--bg-body);
+    font: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--primary) 35%, transparent);
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 160ms ease, transform 200ms ease;
+  }
+
+  [data-palette="gray"] .site-bottom-nav .site-bottom-more {
+    color: #1d1a10;
+  }
+
+  .site-bottom-nav .site-bottom-more i {
+    font-size: 1.05rem;
+    line-height: 1;
+    transition: transform 240ms ease;
+  }
+
+  .site-bottom-nav .site-bottom-more:hover {
+    background: var(--primary-hover);
+  }
+
+  .site-bottom-nav .site-bottom-more:active {
+    transform: scale(0.94);
+  }
+
+  .site-bottom-nav .site-bottom-more[aria-expanded="true"] i {
+    transform: rotate(90deg);
   }
 
   .site-bottom-nav :is(a, button):focus-visible {
     outline: 2px solid var(--primary);
-    outline-offset: -2px;
+    outline-offset: 2px;
   }
 
   /* Sem hambúrguer: as seções abrem pelo botão Mais, num painel que sobe da barra inferior. */
@@ -3084,9 +3133,143 @@ main[tabindex="-1"]:focus {
   }
 }
 
+/* Lançador do celular: as outras seções em ícones quadrados, sem rótulos de grupo.
+   Sobe de baixo: o fundo clareia, a grade desliza e os ícones aparecem de baixo para cima. */
+.site-launcher {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .site-launcher:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 1002;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 0.9rem calc(6.75rem + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--bg-body) 96%, transparent);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+
+  .site-launcher.is-open {
+    opacity: 1;
+  }
+
+  html.site-launcher-active,
+  html.site-launcher-active body {
+    overflow: hidden;
+  }
+
+  .site-launcher-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.35rem 0.25rem;
+    width: 100%;
+    max-width: 26rem;
+    margin: 0 auto;
+    transform: translateY(2.5rem);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-launcher.is-open .site-launcher-grid {
+    transform: none;
+  }
+
+  .site-launcher-tile {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-main);
+    text-align: center;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    opacity: 0;
+    transform: translateY(0.9rem) scale(0.92);
+    transition:
+      opacity 360ms ease var(--tile-delay, 0ms),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1) var(--tile-delay, 0ms);
+  }
+
+  .site-launcher.is-open .site-launcher-tile {
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-launcher-icon {
+    display: grid;
+    place-items: center;
+    width: 3.3rem;
+    height: 3.3rem;
+    border-radius: 0.95rem;
+    background: color-mix(in srgb, var(--primary) 11%, var(--bg-container));
+    color: var(--primary);
+    font-size: 1.15rem;
+    transition: background-color 180ms ease, transform 180ms ease;
+  }
+
+  [data-theme="dark"] .site-launcher-icon {
+    background: color-mix(in srgb, var(--primary) 14%, var(--bg-container));
+  }
+
+  .site-launcher-name {
+    max-width: 100%;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+
+  .site-launcher-tile:hover .site-launcher-icon {
+    background: color-mix(in srgb, var(--primary) 18%, var(--bg-container));
+  }
+
+  .site-launcher-tile:active .site-launcher-icon {
+    transform: scale(0.94);
+  }
+
+  .site-launcher-tile[aria-current="page"] .site-launcher-icon {
+    background: var(--primary);
+    color: var(--bg-body);
+  }
+
+  [data-palette="gray"] .site-launcher-tile[aria-current="page"] .site-launcher-icon {
+    color: #1d1a10;
+  }
+
+  .site-launcher-tile[aria-current="page"] .site-launcher-name {
+    color: var(--text-main);
+    font-weight: 600;
+  }
+
+  .site-launcher-tile:focus-visible {
+    outline: none;
+  }
+
+  .site-launcher-tile:focus-visible .site-launcher-icon {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-bottom-nav a,
-  .site-bottom-nav button {
+  .site-bottom-nav a i,
+  .site-bottom-nav button,
+  .site-bottom-nav .site-bottom-more i,
+  .site-launcher:not([hidden]),
+  .site-launcher-grid,
+  .site-launcher-tile {
     transition: none;
   }
 }
@@ -3096,4 +3279,174 @@ main[tabindex="-1"]:focus {
 :where(time, .timestamp, .edition-number, .reading-time, .edition-meta, .metadata, .eyebrow, [data-mono]) {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* Instalação do app (PWA) — botão do cabeçalho, atalho do lançador e convite de entrada. */
+.site-header .header-nav-actions .site-install-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 38px;
+  margin: 0;
+  padding: 0 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--primary) 8%, var(--bg-container));
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.site-header .header-nav-actions .site-install-button[hidden] {
+  display: none;
+}
+
+.site-header .header-nav-actions .site-install-button:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 14%, var(--bg-container));
+}
+
+.site-header .header-nav-actions .site-install-button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* No celular o cabeçalho já está cheio: a instalação fica no lançador e no convite. */
+@media (max-width: 768px) {
+  .site-header .header-nav-actions .site-install-button {
+    display: none;
+  }
+}
+
+button.site-launcher-tile {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.kn-install-sheet {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1004;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem 1rem;
+  width: min(24rem, calc(100vw - 2rem));
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg-container-bottom-navbar);
+  color: var(--text-main);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 18%);
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity 260ms ease, transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kn-install-sheet.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+.kn-install-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.9rem;
+}
+
+.kn-install-text h2 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.kn-install-text p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.kn-install-text strong {
+  color: var(--text-main);
+}
+
+.kn-install-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.kn-install-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kn-install-confirm {
+  background: var(--primary);
+  color: var(--bg-body);
+}
+
+[data-palette="gray"] .kn-install-confirm {
+  color: #1d1a10;
+}
+
+.kn-install-confirm:hover {
+  background: var(--primary-hover);
+}
+
+.kn-install-dismiss {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.kn-install-dismiss:hover {
+  color: var(--text-main);
+}
+
+.kn-install-actions button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .kn-install-sheet {
+  box-shadow: 0 18px 44px rgb(0 0 0 / 60%);
+}
+
+/* No celular o convite sobe da barra inferior, de ponta a ponta. */
+@media (max-width: 768px) {
+  .kn-install-sheet {
+    right: 0.75rem;
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    left: 0.75rem;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kn-install-sheet {
+    transition: none;
+  }
 }

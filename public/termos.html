@@ -8,9 +8,14 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://kingsnewsletter.com/termos">
   <meta name="theme-color" content="#064e46">
-  <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
-  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icons/kings-newsletter-icon-128.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/kn-crown-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/kn-crown-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/kn-crown-apple-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="King's">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="King's Newsletter">
   <meta property="og:locale" content="pt_BR">
@@ -40,7 +45,7 @@
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <div class="container">
     <header class="site-header">
-      <a class="logo" href="/" aria-label="Página inicial"><div class="logo-top"><i class="fas fa-crown" aria-hidden="true"></i> KING'S</div><div class="logo-bottom">Newsletter</div></a>
+      <a class="logo" href="/" aria-label="Página inicial"><span class="logo-img" role="img" aria-label="King's Newsletter"></span></a>
       <nav class="header-main-nav" aria-label="Navegação principal">
         <div class="header-primary-links"></div>
         <div class="header-nav-actions"><button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menu de navegação" aria-controls="site-sidebar" aria-expanded="false" title="Abrir menu"><span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span></button></div>
@@ -55,15 +60,16 @@
 
     <main id="main" tabindex="-1">
       <article class="legal">
-        <div class="legal-content">
-          <p class="eyebrow">DOCUMENTOS LEGAIS</p>
+        <header class="legal-hero">
+          <p class="eyebrow">Documentos legais</p>
           <h1>Termos de Uso</h1>
           <p class="legal-updated">Vigentes a partir de 9 de novembro de 2026.</p>
 
           <p>Estes termos regem o uso do site King's Newsletter (<a href="https://kingsnewsletter.com">kingsnewsletter.com</a>) e da newsletter enviada por e-mail. Ao navegar no site ou assinar a newsletter, você concorda com eles. Se não concordar, não use o serviço.</p>
-
+        </header>
+        <div class="legal-layout">
           <nav class="legal-toc" aria-label="Seções destes termos">
-            <strong>Nesta página</strong>
+            <details class="legal-toc-panel" open><summary>Nesta página</summary>
             <ol>
               <li><a href="#servico">O serviço</a></li>
               <li><a href="#conteudo">Natureza do conteúdo</a></li>
@@ -78,64 +84,81 @@
               <li><a href="#lei">Lei aplicável</a></li>
               <li><a href="#contato">Contato</a></li>
             </ol>
+            </details>
           </nav>
-
-          <h2 id="servico">1. O serviço</h2>
-          <p>O King's Newsletter é um projeto independente, mantido por Daniel Melo, que publica gratuitamente resumos de notícias, guias sobre política, economia e história, painéis com dados públicos (como Impostômetro, Gastômetro e gastos parlamentares) e ferramentas educativas, como o teste político. O acesso ao site é livre e não exige cadastro.</p>
-
-          <h2 id="conteudo">2. Natureza do conteúdo</h2>
-          <ul>
-            <li><strong>Caráter informativo.</strong> Todo o conteúdo tem finalidade informativa e educativa. Ele não é aconselhamento jurídico, contábil, financeiro, de investimentos ou eleitoral e não substitui a orientação de um profissional.</li>
-            <li><strong>Dados públicos e estimativas.</strong> Os painéis usam dados de fontes oficiais e públicas. Esses dados podem ter atrasos, revisões ou erros na origem. Contadores em tempo real, como o Impostômetro e o Gastômetro, são <strong>estimativas</strong> calculadas a partir desses dados, e não valores oficiais exatos. Sempre que possível, indicamos a fonte, que deve ser consultada para decisões importantes.</li>
-            <li><strong>Resumos automatizados.</strong> Parte dos resumos de notícias é produzida com apoio de automação. Eles podem conter imprecisões. Recomendamos ler a matéria original nos casos que importam para você.</li>
-            <li><strong>Teste político.</strong> O resultado do teste é uma ferramenta de reflexão e entretenimento. Ele não é uma avaliação científica nem rotula a sua posição política.</li>
-            <li><strong>Imparcialidade.</strong> Buscamos tratar os temas de forma técnica e equilibrada. Se você encontrar um erro ou um viés, escreva para nós e vamos analisar e corrigir quando for o caso.</li>
-          </ul>
-
-          <h2 id="newsletter">3. Assinatura da newsletter</h2>
-          <ul>
-            <li>A assinatura é gratuita e exige apenas um e-mail válido, que precisa ser confirmado pelo link que enviamos.</li>
-            <li>Cadastre só e-mails que sejam seus ou que você tenha autorização para usar.</li>
-            <li>Você pode cancelar a qualquer momento pelo link no rodapé de cada e-mail, sem custo e sem precisar justificar.</li>
-            <li>Podemos mudar a frequência, o formato ou o conteúdo da newsletter, ou encerrá-la, avisando os inscritos quando for possível.</li>
-          </ul>
-
-          <h2 id="uso">4. Uso permitido</h2>
-          <p>Você pode usar o site livremente para fins pessoais, de estudo, de pesquisa e jornalísticos. Não é permitido:</p>
-          <ul>
-            <li>tentar acessar áreas restritas, como o painel administrativo, ou burlar mecanismos de segurança e de limite de tentativas;</li>
-            <li>enviar tráfego automatizado em volume que prejudique o funcionamento do site, ou fazer ataques de qualquer tipo;</li>
-            <li>inscrever e-mails de terceiros sem autorização ou usar o formulário para enviar spam;</li>
-            <li>copiar o site ou partes relevantes dele para apresentá-los como se fossem seus;</li>
-            <li>usar o serviço para qualquer finalidade ilegal.</li>
-          </ul>
-          <p>Podemos bloquear acessos que violem estas regras.</p>
-
-          <h2 id="propriedade">5. Propriedade intelectual</h2>
-          <p>Os textos, guias, a marca King's Newsletter, o logotipo e o design do site pertencem ao projeto e são protegidos pela Lei de Direitos Autorais (Lei nº 9.610/1998).</p>
-          <p>Você pode citar e compartilhar trechos, desde que indique o King's Newsletter como fonte e inclua um link para a página original. A reprodução integral ou comercial depende de autorização prévia por escrito.</p>
-          <p>Dados públicos, documentos oficiais e conteúdos de terceiros citados no site continuam pertencendo aos seus titulares e seguem as respectivas licenças.</p>
-
-          <h2 id="links">6. Links e fontes externas</h2>
-          <p>O site tem links para fontes, órgãos públicos e veículos de imprensa. Não controlamos esses sites e não respondemos pelo conteúdo, pela disponibilidade ou pelas políticas de privacidade deles.</p>
-
-          <h2 id="disponibilidade">7. Disponibilidade</h2>
-          <p>Trabalhamos para manter o site no ar e atualizado, mas ele pode ficar fora do ar por manutenção, falhas técnicas ou indisponibilidade das fontes de dados. Podemos alterar, suspender ou encerrar qualquer parte do serviço a qualquer momento.</p>
-
-          <h2 id="responsabilidade">8. Responsabilidade</h2>
-          <p>O serviço é gratuito e oferecido no estado em que se encontra. Na extensão permitida pela lei, o King's Newsletter não responde por decisões tomadas com base no conteúdo do site ou da newsletter, nem por eventuais imprecisões em dados de terceiros. Nada nestes termos limita direitos que o Código de Defesa do Consumidor ou outras leis garantem a você.</p>
-
-          <h2 id="privacidade">9. Privacidade</h2>
-          <p>O tratamento de dados pessoais é descrito na <a href="/privacidade">Política de Privacidade</a>, que faz parte destes termos.</p>
-
-          <h2 id="alteracoes">10. Alterações</h2>
-          <p>Podemos atualizar estes termos. A data de vigência no topo da página sempre indica a versão atual. Mudanças relevantes serão comunicadas aos inscritos da newsletter. Continuar usando o serviço depois de uma atualização significa que você concorda com a nova versão.</p>
-
-          <h2 id="lei">11. Lei aplicável</h2>
-          <p>Estes termos seguem as leis brasileiras. Eventuais conflitos serão resolvidos no foro do domicílio do usuário, como prevê o Código de Defesa do Consumidor.</p>
-
-          <h2 id="contato">12. Contato</h2>
-          <p>Dúvidas, correções ou pedidos: <a href="mailto:privacidade@kingsnewsletter.com">privacidade@kingsnewsletter.com</a>.</p>
+          <script>if (matchMedia("(max-width: 960px)").matches) document.querySelector(".legal-toc-panel").open = false;</script>
+          <div class="legal-body">
+            <section class="legal-section" aria-labelledby="servico">
+              <h2 id="servico"><span class="legal-num" aria-hidden="true">01</span>O serviço</h2>
+            <p>O King's Newsletter é um projeto independente, mantido por Daniel Melo, que publica gratuitamente resumos de notícias, guias sobre política, economia e história, painéis com dados públicos (como Impostômetro, Gastômetro e gastos parlamentares) e ferramentas educativas, como o teste político. O acesso ao site é livre e não exige cadastro.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="conteudo">
+              <h2 id="conteudo"><span class="legal-num" aria-hidden="true">02</span>Natureza do conteúdo</h2>
+            <ul>
+              <li><strong>Caráter informativo.</strong> Todo o conteúdo tem finalidade informativa e educativa. Ele não é aconselhamento jurídico, contábil, financeiro, de investimentos ou eleitoral e não substitui a orientação de um profissional.</li>
+              <li><strong>Dados públicos e estimativas.</strong> Os painéis usam dados de fontes oficiais e públicas. Esses dados podem ter atrasos, revisões ou erros na origem. Contadores em tempo real, como o Impostômetro e o Gastômetro, são <strong>estimativas</strong> calculadas a partir desses dados, e não valores oficiais exatos. Sempre que possível, indicamos a fonte, que deve ser consultada para decisões importantes.</li>
+              <li><strong>Resumos automatizados.</strong> Parte dos resumos de notícias é produzida com apoio de automação. Eles podem conter imprecisões. Recomendamos ler a matéria original nos casos que importam para você.</li>
+              <li><strong>Teste político.</strong> O resultado do teste é uma ferramenta de reflexão e entretenimento. Ele não é uma avaliação científica nem rotula a sua posição política.</li>
+              <li><strong>Imparcialidade.</strong> Buscamos tratar os temas de forma técnica e equilibrada. Se você encontrar um erro ou um viés, escreva para nós e vamos analisar e corrigir quando for o caso.</li>
+            </ul>
+            </section>
+            <section class="legal-section" aria-labelledby="newsletter">
+              <h2 id="newsletter"><span class="legal-num" aria-hidden="true">03</span>Assinatura da newsletter</h2>
+            <ul>
+              <li>A assinatura é gratuita e exige apenas um e-mail válido, que precisa ser confirmado pelo link que enviamos.</li>
+              <li>Cadastre só e-mails que sejam seus ou que você tenha autorização para usar.</li>
+              <li>Você pode cancelar a qualquer momento pelo link no rodapé de cada e-mail, sem custo e sem precisar justificar.</li>
+              <li>Podemos mudar a frequência, o formato ou o conteúdo da newsletter, ou encerrá-la, avisando os inscritos quando for possível.</li>
+            </ul>
+            </section>
+            <section class="legal-section" aria-labelledby="uso">
+              <h2 id="uso"><span class="legal-num" aria-hidden="true">04</span>Uso permitido</h2>
+            <p>Você pode usar o site livremente para fins pessoais, de estudo, de pesquisa e jornalísticos. Não é permitido:</p>
+            <ul>
+              <li>tentar acessar áreas restritas, como o painel administrativo, ou burlar mecanismos de segurança e de limite de tentativas;</li>
+              <li>enviar tráfego automatizado em volume que prejudique o funcionamento do site, ou fazer ataques de qualquer tipo;</li>
+              <li>inscrever e-mails de terceiros sem autorização ou usar o formulário para enviar spam;</li>
+              <li>copiar o site ou partes relevantes dele para apresentá-los como se fossem seus;</li>
+              <li>usar o serviço para qualquer finalidade ilegal.</li>
+            </ul>
+            <p>Podemos bloquear acessos que violem estas regras.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="propriedade">
+              <h2 id="propriedade"><span class="legal-num" aria-hidden="true">05</span>Propriedade intelectual</h2>
+            <p>Os textos, guias, a marca King's Newsletter, o logotipo e o design do site pertencem ao projeto e são protegidos pela Lei de Direitos Autorais (Lei nº 9.610/1998).</p>
+            <p>Você pode citar e compartilhar trechos, desde que indique o King's Newsletter como fonte e inclua um link para a página original. A reprodução integral ou comercial depende de autorização prévia por escrito.</p>
+            <p>Dados públicos, documentos oficiais e conteúdos de terceiros citados no site continuam pertencendo aos seus titulares e seguem as respectivas licenças.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="links">
+              <h2 id="links"><span class="legal-num" aria-hidden="true">06</span>Links e fontes externas</h2>
+            <p>O site tem links para fontes, órgãos públicos e veículos de imprensa. Não controlamos esses sites e não respondemos pelo conteúdo, pela disponibilidade ou pelas políticas de privacidade deles.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="disponibilidade">
+              <h2 id="disponibilidade"><span class="legal-num" aria-hidden="true">07</span>Disponibilidade</h2>
+            <p>Trabalhamos para manter o site no ar e atualizado, mas ele pode ficar fora do ar por manutenção, falhas técnicas ou indisponibilidade das fontes de dados. Podemos alterar, suspender ou encerrar qualquer parte do serviço a qualquer momento.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="responsabilidade">
+              <h2 id="responsabilidade"><span class="legal-num" aria-hidden="true">08</span>Responsabilidade</h2>
+            <p>O serviço é gratuito e oferecido no estado em que se encontra. Na extensão permitida pela lei, o King's Newsletter não responde por decisões tomadas com base no conteúdo do site ou da newsletter, nem por eventuais imprecisões em dados de terceiros. Nada nestes termos limita direitos que o Código de Defesa do Consumidor ou outras leis garantem a você.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="privacidade">
+              <h2 id="privacidade"><span class="legal-num" aria-hidden="true">09</span>Privacidade</h2>
+            <p>O tratamento de dados pessoais é descrito na <a href="/privacidade">Política de Privacidade</a>, que faz parte destes termos.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="alteracoes">
+              <h2 id="alteracoes"><span class="legal-num" aria-hidden="true">10</span>Alterações</h2>
+            <p>Podemos atualizar estes termos. A data de vigência no topo da página sempre indica a versão atual. Mudanças relevantes serão comunicadas aos inscritos da newsletter. Continuar usando o serviço depois de uma atualização significa que você concorda com a nova versão.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="lei">
+              <h2 id="lei"><span class="legal-num" aria-hidden="true">11</span>Lei aplicável</h2>
+            <p>Estes termos seguem as leis brasileiras. Eventuais conflitos serão resolvidos no foro do domicílio do usuário, como prevê o Código de Defesa do Consumidor.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="contato">
+              <h2 id="contato"><span class="legal-num" aria-hidden="true">12</span>Contato</h2>
+            <p>Dúvidas, correções ou pedidos: <a href="mailto:privacidade@kingsnewsletter.com">privacidade@kingsnewsletter.com</a>.</p>
+              <p>Veja também a <a href="/privacidade">Política de Privacidade</a>.</p>
+            </section>
+          </div>
         </div>
       </article>
     </main>

@@ -21,7 +21,7 @@ test('aviso público respeita o limite de aparições por navegador e versão', 
   await trigger.click();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   await expect(panel).toBeVisible();
-  await expect(panel.locator('.site-update-mark .fa-crown')).toBeVisible();
+  await expect(panel.locator('.site-update-mark .site-update-crown')).toBeVisible();
   await expect(panel).toContainText('NOTA DE RELEASE');
   await expect(panel).not.toContainText('Rio Branco');
   await expect(panel.locator('.site-update-markdown li')).toHaveCount(2);

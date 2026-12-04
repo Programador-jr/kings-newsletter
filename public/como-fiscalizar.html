@@ -8,9 +8,14 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://kingsnewsletter.com/como-fiscalizar">
   <meta name="theme-color" content="#064e46">
-  <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
-  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icons/kings-newsletter-icon-128.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/kn-crown-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/kn-crown-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/kn-crown-apple-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="King's">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="King's Newsletter">
   <meta property="og:locale" content="pt_BR">
@@ -40,7 +45,7 @@
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <div class="container">
     <header class="site-header">
-      <a class="logo" href="/" aria-label="Página inicial"><div class="logo-top"><i class="fas fa-crown" aria-hidden="true"></i> KING'S</div><div class="logo-bottom">Newsletter</div></a>
+      <a class="logo" href="/" aria-label="Página inicial"><span class="logo-img" role="img" aria-label="King's Newsletter"></span></a>
       <nav class="header-main-nav" aria-label="Navegação principal">
         <div class="header-primary-links"></div>
         <div class="header-nav-actions"><button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menu de navegação" aria-controls="site-sidebar" aria-expanded="false" title="Abrir menu"><span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span></button></div>
@@ -70,7 +75,7 @@
         <div class="card-grid cols-3">
           <article><span>1</span><h3>Identifique o órgão</h3><p>Procure a instituição responsável pelo dado: Câmara, Senado, TSE, Tesouro, CGU, TCU, tribunal, governo estadual ou prefeitura.</p></article>
           <article><span>2</span><h3>Abra o registro original</h3><p>Prefira o documento, processo, empenho, contrato, votação ou conjunto de dados original em vez de uma imagem ou publicação sem contexto.</p></article>
-          <article><span>3</span><h3>Confira a data</h3><p>Um dado correto em 2024 pode estar desatualizado em 2026. Registre o período consultado antes de comparar.</p></article>
+          <article><span>3</span><h3>Confira a data</h3><p>Um dado correto no ano passado pode já estar desatualizado hoje. Registre o período consultado antes de comparar.</p></article>
         </div>
         <div class="callout"><strong>Regra prática:</strong> uma notícia, postagem ou ranking pode ser ponto de partida. A fonte oficial deve ser o lugar de confirmação.</div>
       </section>
@@ -102,7 +107,7 @@
         <div class="section-heading"><div><span class="eyebrow">04 · Parlamento</span><h2>Emendas, projetos, votos e despesas</h2></div></div>
         <div class="card-grid">
           <article><i class="fas fa-coins" aria-hidden="true"></i><span>Emendas</span><h3>Não confunda indicação com pagamento</h3><p>Acompanhe autoria, beneficiário, empenho, liquidação, pagamento e eventual resto a pagar. Uma emenda aprovada não significa que todo o valor já foi desembolsado.</p><a href="https://portaldatransparencia.gov.br/emendas" target="_blank" rel="noopener noreferrer">Consultar emendas</a></article>
-          <article><i class="fas fa-vote-yea" aria-hidden="true"></i><span>Votações</span><h3>Leia a proposição antes do voto</h3><p>Procure a matéria, pareceres, redação aprovada e registro nominal. O resultado de uma votação isolada pode não explicar toda a posição de um parlamentar.</p><a href="https://www.camara.leg.br/atividade-legislativa/" target="_blank" rel="noopener noreferrer">Atividade legislativa da Câmara</a></article>
+          <article><i class="fas fa-vote-yea" aria-hidden="true"></i><span>Votações</span><h3>Leia a proposição antes do voto</h3><p>Procure a matéria, pareceres, redação aprovada e registro nominal. O resultado de uma votação isolada pode não explicar toda a posição de um parlamentar.</p><a href="https://www.camara.leg.br/atividade-legislativa/" target="_blank" rel="noopener noreferrer">Atividade legislativa da Câmara</a><a href="/legis/proposicoes">Acompanhar proposições no King&#39;s Legis</a></article>
           <article><i class="fas fa-scale-balanced" aria-hidden="true"></i><span>Despesas</span><h3>Compare critérios equivalentes</h3><p>Consulte a cota parlamentar, períodos e categorias separadamente. Maior gasto não é, por si só, prova de irregularidade.</p><a href="/gastos-parlamentares">Abrir Gastos Parlamentares</a></article>
         </div>
       </section>
@@ -149,6 +154,7 @@
           <a href="https://www12.senado.leg.br/transparencia" target="_blank" rel="noopener noreferrer">Senado Federal</a>
         </div>
       </section>
+      <section class="cta-banner" aria-label="King&#39;s Legis"><div><span class="eyebrow">Família King&#39;s</span><h2>Acompanhe o Congresso de perto</h2><p>O King&#39;s Legis reúne proposições, votações, agenda e o Diário Oficial da União, com a fonte oficial em cada item.</p></div><a class="cta-button" href="/legis">Abrir o King&#39;s Legis</a></section>
     </main>
   </div>
   <script src="/js/accordion-motion.js"></script>

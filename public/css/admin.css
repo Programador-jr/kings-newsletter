@@ -2730,8 +2730,13 @@ button {
   color: var(--green);
 }
 
-.update-preview .site-update-mark i {
-  font-size: 13px;
+.update-preview .site-update-crown {
+  display: block;
+  width: 19px;
+  aspect-ratio: 480 / 343;
+  background-color: currentColor;
+  -webkit-mask: url("/assets/brand/kings-newsletter-crown.png") center / contain no-repeat;
+  mask: url("/assets/brand/kings-newsletter-crown.png") center / contain no-repeat;
 }
 
 .update-preview .site-update-brand-copy {

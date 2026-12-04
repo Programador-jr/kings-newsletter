@@ -9,7 +9,7 @@ const { renderSitemap } = require('../lib/api-handlers/public-data/sitemap-editi
 const PUBLIC = path.join(__dirname, '..', 'public');
 const SITE = 'https://kingsnewsletter.com';
 const PARTIALS = new Set(['footer.html', 'navigation.html', 'admin.html']);
-const NOINDEX = new Set(['404.html', 'results-12axes.html', 'subscription-status.html']);
+const NOINDEX = new Set(['404.html', 'offline.html', 'results-12axes.html', 'subscription-status.html']);
 // O canonical destas muda com ?date/?data/?slug e é definido por seo-meta.js.
 const DYNAMIC = new Set(['editions.html', 'resumo-diario.html', 'weekly.html']);
 
