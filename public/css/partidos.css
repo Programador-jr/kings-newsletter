@@ -38,7 +38,7 @@
   border-radius: 8px;
   background: var(--bg-body);
   color: var(--fam, var(--primary));
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.8rem;
   font-weight: 750;
   transition: transform 220ms ease, box-shadow 220ms ease;

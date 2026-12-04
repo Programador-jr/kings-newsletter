@@ -8,9 +8,14 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://kingsnewsletter.com/privacidade">
   <meta name="theme-color" content="#064e46">
-  <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
-  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icons/kings-newsletter-icon-128.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/kn-crown-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/kn-crown-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/kn-crown-apple-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="King's">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="King's Newsletter">
   <meta property="og:locale" content="pt_BR">
@@ -27,8 +32,8 @@
   <meta name="twitter:image" content="https://kingsnewsletter.com/assets/og-image.png">
   <meta name="twitter:image:alt" content="King's Newsletter — notícias do Brasil e do mundo com contexto">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://kingsnewsletter.com/privacidade#webpage","url":"https://kingsnewsletter.com/privacidade","name":"Política de Privacidade (LGPD) | King's Newsletter","description":"Como a King's Newsletter coleta, usa e protege dados pessoais, com quem compartilha e quais são os seus direitos, conforme a LGPD.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","@id":"https://kingsnewsletter.com/#website","name":"King's Newsletter","url":"https://kingsnewsletter.com/"},"publisher":{"@type":"NewsMediaOrganization","@id":"https://kingsnewsletter.com/#organization","name":"King's Newsletter","url":"https://kingsnewsletter.com/","logo":{"@type":"ImageObject","url":"https://kingsnewsletter.com/assets/icons/kings-newsletter-icon-128.png","width":128,"height":128}},"breadcrumb":{"@id":"https://kingsnewsletter.com/privacidade#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://kingsnewsletter.com/privacidade#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://kingsnewsletter.com/"},{"@type":"ListItem","position":2,"name":"Política de Privacidade (LGPD)","item":"https://kingsnewsletter.com/privacidade"}]}]}</script>
-  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/editorial.css">
@@ -40,7 +45,7 @@
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <div class="container">
     <header class="site-header">
-      <a class="logo" href="/" aria-label="Página inicial"><div class="logo-top"><i class="fas fa-crown" aria-hidden="true"></i> KING'S</div><div class="logo-bottom">Newsletter</div></a>
+      <a class="logo" href="/" aria-label="Página inicial"><span class="logo-img" role="img" aria-label="King's Newsletter"></span></a>
       <nav class="header-main-nav" aria-label="Navegação principal">
         <div class="header-primary-links"></div>
         <div class="header-nav-actions"><button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menu de navegação" aria-controls="site-sidebar" aria-expanded="false" title="Abrir menu"><span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span></button></div>
@@ -55,16 +60,17 @@
 
     <main id="main" tabindex="-1">
       <article class="legal">
-        <div class="legal-content">
-          <p class="eyebrow">DOCUMENTOS LEGAIS</p>
+        <header class="legal-hero">
+          <p class="eyebrow">Documentos legais</p>
           <h1>Política de Privacidade</h1>
           <p class="legal-updated">Vigente a partir de 9 de novembro de 2026.</p>
 
           <p>Esta política explica quais dados pessoais o King's Newsletter coleta, para que eles são usados, com quem são compartilhados e quais são os seus direitos. Ela segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, "LGPD").</p>
-          <p>Em resumo: <strong>você pode ler todo o site sem informar nenhum dado pessoal.</strong> O único dado que pedimos é o seu e-mail, e apenas se você quiser receber a newsletter. Não vendemos dados, não exibimos publicidade e não usamos cookies de rastreamento.</p>
-
+          <p class="legal-summary"><strong class="legal-summary-label">Em resumo</strong> <strong>você pode ler todo o site sem informar nenhum dado pessoal.</strong> O único dado que pedimos é o seu e-mail, e apenas se você quiser receber a newsletter. Não vendemos dados, não exibimos publicidade e não usamos cookies de rastreamento.</p>
+        </header>
+        <div class="legal-layout">
           <nav class="legal-toc" aria-label="Seções desta política">
-            <strong>Nesta página</strong>
+            <details class="legal-toc-panel" open><summary>Nesta página</summary>
             <ol>
               <li><a href="#controlador">Quem é o responsável</a></li>
               <li><a href="#dados">Dados que coletamos</a></li>
@@ -79,107 +85,123 @@
               <li><a href="#alteracoes">Alterações desta política</a></li>
               <li><a href="#contato">Contato</a></li>
             </ol>
+            </details>
           </nav>
-
-          <h2 id="controlador">1. Quem é o responsável</h2>
-          <p>O King's Newsletter (<a href="https://kingsnewsletter.com">kingsnewsletter.com</a>) é um projeto independente mantido por Daniel Melo, que atua como <strong>controlador</strong> dos dados pessoais tratados no site, nos termos da LGPD.</p>
-          <p>Para qualquer assunto sobre privacidade e proteção de dados, inclusive para exercer seus direitos, escreva para <a href="mailto:privacidade@kingsnewsletter.com">privacidade@kingsnewsletter.com</a>. Esse endereço é o canal de atendimento ao titular de dados.</p>
-
-          <h2 id="dados">2. Dados que coletamos</h2>
-          <h3>Quando você assina a newsletter</h3>
-          <ul>
-            <li><strong>Endereço de e-mail</strong>, informado por você no formulário de inscrição.</li>
-            <li><strong>Dados da inscrição:</strong> data do pedido, data da confirmação e situação (ativa ou cancelada).</li>
-            <li><strong>Códigos de confirmação e de cancelamento</strong>, usados nos links enviados por e-mail. Eles são guardados apenas em forma criptografada (hash) e o de confirmação expira em 24 horas.</li>
-          </ul>
-          <h3>Quando você navega no site</h3>
-          <ul>
-            <li><strong>Métricas de audiência e desempenho</strong> coletadas pelo Vercel Web Analytics e pelo Vercel Speed Insights: páginas visitadas, origem da visita, país, tipo de dispositivo, navegador e tempos de carregamento. Essas ferramentas não usam cookies e apresentam os dados de forma agregada, sem identificar quem você é.</li>
-            <li><strong>Endereço IP</strong>, usado para limitar tentativas repetidas no formulário de inscrição e proteger o site contra abuso. Ele é gravado apenas em forma criptografada (hash) e apagado automaticamente em até 48 horas.</li>
-            <li><strong>Registros técnicos</strong> (data, hora, endereço solicitado, IP e navegador) gerados automaticamente pela infraestrutura de hospedagem para operação e segurança.</li>
-          </ul>
-          <h3>O que não coletamos</h3>
-          <ul>
-            <li>Não pedimos nome, CPF, telefone, endereço ou dados de pagamento.</li>
-            <li>As respostas do <a href="/teste-politico">teste político</a> são processadas no seu próprio navegador. O resultado fica no endereço (URL) da página de resultado e não é enviado nem guardado pelos nossos servidores. Quem receber esse link poderá ver o resultado.</li>
-            <li>Não coletamos de propósito dados sensíveis, como opinião política, religião ou saúde.</li>
-          </ul>
-
-          <h2 id="finalidades">3. Finalidades e bases legais</h2>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr><th scope="col">Para que usamos</th><th scope="col">Dados</th><th scope="col">Base legal (LGPD)</th></tr>
-              </thead>
-              <tbody>
-                <tr><td data-label="Para que usamos">Enviar a newsletter e os e-mails de confirmação e cancelamento</td><td data-label="Dados">E-mail e dados da inscrição</td><td data-label="Base legal (LGPD)">Consentimento (art. 7º, I), que você pode revogar a qualquer momento</td></tr>
-                <tr><td data-label="Para que usamos">Evitar abuso, spam e ataques ao formulário e ao site</td><td data-label="Dados">IP (em hash) e registros técnicos</td><td data-label="Base legal (LGPD)">Legítimo interesse (art. 7º, IX)</td></tr>
-                <tr><td data-label="Para que usamos">Medir audiência e melhorar o desempenho do site</td><td data-label="Dados">Métricas agregadas de navegação</td><td data-label="Base legal (LGPD)">Legítimo interesse (art. 7º, IX)</td></tr>
-                <tr><td data-label="Para que usamos">Atender pedidos de titulares e cumprir obrigações legais</td><td data-label="Dados">E-mail e informações da solicitação</td><td data-label="Base legal (LGPD)">Cumprimento de obrigação legal (art. 7º, II)</td></tr>
-              </tbody>
-            </table>
+          <script>if (matchMedia("(max-width: 960px)").matches) document.querySelector(".legal-toc-panel").open = false;</script>
+          <div class="legal-body">
+            <section class="legal-section" aria-labelledby="controlador">
+              <h2 id="controlador"><span class="legal-num" aria-hidden="true">01</span>Quem é o responsável</h2>
+            <p>O King's Newsletter (<a href="https://kingsnewsletter.com">kingsnewsletter.com</a>) é um projeto independente mantido por Daniel Melo, que atua como <strong>controlador</strong> dos dados pessoais tratados no site, nos termos da LGPD.</p>
+            <p>Para qualquer assunto sobre privacidade e proteção de dados, inclusive para exercer seus direitos, escreva para <a href="mailto:privacidade@kingsnewsletter.com">privacidade@kingsnewsletter.com</a>. Esse endereço é o canal de atendimento ao titular de dados.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="dados">
+              <h2 id="dados"><span class="legal-num" aria-hidden="true">02</span>Dados que coletamos</h2>
+            <h3>Quando você assina a newsletter</h3>
+            <ul>
+              <li><strong>Endereço de e-mail</strong>, informado por você no formulário de inscrição.</li>
+              <li><strong>Dados da inscrição:</strong> data do pedido, data da confirmação e situação (ativa ou cancelada).</li>
+              <li><strong>Códigos de confirmação e de cancelamento</strong>, usados nos links enviados por e-mail. Eles são guardados apenas em forma criptografada (hash) e o de confirmação expira em 24 horas.</li>
+            </ul>
+            <h3>Quando você navega no site</h3>
+            <ul>
+              <li><strong>Métricas de audiência e desempenho</strong> coletadas pelo Vercel Web Analytics e pelo Vercel Speed Insights: páginas visitadas, origem da visita, país, tipo de dispositivo, navegador e tempos de carregamento. Essas ferramentas não usam cookies e apresentam os dados de forma agregada, sem identificar quem você é.</li>
+              <li><strong>Endereço IP</strong>, usado para limitar tentativas repetidas no formulário de inscrição e proteger o site contra abuso. Ele é gravado apenas em forma criptografada (hash) e apagado automaticamente em até 48 horas.</li>
+              <li><strong>Registros técnicos</strong> (data, hora, endereço solicitado, IP e navegador) gerados automaticamente pela infraestrutura de hospedagem para operação e segurança.</li>
+            </ul>
+            <h3>O que não coletamos</h3>
+            <ul>
+              <li>Não pedimos nome, CPF, telefone, endereço ou dados de pagamento.</li>
+              <li>As respostas do <a href="/teste-politico">teste político</a> são processadas no seu próprio navegador. O resultado fica no endereço (URL) da página de resultado e não é enviado nem guardado pelos nossos servidores. Quem receber esse link poderá ver o resultado.</li>
+              <li>Não coletamos de propósito dados sensíveis, como opinião política, religião ou saúde.</li>
+            </ul>
+            </section>
+            <section class="legal-section" aria-labelledby="finalidades">
+              <h2 id="finalidades"><span class="legal-num" aria-hidden="true">03</span>Finalidades e bases legais</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th scope="col">Para que usamos</th><th scope="col">Dados</th><th scope="col">Base legal (LGPD)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td data-label="Para que usamos">Enviar a newsletter e os e-mails de confirmação e cancelamento</td><td data-label="Dados">E-mail e dados da inscrição</td><td data-label="Base legal (LGPD)">Consentimento (art. 7º, I), que você pode revogar a qualquer momento</td></tr>
+                  <tr><td data-label="Para que usamos">Evitar abuso, spam e ataques ao formulário e ao site</td><td data-label="Dados">IP (em hash) e registros técnicos</td><td data-label="Base legal (LGPD)">Legítimo interesse (art. 7º, IX)</td></tr>
+                  <tr><td data-label="Para que usamos">Medir audiência e melhorar o desempenho do site</td><td data-label="Dados">Métricas agregadas de navegação</td><td data-label="Base legal (LGPD)">Legítimo interesse (art. 7º, IX)</td></tr>
+                  <tr><td data-label="Para que usamos">Atender pedidos de titulares e cumprir obrigações legais</td><td data-label="Dados">E-mail e informações da solicitação</td><td data-label="Base legal (LGPD)">Cumprimento de obrigação legal (art. 7º, II)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Não usamos seus dados para publicidade, criação de perfis ou decisões automatizadas que afetem seus interesses.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="cookies">
+              <h2 id="cookies"><span class="legal-num" aria-hidden="true">04</span>Cookies e armazenamento local</h2>
+            <p>O site <strong>não usa cookies de publicidade nem de rastreamento</strong>, e por isso não exibe banner de consentimento de cookies.</p>
+            <p>Para funcionar, o site guarda algumas preferências no armazenamento local do seu navegador (<em>localStorage</em> e <em>sessionStorage</em>). Essas informações ficam só no seu dispositivo e não são enviadas para nós:</p>
+            <ul>
+              <li>tema claro ou escuro e paleta de cores escolhidos;</li>
+              <li>preferências de visualização de algumas páginas, como o modo da linha do tempo da História;</li>
+              <li>posição de rolagem do menu lateral durante a visita;</li>
+              <li>um identificador aleatório e a contagem de exibições dos avisos de novidades, para que o mesmo aviso não apareça mais vezes do que o previsto.</li>
+            </ul>
+            <p>Você pode apagar esses dados a qualquer momento nas configurações do navegador, em "limpar dados do site".</p>
+            </section>
+            <section class="legal-section" aria-labelledby="compartilhamento">
+              <h2 id="compartilhamento"><span class="legal-num" aria-hidden="true">05</span>Com quem compartilhamos</h2>
+            <p>Não vendemos, alugamos nem cedemos seus dados. Para operar o site, contamos com fornecedores que tratam dados em nosso nome (operadores), apenas para as finalidades descritas aqui:</p>
+            <ul>
+              <li><strong>Vercel Inc.</strong>: hospedagem do site e métricas de audiência e desempenho.</li>
+              <li><strong>MongoDB, Inc.</strong> (MongoDB Atlas): banco de dados onde ficam a lista de inscritos e os controles de segurança.</li>
+              <li><strong>Google LLC</strong> (Gmail): envio dos e-mails da newsletter, de confirmação e de cancelamento.</li>
+              <li><strong>Cloudflare, Inc.</strong>: armazenamento e entrega de imagens e outros arquivos de mídia.</li>
+            </ul>
+            <p>Também podemos compartilhar dados quando a lei exigir ou por ordem de autoridade competente.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="transferencia">
+              <h2 id="transferencia"><span class="legal-num" aria-hidden="true">06</span>Transferência internacional</h2>
+            <p>Alguns desses fornecedores armazenam ou processam dados fora do Brasil, principalmente nos Estados Unidos. Essas transferências seguem o art. 33 da LGPD e se apoiam nas garantias contratuais e nas medidas de segurança oferecidas por cada fornecedor.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="retencao">
+              <h2 id="retencao"><span class="legal-num" aria-hidden="true">07</span>Por quanto tempo guardamos</h2>
+            <ul>
+              <li><strong>E-mail de inscritos:</strong> enquanto a inscrição estiver ativa. Se você cancelar pelo link no rodapé dos e-mails, deixamos de enviar mensagens imediatamente. O endereço fica marcado como inativo para que possamos comprovar o cancelamento e não reenviar mensagens por engano. Se quiser que ele seja apagado de vez, peça pelo e-mail de contato.</li>
+              <li><strong>Inscrições não confirmadas:</strong> o link de confirmação vale por 24 horas. Se você não confirmar, nenhuma newsletter é enviada, e você pode pedir a exclusão do endereço a qualquer momento.</li>
+              <li><strong>Controle de tentativas (IP em hash):</strong> apagado automaticamente em até 48 horas.</li>
+              <li><strong>Registros técnicos e métricas:</strong> pelos prazos definidos pelos fornecedores de hospedagem e análise, respeitado o mínimo exigido pelo Marco Civil da Internet (Lei nº 12.965/2014).</li>
+            </ul>
+            </section>
+            <section class="legal-section" aria-labelledby="direitos">
+              <h2 id="direitos"><span class="legal-num" aria-hidden="true">08</span>Seus direitos</h2>
+            <p>Pelo art. 18 da LGPD, você pode pedir a qualquer momento:</p>
+            <ul>
+              <li>confirmação de que tratamos seus dados e acesso a eles;</li>
+              <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+              <li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desacordo com a lei;</li>
+              <li>portabilidade dos dados;</li>
+              <li>eliminação dos dados tratados com base no seu consentimento;</li>
+              <li>informação sobre com quem compartilhamos seus dados;</li>
+              <li>informação sobre a possibilidade de não dar consentimento e suas consequências;</li>
+              <li>revogação do consentimento.</li>
+            </ul>
+            <p>Para exercer qualquer um desses direitos, escreva para <a href="mailto:privacidade@kingsnewsletter.com">privacidade@kingsnewsletter.com</a> a partir do e-mail cadastrado. Podemos pedir uma confirmação para ter certeza de que o pedido é seu. Respondemos em até 15 dias.</p>
+            <p>Você também pode registrar reclamação na Autoridade Nacional de Proteção de Dados (<a href="https://www.gov.br/anpd" rel="noopener" target="_blank">ANPD</a>).</p>
+            </section>
+            <section class="legal-section" aria-labelledby="seguranca">
+              <h2 id="seguranca"><span class="legal-num" aria-hidden="true">09</span>Segurança</h2>
+            <p>Adotamos medidas técnicas para proteger seus dados: conexão sempre criptografada (HTTPS), códigos de confirmação e cancelamento guardados apenas em hash, acesso restrito ao painel administrativo e limitação de tentativas contra abuso. Nenhum sistema é totalmente imune a falhas. Se ocorrer um incidente de segurança que possa trazer risco relevante a você, comunicaremos os afetados e a ANPD, como manda a lei.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="criancas">
+              <h2 id="criancas"><span class="legal-num" aria-hidden="true">10</span>Crianças e adolescentes</h2>
+            <p>O conteúdo do site pode ser lido por qualquer pessoa. A assinatura da newsletter, porém, não é destinada a crianças menores de 12 anos, e não coletamos de propósito dados delas. Se você é responsável por uma criança e acredita que ela informou o e-mail, escreva para o contato abaixo e apagaremos o endereço.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="alteracoes">
+              <h2 id="alteracoes"><span class="legal-num" aria-hidden="true">11</span>Alterações desta política</h2>
+            <p>Podemos atualizar esta política para refletir mudanças no site ou na legislação. A data de vigência no topo da página sempre indica a versão atual. Se houver mudança relevante na forma como usamos seu e-mail, avisaremos os inscritos pela newsletter.</p>
+            </section>
+            <section class="legal-section" aria-labelledby="contato">
+              <h2 id="contato"><span class="legal-num" aria-hidden="true">12</span>Contato</h2>
+            <p>Dúvidas, pedidos ou reclamações sobre privacidade: <a href="mailto:privacidade@kingsnewsletter.com">privacidade@kingsnewsletter.com</a>.</p>
+            <p>Veja também os <a href="/termos">Termos de Uso</a>.</p>
+            </section>
           </div>
-          <p>Não usamos seus dados para publicidade, criação de perfis ou decisões automatizadas que afetem seus interesses.</p>
-
-          <h2 id="cookies">4. Cookies e armazenamento local</h2>
-          <p>O site <strong>não usa cookies de publicidade nem de rastreamento</strong>, e por isso não exibe banner de consentimento de cookies.</p>
-          <p>Para funcionar, o site guarda algumas preferências no armazenamento local do seu navegador (<em>localStorage</em> e <em>sessionStorage</em>). Essas informações ficam só no seu dispositivo e não são enviadas para nós:</p>
-          <ul>
-            <li>tema claro ou escuro e paleta de cores escolhidos;</li>
-            <li>preferências de visualização de algumas páginas, como o modo da linha do tempo da História;</li>
-            <li>posição de rolagem do menu lateral durante a visita;</li>
-            <li>um identificador aleatório e a contagem de exibições dos avisos de novidades, para que o mesmo aviso não apareça mais vezes do que o previsto.</li>
-          </ul>
-          <p>Você pode apagar esses dados a qualquer momento nas configurações do navegador, em "limpar dados do site".</p>
-
-          <h2 id="compartilhamento">5. Com quem compartilhamos</h2>
-          <p>Não vendemos, alugamos nem cedemos seus dados. Para operar o site, contamos com fornecedores que tratam dados em nosso nome (operadores), apenas para as finalidades descritas aqui:</p>
-          <ul>
-            <li><strong>Vercel Inc.</strong>: hospedagem do site e métricas de audiência e desempenho.</li>
-            <li><strong>MongoDB, Inc.</strong> (MongoDB Atlas): banco de dados onde ficam a lista de inscritos e os controles de segurança.</li>
-            <li><strong>Google LLC</strong> (Gmail): envio dos e-mails da newsletter, de confirmação e de cancelamento.</li>
-            <li><strong>Cloudflare, Inc.</strong>: armazenamento e entrega de imagens e outros arquivos de mídia.</li>
-          </ul>
-          <p>Também podemos compartilhar dados quando a lei exigir ou por ordem de autoridade competente.</p>
-
-          <h2 id="transferencia">6. Transferência internacional</h2>
-          <p>Alguns desses fornecedores armazenam ou processam dados fora do Brasil, principalmente nos Estados Unidos. Essas transferências seguem o art. 33 da LGPD e se apoiam nas garantias contratuais e nas medidas de segurança oferecidas por cada fornecedor.</p>
-
-          <h2 id="retencao">7. Por quanto tempo guardamos</h2>
-          <ul>
-            <li><strong>E-mail de inscritos:</strong> enquanto a inscrição estiver ativa. Se você cancelar pelo link no rodapé dos e-mails, deixamos de enviar mensagens imediatamente. O endereço fica marcado como inativo para que possamos comprovar o cancelamento e não reenviar mensagens por engano. Se quiser que ele seja apagado de vez, peça pelo e-mail de contato.</li>
-            <li><strong>Inscrições não confirmadas:</strong> o link de confirmação vale por 24 horas. Se você não confirmar, nenhuma newsletter é enviada, e você pode pedir a exclusão do endereço a qualquer momento.</li>
-            <li><strong>Controle de tentativas (IP em hash):</strong> apagado automaticamente em até 48 horas.</li>
-            <li><strong>Registros técnicos e métricas:</strong> pelos prazos definidos pelos fornecedores de hospedagem e análise, respeitado o mínimo exigido pelo Marco Civil da Internet (Lei nº 12.965/2014).</li>
-          </ul>
-
-          <h2 id="direitos">8. Seus direitos</h2>
-          <p>Pelo art. 18 da LGPD, você pode pedir a qualquer momento:</p>
-          <ul>
-            <li>confirmação de que tratamos seus dados e acesso a eles;</li>
-            <li>correção de dados incompletos, inexatos ou desatualizados;</li>
-            <li>anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desacordo com a lei;</li>
-            <li>portabilidade dos dados;</li>
-            <li>eliminação dos dados tratados com base no seu consentimento;</li>
-            <li>informação sobre com quem compartilhamos seus dados;</li>
-            <li>informação sobre a possibilidade de não dar consentimento e suas consequências;</li>
-            <li>revogação do consentimento.</li>
-          </ul>
-          <p>Para exercer qualquer um desses direitos, escreva para <a href="mailto:privacidade@kingsnewsletter.com">privacidade@kingsnewsletter.com</a> a partir do e-mail cadastrado. Podemos pedir uma confirmação para ter certeza de que o pedido é seu. Respondemos em até 15 dias.</p>
-          <p>Você também pode registrar reclamação na Autoridade Nacional de Proteção de Dados (<a href="https://www.gov.br/anpd" rel="noopener" target="_blank">ANPD</a>).</p>
-
-          <h2 id="seguranca">9. Segurança</h2>
-          <p>Adotamos medidas técnicas para proteger seus dados: conexão sempre criptografada (HTTPS), códigos de confirmação e cancelamento guardados apenas em hash, acesso restrito ao painel administrativo e limitação de tentativas contra abuso. Nenhum sistema é totalmente imune a falhas. Se ocorrer um incidente de segurança que possa trazer risco relevante a você, comunicaremos os afetados e a ANPD, como manda a lei.</p>
-
-          <h2 id="criancas">10. Crianças e adolescentes</h2>
-          <p>O conteúdo do site pode ser lido por qualquer pessoa. A assinatura da newsletter, porém, não é destinada a crianças menores de 12 anos, e não coletamos de propósito dados delas. Se você é responsável por uma criança e acredita que ela informou o e-mail, escreva para o contato abaixo e apagaremos o endereço.</p>
-
-          <h2 id="alteracoes">11. Alterações desta política</h2>
-          <p>Podemos atualizar esta política para refletir mudanças no site ou na legislação. A data de vigência no topo da página sempre indica a versão atual. Se houver mudança relevante na forma como usamos seu e-mail, avisaremos os inscritos pela newsletter.</p>
-
-          <h2 id="contato">12. Contato</h2>
-          <p>Dúvidas, pedidos ou reclamações sobre privacidade: <a href="mailto:privacidade@kingsnewsletter.com">privacidade@kingsnewsletter.com</a>.</p>
-          <p>Veja também os <a href="/termos">Termos de Uso</a>.</p>
         </div>
       </article>
     </main>

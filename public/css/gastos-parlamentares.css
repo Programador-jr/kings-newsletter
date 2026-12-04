@@ -658,7 +658,7 @@ html body main .ceap-bar[aria-pressed="true"] {
 .ceap-search-head h3 {
   margin: 0 0 .25rem;
   color: var(--text-main);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.35rem;
   line-height: 1.25;
 }

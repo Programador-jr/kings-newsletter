@@ -1,8 +1,14 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="dark" data-palette="gray">
 <head>
-  <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/kn-crown-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/kn-crown-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/kn-crown-apple-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="King's">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
@@ -238,7 +244,7 @@
       <div class="update-date-grid"><div><label for="update-starts">Começa em <small>horário de Rio Branco</small></label><input id="update-starts" name="startsAt" type="datetime-local" required></div><div><label for="update-ends">Termina em <small>horário de Rio Branco</small></label><input id="update-ends" name="endsAt" type="datetime-local" required></div></div>
       <label for="update-max-displays">Limite de exibições</label><div class="interval-input update-display-limit"><input id="update-max-displays" name="maxDisplays" type="number" min="1" max="20" step="1" value="2" required aria-describedby="update-display-help"><span>vezes</span></div><small id="update-display-help" class="update-field-help">Para cada navegador</small>
       <label class="toggle-row update-publish-control" for="update-active"><span><strong>Publicar nota</strong><small id="update-publish-state">A nota será exibida nas datas definidas</small></span><input id="update-active" name="active" type="checkbox" role="switch" aria-label="Publicar esta nota" aria-checked="true" checked><i aria-hidden="true"></i></label>
-    </div><aside class="update-preview-pane"><div class="update-preview-heading"><span>PRÉVIA</span><small>Como aparecerá na newsletter</small></div><div class="update-preview"><div class="site-update-brand"><span class="site-update-mark"><i class="fas fa-crown" aria-hidden="true"></i></span><span class="site-update-brand-copy"><strong>KING'S NEWSLETTER</strong><small>NOTA DE RELEASE</small></span></div><span class="site-update-eyebrow">MUDANÇAS INCLUÍDAS</span><strong id="update-preview-title">Título da atualização</strong><div id="update-preview-changes" class="update-preview-markdown"><p>As mudanças desta versão aparecerão aqui.</p></div></div><p class="update-editor-note">Editar uma nota publicada ou reativá-la inicia uma nova contagem.</p></aside>
+    </div><aside class="update-preview-pane"><div class="update-preview-heading"><span>PRÉVIA</span><small>Como aparecerá na newsletter</small></div><div class="update-preview"><div class="site-update-brand"><span class="site-update-mark"><span class="site-update-crown" aria-hidden="true"></span></span><span class="site-update-brand-copy"><strong>KING'S NEWSLETTER</strong><small>NOTA DE RELEASE</small></span></div><span class="site-update-eyebrow">MUDANÇAS INCLUÍDAS</span><strong id="update-preview-title">Título da atualização</strong><div id="update-preview-changes" class="update-preview-markdown"><p>As mudanças desta versão aparecerão aqui.</p></div></div><p class="update-editor-note">Editar uma nota publicada ou reativá-la inicia uma nova contagem.</p></aside>
       <div id="update-message" class="schedule-message update-message" role="status" aria-live="polite"></div><div class="update-editor-actions"><button id="update-cancel" class="button button-secondary" type="button">Cancelar</button><button id="update-save" class="button button-primary" type="submit">Salvar nota <span aria-hidden="true">→</span></button></div>
     </form>
   </section></div>

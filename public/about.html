@@ -8,9 +8,14 @@
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <link rel="canonical" href="https://kingsnewsletter.com/about">
   <meta name="theme-color" content="#064e46">
-  <link rel="icon" type="image/x-icon" href="/assets/icons/favicon.ico">
-  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icons/kings-newsletter-icon-128.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/kn-crown-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/kn-crown-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/kn-crown-apple-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="King's">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="King's Newsletter">
   <meta property="og:locale" content="pt_BR">
@@ -27,8 +32,8 @@
   <meta name="twitter:image" content="https://kingsnewsletter.com/assets/og-image.png">
   <meta name="twitter:image:alt" content="King's Newsletter — notícias do Brasil e do mundo com contexto">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://kingsnewsletter.com/about#webpage","url":"https://kingsnewsletter.com/about","name":"Sobre a King's Newsletter: missão e como trabalhamos","description":"Conheça a King's Newsletter: notícias importantes com clareza para quem tem pressa, com curadoria, contexto em poucas linhas e fontes verificáveis.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","@id":"https://kingsnewsletter.com/#website","name":"King's Newsletter","url":"https://kingsnewsletter.com/"},"publisher":{"@type":"NewsMediaOrganization","@id":"https://kingsnewsletter.com/#organization","name":"King's Newsletter","url":"https://kingsnewsletter.com/","logo":{"@type":"ImageObject","url":"https://kingsnewsletter.com/assets/icons/kings-newsletter-icon-128.png","width":128,"height":128}},"breadcrumb":{"@id":"https://kingsnewsletter.com/about#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://kingsnewsletter.com/about#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://kingsnewsletter.com/"},{"@type":"ListItem","position":2,"name":"Sobre a King's Newsletter","item":"https://kingsnewsletter.com/about"}]}]}</script>
-  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/fonts.css">
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/editorial.css">
@@ -40,7 +45,7 @@
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
   <div class="container">
     <header class="site-header">
-      <a class="logo" href="/" aria-label="Página inicial"><div class="logo-top"><i class="fas fa-crown" aria-hidden="true"></i> KING'S</div><div class="logo-bottom">Newsletter</div></a>
+      <a class="logo" href="/" aria-label="Página inicial"><span class="logo-img" role="img" aria-label="King's Newsletter"></span></a>
       <nav class="header-main-nav" aria-label="Navegação principal">
         <div class="header-primary-links"></div>
         <div class="header-nav-actions"><button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menu de navegação" aria-controls="site-sidebar" aria-expanded="false" title="Abrir menu"><span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span></button></div>
@@ -54,36 +59,93 @@
     <div class="site-sidebar-backdrop" id="site-sidebar-backdrop" aria-hidden="true"></div>
 
     <main id="main" tabindex="-1">
-      <section class="about">
-        <div class="about-content">
-          <p class="eyebrow">SOBRE O KING'S NEWSLETTER</p>
-          <h1>Missão</h1>
-          <p>O King's Newsletter nasceu para levar notícias importantes com clareza para quem tem pressa. Em um mundo saturado de informações, filtramos o que realmente importa e entregamos de forma direta e técnica.</p>
-          <p>Nossa abordagem é imparcial e deliberada: focamos nos fatos e dados que impactam diretamente decisões, deixando de lado opiniões e especulações. Cada notícia é analisada sob um olhar técnico, priorizando precisão e objetividade.</p>
-          <p>Atual, automatizado e eficiente, o projeto respeita seu tempo com resumos diretos que vão direto ao ponto, sem enrolação ou sensacionalismo.</p>
+      <header class="about-hero">
+        <p class="eyebrow">Sobre o King&#39;s Newsletter</p>
+        <h1>Notícias que importam, com contexto, para quem tem pouco tempo.</h1>
+        <p class="about-lead">O King&#39;s Newsletter é um projeto independente que filtra o noticiário do dia, explica por que cada fato importa e mostra de onde vem cada informação. Ao lado das notícias, reúne guias e painéis para entender política, Estado, economia e história do Brasil.</p>
+        <div class="about-hero-actions">
+          <a class="cta-button" href="/resumo-diario">Ler o resumo de hoje</a>
+          <a class="about-link-button" href="/#subscription-title">Receber por e-mail</a>
         </div>
+      </header>
+
+      <section class="about-section" aria-labelledby="about-mission-title">
+        <div class="about-section-head">
+          <p class="eyebrow">Missão</p>
+          <h2 id="about-mission-title">Menos ruído, mais entendimento</h2>
+        </div>
+        <div class="about-prose">
+          <p>Em um mundo saturado de informação, o difícil não é encontrar notícias, é saber quais merecem atenção. Por isso selecionamos o que realmente afeta o país e o seu dia a dia e entregamos em poucas linhas, de forma direta e técnica.</p>
+          <p>Focamos em fatos e dados verificáveis e deixamos de lado opinião, especulação e sensacionalismo. Quando um tema exige mais, oferecemos o contexto: o que aconteceu antes, o que está em jogo e o que observar em seguida.</p>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-offer-title">
+        <div class="about-section-head">
+          <p class="eyebrow">O que você encontra</p>
+          <h2 id="about-offer-title">Do noticiário do dia aos guias de fundo</h2>
+        </div>
+        <div class="about-offer">
+          <a href="/resumo-diario"><span class="about-offer-icon" aria-hidden="true"><i class="fas fa-sun"></i></span><strong>O Dia em Perspectiva</strong><span>As notícias do dia em ordem de relevância, cada uma com contexto e fonte.</span></a>
+          <a href="/weekly"><span class="about-offer-icon" aria-hidden="true"><i class="fas fa-calendar-week"></i></span><strong>A Semana em Foco</strong><span>A semana inteira em uma leitura: os temas que dominaram e o que mudou.</span></a>
+          <a href="/editions"><span class="about-offer-icon" aria-hidden="true"><i class="fas fa-clock-rotate-left"></i></span><strong>Edições</strong><span>O arquivo completo, com busca, para voltar a qualquer dia.</span></a>
+          <a href="/politica"><span class="about-offer-icon" aria-hidden="true"><i class="fas fa-compass"></i></span><strong>Guias de política e Estado</strong><span>Três Poderes, cargos públicos, ideologias, políticas públicas e como fiscalizar.</span></a>
+          <a href="/historia"><span class="about-offer-icon" aria-hidden="true"><i class="fas fa-landmark"></i></span><strong>História do Brasil</strong><span>Linha do tempo, presidentes e os fatos que explicam o presente.</span></a>
+          <a href="/impostometro"><span class="about-offer-icon" aria-hidden="true"><i class="fas fa-gauge-high"></i></span><strong>Dados públicos</strong><span>Impostômetro, Gastômetro e gastos parlamentares com dados oficiais.</span></a>
+          <a href="/teste-politico"><span class="about-offer-icon" aria-hidden="true"><i class="fas fa-list-check"></i></span><strong>12 Eixos</strong><span>Teste político, catálogo de ideologias e comparação de perfis.</span></a>
+          <a href="/economia"><span class="about-offer-icon" aria-hidden="true"><i class="fas fa-chart-simple"></i></span><strong>Panorama econômico</strong><span>Juros, inflação, câmbio e emprego explicados, com as séries oficiais.</span></a>
+        </div>
+      </section>
+
+      <section class="about-section" aria-labelledby="about-method-title">
+        <div class="about-section-head">
+          <p class="eyebrow">Como trabalhamos</p>
+          <h2 id="about-method-title">Princípios que guiam cada edição</h2>
+        </div>
+        <ol class="about-principles">
+          <li><strong>Fonte em cada item.</strong> Toda notícia leva ao veículo ou ao órgão original, para você conferir e se aprofundar.</li>
+          <li><strong>Contexto antes de opinião.</strong> Explicamos o que está em jogo sem dizer ao leitor o que pensar.</li>
+          <li><strong>Automação com critério.</strong> Parte dos resumos é produzida com apoio de automação, a partir de critérios editoriais de relevância. Para decisões importantes, leia sempre a matéria original.</li>
+          <li><strong>Sem publicidade e sem rastreamento.</strong> O site é gratuito, não exibe anúncios e não usa cookies de rastreamento. Para ler, você não precisa informar nenhum dado. <a href="/privacidade">Veja a política de privacidade</a>.</li>
+          <li><strong>Correções abertas.</strong> Encontrou um erro ou um viés? Escreva para <a href="mailto:privacidade@kingsnewsletter.com">privacidade@kingsnewsletter.com</a> e vamos analisar e corrigir quando for o caso.</li>
+        </ol>
       </section>
 
       <section class="family-section" aria-labelledby="family-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Família King's</p>
+            <p class="eyebrow">Família King&#39;s</p>
             <h2 id="family-title">Publicações irmãs</h2>
-            <p>O King's Newsletter é a publicação principal de uma família de cadernos. Cada um tem identidade visual própria e segue o mesmo compromisso com fontes e clareza.</p>
+            <p>O King&#39;s Newsletter é a publicação principal de uma família de cadernos. Cada um tem identidade visual própria e o mesmo compromisso com fontes e clareza.</p>
           </div>
         </div>
         <div class="family-grid">
           <a class="family-tile family-tile-economy" href="/economy">
             <span class="family-tile-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></span>
-            <span class="family-tile-body"><strong>King's Economy</strong><span>Indicadores oficiais ao vivo, cotações da B3, notícias de economia e lições passo a passo para quem nunca estudou o assunto.</span></span>
-            <span class="family-tile-cta">Ler o King's Economy <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            <span class="family-tile-body"><strong>King&#39;s Economy</strong><span>Indicadores oficiais ao vivo, cotações da B3, notícias de economia e lições passo a passo para quem nunca estudou o assunto.</span></span>
+            <span class="family-tile-cta">Ler o King&#39;s Economy <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="family-tile family-tile-sports" href="/sports">
+            <span class="family-tile-icon family-tile-icon-sports"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-7-4h6l1 4H8l1-4Z"/></svg></span>
+            <span class="family-tile-body"><strong>King&#39;s Sports</strong><span>Competições, calendários, resultados e estatísticas, além de explicadores sobre o negócio do futebol.</span></span>
+            <span class="family-tile-cta">Explorar o King&#39;s Sports <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           </a>
           <a class="family-tile family-tile-legis" href="/legis">
             <span class="family-tile-icon" aria-hidden="true"><i class="fas fa-landmark"></i></span>
-            <span class="family-tile-body"><strong>King's Legis</strong><span>O que a Câmara, o Senado, o Diário Oficial da União e os tribunais fizeram, com a fonte oficial em cada item.</span></span>
-            <span class="family-tile-cta">Ler o King's Legis <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            <span class="family-tile-body"><strong>King&#39;s Legis</strong><span>O que a Câmara, o Senado, o Diário Oficial da União e os tribunais fizeram, com a fonte oficial em cada item.</span></span>
+            <span class="family-tile-cta">Ler o King&#39;s Legis <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
           </a>
         </div>
+      </section>
+
+      <section class="cta-banner about-app" aria-labelledby="about-app-title">
+        <div>
+          <span class="eyebrow">Leve no bolso</span>
+          <h2 id="about-app-title">Instale o King&#39;s Newsletter no celular</h2>
+          <p>Abra o resumo do dia direto da tela inicial, em tela cheia e com as páginas já lidas disponíveis mesmo sem internet.</p>
+        </div>
+        <button type="button" class="cta-button about-install" data-install-app hidden><i class="fas fa-download" aria-hidden="true"></i> Instalar app</button>
+        <p class="about-install-hint" data-install-hint>No navegador do celular, use a opção <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong> do menu.</p>
       </section>
     </main>
 

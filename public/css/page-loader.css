@@ -40,52 +40,35 @@
   animation: page-loading-glow 1.8s ease-in-out infinite;
 }
 
-.page-loading-crown {
+/* Coroa da Newsletter: a pena mergulha no tinteiro e a mancha de tinta revela a coroa. */
+.page-loading-ink,
+.page-loading-still {
   position: relative;
-  width: 5.5rem;
+  width: 7.5rem;
   height: auto;
   overflow: visible;
+  fill: var(--page-loading-green);
+}
+
+.page-loading-ink {
   animation: page-loading-float 1.8s ease-in-out infinite;
 }
 
-.page-loading-crown-body {
-  fill: var(--page-loading-green);
-  stroke: var(--page-loading-gold);
-  stroke-width: 66;
-  stroke-linejoin: round;
+/* A coroa clarinha por trás: carregamentos rápidos já mostram a marca. */
+.page-loading-ink-ghost {
+  opacity: .14;
 }
 
-.page-loading-crown-jewel {
-  fill: var(--page-loading-gold);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: page-loading-jewel 1.8s ease-in-out infinite;
+.page-loading-ink-soft {
+  opacity: .18;
 }
 
-.page-loading-crown-jewel:nth-of-type(2) {
-  animation-delay: 150ms;
+.page-loading-ink-dark {
+  fill: #0b2621;
 }
 
-.page-loading-crown-jewel:nth-of-type(3) {
-  animation-delay: 300ms;
-}
-
-/* A base da coroa funciona como barra de progresso. */
-.page-loading-crown-track,
-.page-loading-crown-progress {
-  fill: none;
-  stroke: var(--page-loading-gold);
-  stroke-width: 66;
-  stroke-linecap: round;
-}
-
-.page-loading-crown-track {
-  opacity: .28;
-}
-
-.page-loading-crown-progress {
-  stroke-dasharray: 34 100;
-  animation: page-loading-progress 1.4s cubic-bezier(.45, 0, .25, 1) infinite;
+.page-loading-still {
+  display: none;
 }
 
 /* Vinheta da seção: um pequeno desenho animado e o nome da área. */
@@ -149,7 +132,7 @@
 
 .page-loading-label {
   color: color-mix(in srgb, var(--text-muted, #536762) 90%, transparent);
-  font-family: Inter, system-ui, sans-serif;
+  font-family: IBM Plex Sans, system-ui, sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -279,44 +262,31 @@ html.page-loader-active {
   }
 }
 
-@keyframes page-loading-jewel {
-  0%,
-  60%,
-  100% {
-    transform: scale(1);
-  }
-  30% {
-    transform: scale(1.18);
-  }
-}
-
-@keyframes page-loading-progress {
-  from {
-    stroke-dashoffset: 34;
-  }
-  to {
-    stroke-dashoffset: -100;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   #page-loading-overlay {
     transition: none;
   }
 
   .page-loading-mark,
-  .page-loading-mark::before,
-  .page-loading-crown,
-  .page-loading-crown-jewel {
+  .page-loading-mark::before {
     animation: none;
   }
 
-  .page-loading-crown-progress {
-    animation-duration: 2.4s;
+  .page-loading-ink {
+    display: none;
+  }
+
+  .page-loading-still {
+    display: block;
   }
 
   .page-loading-section,
   .page-loading-glyph * {
     animation: none !important;
   }
+}
+
+
+.page-loading-label {
+  font-family: "IBM Plex Mono", monospace;
 }

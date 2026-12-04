@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sem conexão | King's Newsletter</title>
+  <meta name="description" content="Você está sem conexão. As páginas da King's Newsletter já abertas continuam disponíveis no aparelho.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#064e46">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/kn-crown-192.png">
+  <style>
+    /* Página servida pelo service worker sem rede: tudo embutido, sem depender de outros arquivos. */
+    :root { color-scheme: light dark; --primary: #064e46; --bg: #f7f7f5; --text: #17211f; --muted: #5b6764; }
+    @media (prefers-color-scheme: dark) { :root { --primary: #34a89a; --bg: #0b0f0e; --text: #eef3f1; --muted: #9aa8a4; } }
+    * { box-sizing: border-box; }
+    body { display: grid; min-height: 100dvh; margin: 0; place-items: center; padding: 2rem 1.5rem; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
+    main { display: grid; max-width: 26rem; gap: 1rem; justify-items: center; }
+    img { width: 4.5rem; height: 4.5rem; border-radius: 1.1rem; }
+    h1 { margin: 0.5rem 0 0; font-size: 1.6rem; line-height: 1.15; }
+    p { margin: 0; color: var(--muted); line-height: 1.55; }
+    button { margin-top: 0.75rem; padding: 0.8rem 1.4rem; border: 0; border-radius: 999px; background: var(--primary); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/assets/icons/kn-crown-192.png" alt="" width="72" height="72">
+    <h1>Você está sem conexão</h1>
+    <p>Esta página ainda não foi salva no aparelho. As páginas que você já abriu continuam disponíveis; para as outras, volte quando a internet voltar.</p>
+    <button type="button" onclick="location.reload()">Tentar de novo</button>
+  </main>
+</body>
+</html>

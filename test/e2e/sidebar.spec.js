@@ -105,37 +105,59 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
 
   const bottomNav = page.getByRole('navigation', { name: 'Navegação inferior' });
   const more = page.locator('#site-bottom-more');
-  const sidebar = page.getByRole('complementary', { name: 'Navegação principal' });
+  const launcher = page.getByRole('dialog', { name: 'Todas as seções' });
 
   await expect(bottomNav).toBeVisible();
   await expect(page.locator('#sidebar-toggle')).toBeHidden();
   await expect(page.locator('.header-nav-actions #theme-toggle')).toBeVisible();
   await expect(page.locator('.header-nav-actions #site-palette-toggle')).toBeVisible();
-  await expect(sidebar.locator('#theme-toggle')).toHaveCount(0);
-  await expect(more).toHaveClass(/active/);
 
+  // Destinos fixos: início, perspectiva, impostômetro e história, com o + no meio.
+  await expect(bottomNav.locator('[data-bottom-route]')).toHaveCount(4);
+  for (const route of ['/', '/resumo-diario', '/impostometro', '/historia']) {
+    await expect(bottomNav.locator(`a[data-bottom-route="${route}"]`)).toHaveCount(1);
+  }
+  await expect(bottomNav.locator('a[href="/historia"]')).toHaveAttribute('aria-current', 'page');
+  await expect(more.locator('i')).toHaveClass(/fa-plus/);
+  await expect(more).not.toHaveClass(/active/);
+
+  // O + abre as outras seções na tela toda, em botões quadrados, e vira um X.
   await more.click();
-  await expect(sidebar).toBeVisible();
+  await expect(launcher).toBeVisible();
   await expect(more).toHaveAttribute('aria-expanded', 'true');
+  await expect(more.locator('i')).toHaveClass(/fa-xmark/);
+  await expect(launcher.locator('.site-launcher-tile[href="/ideologias"] .site-launcher-icon')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile[href="/historia"]')).toHaveCount(0);
+  const box = await launcher.boundingBox();
+  expect(box.width).toBe(390);
+  expect(box.height).toBe(844);
   await more.click();
-  await expect(sidebar).toBeHidden();
+  await expect(launcher).toBeHidden();
   await expect(more).toHaveAttribute('aria-expanded', 'false');
   await expect(more).toBeFocused();
 
   await more.click();
   await page.keyboard.press('Escape');
-  await expect(sidebar).toBeHidden();
-  await expect(more).toHaveAttribute('aria-expanded', 'false');
+  await expect(launcher).toBeHidden();
   await expect(more).toBeFocused();
+
+  // Ao abrir uma seção pelo lançador, o botão do meio assume o ícone dela.
+  await more.click();
+  await launcher.locator('.site-launcher-tile[href="/ideologias"]').click();
+  await expect(page).toHaveURL(/\/ideologias$/);
+  await expect(more).toHaveClass(/active/);
+  await expect(more.locator('i')).toHaveClass(/fa-scale-balanced/);
+  await expect(more).toHaveAttribute('aria-label', /Ideologias/);
 
   await page.locator('#site-palette-toggle').click();
   await page.locator('[data-palette-choice="blue"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'blue');
 
-  await page.goto('/editions', { waitUntil: 'domcontentloaded' });
-  await expect(bottomNav.locator('a[href="/editions"]')).toHaveAttribute('aria-current', 'page');
-  await expect(more).not.toHaveClass(/active/);
+  await page.goto('/impostometro', { waitUntil: 'domcontentloaded' });
+  await expect(bottomNav.locator('a[href="/impostometro"]')).toHaveAttribute('aria-current', 'page');
+  await expect(more.locator('i')).toHaveClass(/fa-plus/);
 
+  await page.goto('/editions', { waitUntil: 'domcontentloaded' });
   const navTop = await bottomNav.evaluate(nav => nav.getBoundingClientRect().top);
   const historyBottom = await page.locator('.history-toggle').evaluate(button => button.getBoundingClientRect().bottom);
   expect(historyBottom).toBeLessThanOrEqual(navTop);

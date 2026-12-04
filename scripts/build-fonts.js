@@ -1,10 +1,8 @@
 // Gera as fontes servidas pelo próprio site, no lugar do Google Fonts e do
 // Font Awesome completo do cdnjs:
-//   public/fonts/*.woff2  — Inter (variável), Playfair Display 700 e o
-//                           Font Awesome reduzido aos ícones usados, mais a
-//                           Playfair Display 400 (normal e itálico) que o
-//                           cartão de compartilhamento carrega sob demanda
-//                           (public/js/share.js), fora do fonts.css
+//   public/fonts/*.woff2  — Space Grotesk, IBM Plex Sans e IBM Plex Mono,
+//                           Inter e Playfair Display para compatibilidade e o
+//                           Font Awesome reduzido aos ícones usados
 //   public/css/fonts.css  — @font-face + classes dos ícones usados
 //
 // Rode de novo sempre que um ícone novo (fa-*) entrar no HTML/JS/JSON:
@@ -25,9 +23,6 @@ const FA = path.join(ROOT, 'node_modules', '@fortawesome', 'fontawesome-free');
 const INTER = path.join(ROOT, 'node_modules', '@fontsource-variable', 'inter');
 const PLAYFAIR = path.join(ROOT, 'node_modules', '@fontsource', 'playfair-display');
 const TEXT_SUBSETS = ['latin', 'latin-ext'];
-// Texto corrido do cartão-jornal: registrado via FontFace só ao gerar a imagem,
-// para não mudar o peso da Playfair usada no resto do site.
-const CARD_FONTS = ['playfair-display-latin-400-normal.woff2', 'playfair-display-latin-400-italic.woff2'];
 
 function walk(directory, extensions, files = []) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -67,6 +62,30 @@ function copyFont(sourceDirectory, fileName) {
   return `/fonts/${fileName}`;
 }
 
+
+function localTypographyFaces() {
+  const faces = [
+    ['Space Grotesk', '300 700', 'space-grotesk-latin-ext-wght-normal.woff2', 'woff2-variations', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+    ['Space Grotesk', '300 700', 'space-grotesk-latin-wght-normal.woff2', 'woff2-variations', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'],
+    ['IBM Plex Sans', '100 700', 'ibm-plex-sans-latin-ext-wght-normal.woff2', 'woff2-variations', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+    ['IBM Plex Sans', '100 700', 'ibm-plex-sans-latin-wght-normal.woff2', 'woff2-variations', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'],
+    ['IBM Plex Mono', '400', 'ibm-plex-mono-latin-ext-400-normal.woff2', 'woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+    ['IBM Plex Mono', '400', 'ibm-plex-mono-latin-400-normal.woff2', 'woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'],
+    ['IBM Plex Mono', '500', 'ibm-plex-mono-latin-ext-500-normal.woff2', 'woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+    ['IBM Plex Mono', '500', 'ibm-plex-mono-latin-500-normal.woff2', 'woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD']
+  ];
+  return faces.map(([family, weight, file, format, unicodeRange]) => [
+    '@font-face {',
+    '  font-family: "' + family + '";',
+    '  font-style: normal;',
+    '  font-weight: ' + weight + ';',
+    '  font-display: swap;',
+    '  src: url("/fonts/' + file + '") format("' + format + '");',
+    '  unicode-range: ' + unicodeRange + ';',
+    '}'
+  ].join('\n')).join('\n');
+}
+
 function textFontFaces() {
   const inter = fontsourceFaces(path.join(INTER, 'wght.css'),
     name => TEXT_SUBSETS.some(subset => name === `inter-${subset}-wght-normal`));
@@ -79,14 +98,14 @@ function textFontFaces() {
     ...inter.map(face => ({ ...face, family: 'Inter', weight: '100 900', format: 'woff2-variations', url: copyFont(INTER, face.file) })),
     ...playfair.map(face => ({ ...face, family: 'Playfair Display', weight: '700', format: 'woff2', url: copyFont(PLAYFAIR, face.file) }))
   ];
-  return faces.map(face => `@font-face {
+  return [localTypographyFaces(), faces.map(face => `@font-face {
   font-family: "${face.family}";
   font-style: normal;
   font-weight: ${face.weight};
   font-display: swap;
   src: url("${face.url}") format("${face.format}");
   unicode-range: ${face.unicodeRange};
-}`).join('\n');
+}`).join('\n')].join('\n');
 }
 
 // Divide o fontawesome.css em regras de ícone (.fa-x::before { content }) e
@@ -143,8 +162,6 @@ async function main() {
     if (/^fa-(solid|regular)-\d+\.[0-9a-f]+\.woff2$/.test(old)) fs.unlinkSync(path.join(FONTS_DIR, old));
   }
 
-  CARD_FONTS.forEach(file => copyFont(PLAYFAIR, file));
-
   const tokens = usedIconTokens();
   const icons = iconCss(tokens);
   const solid = await subsetIconFont('fa-solid-900.woff2', icons.codepoints);
@@ -156,7 +173,7 @@ async function main() {
 
   const output = `/*
  * Gerado por scripts/build-fonts.js — não edite à mão.
- * Inter e Playfair Display: SIL Open Font License 1.1.
+ * Space Grotesk e IBM Plex: SIL Open Font License 1.1. Inter e Playfair Display permanecem disponíveis para compatibilidade.
  * Font Awesome Free 6.4.0 (https://fontawesome.com/license/free) — Icons: CC BY 4.0,
  * Fonts: SIL OFL 1.1, Code: MIT. Reduzido aos ícones usados pelo site.
  */

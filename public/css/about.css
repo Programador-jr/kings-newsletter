@@ -1,35 +1,223 @@
-/* SOBRE — página institucional. */
+/* SOBRE — página institucional: missão, o que o site oferece, princípios, família e app. */
 
-/* ABOUT */
+.about-hero {
+  max-width: 56rem;
+  padding: 2.5rem 3rem 2.75rem;
+}
 
-.about {
-  padding: 2rem 3rem 4rem;
+.about-hero h1 {
+  margin: 0.6rem 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.about-lead {
+  max-width: 42rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+.about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.about-hero-actions .cta-button,
+.about-link-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.about-link-button {
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.about-link-button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* SEÇÕES: título à esquerda, conteúdo à direita no computador. */
+
+.about-section {
+  display: grid;
+  grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  padding: 2.5rem 3rem;
   border-top: 1px solid var(--border);
 }
 
-.about-content {
-  max-width: 650px;
+.about-section-head .eyebrow {
+  margin: 0 0 0.4rem;
 }
 
-.about p {
+.about-section-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.about-prose {
+  max-width: 44rem;
+}
+
+.about-prose p {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.about-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* O QUE VOCÊ ENCONTRA: lista leve, sem cartões. */
+
+.about-offer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1.5rem;
+}
+
+.about-offer a {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  column-gap: 0.85rem;
+  align-items: start;
+  padding: 0.85rem 0.5rem;
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.about-offer a:hover,
+.about-offer a:focus-visible {
+  background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+
+.about-offer-icon {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--primary) 11%, var(--bg-container));
+  color: var(--primary);
+}
+
+.about-offer strong {
+  color: var(--text-main);
+  font-size: 0.98rem;
+}
+
+.about-offer a > span:last-child {
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* PRINCÍPIOS: lista numerada. */
+
+.about-principles {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: about-principle;
+}
+
+.about-principles li {
+  position: relative;
+  padding-left: 2.6rem;
   color: var(--text-muted);
   line-height: 1.7;
-  margin: 0 0 1rem;
+  counter-increment: about-principle;
 }
 
-@media (max-width: 768px) {
-  .about {
-    padding: 2rem 1.25rem 2.5rem;
+.about-principles li::before {
+  position: absolute;
+  top: 0.15rem;
+  left: 0;
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  content: counter(about-principle, decimal-leading-zero);
+}
+
+.about-principles strong {
+  color: var(--text-main);
+}
+
+.about-principles a {
+  color: var(--primary);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* APP */
+
+.about-app {
+  align-items: center;
+}
+
+.about-app .about-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.about-app .about-install[hidden],
+.about-install-hint[hidden] {
+  display: none;
+}
+
+.about-install-hint {
+  max-width: 18rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .about-section {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2rem 1.25rem;
+  }
+
+  .about-offer {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Títulos principais das páginas Sobre e Edições */
+@media (max-width: 768px) {
+  .about-hero {
+    padding: 1.75rem 1.25rem 2rem;
+  }
 
-.about h1 {
-  font-family: "Playfair Display", Georgia, serif;
-}
-
-.about h1 {
-  font-size: 2rem;
-  margin: 0.5rem 0 1rem;
+  .about-install-hint {
+    max-width: none;
+  }
 }

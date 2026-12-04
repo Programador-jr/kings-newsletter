@@ -39,6 +39,7 @@
     if (text !== undefined && text !== null && text !== '') node.textContent = String(text);
     return node;
   };
+  const heroActions = el('div', 'weekly-hero-actions');
 
   const icon = name => {
     const node = el('i', 'fas ' + name);
@@ -191,6 +192,32 @@
     return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
   };
 
+  const shareEditionButton = edition => {
+    if (!window.KingsShare) return null;
+    const stories = storiesOf(edition);
+    const sectionSummary = sectionsOf(edition)
+      .map(section => [section.title, section.intro].filter(Boolean).join(': '))
+      .filter(Boolean)
+      .join('\n\n');
+    const storySummary = stories
+      .map(story => [story.title, story.summary].filter(Boolean).join(': '))
+      .filter(Boolean)
+      .join('\n\n');
+    const hasAnalysis = Boolean(edition.analysis);
+    return window.KingsShare.button({
+      kind: 'edition',
+      title: titleOf(edition),
+      summary: edition.intro || sectionSummary || storySummary,
+      intro: edition.intro || '',
+      headlines: stories.map(story => ({ title: story.title, category: story.category })),
+      context: edition.analysis || list(edition.watchNext).join('\n'),
+      contextLabel: hasAnalysis ? ANALYSIS_HEADING : WATCH_HEADING,
+      category: DEFAULT_TITLE,
+      kicker: [editionLabel(edition), formatPeriod(edition)].filter(Boolean).join(' · '),
+      url: window.KingsShare.permalink('/weekly', { slug: edition.slug })
+    });
+  };
+
   /* ---------------------------------------------------------------- */
   /* Estado                                                            */
   /* ---------------------------------------------------------------- */
@@ -315,7 +342,11 @@
     const cta = el('a', 'cta-button', 'Ler edição');
     cta.href = editionUrl(edition);
     cta.append(icon('fa-arrow-right'));
-    footer.append(cta);
+    const actions = el('div', 'weekly-issue-actions');
+    const share = shareEditionButton(edition);
+    if (share) actions.append(share);
+    actions.append(cta);
+    footer.append(actions);
     body.append(footer);
 
     card.append(body);
@@ -402,6 +433,11 @@
         return li;
       }));
       hero.meta.hidden = false;
+      const share = shareEditionButton(edition);
+      if (share) {
+        heroActions.replaceChildren(share);
+        hero.meta.after(heroActions);
+      }
     }
   };
 

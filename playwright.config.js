@@ -8,7 +8,9 @@ module.exports = defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: 'http://127.0.0.1:3100',
-    trace: 'retain-on-failure'
+    trace: 'retain-on-failure',
+    // O service worker do PWA atenderia as requisições antes do page.route dos testes.
+    serviceWorkers: 'block'
   },
   projects: [
     {

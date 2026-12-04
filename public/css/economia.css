@@ -101,7 +101,7 @@
 
 .economy-news-card h3 {
   margin: .55rem 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.2rem;
   line-height: 1.4;
 }
@@ -339,6 +339,36 @@
 
 .economy-modal-body strong {
   color: var(--text-main);
+}
+
+/* Ponte para o explicador do King's Economy sobre o mesmo indicador. */
+.economy-modal-explainer {
+  display: grid;
+  gap: .2rem;
+  margin-top: 1.25rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.economy-modal-explainer span {
+  color: var(--primary);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.economy-modal-explainer strong {
+  font-size: .95rem;
+}
+
+.economy-modal-explainer:hover strong,
+.economy-modal-explainer:focus-visible strong {
+  text-decoration: underline;
 }
 
 .economy-modal-footer {

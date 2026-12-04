@@ -182,7 +182,7 @@
 
 .atlas-card h3 {
   margin: 0.35rem 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.16rem;
 }
 
@@ -308,7 +308,7 @@
 
 .atlas-dialog-title h2 {
   margin: 0.5rem 2rem 0.4rem 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
 }
 
 .atlas-dialog-close {

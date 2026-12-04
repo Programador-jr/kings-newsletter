@@ -132,7 +132,7 @@
 .catalog-profile-hero h1 {
   margin: 0;
   color: var(--text-main);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.6rem, 4vw, 2.5rem);
   line-height: 1.12;
   text-wrap: balance;
@@ -210,7 +210,7 @@
   min-height: 170px;
   place-items: center;
   color: var(--profile-color, var(--primary));
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2.5rem;
   font-weight: 700;
 }
@@ -273,7 +273,7 @@
 .catalog-profile-tab-panel h2,
 .catalog-profile-distinction h2 {
   margin: 0 0 .75rem;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.2rem;
 }
 
@@ -353,7 +353,7 @@
   border-color: color-mix(in srgb, var(--related-color, var(--primary)) 30%, var(--border));
   background: color-mix(in srgb, var(--related-color, var(--primary)) 14%, var(--card-bg));
   color: var(--related-color, var(--primary));
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -519,7 +519,7 @@
 
 .catalog-profile-cta h2 {
   margin: .2rem 0;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.1rem;
 }
 
@@ -559,7 +559,7 @@
 .catalog-profile-phrase blockquote {
   margin: .3rem 0;
   color: var(--text-main);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.1rem;
 }
 
@@ -672,7 +672,7 @@
   min-height: 42px;
   border-radius: 7px;
   object-fit: cover;
-  font-family: "Inter", sans-serif;
+  font-family: "IBM Plex Sans", sans-serif;
   font-size: .9rem;
 }
 

@@ -42,7 +42,7 @@
 .meter-card h2 {
   margin: .15rem 0 0;
   color: var(--text-main);
-  font: 700 1.45rem "Playfair Display", serif;
+  font: 700 1.45rem "Space Grotesk", sans-serif;
 }
 
 .meter-status {
@@ -195,7 +195,7 @@
 .tax-meter-card h3 {
   margin: .15rem 0 0;
   color: var(--text-main);
-  font: 700 1.3rem/1.25 "Playfair Display", serif;
+  font: 700 1.3rem/1.25 "Space Grotesk", sans-serif;
 }
 
 .tax-meter-card-primary {

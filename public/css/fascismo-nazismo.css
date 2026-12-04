@@ -67,7 +67,7 @@
 
 .fascism-timeline-detail .detail-header h2 {
   margin: 0.4rem 0;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: clamp(1.4rem, 3vw, 2rem);
   line-height: 1.25;
 }
@@ -263,7 +263,7 @@ body.detail-panel-open {
 
 .comparison-regime h3 {
   margin: 0.35rem 0 0.55rem;
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.2rem;
 }
 
@@ -426,7 +426,7 @@ body.detail-panel-open {
 .comparison-regime h3 {
   margin: 0.2rem 0 0.65rem;
   color: var(--text-main);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.25rem;
 }
 
@@ -892,7 +892,7 @@ body.detail-panel-open {
 .gallery-viewer-copy h2 {
   margin: 0.45rem 0 0.8rem;
   color: var(--text-main);
-  font-family: "Playfair Display", serif;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.4rem;
   line-height: 1.25;
 }

@@ -41,6 +41,7 @@
     if (text !== undefined && text !== null && text !== '') node.textContent = String(text);
     return node;
   };
+  const heroActions = el('div', 'weekly-hero-actions');
 
   const icon = name => {
     const node = el('i', 'fas ' + name);
@@ -165,6 +166,27 @@
     return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
   };
 
+  const shareDigestButton = digest => {
+    if (!window.KingsShare) return null;
+    const stories = storiesOf(digest);
+    const summary = digest.preheader || stories
+      .map(story => [story.title, story.summary].filter(Boolean).join(': '))
+      .filter(Boolean)
+      .join('\n\n');
+    return window.KingsShare.button({
+      kind: 'edition',
+      title: titleOf(digest),
+      summary,
+      intro: digest.preheader || '',
+      headlines: stories.map(story => ({ title: story.title, category: story.category })),
+      context: list(digest.watchNext).join('\n'),
+      contextLabel: WATCH_HEADING,
+      category: BRAND,
+      kicker: [editionLabel(digest), formatDay(digest.date)].filter(Boolean).join(' · '),
+      url: window.KingsShare.permalink(PAGE_PATH, { data: digest.date })
+    });
+  };
+
   /* Notícias consecutivas do mesmo tema formam um capítulo (a ordem editorial manda). */
   const chaptersOf = digest => storiesOf(digest).reduce((chapters, story) => {
     const title = story.category || 'Outras notícias';
@@ -277,7 +299,11 @@
     const cta = el('a', 'cta-button', 'Ler resumo');
     cta.href = digestUrl(digest);
     cta.append(icon('fa-arrow-right'));
-    footer.append(cta);
+    const actions = el('div', 'weekly-issue-actions');
+    const share = shareDigestButton(digest);
+    if (share) actions.append(share);
+    actions.append(cta);
+    footer.append(actions);
     body.append(footer);
 
     card.append(body);
@@ -364,6 +390,11 @@
         return li;
       }));
       hero.meta.hidden = false;
+      const share = shareDigestButton(digest);
+      if (share) {
+        heroActions.replaceChildren(share);
+        hero.meta.after(heroActions);
+      }
     }
   };
 
