@@ -30,16 +30,6 @@
   animation: page-loading-in 420ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
-/* Brilho dourado que respira atrás da coroa. */
-.page-loading-mark::before {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--page-loading-gold) 30%, transparent) 0%, transparent 68%);
-  content: "";
-  animation: page-loading-glow 1.8s ease-in-out infinite;
-}
-
 /* Coroa da Newsletter: a pena mergulha no tinteiro e a mancha de tinta revela a coroa. */
 .page-loading-ink,
 .page-loading-still {
@@ -120,18 +110,6 @@ html.page-loader-active {
   }
 }
 
-@keyframes page-loading-glow {
-  0%,
-  100% {
-    opacity: .55;
-    transform: scale(.88);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.04);
-  }
-}
-
 @keyframes page-loading-float {
   0%,
   100% {
@@ -147,8 +125,7 @@ html.page-loader-active {
     transition: none;
   }
 
-  .page-loading-mark,
-  .page-loading-mark::before {
+  .page-loading-mark {
     animation: none;
   }
 
