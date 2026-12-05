@@ -11,11 +11,28 @@
   pageSkeletonStyles.dataset.pageSkeletons = "true";
   document.head.append(pageSkeletonStyles);
 
+  // Coroa vetorial usada pela tela de carregamento (e pelo cartão do teste).
+  const brandCrownScript = document.createElement("script");
+  brandCrownScript.src = "/js/brand-crown.js";
+  brandCrownScript.async = false;
+  document.head.append(brandCrownScript);
+
   const pageLoaderScript = document.createElement("script");
   pageLoaderScript.src = "/js/page-loader.js";
   pageLoaderScript.dataset.pageLoader = "true";
   pageLoaderScript.async = false;
   document.head.append(pageLoaderScript);
+
+  // "Continue de onde parou": progresso dos estudos e do teste político.
+  const continueStyles = document.createElement("link");
+  continueStyles.rel = "stylesheet";
+  continueStyles.href = "/css/continue.css";
+  document.head.append(continueStyles);
+
+  const continueScript = document.createElement("script");
+  continueScript.src = "/js/continue-reading.js";
+  continueScript.defer = true;
+  document.head.append(continueScript);
 
   // Endereços locais e de rede privada (acesso por IP na LAN) não devem tentar
   // carregar os scripts de analytics, que só existem quando hospedado na Vercel.

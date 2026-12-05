@@ -109,6 +109,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const questionsPerAxis = (mode) => mode === "short" ? 3 : mode === "standard" ? 5 : 20;
 
+  // Progresso e último resultado ficam só neste navegador: quem sai do site ou
+  // recarrega a página continua de onde parou. continue-reading.js lê o mesmo
+  // progresso para o cartão "Continue de onde parou" da página inicial.
+  const PROGRESS_KEY = "kn:quiz:progress";
+  const RESULT_KEY = "kn:quiz:result";
+  const COMPARE_KEY = "kn:quiz:compare-with";
+  const PROGRESS_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
+  const storeGet = (key) => {
+    try {
+      return JSON.parse(window.localStorage.getItem(key) || "null");
+    } catch {
+      return null;
+    }
+  };
+  const storeSet = (key, value) => {
+    try {
+      if (value === null) window.localStorage.removeItem(key);
+      else window.localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Sem armazenamento (modo privado, cota cheia): o teste funciona sem memória.
+    }
+  };
+  const saveProgress = () => {
+    if (!selectedQuestions.length) return;
+    const answered = answers.filter((value) => value !== undefined).length + Object.keys(archetypeAnswers).length;
+    storeSet(PROGRESS_KEY, {
+      v: 1,
+      mode: selectedMode,
+      answers: selectedQuestions.map((_, index) => answers[index] ?? null),
+      current,
+      stage,
+      archetypeIndex,
+      archetypeAnswers,
+      answered,
+      total: selectedQuestions.length + archetypeQuestions.length,
+      t: Date.now()
+    });
+  };
+  const clearProgress = () => storeSet(PROGRESS_KEY, null);
+  const readProgress = () => {
+    const saved = storeGet(PROGRESS_KEY);
+    if (!saved || saved.v !== 1 || !["short", "standard", "deep"].includes(saved.mode)) return null;
+    if (!Array.isArray(saved.answers) || Date.now() - saved.t > PROGRESS_MAX_AGE) return null;
+    if (saved.answers.length !== catalog.axes.length * questionsPerAxis(saved.mode)) return null;
+    if (!saved.answers.some((value) => value !== null) && !Object.keys(saved.archetypeAnswers || {}).length) return null;
+    return saved;
+  };
+
   const clearAnswerOptions = () => {
     answersField.querySelectorAll(".quiz-answer-option, .quiz-archetype-option, .quiz-archetype-tile")
       .forEach((option) => option.remove());
@@ -124,16 +172,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const legacyToAtlas = (values) => catalog.axes.map((axis, index) =>
     axis.invert ? 100 - values[index] : values[index]);
 
-  const safeDecodeProfile = () => {
+  const safeDecodeProfile = (param = "perfil") => {
     try {
       const params = new URLSearchParams(window.location.search);
-      const encoded = params.get("perfil");
+      const encoded = params.get(param);
       if (!encoded || !/^[A-Za-z0-9_-]{16,160}$/.test(encoded)) return null;
       const binary = atob(encoded.replace(/-/g, "+").replace(/_/g, "/"));
       const values = JSON.parse(decodeURIComponent(Array.from(binary, (char) =>
         `%${char.charCodeAt(0).toString(16).padStart(2, "0")}`).join("")));
       if (!Array.isArray(values) || values.length !== 12 || !values.every((value) => Number.isFinite(value) && value >= 0 && value <= 100)) return null;
-      const isAtlasScale = params.get("v") === "2";
+      const isAtlasScale = param !== "perfil" || params.get("v") === "2";
       return roundProfile(isAtlasScale ? values : legacyToAtlas(values));
     } catch {
       return null;
@@ -322,6 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
       input.setAttribute("aria-label", choice.label);
       input.addEventListener("change", () => {
         answers[current] = choice.value;
+        saveProgress();
         nextButton.disabled = false;
         if (autoAdvance.checked) window.setTimeout(() => nextButton.click(), 180);
       });
@@ -366,6 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
       helpClose.focus();
     };
     setOverlayState("question");
+    saveProgress();
     requestAnimationFrame(() => questionText.focus());
   };
 
@@ -418,6 +468,7 @@ document.addEventListener("DOMContentLoaded", () => {
       input.checked = archetypeAnswers[question.id] === option.id;
       const chooseOption = () => {
         archetypeAnswers[question.id] = option.id;
+        saveProgress();
         scheduleArchetypeAdvance();
       };
       // O clique cobre o caso de voltar a uma pergunta já respondida, em que
@@ -459,6 +510,7 @@ document.addEventListener("DOMContentLoaded", () => {
       answersField.append(label);
     });
     setOverlayState("archetype");
+    saveProgress();
     requestAnimationFrame(() => questionText.focus());
   };
 
@@ -493,7 +545,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const finishQuiz = () => {
     window.clearTimeout(archetypeTimer);
     archetypeTimer = 0;
-    showResults(calculateProfile());
+    const profile = calculateProfile();
+    clearProgress();
+    storeSet(RESULT_KEY, { perfil: encodeProfile(profile), t: Date.now() });
+    showResults(profile);
   };
 
   const calculateProfile = () => {
@@ -2279,7 +2334,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return section;
   };
 
-  const createComparisonSection = (profile) => {
+  const createComparisonSection = (profile, friendProfile = null) => {
     const groups = [
       { group: "figures", type: "Personalidade", catalog: "personalidades" },
       { group: "countries", type: "País", catalog: "paises" },
@@ -2341,6 +2396,19 @@ document.addEventListener("DOMContentLoaded", () => {
         ].filter(Boolean).join(" ")),
         score: matchScore(profile, item.axes)
       })));
+    // Resultado de outra pessoa, vindo de um link compartilhado (?comparar=).
+    const friendEntry = friendProfile ? {
+      key: "friend",
+      group: "friend",
+      type: "Resultado compartilhado",
+      catalogKey: null,
+      item: { id: "friend", name: "Resultado do link", axes: friendProfile },
+      name: "Resultado do link",
+      meta: "Perfil de quem enviou o link",
+      search: normalize("resultado link amigo compartilhado"),
+      score: matchScore(profile, friendProfile)
+    } : null;
+    if (friendEntry) entries.unshift(friendEntry);
     const topSuggestions = groups.flatMap(({ group }) => entries
       .filter((entry) => entry.group === group)
       .sort((first, second) => second.score - first.score)
@@ -2421,6 +2489,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const avatarFor = (entry, small = false) => {
       const holder = document.createElement("span");
       holder.className = `quiz-compare-avatar${small ? " is-small" : ""}`;
+      if (entry.key === "friend") {
+        const friendIcon = document.createElement("i");
+        friendIcon.className = "fas fa-user-group";
+        friendIcon.setAttribute("aria-hidden", "true");
+        holder.append(friendIcon);
+        return holder;
+      }
       if (entry.key === "you") {
         const crown = document.createElement("i");
         crown.className = "fas fa-crown";
@@ -2906,6 +2981,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     section.append(heading, profiles, picker, empty, result);
+    if (friendEntry) selected.push(friendEntry);
     render();
     return section;
   };
@@ -3552,13 +3628,27 @@ document.addEventListener("DOMContentLoaded", () => {
     cardCircle(svg, { cx: 1105, cy: -25, r: 425, fill: C.circle });
 
     // Cabeçalho: marca, fio e "MEU RESULTADO".
-    const crown = cardNode("g", { transform: "translate(64 78) scale(1.75)" });
-    crown.append(cardNode("path", { d: "M2 17 L0 5 L7 9 L12 1 L17 9 L24 5 L22 17 Z", fill: C.gold }));
-    crown.append(cardNode("rect", { x: 1, y: 19, width: 22, height: 3, rx: 1.5, fill: C.gold, "fill-opacity": 0.75 }));
-    svg.append(crown);
-    cardText(svg, "KING'S", { x: 116, y: 116, size: 46, weight: 700, family: CARD_SERIF, fill: C.text, letterSpacing: 0.5 });
-    cardText(svg, "NEWSLETTER", { x: 118, y: 140, size: 13, weight: 600, fill: C.muted, letterSpacing: 6 });
-    cardLine(svg, 330, 108, 680, 108, { stroke: C.text, strokeOpacity: 0.28, strokeWidth: 2 });
+    // Coroa oficial (livro e pena) da js/brand-crown.js; a coroa de cinco pontas
+    // antiga só aparece se o arquivo da marca não carregar.
+    const brandCrown = globalThis.KingsCrown;
+    let brandTextX = 116;
+    if (brandCrown?.crown && brandCrown.book && brandCrown.quill) {
+      // A coroa ocupa x 137–863 e y 250–751 no desenho original (escala 0,085).
+      const crown = cardNode("g", { transform: "translate(52.4 54.8) scale(0.085)" });
+      [brandCrown.crown, brandCrown.book, brandCrown.quill].forEach((d) => {
+        crown.append(cardNode("path", { d, fill: C.gold, "fill-rule": "evenodd" }));
+      });
+      svg.append(crown);
+      brandTextX = 142;
+    } else {
+      const crown = cardNode("g", { transform: "translate(64 78) scale(1.75)" });
+      crown.append(cardNode("path", { d: "M2 17 L0 5 L7 9 L12 1 L17 9 L24 5 L22 17 Z", fill: C.gold }));
+      crown.append(cardNode("rect", { x: 1, y: 19, width: 22, height: 3, rx: 1.5, fill: C.gold, "fill-opacity": 0.75 }));
+      svg.append(crown);
+    }
+    cardText(svg, "KING'S", { x: brandTextX, y: 116, size: 46, weight: 700, family: CARD_SERIF, fill: C.text, letterSpacing: 0.5 });
+    cardText(svg, "NEWSLETTER", { x: brandTextX + 2, y: 140, size: 13, weight: 600, fill: C.muted, letterSpacing: 6 });
+    cardLine(svg, brandTextX + 214, 108, 680, 108, { stroke: C.text, strokeOpacity: 0.28, strokeWidth: 2 });
     cardText(svg, "MEU RESULTADO", { x: width - pad, y: 118, size: 28, weight: 700, fill: C.muted, letterSpacing: 6, anchor: "end" });
 
     // Categoria e nome da ideologia.
@@ -3893,12 +3983,19 @@ document.addEventListener("DOMContentLoaded", () => {
     toc.dataset.ready = "true";
   };
 
-  const showResults = (profile, shared = false, imported = false) => {
+  const showResults = (profile, shared = false, imported = false, friendProfile = null) => {
     if (window.location.pathname !== "/resultado-politico") {
       const resultUrl = new URL("/resultado-politico", window.location.origin);
       resultUrl.searchParams.set("perfil", encodeProfile(profile));
       resultUrl.searchParams.set("v", "2");
       if (imported) resultUrl.searchParams.set("origem", "12axes");
+      // Veio de um resultado compartilhado sem ter o próprio: compara ao terminar.
+      const pendingCompare = storeGet(COMPARE_KEY);
+      if (!imported && typeof pendingCompare === "string" && /^[A-Za-z0-9_-]{16,160}$/.test(pendingCompare)) {
+        resultUrl.searchParams.set("comparar", pendingCompare);
+        resultUrl.hash = "comparar";
+        storeSet(COMPARE_KEY, null);
+      }
       window.location.assign(resultUrl.toString());
       return;
     }
@@ -3970,32 +4067,59 @@ document.addEventListener("DOMContentLoaded", () => {
         catalogKey: "ideologias"
       }),
       createCompassSection(compass),
-      createComparisonSection(profile),
+      createComparisonSection(profile, friendProfile),
       createAnalysisSection(profile, closestIdeology)
     ].filter(Boolean);
     resultsView.append(...sections);
 
     const actions = document.createElement("div");
     actions.className = "quiz-result-actions";
-    if (!shared) {
-      const share = document.createElement("button");
-      share.type = "button";
-      share.className = "quiz-button quiz-primary";
-      share.textContent = "Copiar link do perfil";
-      share.addEventListener("click", async () => {
-        const url = new URL(window.location.href);
-        url.hash = "quiz-politico";
-        url.search = "";
-        url.searchParams.set("perfil", encodeProfile(profile));
-        url.searchParams.set("v", "2");
-        try {
-          await navigator.clipboard.writeText(url.toString());
-          share.textContent = "Link copiado";
-        } catch {
-          window.prompt("Copie este link para compartilhar seu perfil:", url.toString());
-        }
-      });
-      actions.append(share);
+    // Link do resultado: quem abrir vê este perfil e pode compará-lo com o próprio.
+    const resultLink = () => {
+      const url = new URL("/resultado-politico", window.location.origin);
+      url.searchParams.set("perfil", encodeProfile(profile));
+      url.searchParams.set("v", "2");
+      return url.toString();
+    };
+    const share = document.createElement("button");
+    share.type = "button";
+    share.className = "quiz-button quiz-primary";
+    const shareLabel = shared ? "Copiar link deste resultado" : "Copiar link do meu resultado";
+    share.innerHTML = `<i class="fas fa-link" aria-hidden="true"></i> ${shareLabel}`;
+    let shareTimer = 0;
+    share.addEventListener("click", async () => {
+      const link = resultLink();
+      try {
+        await navigator.clipboard.writeText(link);
+        share.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Link copiado';
+        window.clearTimeout(shareTimer);
+        shareTimer = window.setTimeout(() => {
+          share.innerHTML = `<i class="fas fa-link" aria-hidden="true"></i> ${shareLabel}`;
+        }, 2600);
+      } catch {
+        window.prompt("Copie este link para compartilhar o resultado:", link);
+      }
+    });
+    actions.append(share);
+
+    const ownSaved = storeGet(RESULT_KEY);
+    const ownEncoded = typeof ownSaved?.perfil === "string" && /^[A-Za-z0-9_-]{16,160}$/.test(ownSaved.perfil)
+      ? ownSaved.perfil
+      : null;
+    if (shared && ownEncoded && ownEncoded !== encodeProfile(profile)) {
+      const compareMine = document.createElement("a");
+      compareMine.className = "quiz-button quiz-secondary";
+      const compareUrl = new URL("/resultado-politico", window.location.origin);
+      compareUrl.searchParams.set("perfil", ownEncoded);
+      compareUrl.searchParams.set("v", "2");
+      compareUrl.searchParams.set("comparar", encodeProfile(profile));
+      compareUrl.hash = "comparar";
+      compareMine.href = compareUrl.toString();
+      compareMine.innerHTML = '<i class="fas fa-code-compare" aria-hidden="true"></i> Comparar com o meu resultado';
+      actions.append(compareMine);
+    } else if (shared && !ownEncoded) {
+      // Quem ainda não fez o teste compara automaticamente ao terminar.
+      storeSet(COMPARE_KEY, encodeProfile(profile));
     }
     const download = document.createElement("button");
     download.type = "button";
@@ -4024,13 +4148,96 @@ document.addEventListener("DOMContentLoaded", () => {
     const restart = document.createElement("button");
     restart.type = "button";
     restart.className = "quiz-button quiz-secondary";
-    restart.textContent = shared ? "Fazer meu questionário" : "Refazer questionário";
+    restart.textContent = shared ? (ownEncoded ? "Refazer meu questionário" : "Fazer meu questionário e comparar") : "Refazer questionário";
     restart.addEventListener("click", () => {
       window.location.assign("/teste-politico#quiz-politico");
     });
     actions.append(restart);
-    resultsView.append(actions);
+    const shareHint = document.createElement("p");
+    shareHint.className = "quiz-share-hint";
+    shareHint.textContent = shared
+      ? "O link abre este resultado para qualquer pessoa. Quem já fez o teste pode compará-lo com o próprio, eixo por eixo."
+      : "Envie o link para amigos: quem abrir vê o seu resultado e pode compará-lo com o dele, eixo por eixo.";
+    resultsView.append(actions, shareHint);
     setupResultsToc();
+  };
+
+  const resumeQuiz = (saved) => {
+    if (!questionCard) return;
+    document.body.classList.add("quiz-fullscreen-active");
+    selectedMode = saved.mode;
+    selectedQuestions = questionSet(saved.mode);
+    answers = saved.answers.map((value) => value === null ? undefined : value);
+    current = Math.min(Math.max(0, Number(saved.current) || 0), selectedQuestions.length - 1);
+    archetypeAnswers = saved.archetypeAnswers && typeof saved.archetypeAnswers === "object" ? { ...saved.archetypeAnswers } : {};
+    archetypeIndex = Math.min(Math.max(0, Number(saved.archetypeIndex) || 0), Math.max(0, archetypeQuestions.length - 1));
+    window.clearTimeout(archetypeTimer);
+    archetypeTimer = 0;
+    if (intro) intro.hidden = true;
+    root.hidden = false;
+    error.hidden = true;
+    resultsView.hidden = true;
+    questionView.hidden = false;
+    if (saved.stage === "archetype" && archetypeQuestions.length) renderArchetype();
+    else renderQuestion();
+  };
+
+  // Teste pela metade: cartão "Continue de onde parou" acima das durações.
+  // O endereço /teste-politico#continuar (página inicial) retoma direto.
+  const setupResume = () => {
+    const saved = readProgress();
+    if (!saved || !intro) return;
+    if (window.location.hash === "#continuar") {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      resumeQuiz(saved);
+      return;
+    }
+    const modeNames = { short: "Versão curta", standard: "Versão completa", deep: "Versão extrema" };
+    const percent = Math.round((saved.answered / saved.total) * 100);
+    const card = document.createElement("section");
+    card.className = "quiz-resume";
+    card.setAttribute("aria-labelledby", "quiz-resume-title");
+    const text = document.createElement("div");
+    text.className = "quiz-resume-text";
+    const kicker = document.createElement("span");
+    kicker.className = "quiz-resume-kicker";
+    kicker.textContent = "Teste em andamento";
+    const title = document.createElement("h3");
+    title.id = "quiz-resume-title";
+    title.textContent = "Continue de onde parou";
+    const meta = document.createElement("p");
+    meta.textContent = `${modeNames[saved.mode]} · ${saved.answered} de ${saved.total} respondidas (${percent}%)`;
+    text.append(kicker, title, meta);
+    const bar = document.createElement("div");
+    bar.className = "quiz-resume-bar";
+    bar.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("i");
+    fill.style.width = `${Math.max(3, percent)}%`;
+    bar.append(fill);
+    const buttons = document.createElement("div");
+    buttons.className = "quiz-resume-actions";
+    const resume = document.createElement("button");
+    resume.type = "button";
+    resume.className = "quiz-button quiz-primary";
+    resume.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i> Continuar';
+    resume.addEventListener("click", () => {
+      card.remove();
+      resumeQuiz(saved);
+    });
+    const restartSaved = document.createElement("button");
+    restartSaved.type = "button";
+    restartSaved.className = "quiz-button quiz-secondary";
+    restartSaved.textContent = "Começar do zero";
+    restartSaved.addEventListener("click", () => {
+      clearProgress();
+      card.remove();
+      intro.querySelector('.quiz-lengths input[name="quiz-length"]')?.focus();
+    });
+    buttons.append(resume, restartSaved);
+    card.append(text, bar, buttons);
+    const lengths = intro.querySelector(".quiz-lengths");
+    if (lengths) lengths.before(card);
+    else intro.prepend(card);
   };
 
   const startQuiz = (mode) => {
@@ -4141,7 +4348,13 @@ document.addEventListener("DOMContentLoaded", () => {
       setupManualExplorer();
       const sharedProfile = safeDecodeProfile();
       if (sharedProfile) {
-        showResults(sharedProfile, true);
+        // O próprio resultado (salvo neste navegador) não conta como compartilhado.
+        const ownSaved = storeGet(RESULT_KEY);
+        const isOwn = ownSaved?.perfil === new URLSearchParams(window.location.search).get("perfil");
+        showResults(sharedProfile, !isOwn, false, safeDecodeProfile("comparar"));
+        if (window.location.hash === "#comparar") {
+          requestAnimationFrame(() => document.getElementById("comparar")?.scrollIntoView({ block: "start" }));
+        }
         return;
       }
       const imported = referenceProfile();
@@ -4149,7 +4362,11 @@ document.addEventListener("DOMContentLoaded", () => {
         showResults(imported, false, true);
         return;
       }
-      if (resultsEmpty) showEmptyState();
+      if (resultsEmpty) {
+        showEmptyState();
+        return;
+      }
+      setupResume();
     })
     .catch(setError);
 });

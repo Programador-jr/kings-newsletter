@@ -5,13 +5,13 @@ test('exibe e encerra o carregamento global da página', async ({ page }) => {
 
   const overlay = page.locator('#page-loading-overlay');
   await expect(overlay).toHaveCount(1);
-  // O overlay anuncia a seção para onde o leitor vai.
-  await expect(overlay).toHaveAttribute('aria-label', 'Carregando História');
+  // Só a coroa: as vinhetas por seção saíram.
+  await expect(overlay).toHaveAttribute('aria-label', 'Carregando');
+  await expect(overlay.locator('.page-loading-section')).toHaveCount(0);
   // A marca é a coroa do logo (coroa, livro e pena): animada com a tinta e parada para "reduzir movimento".
   await expect(overlay.locator('svg.page-loading-ink')).toHaveCount(1);
   await expect(overlay.locator('svg.page-loading-ink mask#page-loading-blot')).toHaveCount(1);
   await expect(overlay.locator('svg.page-loading-still path')).toHaveCount(3);
-  await expect(overlay.locator('.page-loading-label')).toHaveText('História');
   await expect(overlay).toHaveAttribute('aria-hidden', 'true');
   await expect(overlay).toHaveCSS('visibility', 'hidden');
   await expect(page.locator('html')).not.toHaveClass(/page-loader-active/);
