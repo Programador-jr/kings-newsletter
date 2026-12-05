@@ -1,0 +1,271 @@
+/* "Continue de onde parou" (js/continue-reading.js): fileira da página inicial
+   e botão flutuante das páginas de estudo. */
+
+/* ----- Página inicial ----- */
+.continue-row {
+  padding: 0 clamp(1.25rem, 5vw, 3rem) 2.5rem;
+}
+
+.continue-row[hidden] {
+  display: none;
+}
+
+.continue-row-heading {
+  margin: 0 0 1rem;
+}
+
+.continue-row-heading .eyebrow {
+  margin-bottom: 0.45rem;
+}
+
+.continue-row-heading h2 {
+  margin: 0;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+/* Fileira horizontal com rolagem por encaixe, como nos apps de streaming. */
+.continue-row-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15.5rem, 18rem);
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0.25rem 0.1rem 0.75rem;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+.continue-card {
+  position: relative;
+  scroll-snap-align: start;
+}
+
+.continue-card-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  min-height: 9.75rem;
+  box-sizing: border-box;
+  padding: 1rem 1rem 1.35rem;
+  overflow: hidden;
+  border: 1px solid var(--card-border, #dce8e4);
+  border-radius: var(--radius-card, 14px);
+  background: var(--card-bg, #fff);
+  box-shadow: var(--shadow-card);
+  color: var(--text-main);
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.continue-card-link:hover,
+.continue-card-link:focus-visible {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--card-border, #dce8e4));
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.continue-card-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.continue-card-kicker {
+  padding-right: 2rem;
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.continue-card-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 1.08rem;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.continue-card-meta {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.continue-card-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Barra de progresso na base do cartão. */
+.continue-card-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 5px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.continue-card-bar i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+.continue-card.is-quiz .continue-card-bar i {
+  background: #c9960c;
+}
+
+.continue-card-remove {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.55rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.continue-card-remove:hover,
+.continue-card-remove:focus-visible {
+  background: var(--tint, rgb(11 118 107 / 9%));
+  color: var(--text-main);
+}
+
+/* ----- Botão flutuante nas páginas de estudo ----- */
+.continue-pill {
+  position: fixed;
+  z-index: 1002;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  display: flex;
+  align-items: stretch;
+  max-width: min(26rem, calc(100vw - 1.5rem));
+  overflow: hidden;
+  border: 1px solid var(--card-border, #dce8e4);
+  border-radius: 16px;
+  background: var(--card-bg, #fff);
+  box-shadow: 0 14px 36px -12px rgb(16 36 32 / 35%);
+  opacity: 0;
+  transform: translate(-50%, 1rem);
+  transition: opacity 240ms ease, transform 240ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.continue-pill.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.continue-pill-resume {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.7rem 0.9rem 0.85rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.continue-pill-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+}
+
+.continue-pill-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.continue-pill-text strong {
+  font-size: 0.95rem;
+}
+
+.continue-pill-text span {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.continue-pill-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
+.continue-pill-bar i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+}
+
+.continue-pill-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.9rem;
+  border: 0;
+  border-left: 1px solid var(--card-border, #dce8e4);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.continue-pill-resume:hover,
+.continue-pill-close:hover {
+  background: var(--tint, rgb(11 118 107 / 9%));
+}
+
+.continue-pill-resume:focus-visible,
+.continue-pill-close:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+/* No celular, fica acima da barra de navegação inferior. */
+@media (max-width: 768px) {
+  .continue-pill {
+    bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .continue-card-link,
+  .continue-pill {
+    transition: none;
+  }
+}
