@@ -72,6 +72,7 @@ app.get('/api/camara-ceap', require('./lib/api-handlers/public-data/camara-ceap'
 app.get('/api/transferegov-emendas', require('./lib/api-handlers/public-data/transferegov-emendas'));
 app.get('/api/impostometro', require('./lib/api-handlers/public-data/impostometro'));
 app.get('/api/gastometro', require('./lib/api-handlers/public-data/gastometro'));
+app.get('/api/search', require('./lib/api-handlers/public-data/search'));
 app.get('/sitemap-edicoes.xml', require('./lib/api-handlers/public-data/sitemap-editions'));
 
 app.get('/', (req, res) => {

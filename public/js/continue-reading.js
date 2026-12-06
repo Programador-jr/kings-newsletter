@@ -9,6 +9,11 @@
  * - Na página inicial, uma fileira de cartões reúne o que ficou pela metade,
  *   incluindo o teste político (o progresso dele é salvo por ideology-quiz.js).
  *
+ * - No Dia em Perspectiva e na Semana em Foco, cada edição tem o seu ponto
+ *   (pelo endereço com ?data= ou ?slug=). O progresso conta até o fim do texto,
+ *   não até o arquivo de edições abaixo dele. Na página de entrada dessas
+ *   seções, o botão leva de volta à edição que ficou pela metade.
+ *
  * Tudo fica só neste navegador (localStorage); nada vai para o servidor.
  */
 (() => {
@@ -36,6 +41,12 @@
     "/economia": "Economia",
     "/como-fiscalizar": "Dados públicos"
   };
+  // Resumos: cada edição tem o seu ponto, identificado pelo parâmetro do endereço.
+  const READS = {
+    "/resumo-diario": { area: "O Dia em Perspectiva", param: "data" },
+    "/weekly": { area: "A Semana em Foco", param: "slug" }
+  };
+  const ARTICLE_SELECTOR = ".weekly-article";
   const QUIZ_MODES = { short: "versão curta", standard: "versão completa", deep: "versão extrema" };
 
   const normalizePath = (pathname) => (pathname || "/")
@@ -129,8 +140,14 @@
 
   // ----- Páginas de estudo: salvar e voltar ao ponto -----
 
-  const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   const absoluteTop = (element) => element.getBoundingClientRect().top + window.scrollY;
+  // Nos resumos, o fim da leitura é o fim do texto, não o arquivo de edições abaixo dele.
+  let readingEnd = null;
+  const maxScroll = () => {
+    const pageMax = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const end = readingEnd?.();
+    return Number.isFinite(end) ? Math.max(0, Math.min(pageMax, end)) : pageMax;
+  };
   const ANCHOR_SELECTOR = "main h2[id], main h3[id], main section[id], main article[id]";
 
   const pageTitle = () => {
@@ -158,8 +175,8 @@
     return Math.round(entry.percent * maxScroll());
   };
 
-  const setupStudyPage = (area) => {
-    let saved = readAll()[path] || null;
+  const setupStudyPage = (area, entryKey = path) => {
+    let saved = readAll()[entryKey] || null;
     // Enquanto o botão "Continuar" está à vista, rolar a partir do topo não
     // apaga o ponto salvo: só conta se o leitor passar dele.
     let holdingSaved = Boolean(saved);
@@ -176,7 +193,7 @@
       holdingSaved = false;
       if (percent >= DONE_PERCENT) {
         saved = null;
-        writeEntry(path, null);
+        writeEntry(entryKey, null);
         return;
       }
       if (percent < MIN_PERCENT) return;
@@ -190,7 +207,7 @@
         section: (anchor?.label || "").replace(/\s+/g, " ").trim().slice(0, 80),
         t: Date.now()
       };
-      writeEntry(path, saved);
+      writeEntry(entryKey, saved);
     };
 
     let timer = 0;
@@ -312,6 +329,64 @@
     });
   };
 
+  // ----- Resumos: cada edição guarda o seu ponto -----
+
+  const readKey = (config, value) => `${path}?${config.param}=${encodeURIComponent(value)}`;
+
+  const setupReadPage = (config, value) => {
+    readingEnd = () => {
+      const article = document.querySelector(ARTICLE_SELECTOR);
+      if (!article || !article.getClientRects().length) return null;
+      return absoluteTop(article) + article.offsetHeight - window.innerHeight * 0.6;
+    };
+    setupStudyPage(config.area, readKey(config, value));
+  };
+
+  // Na entrada da seção, o botão leva à edição que ficou pela metade (a mais recente).
+  const setupReadIndex = (config) => {
+    const prefix = `${path}?${config.param}=`;
+    const entry = Object.entries(readAll())
+      .filter(([key]) => key.startsWith(prefix))
+      .sort(([, first], [, second]) => second.t - first.t)[0];
+    if (!entry) return;
+    const [key, saved] = entry;
+    const pill = document.createElement("div");
+    pill.className = "continue-pill";
+    pill.setAttribute("role", "region");
+    pill.setAttribute("aria-label", "Continuar leitura");
+    const link = document.createElement("a");
+    link.className = "continue-pill-resume";
+    link.href = `${key}${RESUME_HASH}`;
+    link.innerHTML = `<span class="continue-pill-icon">${icon("play")}</span>`;
+    const text = document.createElement("span");
+    text.className = "continue-pill-text";
+    const strong = document.createElement("strong");
+    strong.textContent = "Continuar de onde parou";
+    const title = document.createElement("span");
+    title.className = "continue-pill-title";
+    title.textContent = saved.title || config.area;
+    const meta = document.createElement("span");
+    meta.textContent = saved.section ? `${percentLabel(saved.percent)} · ${saved.section}` : `${percentLabel(saved.percent)} lido`;
+    text.append(strong, title, meta);
+    const bar = document.createElement("span");
+    bar.className = "continue-pill-bar";
+    bar.innerHTML = `<i style="width:${Math.round(saved.percent * 100)}%"></i>`;
+    link.append(text, bar);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "continue-pill-close";
+    close.setAttribute("aria-label", "Dispensar");
+    close.title = "Dispensar";
+    close.innerHTML = icon("close");
+    close.addEventListener("click", () => {
+      pill.classList.remove("is-visible");
+      window.setTimeout(() => pill.remove(), 260);
+    });
+    pill.append(link, close);
+    document.body.append(pill);
+    window.setTimeout(() => window.requestAnimationFrame(() => pill.classList.add("is-visible")), 600);
+  };
+
   // ----- Página inicial: a fileira "Continue de onde parou" -----
 
   const setupHomeRow = () => {
@@ -414,6 +489,12 @@
     if (!storage) return;
     if (path === "/") setupHomeRow();
     else if (STUDIES[path]) setupStudyPage(STUDIES[path]);
+    else if (READS[path]) {
+      const config = READS[path];
+      const value = new URLSearchParams(window.location.search).get(config.param);
+      if (value) setupReadPage(config, value);
+      else setupReadIndex(config);
+    }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });

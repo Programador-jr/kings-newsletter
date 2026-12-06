@@ -590,6 +590,24 @@ const initializeNavigation = () => {
     card.classList.remove("is-loading");
     card.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false })));
   };
+  // A pesquisa profunda só é baixada quando o Explorar abre.
+  let siteSearchScript = null;
+  const loadSiteSearch = () => {
+    if (window.KNSearch) return Promise.resolve();
+    siteSearchScript ||= new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "/js/site-search.js";
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        siteSearchScript = null;
+        script.remove();
+        reject(new Error("Pesquisa indisponível."));
+      };
+      document.head.append(script);
+    });
+    return siteSearchScript;
+  };
   const renderLauncher = () => {
     const activePath = currentCanonicalPath();
     let order = 0;
@@ -631,7 +649,7 @@ const initializeNavigation = () => {
         <div class="site-launcher-feature is-loading" aria-live="polite"><span class="site-launcher-feature-skeleton" aria-hidden="true"></span></div>
         <div class="site-launcher-wide">${wideHtml}</div>
         ${groupsHtml}
-        <p class="site-launcher-empty" hidden>Nenhuma seção encontrada.</p>
+        <div class="site-search" hidden aria-live="polite"></div>
         <footer class="site-launcher-footer">
           <nav class="site-launcher-links" aria-label="Institucional">
             <a href="/privacidade">Privacidade</a><a href="/termos">Termos</a>
@@ -665,33 +683,46 @@ const initializeNavigation = () => {
       button.querySelector("i").className = `fas ${theme === "dark" ? "fa-sun" : "fa-moon"}`;
       button.setAttribute("aria-label", theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
     });
-    // Busca local: filtra os atalhos pelo nome e pela descrição, sem acento.
+    // A busca filtra os atalhos pelo nome e pela descrição e, abaixo deles,
+    // faz a pesquisa profunda em todo o site (páginas, catálogo e notícias).
     const searchInput = launcher.querySelector("#site-launcher-search");
+    const deepSlot = launcher.querySelector(".site-search");
+    let deepSearch = null;
+    const runDeepSearch = query => {
+      if (deepSearch) {
+        deepSearch.run(query);
+        return;
+      }
+      loadSiteSearch().then(() => {
+        if (!launcher.contains(deepSlot) || !window.KNSearch) return;
+        deepSearch ||= window.KNSearch.attach(deepSlot);
+        deepSearch.run(searchInput.value);
+      }).catch(() => {});
+    };
     const applySearch = () => {
       const query = normalizeSearch(searchInput.value);
       const searching = Boolean(query);
-      let visible = 0;
       launcher.querySelectorAll(".site-launcher-tile[data-search]").forEach(item => {
-        const match = !searching || item.dataset.search.includes(query);
-        item.hidden = !match;
-        if (match) visible += 1;
+        item.hidden = searching && !item.dataset.search.includes(query);
       });
       launcher.querySelectorAll(".site-launcher-group").forEach(group => {
         group.hidden = !group.querySelector(".site-launcher-tile:not([hidden])");
       });
       launcher.classList.toggle("is-searching", searching);
-      const empty = launcher.querySelector(".site-launcher-empty");
-      empty.hidden = visible > 0;
-      if (!visible) empty.textContent = `Nenhuma seção encontrada para “${searchInput.value.trim()}”.`;
+      runDeepSearch(searchInput.value);
     };
     searchInput.addEventListener("input", applySearch);
     searchInput.addEventListener("keydown", event => {
       if (event.key !== "Enter") return;
+      event.preventDefault();
       const first = launcher.querySelector(".site-launcher-tile[data-search]:not([hidden])");
-      if (first) {
-        event.preventDefault();
-        first.click();
-      }
+      if (first && normalizeSearch(first.textContent) === normalizeSearch(searchInput.value)) first.click();
+      // No celular, Enter fecha o teclado para o leitor ver os resultados.
+      else searchInput.blur();
+    });
+    // Os resultados são links: fecham o Explorar ao abrir.
+    deepSlot.addEventListener("click", event => {
+      if (event.target.closest("a[href]")) setLauncherOpen(false, { restoreFocus: false });
     });
     launcher.querySelectorAll(".site-launcher-example").forEach(button => button.addEventListener("click", () => {
       searchInput.value = button.textContent;
@@ -699,6 +730,7 @@ const initializeNavigation = () => {
       searchInput.focus({ preventScroll: true });
     }));
     void fillLauncherHeadline();
+    void loadSiteSearch().catch(() => {});
   };
   let launcherCloseTimer = 0;
   const setLauncherOpen = (open, { restoreFocus = true } = {}) => {
