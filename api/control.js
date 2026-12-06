@@ -16,7 +16,8 @@ const handlers = {
   'worker/config': require('../lib/api-handlers/worker/config'),
   'worker/heartbeat': require('../lib/api-handlers/worker/heartbeat'),
   'updates/active': require('../lib/api-handlers/updates/active'),
-  'share-image': require('../lib/api-handlers/public-data/share-image')
+  'share-image': require('../lib/api-handlers/public-data/share-image'),
+  search: require('../lib/api-handlers/public-data/search')
 };
 
 module.exports = function controlHandler(req, res) {

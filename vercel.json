@@ -219,6 +219,10 @@
       "destination": "/api/control?route=worker/config"
     },
     {
+      "source": "/api/search",
+      "destination": "/api/control?route=search"
+    },
+    {
       "source": "/api/worker/heartbeat",
       "destination": "/api/control?route=worker/heartbeat"
     },

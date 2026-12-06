@@ -256,8 +256,8 @@ test('news history groups editions and sorts dates newest first', async () => {
   await newsHandler(createRequest({ query: { history: 'true' } }), response);
 
   assert.equal(response.statusCode, 200);
-  // Leituras públicas são servidas pela CDN em vez de consultar o Mongo a cada visita.
-  assert.equal(response.headers['Cache-Control'], 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400');
+  // O histórico fica na CDN e é renovado a cada 2 horas.
+  assert.equal(response.headers['Cache-Control'], 'public, max-age=0, s-maxage=7200, stale-while-revalidate=86400');
   assert.deepEqual(response.body, [
     { date: '06/10/2026', stories: 1, title: 'Edição de 06/10/2026', issueNumber: null },
     { date: '01/10/2026', stories: 2, title: 'Edição de 01/10/2026', issueNumber: null }

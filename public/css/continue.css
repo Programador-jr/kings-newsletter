@@ -220,6 +220,17 @@
   white-space: nowrap;
 }
 
+/* Na entrada dos resumos, o botão é um link para a edição que ficou pela metade. */
+a.continue-pill-resume {
+  color: inherit;
+  text-decoration: none;
+}
+
+.continue-pill-text .continue-pill-title {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
 .continue-pill-bar {
   position: absolute;
   inset: auto 0 0;
@@ -259,7 +270,7 @@
 /* No celular, fica acima da barra de navegação inferior. */
 @media (max-width: 768px) {
   .continue-pill {
-    bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(6.1rem + env(safe-area-inset-bottom, 0px));
   }
 }
 
