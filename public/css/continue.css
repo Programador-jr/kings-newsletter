@@ -259,7 +259,7 @@
 /* No celular, fica acima da barra de navegação inferior. */
 @media (max-width: 768px) {
   .continue-pill {
-    bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(6.1rem + env(safe-area-inset-bottom, 0px));
   }
 }
 

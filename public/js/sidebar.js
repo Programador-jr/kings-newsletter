@@ -518,9 +518,12 @@ const initializeNavigation = () => {
     if (!bottomMore) return;
     const open = launcherIsOpen();
     const sectionIcon = bottomMore.dataset.sectionIcon;
-    const icon = bottomMore.querySelector("i") || bottomMore.appendChild(document.createElement("i"));
+    const circle = bottomMore.querySelector(".site-bottom-more-circle") || bottomMore;
+    const icon = circle.querySelector("i") || circle.appendChild(document.createElement("i"));
     icon.setAttribute("aria-hidden", "true");
     icon.className = open ? "fas fa-xmark" : (sectionIcon || "fas fa-plus");
+    const label = bottomMore.querySelector(".site-bottom-more-label");
+    if (label) label.textContent = open ? "Fechar" : "Explorar";
     bottomMore.classList.toggle("has-section", !open && Boolean(sectionIcon));
     bottomMore.setAttribute("aria-expanded", String(open));
     const sectionName = bottomMore.dataset.sectionName;
@@ -539,33 +542,163 @@ const initializeNavigation = () => {
     document.body.append(element);
     return element;
   };
+  // Texto vindo do HTML compartilhado ou da API entra sempre escapado.
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+  const normalizeSearch = value => String(value || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const linkPath = link => (link.getAttribute("href") || "/").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  // Manchete do dia no topo do Explorar: busca uma vez, só quando o painel abre.
+  let launcherHeadline = null;
+  const loadLauncherHeadline = async () => {
+    if (launcherHeadline) return launcherHeadline;
+    launcherHeadline = fetch("/api/news", { headers: { Accept: "application/json" } })
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => {
+        const stories = Array.isArray(data?.stories) ? data.stories : [];
+        if (!stories.length) return null;
+        const story = stories.find(item => item?.headline === true) || stories[0];
+        const issue = Number(data?.issueNumber);
+        return {
+          title: String(story?.title || "").trim(),
+          category: String(story?.category || "").trim(),
+          issue: Number.isFinite(issue) && issue > 0 ? `#${String(issue).padStart(3, "0")}` : "",
+          date: /^\d{2}\/\d{2}\/\d{4}$/.test(String(data?.date || "")) ? data.date : "",
+          count: stories.length
+        };
+      })
+      .catch(() => null);
+    return launcherHeadline;
+  };
+  const fillLauncherHeadline = async () => {
+    const card = launcher?.querySelector(".site-launcher-feature");
+    if (!card) return;
+    const headline = await loadLauncherHeadline();
+    if (!launcher?.contains(card)) return;
+    if (!headline?.title) {
+      card.hidden = true;
+      return;
+    }
+    const meta = ["Manchete do dia", headline.issue && `Edição ${headline.issue}`, headline.date].filter(Boolean).join(" · ");
+    card.innerHTML = `
+      <a class="site-launcher-feature-main" href="/">
+        <span class="site-launcher-feature-meta"><span class="site-launcher-feature-dot" aria-hidden="true"></span>${escapeHtml(meta)}</span>
+        <strong class="site-launcher-feature-title">${escapeHtml(headline.title)}</strong>
+        ${headline.category ? `<span class="site-launcher-feature-chip">${escapeHtml(headline.category)}</span>` : ""}
+      </a>
+      <a class="site-launcher-feature-footer" href="/editions">
+        <span>Ver as ${headline.count} notícias da edição</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>`;
+    card.classList.remove("is-loading");
+    card.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false })));
+  };
   const renderLauncher = () => {
     const activePath = currentCanonicalPath();
-    const links = [...(sidebarNav?.querySelectorAll(".site-sidebar-group a[href]") || [])].filter(link => {
-      const path = link.getAttribute("href").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
-      return !primaryRoutes.includes(path);
-    });
-    // Os ícones de baixo aparecem primeiro, como se a grade subisse da barra.
-    const tiles = links.map((link, index) => {
+    let order = 0;
+    const tile = (link, variant) => {
       const href = link.getAttribute("href");
-      const path = href.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
       const icon = link.querySelector("i")?.className || "fas fa-circle";
       const name = link.textContent.trim();
-      const current = path === activePath ? ' aria-current="page"' : "";
-      const row = Math.floor((links.length - 1 - index) / 4);
-      const delay = 60 + row * 45 + (index % 4) * 12;
-      return `<a class="site-launcher-tile" href="${href}" style="--tile-delay:${delay}ms"${current}><span class="site-launcher-icon"><i class="${icon}" aria-hidden="true"></i></span><span class="site-launcher-name">${name}</span></a>`;
+      const desc = link.dataset.desc || "";
+      const current = linkPath(link) === activePath ? ' aria-current="page"' : "";
+      const delay = 40 + Math.min(order++, 18) * 18;
+      const search = escapeHtml(normalizeSearch(`${name} ${desc}`));
+      const arrow = variant === "wide" ? '<i class="fas fa-arrow-right site-launcher-arrow" aria-hidden="true"></i>' : "";
+      return `<a class="site-launcher-tile site-launcher-tile--${variant}" href="${escapeHtml(href)}" data-search="${search}" style="--tile-delay:${delay}ms"${current}><span class="site-launcher-icon"><i class="${escapeHtml(icon)}" aria-hidden="true"></i></span><span class="site-launcher-text"><span class="site-launcher-name">${escapeHtml(name)}</span>${desc ? `<small class="site-launcher-desc">${escapeHtml(desc)}</small>` : ""}</span>${arrow}</a>`;
+    };
+    const groups = [...(sidebarNav?.querySelectorAll(".site-sidebar-group") || [])];
+    const allLinks = groups.flatMap(group => [...group.querySelectorAll("a[href]")]);
+    const isPrimary = link => primaryRoutes.includes(linkPath(link));
+    const wideLinks = allLinks.filter(link => link.hasAttribute("data-launcher-wide") && !isPrimary(link));
+    const wideHtml = wideLinks.map(link => tile(link, "wide")).join("");
+    const groupsHtml = groups.map(group => {
+      const links = [...group.querySelectorAll("a[href]")].filter(link => !isPrimary(link) && !link.hasAttribute("data-launcher-wide"));
+      if (!links.length) return "";
+      const label = group.querySelector(".site-sidebar-label")?.textContent.trim() || "";
+      return `<section class="site-launcher-group"><h2 class="site-launcher-label">${escapeHtml(label)}</h2><div class="site-launcher-grid">${links.map(link => tile(link, "grid")).join("")}</div></section>`;
     }).join("");
+    const examples = ["Impostômetro", "Três Poderes", "Teste político", "Presidentes"];
     // Atalho para instalar o app, quando o navegador permite.
-    const installTile = window.KNInstall?.canInstall()
-      ? '<button type="button" class="site-launcher-tile site-launcher-install" style="--tile-delay:40ms"><span class="site-launcher-icon"><i class="fas fa-download" aria-hidden="true"></i></span><span class="site-launcher-name">Instalar app</span></button>'
+    const installChip = window.KNInstall?.canInstall()
+      ? '<button type="button" class="site-launcher-chip site-launcher-install"><i class="fas fa-download" aria-hidden="true"></i><span>Instalar app</span></button>'
       : "";
-    launcher.innerHTML = `<nav class="site-launcher-grid" aria-label="Seções">${tiles}${installTile}</nav>`;
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    launcher.innerHTML = `
+      <div class="site-launcher-inner">
+        <label class="site-launcher-search">
+          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" id="site-launcher-search" placeholder="Seção, tema ou ferramenta" aria-label="Buscar seções" autocomplete="off" enterkeyhint="go">
+        </label>
+        <p class="site-launcher-hint">Ex.: ${examples.map(example => `<button type="button" class="site-launcher-example">${escapeHtml(example)}</button>`).join('<span aria-hidden="true"> · </span>')}</p>
+        <div class="site-launcher-feature is-loading" aria-live="polite"><span class="site-launcher-feature-skeleton" aria-hidden="true"></span></div>
+        <div class="site-launcher-wide">${wideHtml}</div>
+        ${groupsHtml}
+        <p class="site-launcher-empty" hidden>Nenhuma seção encontrada.</p>
+        <footer class="site-launcher-footer">
+          <nav class="site-launcher-links" aria-label="Institucional">
+            <a href="/privacidade">Privacidade</a><a href="/termos">Termos</a>
+          </nav>
+          <div class="site-launcher-chips">
+            <a class="site-launcher-chip" href="/#subscription-title"><i class="fas fa-envelope" aria-hidden="true"></i><span>Receber por e-mail</span></a>
+            <button type="button" class="site-launcher-chip site-launcher-share"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i><span>Compartilhar</span></button>
+            ${installChip}
+            <button type="button" class="site-launcher-chip site-launcher-chip--icon site-launcher-theme" aria-label="${isDark ? "Ativar tema claro" : "Ativar tema escuro"}"><i class="fas ${isDark ? "fa-sun" : "fa-moon"}" aria-hidden="true"></i></button>
+          </div>
+        </footer>
+      </div>`;
     launcher.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false })));
     launcher.querySelector(".site-launcher-install")?.addEventListener("click", () => {
       setLauncherOpen(false, { restoreFocus: false });
       window.KNInstall?.install();
     });
+    launcher.querySelector(".site-launcher-share")?.addEventListener("click", async () => {
+      const data = { title: "King's Newsletter", text: "Notícias com fonte e contexto, todo dia.", url: window.location.origin + "/" };
+      if (typeof navigator.share === "function") {
+        try { await navigator.share(data); } catch { /* compartilhamento cancelado */ }
+        return;
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${data.text} ${data.url}`)}`, "_blank", "noopener");
+    });
+    launcher.querySelector(".site-launcher-theme")?.addEventListener("click", event => {
+      const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", theme);
+      setTheme(theme);
+      const button = event.currentTarget;
+      button.querySelector("i").className = `fas ${theme === "dark" ? "fa-sun" : "fa-moon"}`;
+      button.setAttribute("aria-label", theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
+    });
+    // Busca local: filtra os atalhos pelo nome e pela descrição, sem acento.
+    const searchInput = launcher.querySelector("#site-launcher-search");
+    const applySearch = () => {
+      const query = normalizeSearch(searchInput.value);
+      const searching = Boolean(query);
+      let visible = 0;
+      launcher.querySelectorAll(".site-launcher-tile[data-search]").forEach(item => {
+        const match = !searching || item.dataset.search.includes(query);
+        item.hidden = !match;
+        if (match) visible += 1;
+      });
+      launcher.querySelectorAll(".site-launcher-group").forEach(group => {
+        group.hidden = !group.querySelector(".site-launcher-tile:not([hidden])");
+      });
+      launcher.classList.toggle("is-searching", searching);
+      const empty = launcher.querySelector(".site-launcher-empty");
+      empty.hidden = visible > 0;
+      if (!visible) empty.textContent = `Nenhuma seção encontrada para “${searchInput.value.trim()}”.`;
+    };
+    searchInput.addEventListener("input", applySearch);
+    searchInput.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      const first = launcher.querySelector(".site-launcher-tile[data-search]:not([hidden])");
+      if (first) {
+        event.preventDefault();
+        first.click();
+      }
+    });
+    launcher.querySelectorAll(".site-launcher-example").forEach(button => button.addEventListener("click", () => {
+      searchInput.value = button.textContent;
+      applySearch();
+      searchInput.focus({ preventScroll: true });
+    }));
+    void fillLauncherHeadline();
   };
   let launcherCloseTimer = 0;
   const setLauncherOpen = (open, { restoreFocus = true } = {}) => {
@@ -575,6 +708,7 @@ const initializeNavigation = () => {
       launcher ||= buildLauncher();
       renderLauncher();
       launcher.hidden = false;
+      launcher.scrollTop = 0;
       // Dois quadros depois, para a transição partir do estado inicial.
       requestAnimationFrame(() => requestAnimationFrame(() => launcher.classList.add("is-open")));
       document.documentElement.classList.add("site-launcher-active");

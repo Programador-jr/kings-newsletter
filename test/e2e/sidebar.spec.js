@@ -121,13 +121,23 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
   await expect(more.locator('i')).toHaveClass(/fa-plus/);
   await expect(more).not.toHaveClass(/active/);
 
-  // O + abre as outras seções na tela toda, em botões quadrados, e vira um X.
+  // O botão Explorar abre as outras seções na tela toda e vira um X com o nome Fechar.
+  await expect(more.locator('.site-bottom-more-label')).toHaveText('Explorar');
   await more.click();
   await expect(launcher).toBeVisible();
   await expect(more).toHaveAttribute('aria-expanded', 'true');
   await expect(more.locator('i')).toHaveClass(/fa-xmark/);
   await expect(launcher.locator('.site-launcher-tile[href="/ideologias"] .site-launcher-icon')).toBeVisible();
+  await expect(more.locator('.site-bottom-more-label')).toHaveText('Fechar');
   await expect(launcher.locator('.site-launcher-tile[href="/historia"]')).toHaveCount(0);
+  // Atalhos em destaque e descrição em cada seção.
+  await expect(launcher.locator('.site-launcher-tile--wide[href="/teste-politico"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile[href="/ideologias"] .site-launcher-desc')).toHaveText('Esquerda, direita e além');
+  // A busca filtra as seções sem depender de acento.
+  await launcher.locator('#site-launcher-search').fill('tres poderes');
+  await expect(launcher.locator('.site-launcher-tile[href="/tres-poderes"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile[href="/ideologias"]')).toBeHidden();
+  await launcher.locator('#site-launcher-search').fill('');
   const box = await launcher.boundingBox();
   expect(box.width).toBe(390);
   expect(box.height).toBe(844);
