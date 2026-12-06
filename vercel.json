@@ -124,15 +124,15 @@
     },
     {
       "source": "/sports/",
-      "destination": "https://kings-sports.vercel.app/sports"
+      "destination": "https://kingssports.shardweb.app"
     },
     {
       "source": "/sports/:path*",
-      "destination": "https://kings-sports.vercel.app/sports/:path*"
+      "destination": "https://kingssports.shardweb.app/:path*"
     },
     {
       "source": "/sports",
-      "destination": "https://kings-sports.vercel.app/sports"
+      "destination": "https://kingssports.shardweb.app"
     },
     {
       "source": "/economy/",
