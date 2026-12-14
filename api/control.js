@@ -10,6 +10,7 @@ const handlers = {
   'admin/email-banner': require('../lib/api-handlers/admin/email-banner'),
   'admin/editorial': require('../lib/api-handlers/admin/editorial'),
   'sitemap/editions': require('../lib/api-handlers/public-data/sitemap-editions'),
+  'rss/feed': require('../lib/api-handlers/public-data/rss-feed'),
   'page/news': require('../lib/api-handlers/public-data/edition-page').news,
   'page/daily': require('../lib/api-handlers/public-data/edition-page').daily,
   'page/weekly': require('../lib/api-handlers/public-data/edition-page').weekly,

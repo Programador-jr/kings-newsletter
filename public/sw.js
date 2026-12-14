@@ -6,7 +6,7 @@
 // API, painel e as extensões (Legis, Sports, Economy) passam direto pela rede.
 //
 // Troque CACHE_VERSION quando mudar a lista de PRECACHE ou a estratégia.
-const CACHE_VERSION = 'kn-v1';
+const CACHE_VERSION = 'kn-v3';
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const OFFLINE_URL = '/offline.html';

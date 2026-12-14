@@ -202,9 +202,9 @@ body.subscription-popup-open {
   flex: 1;
   min-width: 0;
   padding: 0.9rem 1rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: 8px;
-  background: var(--bg-container);
+  background: var(--card-bg);
   color: var(--text-main);
   font: inherit;
   outline: none;
@@ -261,15 +261,15 @@ body.subscription-popup-open {
 
 .subscription-form .subscription-secondary-button {
   width: auto;
-  border: 1px solid var(--border);
-  background: var(--bg-container);
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
   color: var(--text-main);
   text-align: center;
 }
 
 .subscription-form .subscription-secondary-button:hover {
   border-color: var(--primary);
-  background: var(--bg-container);
+  background: var(--card-bg);
   color: var(--primary);
 }
 
@@ -360,9 +360,9 @@ body.subscription-popup-open {
 .subscription-secondary-button {
   display: inline-block;
   padding: 0.85rem 1rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--card-border);
   border-radius: 8px;
-  background: var(--bg-container);
+  background: var(--card-bg);
   color: var(--text-main);
   text-decoration: none;
   font-weight: 700;

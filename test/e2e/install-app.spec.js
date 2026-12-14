@@ -11,7 +11,7 @@ const fakeInstallPrompt = page => page.evaluate(() => {
 
 test('install button, launcher tile and entry invite appear when the app can be installed', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/about');
+  await page.goto('/sobre');
   await page.waitForFunction(() => Boolean(window.KNInstall));
 
   const headerButton = page.locator('#site-install-app');

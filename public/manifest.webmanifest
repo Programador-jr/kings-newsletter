@@ -19,9 +19,9 @@
     { "src": "/assets/icons/kn-crown-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Edições", "url": "/editions", "icons": [{ "src": "/assets/icons/kn-crown-192.png", "sizes": "192x192" }] },
+    { "name": "Edições", "url": "/edicoes", "icons": [{ "src": "/assets/icons/kn-crown-192.png", "sizes": "192x192" }] },
     { "name": "O Dia em Perspectiva", "short_name": "Perspectiva", "url": "/resumo-diario", "icons": [{ "src": "/assets/icons/kn-crown-192.png", "sizes": "192x192" }] },
-    { "name": "A Semana em Foco", "short_name": "Semana", "url": "/weekly", "icons": [{ "src": "/assets/icons/kn-crown-192.png", "sizes": "192x192" }] },
+    { "name": "A Semana em Foco", "short_name": "Semana", "url": "/semanal", "icons": [{ "src": "/assets/icons/kn-crown-192.png", "sizes": "192x192" }] },
     { "name": "Impostômetro", "url": "/impostometro", "icons": [{ "src": "/assets/icons/kn-crown-192.png", "sizes": "192x192" }] }
   ]
 }

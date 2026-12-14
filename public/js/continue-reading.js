@@ -44,6 +44,7 @@
   // Resumos: cada edição tem o seu ponto, identificado pelo parâmetro do endereço.
   const READS = {
     "/resumo-diario": { area: "O Dia em Perspectiva", param: "data" },
+    "/semanal": { area: "A Semana em Foco", param: "slug" },
     "/weekly": { area: "A Semana em Foco", param: "slug" }
   };
   const ARTICLE_SELECTOR = ".weekly-article";

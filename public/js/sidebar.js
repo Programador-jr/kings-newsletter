@@ -438,45 +438,35 @@ const initializeNavigation = () => {
   const sidebar = document.getElementById("site-sidebar");
   const backdrop = document.getElementById("site-sidebar-backdrop");
   const openButton = document.getElementById("sidebar-toggle");
-  const closeButton = document.getElementById("site-sidebar-close");
   const sidebarNav = sidebar?.querySelector(".site-sidebar-nav");
-  const sidebarScrollKey = "site-sidebar-scroll-top";
   const header = document.querySelector(".site-header");
   const sidebarPreferences = sidebar?.querySelector(".site-sidebar-preferences");
-  const preferencesLabel = sidebarPreferences?.querySelector(".site-sidebar-label");
   const palettePicker = sidebarPreferences?.querySelector(".site-palette-picker");
   const headerLinks = header?.querySelector(".header-primary-links");
   const headerNav = header?.querySelector(".header-main-nav");
 
   if (!sidebar || !backdrop || !openButton || !sidebarNav || !headerNav) return;
 
-  const saveSidebarScroll = () => {
-    try {
-      sessionStorage.setItem(sidebarScrollKey, String(Math.round(sidebar.scrollTop)));
-    } catch { /* storage indisponível não impede a navegação */ }
-  };
-  const restoreSidebarScroll = () => {
-    try {
-      const saved = Number(sessionStorage.getItem(sidebarScrollKey));
-      if (!Number.isFinite(saved) || saved <= 0) return;
-      sidebar.scrollTop = saved;
-      requestAnimationFrame(() => {
-        sidebar.scrollTop = saved;
-      });
-    } catch { /* storage indisponível não impede a navegação */ }
-  };
-  sidebar.addEventListener("scroll", saveSidebarScroll, { passive: true });
+  // A barra lateral foi substituída pelo lançador de tela cheia; mantém o <aside>
+  // apenas como fonte de dados das seções carregadas de navigation.html.
+  sidebar.hidden = true;
+  sidebar.setAttribute("aria-hidden", "true");
+  backdrop.hidden = true;
+  backdrop.setAttribute("aria-hidden", "true");
+  openButton.setAttribute("aria-controls", "site-launcher");
 
-  if (canonicalPath !== "/editions") initializeBackToTop();
-  document.getElementById("shared-nav-search")?.toggleAttribute("hidden", canonicalPath !== "/editions");
-  if (canonicalPath === "/editions") headerNav.classList.add("header-main-nav-editions");
+  const isEditionsRoute = canonicalPath === "/edicoes" || canonicalPath === "/editions";
+  if (!isEditionsRoute) initializeBackToTop();
+  document.getElementById("shared-nav-search")?.toggleAttribute("hidden", !isEditionsRoute);
+  if (isEditionsRoute) headerNav.classList.add("header-main-nav-editions");
 
   const currentCanonicalPath = () => {
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
     return path === "/index.html" ? "/" : path.replace(/\.html$/, "");
   };
-  // Destinos fixos da barra inferior do celular; o resto abre pelo botão do meio.
+  // Destinos fixos da barra inferior do celular; no celular ficam fora do Explorar, no desktop entram todos.
   const primaryRoutes = ["/", "/resumo-diario", "/impostometro", "/historia"];
+
   const syncActiveLinks = () => {
     const activePath = currentCanonicalPath();
     [headerLinks, sidebarNav].forEach(container => {
@@ -508,15 +498,21 @@ const initializeNavigation = () => {
       syncLauncherButton?.();
     }
   };
-  // Lançador do celular: as seções que não cabem na barra, em botões quadrados, na tela toda.
+
+  // Explorar em tela cheia: navegação completa em qualquer tela, no mesmo design da bottom navbar móvel.
   const bottomMore = document.getElementById("site-bottom-more");
+  const mobileNavigation = window.matchMedia("(max-width: 768px)");
   let launcher = null;
-  // Durante o fechamento o lançador ainda aparece, mas já conta como fechado.
   let launcherOpen = false;
+  let lastTrigger = null;
   const launcherIsOpen = () => launcherOpen;
+
   function syncLauncherButton() {
-    if (!bottomMore) return;
     const open = launcherIsOpen();
+    openButton.setAttribute("aria-expanded", String(open));
+    openButton.setAttribute("aria-label", open ? "Fechar menu de navegação" : "Abrir menu de navegação");
+    openButton.classList.toggle("is-open", open);
+    if (!bottomMore) return;
     const sectionIcon = bottomMore.dataset.sectionIcon;
     const circle = bottomMore.querySelector(".site-bottom-more-circle") || bottomMore;
     const icon = circle.querySelector("i") || circle.appendChild(document.createElement("i"));
@@ -531,6 +527,7 @@ const initializeNavigation = () => {
       ? "Fechar seções"
       : sectionName ? `Abrir todas as seções (atual: ${sectionName})` : "Abrir todas as seções");
   }
+
   const buildLauncher = () => {
     const element = document.createElement("div");
     element.className = "site-launcher";
@@ -542,9 +539,10 @@ const initializeNavigation = () => {
     document.body.append(element);
     return element;
   };
+
   // Texto vindo do HTML compartilhado ou da API entra sempre escapado.
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-  const normalizeSearch = value => String(value || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const normalizeSearch = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const linkPath = link => (link.getAttribute("href") || "/").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
   // Manchete do dia no topo do Explorar: busca uma vez, só quando o painel abre.
   let launcherHeadline = null;
@@ -584,7 +582,7 @@ const initializeNavigation = () => {
         <strong class="site-launcher-feature-title">${escapeHtml(headline.title)}</strong>
         ${headline.category ? `<span class="site-launcher-feature-chip">${escapeHtml(headline.category)}</span>` : ""}
       </a>
-      <a class="site-launcher-feature-footer" href="/editions">
+      <a class="site-launcher-feature-footer" href="/edicoes">
         <span>Ver as ${headline.count} notícias da edição</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
       </a>`;
     card.classList.remove("is-loading");
@@ -624,11 +622,12 @@ const initializeNavigation = () => {
     };
     const groups = [...(sidebarNav?.querySelectorAll(".site-sidebar-group") || [])];
     const allLinks = groups.flatMap(group => [...group.querySelectorAll("a[href]")]);
-    const isPrimary = link => primaryRoutes.includes(linkPath(link));
-    const wideLinks = allLinks.filter(link => link.hasAttribute("data-launcher-wide") && !isPrimary(link));
+    const hidePrimary = mobileNavigation.matches;
+    const isHiddenPrimary = link => hidePrimary && primaryRoutes.includes(linkPath(link));
+    const wideLinks = allLinks.filter(link => link.hasAttribute("data-launcher-wide") && !isHiddenPrimary(link));
     const wideHtml = wideLinks.map(link => tile(link, "wide")).join("");
     const groupsHtml = groups.map(group => {
-      const links = [...group.querySelectorAll("a[href]")].filter(link => !isPrimary(link) && !link.hasAttribute("data-launcher-wide"));
+      const links = [...group.querySelectorAll("a[href]")].filter(link => !isHiddenPrimary(link) && !link.hasAttribute("data-launcher-wide"));
       if (!links.length) return "";
       const label = group.querySelector(".site-sidebar-label")?.textContent.trim() || "";
       return `<section class="site-launcher-group"><h2 class="site-launcher-label">${escapeHtml(label)}</h2><div class="site-launcher-grid">${links.map(link => tile(link, "grid")).join("")}</div></section>`;
@@ -641,10 +640,15 @@ const initializeNavigation = () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     launcher.innerHTML = `
       <div class="site-launcher-inner">
-        <label class="site-launcher-search">
-          <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-          <input type="search" id="site-launcher-search" placeholder="Seção, tema ou ferramenta" aria-label="Buscar seções" autocomplete="off" enterkeyhint="go">
-        </label>
+        <div class="site-launcher-top">
+          <label class="site-launcher-search">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="site-launcher-search" placeholder="Seção, tema ou ferramenta" aria-label="Buscar seções" autocomplete="off" enterkeyhint="go">
+          </label>
+          <button type="button" class="site-launcher-close" id="site-launcher-close" aria-label="Fechar menu">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
         <p class="site-launcher-hint">Ex.: ${examples.map(example => `<button type="button" class="site-launcher-example">${escapeHtml(example)}</button>`).join('<span aria-hidden="true"> · </span>')}</p>
         <div class="site-launcher-feature is-loading" aria-live="polite"><span class="site-launcher-feature-skeleton" aria-hidden="true"></span></div>
         <div class="site-launcher-wide">${wideHtml}</div>
@@ -663,6 +667,7 @@ const initializeNavigation = () => {
         </footer>
       </div>`;
     launcher.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false })));
+    launcher.querySelector("#site-launcher-close")?.addEventListener("click", () => setLauncherOpen(false));
     launcher.querySelector(".site-launcher-install")?.addEventListener("click", () => {
       setLauncherOpen(false, { restoreFocus: false });
       window.KNInstall?.install();
@@ -732,11 +737,13 @@ const initializeNavigation = () => {
     void fillLauncherHeadline();
     void loadSiteSearch().catch(() => {});
   };
+
   let launcherCloseTimer = 0;
-  const setLauncherOpen = (open, { restoreFocus = true } = {}) => {
+  const setLauncherOpen = (open, { restoreFocus = true, trigger = null } = {}) => {
     window.clearTimeout(launcherCloseTimer);
     launcherOpen = Boolean(open);
     if (open) {
+      lastTrigger = trigger || (mobileNavigation.matches ? bottomMore : openButton);
       launcher ||= buildLauncher();
       renderLauncher();
       launcher.hidden = false;
@@ -744,14 +751,14 @@ const initializeNavigation = () => {
       // Dois quadros depois, para a transição partir do estado inicial.
       requestAnimationFrame(() => requestAnimationFrame(() => launcher.classList.add("is-open")));
       document.documentElement.classList.add("site-launcher-active");
-      launcher.querySelector('[aria-current="page"], a')?.focus({ preventScroll: true });
+      const focusTarget = launcher.querySelector("#site-launcher-search") || launcher.querySelector("a");
+      focusTarget?.focus({ preventScroll: true });
     } else if (launcher && !launcher.hidden) {
       launcher.classList.remove("is-open");
       document.documentElement.classList.remove("site-launcher-active");
-      // Some suavemente antes de sair da árvore de acessibilidade.
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       launcherCloseTimer = window.setTimeout(() => { launcher.hidden = true; }, reduceMotion ? 0 : 240);
-      if (restoreFocus) bottomMore?.focus();
+      if (restoreFocus) (lastTrigger || (mobileNavigation.matches ? bottomMore : openButton))?.focus();
     }
     syncLauncherButton();
   };
@@ -760,105 +767,34 @@ const initializeNavigation = () => {
   window.addEventListener("site:catalog-change", syncActiveLinks);
 
   const headerActions = header?.querySelector(".header-nav-actions");
-  const topPreferences = document.createElement("div");
-  topPreferences.className = "sidebar-top-preferences";
-  if (preferencesLabel) topPreferences.append(preferencesLabel);
   if (themeToggle) {
     Array.from(themeToggle.children)
       .find(child => child.textContent.trim().toLowerCase() === "tema")
       ?.remove();
-    topPreferences.append(themeToggle);
+    themeToggle.classList.remove("header-theme-toggle");
   }
-  if (palettePicker) topPreferences.append(palettePicker);
-  sidebar.insertBefore(topPreferences, sidebarNav);
+  if (headerActions) {
+    headerActions.classList.add("header-mobile-preferences");
+    headerActions.prepend(...[palettePicker, themeToggle].filter(Boolean));
+  }
   sidebarPreferences?.remove();
 
-  const desktopSidebar = window.matchMedia("(min-width: 1100px)");
-  // No celular, a bottom navbar substitui o hambúrguer e as preferências sobem para o topo.
-  const mobileNavigation = window.matchMedia("(max-width: 768px)");
-  let desktopSidebarOpen = true;
-  const syncThemeToggleLocation = () => {
-    if (!headerActions) return;
-    const isMobile = mobileNavigation.matches;
-    headerActions.classList.toggle("header-mobile-preferences", isMobile);
-    topPreferences.hidden = isMobile;
-    if (isMobile) {
-      themeToggle?.classList.remove("header-theme-toggle");
-      headerActions.prepend(...[palettePicker, themeToggle].filter(Boolean));
-      return;
-    }
-    if (themeToggle) {
-      themeToggle.classList.toggle("header-theme-toggle", desktopSidebar.matches);
-      if (desktopSidebar.matches) headerActions.append(themeToggle);
-      else topPreferences.append(themeToggle);
-    }
-    if (palettePicker) topPreferences.append(palettePicker);
-  };
-  const syncBottomMore = () => {};
-  const syncSidebarLayout = () => {
-    const isDesktop = desktopSidebar.matches;
-    const isOpen = isDesktop && desktopSidebarOpen;
-    sidebar.classList.toggle("is-open", isOpen);
-    backdrop.classList.remove("is-open");
-    sidebar.setAttribute("aria-hidden", String(!isOpen));
-    backdrop.setAttribute("aria-hidden", "true");
-    openButton.setAttribute("aria-expanded", String(isOpen));
-    openButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-    document.body.classList.toggle("sidebar-collapsed", isDesktop && !isOpen);
-    document.body.classList.remove("sidebar-open");
-    syncBottomMore();
-  };
-
-  const setOpen = open => {
-    const isDesktop = desktopSidebar.matches;
-    const isOpen = isDesktop || Boolean(open);
-    if (isDesktop) desktopSidebarOpen = true;
-    sidebar.classList.toggle("is-open", isOpen);
-    backdrop.classList.toggle("is-open", isOpen && !isDesktop);
-    sidebar.setAttribute("aria-hidden", String(!isOpen));
-    backdrop.setAttribute("aria-hidden", String(!isOpen || isDesktop));
-    openButton.setAttribute("aria-expanded", String(isOpen));
-    openButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-    document.body.classList.toggle("sidebar-collapsed", isDesktop && !isOpen);
-    document.body.classList.toggle("sidebar-open", isOpen && !isDesktop);
-    syncBottomMore();
-    if (isOpen) closeButton?.focus();
-    else openButton.focus();
-  };
-
-  syncThemeToggleLocation();
   // O aviso não é necessário para a primeira pintura: espera o navegador ficar ocioso.
   const scheduleIdle = typeof window.requestIdleCallback === "function"
     ? (callback, options) => window.requestIdleCallback(callback, options)
     : callback => window.setTimeout(callback, 1);
   scheduleIdle(() => void initializeUpdateNotice(headerActions), { timeout: 2000 });
-  desktopSidebar.addEventListener("change", syncThemeToggleLocation);
-  mobileNavigation.addEventListener("change", syncThemeToggleLocation);
-  syncSidebarLayout();
-  restoreSidebarScroll();
-  desktopSidebar.addEventListener("change", syncSidebarLayout);
-  openButton.addEventListener("click", () => {
-    setOpen(desktopSidebar.matches ? !sidebar.classList.contains("is-open") : true);
-  });
-  bottomMore?.addEventListener("click", () => setLauncherOpen(!launcherIsOpen()));
+
+  openButton.addEventListener("click", () => setLauncherOpen(!launcherIsOpen(), { trigger: openButton }));
+  bottomMore?.addEventListener("click", () => setLauncherOpen(!launcherIsOpen(), { trigger: bottomMore }));
   mobileNavigation.addEventListener("change", () => {
-    if (!mobileNavigation.matches && launcherIsOpen()) setLauncherOpen(false, { restoreFocus: false });
+    if (launcherIsOpen()) renderLauncher();
   });
-  closeButton?.addEventListener("click", () => setOpen(false));
-  backdrop.addEventListener("click", () => setOpen(false));
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && launcherIsOpen()) {
       setLauncherOpen(false);
-      return;
-    }
-    if (event.key === "Escape" && !desktopSidebar.matches && sidebar.classList.contains("is-open")) {
-      setOpen(false);
     }
   });
-  sidebar.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    saveSidebarScroll();
-    setOpen(false);
-  }));
 };
 
 const mountSharedNavigation = async () => {

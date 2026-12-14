@@ -13,14 +13,26 @@ test('public data function runs in São Paulo, next to its Brazilian sources', (
 test('static cache headers in vercel.json match lib/static-cache rules', () => {
   const { STATIC_CACHE_RULES } = require('../lib/static-cache');
   const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
-  const fromVercel = (config.headers || []).map(({ source, headers }) => ({
-    source,
-    cacheControl: headers.find(header => header.key === 'Cache-Control')?.value
-  }));
+  const fromVercel = (config.headers || [])
+    .filter(({ headers }) => headers.some(header => header.key === 'Cache-Control'))
+    .map(({ source, headers }) => ({
+      source,
+      cacheControl: headers.find(header => header.key === 'Cache-Control')?.value
+    }));
   assert.deepEqual(
     fromVercel,
     STATIC_CACHE_RULES.map(({ source, cacheControl }) => ({ source, cacheControl }))
   );
+});
+
+test('vercel.json sets global security headers for static pages', () => {
+  const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  const globalRule = (config.headers || []).find(rule => rule.source === '/(.*)');
+  assert.ok(globalRule, 'falta regra global de segurança em vercel.json');
+  const keys = new Set(globalRule.headers.map(header => header.key));
+  for (const key of ['X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy', 'Strict-Transport-Security']) {
+    assert.ok(keys.has(key), `falta header de segurança ${key}`);
+  }
 });
 
 test('static cache rules leave HTML pages revalidating and cache shared assets', () => {
@@ -32,11 +44,22 @@ test('static cache rules leave HTML pages revalidating and cache shared assets',
   assert.match(staticCacheControl('/data/political-catalog.json'), /max-age=3600/);
   assert.match(staticCacheControl('/fonts/inter-latin-400.woff2'), /immutable/);
 });
-test('singular party route permanently redirects to the Newsletter party catalog', () => {
+test('legacy alias routes permanently redirect to canonical paths in vercel.json', () => {
   const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
-  assert.ok(config.redirects.some(rule =>
-    rule.source === '/partido' &&
-    rule.destination === '/partidos' &&
-    rule.permanent === true
-  ));
+  const expected = [
+    ['/editions', '/edicoes'],
+    ['/weekly', '/semanal'],
+    ['/about', '/sobre'],
+    ['/partido', '/partidos'],
+    ['/como-funciona-estado', '/estado-brasileiro'],
+    ['/impostos-gastos', '/gastometro'],
+    ['/valores', '/catalogo-politico?catalogo=valores']
+  ];
+  for (const [source, destination] of expected) {
+    assert.ok(config.redirects.some(rule =>
+      rule.source === source &&
+      rule.destination === destination &&
+      rule.permanent === true
+    ), `falta redirect 301 de ${source} para ${destination}`);
+  }
 });

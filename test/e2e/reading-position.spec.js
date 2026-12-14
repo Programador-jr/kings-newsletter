@@ -43,7 +43,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 test('opening and closing the share panel keeps the reader in place', async ({ page }) => {
   await mockNewsApi(page);
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   const before = await scrollToStory(page, 7);
   expect(before.y).toBeGreaterThan(1000);
 
@@ -61,7 +61,7 @@ test('opening and closing the share panel keeps the reader in place', async ({ p
 
 test('reloading the page returns to the story the reader was on', async ({ page }) => {
   await mockNewsApi(page);
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   const { top } = await scrollToStory(page, 9);
 
   await page.reload();
@@ -71,7 +71,7 @@ test('reloading the page returns to the story the reader was on', async ({ page 
 
 test('after sharing, reopening the page in a new tab returns to the same story', async ({ context, page }) => {
   await mockNewsApi(page);
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   const { top } = await scrollToStory(page, 5);
   await page.locator('#noticia-5 .share-trigger').evaluate(button => button.click());
   // O leitor sai para outro app com o painel aberto e o sistema fecha a aba.
@@ -79,7 +79,7 @@ test('after sharing, reopening the page in a new tab returns to the same story',
 
   const reopened = await context.newPage();
   await mockNewsApi(reopened);
-  await reopened.goto('/editions');
+  await reopened.goto('/edicoes');
   await expect(reopened.locator('#noticia-5')).toBeVisible();
   await expect.poll(() => storyTop(reopened, 5)).toBe(top);
 
@@ -87,7 +87,7 @@ test('after sharing, reopening the page in a new tab returns to the same story',
   await reopened.close();
   const later = await context.newPage();
   await mockNewsApi(later);
-  await later.goto('/editions');
+  await later.goto('/edicoes');
   await expect(later.locator('#noticia-5')).toBeVisible();
   await later.waitForTimeout(500);
   expect(await later.evaluate(() => window.scrollY)).toBe(0);
@@ -95,13 +95,13 @@ test('after sharing, reopening the page in a new tab returns to the same story',
 
 test('a fresh visit without sharing starts at the top', async ({ context, page }) => {
   await mockNewsApi(page);
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   await scrollToStory(page, 6);
   await page.close({ runBeforeUnload: true });
 
   const next = await context.newPage();
   await mockNewsApi(next);
-  await next.goto('/editions');
+  await next.goto('/edicoes');
   await expect(next.locator('#noticia-6')).toBeVisible();
   await next.waitForTimeout(500);
   expect(await next.evaluate(() => window.scrollY)).toBe(0);

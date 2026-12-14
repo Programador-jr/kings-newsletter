@@ -16,5 +16,5 @@ test('o índice divide as páginas por seção e inclui o catálogo político', 
   assert.match(separation.x, /freios|competências/);
   assert.ok(index.entries.some(entry => entry.k === 'catalog' && entry.u === '/personalidades#karl-marx'));
   // Páginas montadas pelo banco ficam de fora: o conteúdo delas vem de /api/search.
-  assert.ok(!index.entries.some(entry => ['/', '/editions', '/weekly', '/resumo-diario'].includes(entry.u.split('#')[0])));
+  assert.ok(!index.entries.some(entry => ['/', '/edicoes', '/semanal', '/editions', '/weekly', '/resumo-diario'].includes(entry.u.split('#')[0])));
 });

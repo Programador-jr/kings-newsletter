@@ -5,6 +5,7 @@ const { test } = require('node:test');
 const control = require('../api/control');
 const vercel = require('../vercel.json');
 const { renderSitemap } = require('../lib/api-handlers/public-data/sitemap-editions');
+const { renderRss } = require('../lib/api-handlers/public-data/rss-feed');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
 const SITE = 'https://kingsnewsletter.com';
@@ -22,7 +23,7 @@ test('every public page has a title and a search description of sane length', ()
     const head = headOf(name);
     const title = head.match(/<title>([^<]+)<\/title>/)?.[1];
     const description = meta(head, 'name', 'description');
-    assert.ok(title && title.length <= 80, `${name}: título ausente ou longo`);
+    assert.ok(title && title.length <= 60, `${name}: título ausente ou longo (${title?.length})`);
     assert.ok(description && description.length >= 50 && description.length <= 165, `${name}: descrição fora de 50–165 caracteres`);
     assert.match(head, /^\s*<meta charset="utf-8">/, `${name}: charset deve ser a primeira tag do head`);
   }
@@ -32,7 +33,7 @@ test('indexable pages declare canonical, Open Graph, Twitter and valid JSON-LD',
   for (const name of pages.filter(page => !NOINDEX.has(page))) {
     const head = headOf(name);
     if (DYNAMIC.has(name)) assert.match(head, /src="\/js\/seo-meta\.js"/, `${name}: falta seo-meta.js`);
-    else assert.match(head, new RegExp(`<link rel="canonical" href="${SITE}/`), `${name}: falta canonical`);
+    assert.match(head, new RegExp(`<link rel="canonical" href="${SITE}/`), `${name}: falta canonical`);
     for (const key of ['og:title', 'og:description', 'og:image', 'og:image:alt']) {
       assert.ok(meta(head, 'property', key), `${name}: falta ${key}`);
     }
@@ -70,15 +71,17 @@ test('central sitemap index references every module and the Newsletter static si
     assert.ok(sitemap.includes(`<loc>${SITE}/${child}</loc>`), `${child} ausente do índice central`);
   }
   const newsletterSitemap = fs.readFileSync(path.join(PUBLIC, 'sitemap-newsletter.xml'), 'utf8');
+  const ROUTE_ALIASES = { 'editions.html': '/edicoes', 'weekly.html': '/semanal', 'about.html': '/sobre' };
   for (const name of pages.filter(page => !NOINDEX.has(page))) {
-    const canonical = name === 'index.html' ? `${SITE}/` : `${SITE}/${name.replace(/\.html$/, '')}`;
+    const route = name === 'index.html' ? '/' : (ROUTE_ALIASES[name] || `/${name.replace(/\.html$/, '')}`);
+    const canonical = `${SITE}${route}`;
     assert.ok(newsletterSitemap.includes(`<loc>${canonical}</loc>`), `${name} fora do sitemap-newsletter.xml`);
   }
 });
 
 test('editions sitemap escapes URLs and is routed on Vercel and in the control router', () => {
-  const xml = renderSitemap([{ loc: `${SITE}/weekly?slug=a&b`, lastmod: '2026-11-25' }]);
-  assert.match(xml, /<loc>https:\/\/kingsnewsletter\.com\/weekly\?slug=a&amp;b<\/loc>/);
+  const xml = renderSitemap([{ loc: `${SITE}/semanal?slug=a&b`, lastmod: '2026-11-25' }]);
+  assert.match(xml, /<loc>https:\/\/kingsnewsletter\.com\/semanal\?slug=a&amp;b<\/loc>/);
   assert.match(xml, /<lastmod>2026-11-25<\/lastmod>/);
   assert.ok(vercel.rewrites.some(rule => rule.source === '/sitemap-edicoes.xml' &&
     rule.destination === '/api/control?route=sitemap/editions'));
@@ -139,12 +142,13 @@ test('edition page without a parameter serves the static page unchanged', async 
 });
 
 test('Vercel sends edition URLs with a parameter to the meta function and bundles the templates', () => {
-  const routes = { '/editions': ['date', 'page/news'], '/weekly': ['slug', 'page/weekly'], '/resumo-diario': ['data', 'page/daily'] };
+  const routes = { '/edicoes': ['date', 'page/news'], '/semanal': ['slug', 'page/weekly'], '/resumo-diario': ['data', 'page/daily'] };
+  const templateFiles = { '/edicoes': '/editions.html', '/semanal': '/weekly.html', '/resumo-diario': '/resumo-diario.html' };
   for (const [source, [key, route]] of Object.entries(routes)) {
     const rules = vercel.rewrites.filter(rule => rule.source === source);
     assert.deepEqual(rules[0].has, [{ type: 'query', key }], `${source}: regra com parâmetro deve vir primeiro`);
     assert.equal(rules[0].destination, `/api/control?route=${route}`);
-    assert.equal(rules[1].destination, `${source}.html`);
+    assert.equal(rules[1].destination, templateFiles[source]);
   }
   const include = vercel.functions['api/control.js'].includeFiles;
   for (const file of ['editions', 'resumo-diario', 'weekly']) assert.ok(include.includes(file));
@@ -157,4 +161,61 @@ test('link previews use a 960px Wikimedia thumbnail instead of the original file
   );
   assert.equal(editionPage.previewImage('https://example.com/foto.jpg'), 'https://example.com/foto.jpg');
   assert.equal(editionPage.previewImage('https://upload.wikimedia.org/wikipedia/commons/a/ab/Mapa.svg'), 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Mapa.svg');
+});
+
+test('edition pages render SSR body content in raw HTML when ssr payload is provided', () => {
+  const html = fs.readFileSync(path.join(PUBLIC, 'resumo-diario.html'), 'utf8');
+  const out = editionPage.applyMeta(html, {
+    canonical: `${SITE}/resumo-diario?data=2026-12-13`,
+    title: 'Teste SSR | King\'s Newsletter',
+    description: 'Descrição de teste para SSR.',
+    type: 'article',
+    ssr: {
+      kind: 'daily',
+      heading: 'Manchete SSR & <Segura>',
+      deck: 'Subtítulo da edição.',
+      bodyHtml: '<article data-ssr="true"><h2>Notícia 1</h2><p>Resumo.</p></article>'
+    }
+  });
+  assert.match(out, /<h1 id="weekly-title">Manchete SSR &amp; &lt;Segura&gt;<\/h1>/);
+  assert.match(out, /<p id="weekly-deck">Subtítulo da edição\.<\/p>/);
+  assert.match(out, /id="weekly-skeleton" aria-hidden="true" hidden>/);
+  assert.match(out, /<div id="weekly-edition" class="page-section weekly-edition"><article data-ssr="true"><h2>Notícia 1<\/h2>/);
+});
+
+test('RSS feed renders valid XML, escapes entities, and is wired in Vercel, control router, and HTML autodiscovery', () => {
+  const xml = renderRss([
+    {
+      title: 'Economia & Política <2026>',
+      link: `${SITE}/resumo-diario?data=2026-12-13`,
+      description: 'Resumo com "aspas" & contexto.',
+      pubDate: new Date('2026-12-13T12:00:00Z'),
+      categories: ['Economia']
+    }
+  ]);
+  assert.match(xml, /<rss version="2\.0"/);
+  assert.match(xml, /<title>Economia &amp; Política &lt;2026&gt;<\/title>/);
+  assert.match(xml, /<link>https:\/\/kingsnewsletter\.com\/resumo-diario\?data=2026-12-13<\/link>/);
+  assert.ok(vercel.rewrites.some(rule => rule.source === '/rss.xml' && rule.destination === '/api/control?route=rss/feed'));
+  const response = { statusCode: null, headers: {}, setHeader(k, v) { this.headers[k] = v; }, status(code) { this.statusCode = code; return this; }, end() { return this; } };
+  control({ query: { route: 'rss/feed' }, method: 'POST' }, response);
+  assert.equal(response.statusCode, 405);
+  for (const name of ['index.html', 'editions.html', 'resumo-diario.html', 'weekly.html']) {
+    assert.match(headOf(name), /<link rel="alternate" type="application\/rss\+xml"[^>]+href="https:\/\/kingsnewsletter\.com\/rss\.xml"/, `${name}: falta autodiscovery RSS`);
+  }
+});
+
+test('editorial guides include Article JSON-LD, llms.txt exists, and internal links use canonical /estado-brasileiro', () => {
+  const llms = fs.readFileSync(path.join(PUBLIC, 'llms.txt'), 'utf8');
+  assert.match(llms, /https:\/\/kingsnewsletter\.com\/rss\.xml/);
+  assert.match(llms, /https:\/\/kingsnewsletter\.com\/sitemap\.xml/);
+  for (const file of ['historia.html', 'ideologias.html', 'estado-brasileiro.html', 'tres-poderes.html', 'politicas-publicas.html']) {
+    const ld = headOf(file).match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+    const parsed = JSON.parse(ld[1]);
+    assert.ok(parsed['@graph'].some(node => node['@type'] === 'Article'), `${file}: falta Article JSON-LD`);
+  }
+  for (const file of ['navigation.html', 'footer.html', 'politica.html']) {
+    const content = fs.readFileSync(path.join(PUBLIC, file), 'utf8');
+    assert.doesNotMatch(content, /href="\/como-funciona-estado"/, `${file}: deve apontar para /estado-brasileiro`);
+  }
 });

@@ -65,7 +65,7 @@ const mainContent = html => {
 
 const ANCHOR = /<(h2|h3|section|article)\b[^>]*\bid="([^"]+)"[^>]*>/gi;
 // Páginas montadas a partir do banco: o conteúdo delas entra pela rota /api/search.
-const DYNAMIC_PAGES = new Set(['/', '/editions', '/weekly', '/resumo-diario']);
+const DYNAMIC_PAGES = new Set(['/', '/edicoes', '/semanal', '/editions', '/weekly', '/resumo-diario']);
 const pageEntries = [];
 for (const page of pages) {
   if (DYNAMIC_PAGES.has(page.href)) continue;

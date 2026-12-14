@@ -18,7 +18,7 @@ test('histórico abre sem baixar cada edição e guarda edições passadas por 2
     return route.fulfill({ json: { date: date || '06/12/2026', issueNumber: date === '05/12/2026' ? 46 : 47, stories: [{ title: 'Notícia', category: 'Brasil' }] } });
   });
 
-  await page.goto('/editions', { waitUntil: 'domcontentloaded' });
+  await page.goto('/edicoes', { waitUntil: 'domcontentloaded' });
   await page.locator('#history-toggle').click();
   const items = page.locator('#history-list .history-item');
   await expect(items).toHaveCount(2);
@@ -32,7 +32,7 @@ test('histórico abre sem baixar cada edição e guarda edições passadas por 2
   expect(calls.dates).toEqual(['05/12/2026']);
 
   // Recarregando, o histórico e a edição passada saem do cache local.
-  await page.goto('/editions?date=05/12/2026', { waitUntil: 'domcontentloaded' });
+  await page.goto('/edicoes?date=05/12/2026', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#edition-title')).toHaveText('Edição #046 • 05/12/2026');
   await page.locator('#history-toggle').click();
   await expect(items).toHaveCount(2);
@@ -51,7 +51,7 @@ test('histórico abre sem baixar cada edição e guarda edições passadas por 2
       localStorage.setItem(key, JSON.stringify(entry));
     }
   });
-  await page.goto('/editions?date=05/12/2026', { waitUntil: 'domcontentloaded' });
+  await page.goto('/edicoes?date=05/12/2026', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#edition-title')).toHaveText('Edição #046 • 05/12/2026');
   await expect.poll(() => calls.dates.length).toBe(2);
 });

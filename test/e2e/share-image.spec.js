@@ -17,7 +17,7 @@ test('reader can switch between newspaper and editorial share-image styles', asy
       body: JSON.stringify({ date: '25/11/2026', issueNumber: 68, stories })
     });
   });
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   await page.locator('#noticia-1 .share-trigger').click();
 
   const dialog = page.locator('dialog.share-dialog');
@@ -47,7 +47,7 @@ test('image color choices appear only when theme or palette differs from default
       })
     });
   });
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   await page.locator('#noticia-1 .share-trigger').click();
 
   const dialog = page.locator('dialog.share-dialog');
@@ -85,7 +85,7 @@ test('share image colors can follow the page theme or stay at the original desig
       })
     });
   });
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   await page.locator('#noticia-1 .share-trigger').click();
 
   const dialog = page.locator('dialog.share-dialog');
@@ -148,7 +148,7 @@ test('newspaper share image keeps its printed-paper design in dark mode', async 
       })
     });
   });
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   await page.locator('#noticia-1 .share-trigger').click();
 
   const dialog = page.locator('dialog.share-dialog');

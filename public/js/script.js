@@ -209,7 +209,7 @@ const setLoadingState = (loading) => {
 };
 
 const currentPage = window.location.pathname;
-const isEditionsPage = currentPage === "/editions" || currentPage === "/editions/" || currentPage === "/editions.html";
+const isEditionsPage = currentPage === "/edicoes" || currentPage === "/edicoes/" || currentPage === "/editions" || currentPage === "/editions/" || currentPage === "/editions.html";
 
 setLoadingState(true);
 
@@ -353,7 +353,7 @@ window.loadArchiveEdition = function(date) {
   }
 
   if (!isEditionsPage) {
-    window.location.href = `/editions?date=${encodeURIComponent(date)}`;
+    window.location.href = `/edicoes?date=${encodeURIComponent(date)}`;
     return;
   }
 
@@ -457,7 +457,7 @@ function createStoryCard(story, featured = false, index = 0) {
     article.append(createElement('h2', '', story?.title));
 
     const editionLink = createElement('a', 'home-edition-link');
-    editionLink.href = '/editions';
+    editionLink.href = '/edicoes';
     editionLink.setAttribute('aria-label', 'Abrir edição completa');
     editionLink.append(
       createElement('span', '', 'Abrir edição'),
@@ -506,7 +506,7 @@ function createStoryCard(story, featured = false, index = 0) {
     actions.prepend(window.KingsShare.button({
       ...story,
       kicker: formatEditionLabel(currentEdition.issueNumber, currentEdition.date),
-      url: window.KingsShare.permalink('/editions', { date: currentEdition.date }, article.id)
+      url: window.KingsShare.permalink('/edicoes', { date: currentEdition.date }, article.id)
     }));
     footer.append(actions);
   }

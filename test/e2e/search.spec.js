@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 const remote = {
   query: 'constituicao',
-  news: [{ title: 'STF julga ação sobre a Constituição', category: 'Justiça', date: '05/12/2026', snippet: 'O tribunal analisa se a lei respeita a Constituição Federal.', url: '/editions?date=05%2F12%2F2026' }],
+  news: [{ title: 'STF julga ação sobre a Constituição', category: 'Justiça', date: '05/12/2026', snippet: 'O tribunal analisa se a lei respeita a Constituição Federal.', url: '/edicoes?date=05%2F12%2F2026' }],
   digests: [{ title: 'Resumo de sexta', date: '2026-12-05', section: 'Congresso discute emenda', snippet: 'A emenda à Constituição avança.', url: '/resumo-diario?data=2026-12-05#noticia-2' }],
   weekly: []
 };
