@@ -505,7 +505,7 @@
     const key = dateKey(edition.date);
     const weekday = formatDay(key, { weekday: 'long' });
     setHeader(`Edição de ${edition.date}`, `${weekday ? weekday.charAt(0).toUpperCase() + weekday.slice(1) + ' · ' : ''}${plural(edition.stories.length, ['notícia', 'notícias'])}`,
-      null, `/editions?date=${edition.date}`);
+      null, `/edicoes?date=${edition.date}`);
     editorNode.replaceChildren(
       notice('Cada notícia é salva separadamente. O link da imagem é usado como está (não é copiado para o armazenamento do site).'),
       ...edition.stories.map((story, index) => newsStoryBlock(story, index))
@@ -649,7 +649,7 @@
     const period = [brDate(dateKey(edition.weekStart)), brDate(dateKey(edition.weekEnd))].filter(Boolean).join(' a ');
     const total = edition.sections.reduce((sum, section) => sum + section.stories.length, 0);
     setHeader(edition.title || label, [label, period, plural(total, ['notícia', 'notícias'])].filter(Boolean).join(' · '),
-      edition.status, edition.status === 'published' ? `/weekly?slug=${encodeURIComponent(edition.slug)}` : '');
+      edition.status, edition.status === 'published' ? `/semanal?slug=${encodeURIComponent(edition.slug)}` : '');
     const doc = documentForm(edition, 'weekly', (form, data) => [
       group('Capa da edição',
         field(form, 'Título', 'title', data.title, { required: true, max: 300, wide: true }),

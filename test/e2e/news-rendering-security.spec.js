@@ -51,7 +51,7 @@ async function mockNewsApi(page) {
 
 test('news content is rendered as text and dangerous source URLs are rejected', async ({ page }) => {
   await mockNewsApi(page);
-  await page.goto('/editions');
+  await page.goto('/edicoes');
 
   const card = page.locator('#news-grid .story').first();
   await expect(card.locator('h2')).toHaveText(maliciousStory.title);
@@ -87,7 +87,7 @@ test('category values are text, not markup, and valid HTTPS source links remain 
     });
   });
 
-  await page.goto('/editions');
+  await page.goto('/edicoes');
 
   const category = page.locator('#filter-buttons button').filter({ hasText: maliciousStory.category });
   await expect(category).toHaveCount(1);
@@ -98,7 +98,7 @@ test('category values are text, not markup, and valid HTTPS source links remain 
 
 test('archive titles are rendered as text and archive dates are safely encoded', async ({ page }) => {
   await mockNewsApi(page);
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   await page.locator('#history-toggle').click();
 
   const historyItem = page.locator('#history-list .history-item').first();

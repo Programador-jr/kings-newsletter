@@ -2,7 +2,7 @@ const { expect, test } = require('@playwright/test');
 
 const routes = [
   '/',
-  '/editions',
+  '/edicoes',
   '/historia',
   '/presidentes',
   '/politica',
@@ -24,36 +24,43 @@ const routes = [
   '/gastos-publicos',
   '/gastos-parlamentares',
   '/como-fiscalizar',
-  '/about',
+  '/sobre',
   '/subscription-status.html?status=confirmed',
   '/not-found'
 ];
 
-test('sidebar is persistent and complete on every desktop screen', async ({ page }) => {
-  test.setTimeout(60_000);
-  for (const route of routes) {
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(route, { waitUntil: 'domcontentloaded' });
-
-    const openButton = page.locator('#sidebar-toggle');
-    const sidebar = page.getByRole('complementary', { name: 'Navegação principal' });
-    const headerLinks = page.locator('.header-primary-links a');
-
-    await expect(sidebar, route).toBeVisible();
-    await expect(sidebar.locator('a'), route).toHaveCount(28);
-    await expect(headerLinks, route).toHaveCount(0);
-    await expect(page.locator('.header-nav-actions #theme-toggle')).toBeVisible();
-    await expect(sidebar.locator('#theme-toggle')).toHaveCount(0);
-    await expect(openButton).toBeHidden();
-    await expect(sidebar).toHaveCSS('position', 'fixed');
-  }
-
+test('fullscreen launcher replaces the sidebar on desktop and tablets', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
-  const editionsLink = page.locator('#site-sidebar a[href="/editions"]');
-  const normalBackground = await editionsLink.evaluate(link => getComputedStyle(link).backgroundColor);
-  await editionsLink.hover();
-  const hoverBackground = await editionsLink.evaluate(link => getComputedStyle(link).backgroundColor);
-  expect(hoverBackground).not.toBe(normalBackground);
+
+  const openButton = page.locator('#sidebar-toggle');
+  const launcher = page.getByRole('dialog', { name: 'Todas as seções' });
+
+  await expect(page.locator('#site-sidebar')).toBeHidden();
+  await expect(page.locator('.site-bottom-nav')).toBeHidden();
+  await expect(openButton).toBeVisible();
+  await expect(page.locator('.header-nav-actions #theme-toggle')).toBeVisible();
+  await expect(page.locator('.header-nav-actions #site-palette-toggle')).toBeVisible();
+
+  await openButton.click();
+  await expect(launcher).toBeVisible();
+  await expect(openButton).toHaveAttribute('aria-expanded', 'true');
+  const box = await launcher.boundingBox();
+  expect(box.width).toBe(1280);
+  expect(box.height).toBe(900);
+
+  await expect(launcher.locator('.site-launcher-featured-card[href="/edicoes"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-featured-card[href="/teste-politico"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-item[href="/semanal"]')).toBeVisible();
+
+  const search = launcher.locator('#site-launcher-search');
+  await search.fill('Impostômetro');
+  await expect(launcher.locator('.site-launcher-item[href="/impostometro"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-item[href="/semanal"]')).toHaveCount(0);
+
+  await page.keyboard.press('Escape');
+  await expect(launcher).toBeHidden();
+  await expect(openButton).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('os atalhos de catálogo abrem as páginas dedicadas', async ({ page }) => {
@@ -66,35 +73,37 @@ test('os atalhos de catálogo abrem as páginas dedicadas', async ({ page }) => 
   for (const [path, label] of dedicatedPages) {
     await page.goto(path);
     await expect(page).toHaveURL(new RegExp(`${path}$`));
-    const activeLink = page.locator(`#site-sidebar a[href="${path}"]`);
+    await page.locator('#sidebar-toggle').click();
+    const activeLink = page.locator(`#site-launcher a[href="${path}"]`);
     await expect(activeLink).toContainText(label);
     await expect(activeLink).toHaveAttribute('aria-current', 'page');
-    await expect(page.locator('#site-sidebar a[href="/catalogo-politico"]')).not.toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('#site-launcher a[href="/catalogo-politico"]')).not.toHaveAttribute('aria-current', 'page');
+    await page.keyboard.press('Escape');
   }
 
   await page.goto('/valores');
   await expect(page).toHaveURL(/catalogo-politico\?catalogo=valores$/);
-  await expect(page.locator('#site-sidebar a[href="/catalogo-politico"]')).toHaveAttribute('aria-current', 'page');
-  await expect(page.locator('#site-sidebar a[data-sidebar-catalog="valores"]')).toHaveCount(0);
+  await page.locator('#sidebar-toggle').click();
+  await expect(page.locator('#site-launcher a[href="/catalogo-politico"]')).toHaveAttribute('aria-current', 'page');
 });
 
-test('sidebar remains a drawer on tablets', async ({ page }) => {
+test('fullscreen launcher works on tablets', async ({ page }) => {
   for (const route of ['/subscription-status.html?status=confirmed', '/not-found']) {
     await page.setViewportSize({ width: 900, height: 844 });
     await page.goto(route, { waitUntil: 'domcontentloaded' });
 
     const openButton = page.locator('#sidebar-toggle');
-    const sidebar = page.getByRole('complementary', { name: 'Navegação principal' });
+    const launcher = page.getByRole('dialog', { name: 'Todas as seções' });
 
-    await expect(sidebar, route).toBeHidden();
+    await expect(page.locator('#site-sidebar'), route).toBeHidden();
     await expect(page.locator('.site-bottom-nav'), route).toBeHidden();
     await expect(openButton, route).toBeVisible();
     await openButton.click();
-    await expect(sidebar, route).toBeVisible();
+    await expect(launcher, route).toBeVisible();
     await expect(openButton, route).toHaveAttribute('aria-expanded', 'true');
 
     await page.keyboard.press('Escape');
-    await expect(sidebar, route).toBeHidden();
+    await expect(launcher, route).toBeHidden();
     await expect(openButton, route).toHaveAttribute('aria-expanded', 'false');
   }
 });
@@ -121,13 +130,13 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
   await expect(more.locator('i')).toHaveClass(/fa-plus/);
   await expect(more).not.toHaveClass(/active/);
 
-  // O + abre as outras seções na tela toda, em botões quadrados, e vira um X.
+  // O + abre as outras seções na tela toda e vira um X.
   await more.click();
   await expect(launcher).toBeVisible();
   await expect(more).toHaveAttribute('aria-expanded', 'true');
   await expect(more.locator('i')).toHaveClass(/fa-xmark/);
-  await expect(launcher.locator('.site-launcher-tile[href="/ideologias"] .site-launcher-icon')).toBeVisible();
-  await expect(launcher.locator('.site-launcher-tile[href="/historia"]')).toHaveCount(0);
+  await expect(launcher.locator('.site-launcher-item[href="/ideologias"] .site-launcher-item-icon')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-item[href="/historia"]')).toHaveCount(0);
   const box = await launcher.boundingBox();
   expect(box.width).toBe(390);
   expect(box.height).toBe(844);
@@ -143,7 +152,7 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
 
   // Ao abrir uma seção pelo lançador, o botão do meio assume o ícone dela.
   await more.click();
-  await launcher.locator('.site-launcher-tile[href="/ideologias"]').click();
+  await launcher.locator('.site-launcher-item[href="/ideologias"]').click();
   await expect(page).toHaveURL(/\/ideologias$/);
   await expect(more).toHaveClass(/active/);
   await expect(more.locator('i')).toHaveClass(/fa-scale-balanced/);
@@ -157,7 +166,7 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
   await expect(bottomNav.locator('a[href="/impostometro"]')).toHaveAttribute('aria-current', 'page');
   await expect(more.locator('i')).toHaveClass(/fa-plus/);
 
-  await page.goto('/editions', { waitUntil: 'domcontentloaded' });
+  await page.goto('/edicoes', { waitUntil: 'domcontentloaded' });
   const navTop = await bottomNav.evaluate(nav => nav.getBoundingClientRect().top);
   const historyBottom = await page.locator('.history-toggle').evaluate(button => button.getBoundingClientRect().bottom);
   expect(historyBottom).toBeLessThanOrEqual(navTop);
@@ -166,7 +175,7 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
 test('editions search stays visible on small screens and only on editions', async ({ page }) => {
   for (const width of [320, 390, 768, 1024]) {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto('/editions', { waitUntil: 'domcontentloaded' });
+    await page.goto('/edicoes', { waitUntil: 'domcontentloaded' });
     const search = page.locator('#search-input');
     await expect(search, `${width}px`).toBeVisible();
     const menuButton = width <= 768 ? '#site-bottom-more' : '#sidebar-toggle';
@@ -187,7 +196,7 @@ test('theme choice is available in the desktop header and persists across pages'
   await themeToggle.click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
-  await page.goto('/about');
+  await page.goto('/sobre');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('.header-nav-actions #theme-toggle')).toBeVisible();
 
@@ -198,7 +207,7 @@ test('theme choice is available in the desktop header and persists across pages'
 test('back-to-top button is shared by every page', async ({ page }) => {
   for (const route of routes) {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
-    const expectedButtonCount = route === '/editions' ? 0 : 1;
+    const expectedButtonCount = route === '/edicoes' ? 0 : 1;
     await expect(page.locator('#back-to-top'), route).toHaveCount(expectedButtonCount);
   }
 

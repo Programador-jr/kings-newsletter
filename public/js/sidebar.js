@@ -438,38 +438,27 @@ const initializeNavigation = () => {
   const sidebar = document.getElementById("site-sidebar");
   const backdrop = document.getElementById("site-sidebar-backdrop");
   const openButton = document.getElementById("sidebar-toggle");
-  const closeButton = document.getElementById("site-sidebar-close");
   const sidebarNav = sidebar?.querySelector(".site-sidebar-nav");
-  const sidebarScrollKey = "site-sidebar-scroll-top";
   const header = document.querySelector(".site-header");
   const sidebarPreferences = sidebar?.querySelector(".site-sidebar-preferences");
-  const preferencesLabel = sidebarPreferences?.querySelector(".site-sidebar-label");
   const palettePicker = sidebarPreferences?.querySelector(".site-palette-picker");
   const headerLinks = header?.querySelector(".header-primary-links");
   const headerNav = header?.querySelector(".header-main-nav");
 
   if (!sidebar || !backdrop || !openButton || !sidebarNav || !headerNav) return;
 
-  const saveSidebarScroll = () => {
-    try {
-      sessionStorage.setItem(sidebarScrollKey, String(Math.round(sidebar.scrollTop)));
-    } catch { /* storage indisponível não impede a navegação */ }
-  };
-  const restoreSidebarScroll = () => {
-    try {
-      const saved = Number(sessionStorage.getItem(sidebarScrollKey));
-      if (!Number.isFinite(saved) || saved <= 0) return;
-      sidebar.scrollTop = saved;
-      requestAnimationFrame(() => {
-        sidebar.scrollTop = saved;
-      });
-    } catch { /* storage indisponível não impede a navegação */ }
-  };
-  sidebar.addEventListener("scroll", saveSidebarScroll, { passive: true });
+  // A barra lateral foi substituída pelo lançador de tela cheia; mantém o <aside>
+  // apenas como fonte de dados das seções carregadas de navigation.html.
+  sidebar.hidden = true;
+  sidebar.setAttribute("aria-hidden", "true");
+  backdrop.hidden = true;
+  backdrop.setAttribute("aria-hidden", "true");
+  openButton.setAttribute("aria-controls", "site-launcher");
 
-  if (canonicalPath !== "/editions") initializeBackToTop();
-  document.getElementById("shared-nav-search")?.toggleAttribute("hidden", canonicalPath !== "/editions");
-  if (canonicalPath === "/editions") headerNav.classList.add("header-main-nav-editions");
+  const isEditionsRoute = canonicalPath === "/edicoes" || canonicalPath === "/editions";
+  if (!isEditionsRoute) initializeBackToTop();
+  document.getElementById("shared-nav-search")?.toggleAttribute("hidden", !isEditionsRoute);
+  if (isEditionsRoute) headerNav.classList.add("header-main-nav-editions");
 
   const currentCanonicalPath = () => {
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -477,6 +466,50 @@ const initializeNavigation = () => {
   };
   // Destinos fixos da barra inferior do celular; o resto abre pelo botão do meio.
   const primaryRoutes = ["/", "/resumo-diario", "/impostometro", "/historia"];
+  const featuredRoutes = new Set(["/edicoes", "/teste-politico"]);
+  const sectionDescriptions = {
+    "/": "Capa e destaques de hoje",
+    "/edicoes": "Todas as edições, por data",
+    "/semanal": "A retrospectiva de domingo",
+    "/resumo-diario": "As notícias do dia em ordem",
+    "/sobre": "Quem somos e como trabalhamos",
+    "/historia": "Linha do tempo do Brasil",
+    "/presidentes": "Todos os mandatos desde 1889",
+    "/politica": "Guia cívico e conceitos",
+    "/ideologias": "Correntes e ideias políticas",
+    "/livros": "Clássicos e obras essenciais",
+    "/fascismo-nazismo": "Análise histórica comparada",
+    "/estado-brasileiro": "Federação e administração",
+    "/tres-poderes": "Funções e freios recíprocos",
+    "/cargos-publicos": "Quem faz o quê no Estado",
+    "/politicas-publicas": "Do diagnóstico à avaliação",
+    "/teste-politico": "Descubra sua posição nos 12 eixos",
+    "/catalogo-politico": "Valores e perfis em 12 eixos",
+    "/personalidades": "Trajetórias e posicionamentos",
+    "/paises": "Sistemas e regimes no mundo",
+    "/partidos": "Perfis e programas no Brasil",
+    "/comparar": "Compare perfis lado a lado",
+    "/economia": "Indicadores oficiais explicados",
+    "/arrecadacao": "Tributos por esfera de governo",
+    "/impostometro": "Impostos em tempo real",
+    "/gastometro": "Gastos públicos em tempo real",
+    "/gastos-publicos": "Empenhado, liquidado e pago",
+    "/gastos-parlamentares": "Cota parlamentar e emendas Pix",
+    "/como-fiscalizar": "Portais e acesso à informação"
+  };
+
+  const escapeHtml = value => String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+  const normalizeSearch = value => String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+
   const syncActiveLinks = () => {
     const activePath = currentCanonicalPath();
     [headerLinks, sidebarNav].forEach(container => {
@@ -508,15 +541,55 @@ const initializeNavigation = () => {
       syncLauncherButton?.();
     }
   };
-  // Lançador do celular: as seções que não cabem na barra, em botões quadrados, na tela toda.
+
+  // Lançador de tela cheia: navegação completa em qualquer tela, no mesmo design do app móvel.
   const bottomMore = document.getElementById("site-bottom-more");
+  const mobileNavigation = window.matchMedia("(max-width: 768px)");
   let launcher = null;
-  // Durante o fechamento o lançador ainda aparece, mas já conta como fechado.
   let launcherOpen = false;
+  let lastTrigger = null;
+  let headlineCache = undefined;
+  let headlinePromise = null;
   const launcherIsOpen = () => launcherOpen;
+
+  const fetchLauncherHeadline = () => {
+    if (headlineCache !== undefined) return Promise.resolve(headlineCache);
+    if (headlinePromise) return headlinePromise;
+    headlinePromise = fetch("/api/news", { headers: { Accept: "application/json" } })
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => {
+        const stories = Array.isArray(data?.stories) ? data.stories : [];
+        if (!stories.length) {
+          headlineCache = null;
+          return null;
+        }
+        const lead = stories.find(story => story?.headline === true) || stories[0];
+        const issueNumber = Number(data?.issueNumber);
+        const issue = Number.isFinite(issueNumber) && issueNumber > 0
+          ? `Edição #${String(issueNumber).padStart(3, "0")}`
+          : "";
+        headlineCache = {
+          title: lead?.title || "",
+          category: lead?.category || "",
+          date: data?.date || "",
+          issue,
+          count: stories.length
+        };
+        return headlineCache;
+      })
+      .catch(() => {
+        headlineCache = null;
+        return null;
+      });
+    return headlinePromise;
+  };
+
   function syncLauncherButton() {
-    if (!bottomMore) return;
     const open = launcherIsOpen();
+    openButton.setAttribute("aria-expanded", String(open));
+    openButton.setAttribute("aria-label", open ? "Fechar menu de navegação" : "Abrir menu de navegação");
+    openButton.classList.toggle("is-open", open);
+    if (!bottomMore) return;
     const sectionIcon = bottomMore.dataset.sectionIcon;
     const icon = bottomMore.querySelector("i") || bottomMore.appendChild(document.createElement("i"));
     icon.setAttribute("aria-hidden", "true");
@@ -528,6 +601,51 @@ const initializeNavigation = () => {
       ? "Fechar seções"
       : sectionName ? `Abrir todas as seções (atual: ${sectionName})` : "Abrir todas as seções");
   }
+
+  const collectGroups = () => [...(sidebarNav?.querySelectorAll(".site-sidebar-group") || [])].map(group => {
+    const label = group.querySelector(".site-sidebar-label")?.textContent.trim() || "";
+    const items = [...group.querySelectorAll("a[href]")].map(link => {
+      const href = link.getAttribute("href") || "/";
+      const path = href.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+      const name = link.textContent.trim();
+      const icon = link.querySelector("i")?.className || "fas fa-circle";
+      const description = sectionDescriptions[path] || "";
+      return { href, path, name, icon, description, group: label };
+    });
+    return { label, items };
+  });
+
+  const renderHeadlineSlot = container => {
+    if (!container) return;
+    if (!headlineCache?.title) {
+      container.innerHTML = "";
+      container.hidden = true;
+      return;
+    }
+    const metaParts = ["Manchete do dia", headlineCache.issue, headlineCache.date].filter(Boolean);
+    const categoryHtml = headlineCache.category
+      ? `<span class="site-launcher-pill">${escapeHtml(headlineCache.category)}</span>`
+      : "";
+    const countText = headlineCache.count === 1
+      ? "Ver a notícia da edição"
+      : `Ver as ${headlineCache.count} notícias da edição`;
+    container.hidden = false;
+    container.innerHTML = `
+      <a class="site-launcher-headline-card" href="/edicoes">
+        <div class="site-launcher-headline-body">
+          <div class="site-launcher-headline-meta"><span class="site-launcher-dot" aria-hidden="true"></span><span>${escapeHtml(metaParts.join(" · "))}</span></div>
+          <strong class="site-launcher-headline-title">${escapeHtml(headlineCache.title)}</strong>
+          ${categoryHtml}
+        </div>
+        <div class="site-launcher-headline-footer">
+          <span>${escapeHtml(countText)}</span>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </div>
+      </a>
+    `;
+    container.querySelector("a")?.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false }));
+  };
+
   const buildLauncher = () => {
     const element = document.createElement("div");
     element.className = "site-launcher";
@@ -539,53 +657,153 @@ const initializeNavigation = () => {
     document.body.append(element);
     return element;
   };
+
   const renderLauncher = () => {
     const activePath = currentCanonicalPath();
-    const links = [...(sidebarNav?.querySelectorAll(".site-sidebar-group a[href]") || [])].filter(link => {
-      const path = link.getAttribute("href").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
-      return !primaryRoutes.includes(path);
-    });
-    // Os ícones de baixo aparecem primeiro, como se a grade subisse da barra.
-    const tiles = links.map((link, index) => {
-      const href = link.getAttribute("href");
-      const path = href.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
-      const icon = link.querySelector("i")?.className || "fas fa-circle";
-      const name = link.textContent.trim();
-      const current = path === activePath ? ' aria-current="page"' : "";
-      const row = Math.floor((links.length - 1 - index) / 4);
-      const delay = 60 + row * 45 + (index % 4) * 12;
-      return `<a class="site-launcher-tile" href="${href}" style="--tile-delay:${delay}ms"${current}><span class="site-launcher-icon"><i class="${icon}" aria-hidden="true"></i></span><span class="site-launcher-name">${name}</span></a>`;
+    const groups = collectGroups();
+    const exampleTerms = ["Impostômetro", "Três Poderes", "Teste político", "Presidentes"];
+    const exampleButtons = exampleTerms
+      .map(term => `<button type="button" class="site-launcher-example" data-launcher-example="${escapeHtml(term)}">${escapeHtml(term)}</button>`)
+      .join('<span aria-hidden="true"> · </span>');
+
+    const featuredCards = [
+      { href: "/edicoes", icon: "fas fa-clock-rotate-left", name: "Edições", description: "Todas as edições, por data" },
+      { href: "/teste-politico", icon: "fas fa-list-check", name: "Teste político", description: "Descubra sua posição nos 12 eixos" }
+    ].map(item => {
+      const current = item.href === activePath ? ' aria-current="page"' : "";
+      return `
+        <a class="site-launcher-featured-card" href="${item.href}"${current}>
+          <span class="site-launcher-featured-icon"><i class="${item.icon}" aria-hidden="true"></i></span>
+          <span class="site-launcher-featured-copy">
+            <strong>${escapeHtml(item.name)}</strong>
+            <span>${escapeHtml(item.description)}</span>
+          </span>
+          <i class="fas fa-arrow-right site-launcher-featured-arrow" aria-hidden="true"></i>
+        </a>
+      `;
     }).join("");
-    // Atalho para instalar o app, quando o navegador permite.
-    const installTile = window.KNInstall?.canInstall()
-      ? '<button type="button" class="site-launcher-tile site-launcher-install" style="--tile-delay:40ms"><span class="site-launcher-icon"><i class="fas fa-download" aria-hidden="true"></i></span><span class="site-launcher-name">Instalar app</span></button>'
-      : "";
-    launcher.innerHTML = `<nav class="site-launcher-grid" aria-label="Seções">${tiles}${installTile}</nav>`;
-    launcher.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false })));
+
+    const canInstall = Boolean(window.KNInstall?.canInstall());
+
+    launcher.innerHTML = `
+      <div class="site-launcher-inner">
+        <div class="site-launcher-top">
+          <div class="site-launcher-search-wrap">
+            <i class="fas fa-magnifying-glass site-launcher-search-icon" aria-hidden="true"></i>
+            <input type="search" id="site-launcher-search" class="site-launcher-search" placeholder="Seção, tema ou ferramenta" aria-label="Buscar seção, tema ou ferramenta" autocomplete="off">
+          </div>
+          <button type="button" class="site-launcher-close" id="site-launcher-close" aria-label="Fechar menu">
+            <i class="fas fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p class="site-launcher-examples"><span>Ex.: </span>${exampleButtons}</p>
+        <div class="site-launcher-highlights" id="site-launcher-highlights">
+          <div class="site-launcher-headline-slot" id="site-launcher-headline-slot" hidden></div>
+          <div class="site-launcher-featured">${featuredCards}</div>
+        </div>
+        <nav class="site-launcher-groups" id="site-launcher-groups" aria-label="Seções do site"></nav>
+        ${canInstall ? '<div class="site-launcher-install-wrap"><button type="button" class="site-launcher-install"><span class="site-launcher-item-icon"><i class="fas fa-download" aria-hidden="true"></i></span><span class="site-launcher-item-copy"><strong>Instalar aplicativo</strong><span>Acesso rápido na tela inicial</span></span></button></div>' : ""}
+      </div>
+    `;
+
+    const searchInput = launcher.querySelector("#site-launcher-search");
+    const highlights = launcher.querySelector("#site-launcher-highlights");
+    const headlineSlot = launcher.querySelector("#site-launcher-headline-slot");
+    const groupsContainer = launcher.querySelector("#site-launcher-groups");
+
+    const renderGroupsList = query => {
+      const normalized = normalizeSearch(query);
+      const isSearching = normalized.length > 0;
+      highlights.hidden = isSearching;
+
+      const sectionsHtml = groups.map(group => {
+        const items = group.items.filter(item => {
+          if (!isSearching) {
+            if (featuredRoutes.has(item.path)) return false;
+            if (mobileNavigation.matches && primaryRoutes.includes(item.path)) return false;
+            return true;
+          }
+          const haystack = normalizeSearch(`${item.name} ${item.description} ${item.group}`);
+          return haystack.includes(normalized);
+        });
+        if (!items.length) return "";
+        const itemsHtml = items.map(item => {
+          const current = item.path === activePath ? ' aria-current="page"' : "";
+          return `
+            <a class="site-launcher-item" href="${item.href}"${current}>
+              <span class="site-launcher-item-icon"><i class="${item.icon}" aria-hidden="true"></i></span>
+              <span class="site-launcher-item-copy">
+                <strong>${escapeHtml(item.name)}</strong>
+                <span>${escapeHtml(item.description)}</span>
+              </span>
+            </a>
+          `;
+        }).join("");
+        return `
+          <section class="site-launcher-group">
+            <h2 class="site-launcher-group-title">${escapeHtml(group.label)}</h2>
+            <div class="site-launcher-group-grid">${itemsHtml}</div>
+          </section>
+        `;
+      }).filter(Boolean).join("");
+
+      if (!sectionsHtml) {
+        groupsContainer.innerHTML = `<p class="site-launcher-empty">Nenhuma seção encontrada para "${escapeHtml(query.trim())}".</p>`;
+        return;
+      }
+      groupsContainer.innerHTML = sectionsHtml;
+      groupsContainer.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false }));
+      });
+    };
+
+    renderGroupsList("");
+    renderHeadlineSlot(headlineSlot);
+    if (headlineCache === undefined) {
+      fetchLauncherHeadline().then(() => {
+        if (launcher && !launcher.hidden) renderHeadlineSlot(launcher.querySelector("#site-launcher-headline-slot"));
+      });
+    }
+
+    searchInput?.addEventListener("input", () => renderGroupsList(searchInput.value));
+    launcher.querySelectorAll("[data-launcher-example]").forEach(button => {
+      button.addEventListener("click", () => {
+        if (!searchInput) return;
+        searchInput.value = button.dataset.launcherExample || "";
+        renderGroupsList(searchInput.value);
+        searchInput.focus();
+      });
+    });
+    launcher.querySelector("#site-launcher-close")?.addEventListener("click", () => setLauncherOpen(false));
+    launcher.querySelectorAll(".site-launcher-featured a").forEach(link => {
+      link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false }));
+    });
     launcher.querySelector(".site-launcher-install")?.addEventListener("click", () => {
       setLauncherOpen(false, { restoreFocus: false });
       window.KNInstall?.install();
     });
   };
+
   let launcherCloseTimer = 0;
-  const setLauncherOpen = (open, { restoreFocus = true } = {}) => {
+  const setLauncherOpen = (open, { restoreFocus = true, trigger = null } = {}) => {
     window.clearTimeout(launcherCloseTimer);
     launcherOpen = Boolean(open);
     if (open) {
+      lastTrigger = trigger || (mobileNavigation.matches ? bottomMore : openButton);
       launcher ||= buildLauncher();
       renderLauncher();
       launcher.hidden = false;
-      // Dois quadros depois, para a transição partir do estado inicial.
+      launcher.scrollTop = 0;
       requestAnimationFrame(() => requestAnimationFrame(() => launcher.classList.add("is-open")));
       document.documentElement.classList.add("site-launcher-active");
-      launcher.querySelector('[aria-current="page"], a')?.focus({ preventScroll: true });
+      const focusTarget = launcher.querySelector("#site-launcher-search") || launcher.querySelector("a");
+      focusTarget?.focus({ preventScroll: true });
     } else if (launcher && !launcher.hidden) {
       launcher.classList.remove("is-open");
       document.documentElement.classList.remove("site-launcher-active");
-      // Some suavemente antes de sair da árvore de acessibilidade.
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       launcherCloseTimer = window.setTimeout(() => { launcher.hidden = true; }, reduceMotion ? 0 : 240);
-      if (restoreFocus) bottomMore?.focus();
+      if (restoreFocus) (lastTrigger || (mobileNavigation.matches ? bottomMore : openButton))?.focus();
     }
     syncLauncherButton();
   };
@@ -594,105 +812,34 @@ const initializeNavigation = () => {
   window.addEventListener("site:catalog-change", syncActiveLinks);
 
   const headerActions = header?.querySelector(".header-nav-actions");
-  const topPreferences = document.createElement("div");
-  topPreferences.className = "sidebar-top-preferences";
-  if (preferencesLabel) topPreferences.append(preferencesLabel);
   if (themeToggle) {
     Array.from(themeToggle.children)
       .find(child => child.textContent.trim().toLowerCase() === "tema")
       ?.remove();
-    topPreferences.append(themeToggle);
+    themeToggle.classList.remove("header-theme-toggle");
   }
-  if (palettePicker) topPreferences.append(palettePicker);
-  sidebar.insertBefore(topPreferences, sidebarNav);
+  if (headerActions) {
+    headerActions.classList.add("header-mobile-preferences");
+    headerActions.prepend(...[palettePicker, themeToggle].filter(Boolean));
+  }
   sidebarPreferences?.remove();
 
-  const desktopSidebar = window.matchMedia("(min-width: 1100px)");
-  // No celular, a bottom navbar substitui o hambúrguer e as preferências sobem para o topo.
-  const mobileNavigation = window.matchMedia("(max-width: 768px)");
-  let desktopSidebarOpen = true;
-  const syncThemeToggleLocation = () => {
-    if (!headerActions) return;
-    const isMobile = mobileNavigation.matches;
-    headerActions.classList.toggle("header-mobile-preferences", isMobile);
-    topPreferences.hidden = isMobile;
-    if (isMobile) {
-      themeToggle?.classList.remove("header-theme-toggle");
-      headerActions.prepend(...[palettePicker, themeToggle].filter(Boolean));
-      return;
-    }
-    if (themeToggle) {
-      themeToggle.classList.toggle("header-theme-toggle", desktopSidebar.matches);
-      if (desktopSidebar.matches) headerActions.append(themeToggle);
-      else topPreferences.append(themeToggle);
-    }
-    if (palettePicker) topPreferences.append(palettePicker);
-  };
-  const syncBottomMore = () => {};
-  const syncSidebarLayout = () => {
-    const isDesktop = desktopSidebar.matches;
-    const isOpen = isDesktop && desktopSidebarOpen;
-    sidebar.classList.toggle("is-open", isOpen);
-    backdrop.classList.remove("is-open");
-    sidebar.setAttribute("aria-hidden", String(!isOpen));
-    backdrop.setAttribute("aria-hidden", "true");
-    openButton.setAttribute("aria-expanded", String(isOpen));
-    openButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-    document.body.classList.toggle("sidebar-collapsed", isDesktop && !isOpen);
-    document.body.classList.remove("sidebar-open");
-    syncBottomMore();
-  };
-
-  const setOpen = open => {
-    const isDesktop = desktopSidebar.matches;
-    const isOpen = isDesktop || Boolean(open);
-    if (isDesktop) desktopSidebarOpen = true;
-    sidebar.classList.toggle("is-open", isOpen);
-    backdrop.classList.toggle("is-open", isOpen && !isDesktop);
-    sidebar.setAttribute("aria-hidden", String(!isOpen));
-    backdrop.setAttribute("aria-hidden", String(!isOpen || isDesktop));
-    openButton.setAttribute("aria-expanded", String(isOpen));
-    openButton.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
-    document.body.classList.toggle("sidebar-collapsed", isDesktop && !isOpen);
-    document.body.classList.toggle("sidebar-open", isOpen && !isDesktop);
-    syncBottomMore();
-    if (isOpen) closeButton?.focus();
-    else openButton.focus();
-  };
-
-  syncThemeToggleLocation();
   // O aviso não é necessário para a primeira pintura: espera o navegador ficar ocioso.
   const scheduleIdle = typeof window.requestIdleCallback === "function"
     ? (callback, options) => window.requestIdleCallback(callback, options)
     : callback => window.setTimeout(callback, 1);
   scheduleIdle(() => void initializeUpdateNotice(headerActions), { timeout: 2000 });
-  desktopSidebar.addEventListener("change", syncThemeToggleLocation);
-  mobileNavigation.addEventListener("change", syncThemeToggleLocation);
-  syncSidebarLayout();
-  restoreSidebarScroll();
-  desktopSidebar.addEventListener("change", syncSidebarLayout);
-  openButton.addEventListener("click", () => {
-    setOpen(desktopSidebar.matches ? !sidebar.classList.contains("is-open") : true);
-  });
-  bottomMore?.addEventListener("click", () => setLauncherOpen(!launcherIsOpen()));
+
+  openButton.addEventListener("click", () => setLauncherOpen(!launcherIsOpen(), { trigger: openButton }));
+  bottomMore?.addEventListener("click", () => setLauncherOpen(!launcherIsOpen(), { trigger: bottomMore }));
   mobileNavigation.addEventListener("change", () => {
-    if (!mobileNavigation.matches && launcherIsOpen()) setLauncherOpen(false, { restoreFocus: false });
+    if (launcherIsOpen()) renderLauncher();
   });
-  closeButton?.addEventListener("click", () => setOpen(false));
-  backdrop.addEventListener("click", () => setOpen(false));
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && launcherIsOpen()) {
       setLauncherOpen(false);
-      return;
-    }
-    if (event.key === "Escape" && !desktopSidebar.matches && sidebar.classList.contains("is-open")) {
-      setOpen(false);
     }
   });
-  sidebar.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-    saveSidebarScroll();
-    setOpen(false);
-  }));
 };
 
 const mountSharedNavigation = async () => {

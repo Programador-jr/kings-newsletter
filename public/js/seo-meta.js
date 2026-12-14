@@ -8,9 +8,11 @@
   const SITE_NAME = "King's Newsletter";
   const LOGO = SITE + '/assets/icons/kings-newsletter-icon-128.png';
   // Só estes parâmetros identificam conteúdo; o resto (utm, fbclid…) fica fora do canonical.
-  const KEYS = { '/editions': 'date', '/resumo-diario': 'data', '/weekly': 'slug' };
+  const ALIASES = { '/editions': '/edicoes', '/weekly': '/semanal', '/about': '/sobre' };
+  const KEYS = { '/edicoes': 'date', '/resumo-diario': 'data', '/semanal': 'slug' };
 
-  const path = (window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/');
+  const rawPath = (window.location.pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/');
+  const path = ALIASES[rawPath] || rawPath;
   const key = KEYS[path];
   const value = key ? new URLSearchParams(window.location.search).get(key) : null;
   const canonical = SITE + path + (value ? '?' + key + '=' + encodeURIComponent(value).replace(/%2F/gi, '/') : '');

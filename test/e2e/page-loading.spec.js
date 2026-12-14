@@ -16,7 +16,7 @@ test('exibe e encerra o carregamento global da página', async ({ page }) => {
   await expect(overlay).toHaveCSS('visibility', 'hidden');
   await expect(page.locator('html')).not.toHaveClass(/page-loader-active/);
 
-  await page.goto('/editions');
+  await page.goto('/edicoes');
   await expect(page.locator('#page-loading-overlay')).toHaveAttribute('aria-hidden', 'true');
 });
 

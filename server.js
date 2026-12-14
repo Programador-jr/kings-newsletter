@@ -73,16 +73,25 @@ app.get('/api/transferegov-emendas', require('./lib/api-handlers/public-data/tra
 app.get('/api/impostometro', require('./lib/api-handlers/public-data/impostometro'));
 app.get('/api/gastometro', require('./lib/api-handlers/public-data/gastometro'));
 app.get('/sitemap-edicoes.xml', require('./lib/api-handlers/public-data/sitemap-editions'));
+app.get('/rss.xml', require('./lib/api-handlers/public-data/rss-feed'));
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/index.html'));
 });
 
+const redirect301 = target => (req, res) => {
+  const queryIndex = req.originalUrl.indexOf('?');
+  const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+  res.redirect(301, target + query);
+};
+
 // Com ?date, ?slug ou ?data a página sai com as metas da edição (prévia de links).
 const editionPage = require('./lib/api-handlers/public-data/edition-page');
-app.get('/editions', editionPage.news);
-app.get('/weekly', editionPage.weekly);
+app.get('/edicoes', editionPage.news);
+app.get('/semanal', editionPage.weekly);
 app.get('/resumo-diario', editionPage.daily);
+app.get('/editions', redirect301('/edicoes'));
+app.get('/weekly', redirect301('/semanal'));
 
 app.get('/historia', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/historia.html'));
@@ -185,17 +194,23 @@ app.get('/gastos-parlamentares', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/gastos-parlamentares.html'));
 });
 
-app.get('/como-funciona-estado', (req, res) => {
+app.get('/estado-brasileiro', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/estado-brasileiro.html'));
+});
+
+app.get('/como-funciona-estado', (req, res) => {
+  res.redirect(301, '/estado-brasileiro');
 });
 
 app.get('/como-fiscalizar', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/como-fiscalizar.html'));
 });
 
-app.get('/about', (req, res) => {
+app.get('/sobre', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/about.html'));
 });
+
+app.get('/about', redirect301('/sobre'));
 
 app.get('/privacidade', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/privacidade.html'));

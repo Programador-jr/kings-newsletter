@@ -35,7 +35,7 @@ test('daily digest can be shared from its card and full edition', async ({ page 
 
   await page.goto('/resumo-diario');
   // O resumo diário leva ao resumo semanal.
-  await expect(page.locator('.daily-weekly-hook a[href="/weekly"]')).toBeVisible();
+  await expect(page.locator('.daily-weekly-hook a[href="/semanal"]')).toBeVisible();
   await expectShareDialog(page, '#weekly-current-slot .share-trigger', digest.title, '\\/resumo-diario\\?data=2026-11-25', 'Compartilhar edição');
 
   await page.goto('/resumo-diario?data=2026-11-25');
@@ -71,11 +71,11 @@ test('weekly edition can be shared from its card and full edition', async ({ pag
     body: JSON.stringify({ edition, editions: [edition] })
   }));
 
-  await page.goto('/weekly');
-  await expectShareDialog(page, '#weekly-current-slot .share-trigger', edition.title, '\\/weekly\\?slug=semana-de-teste', 'Compartilhar edição');
+  await page.goto('/semanal');
+  await expectShareDialog(page, '#weekly-current-slot .share-trigger', edition.title, '\\/semanal\\?slug=semana-de-teste', 'Compartilhar edição');
 
-  await page.goto('/weekly?slug=semana-de-teste');
-  await expectShareDialog(page, '.weekly-hero-actions .share-trigger', edition.title, '\\/weekly\\?slug=semana-de-teste', 'Compartilhar edição');
+  await page.goto('/semanal?slug=semana-de-teste');
+  await expectShareDialog(page, '.weekly-hero-actions .share-trigger', edition.title, '\\/semanal\\?slug=semana-de-teste', 'Compartilhar edição');
   await expectShareDialog(page, '.weekly-story-actions .share-trigger', edition.sections[0].stories[0].title, '#materia-1');
 });
 

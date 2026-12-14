@@ -26,8 +26,8 @@
 }
 
 [data-theme="dark"] {
-  --kn-component-overlay: rgb(0 0 0 / 100%);
-  --kn-component-shadow: 0 20px 60px rgb(0 0 0 / 18%);
+  --kn-component-overlay: rgb(9 13 19 / 78%);
+  --kn-component-shadow: 0 24px 64px rgb(0 0 0 / 55%);
 }
 
 /*

@@ -167,7 +167,7 @@
 
   const editionLabel = edition => (edition.editionNumber ? 'Edição nº ' + numberLabel(edition) : 'Edição semanal');
 
-  const editionUrl = edition => '/weekly?slug=' + encodeURIComponent(edition.slug);
+  const editionUrl = edition => '/semanal?slug=' + encodeURIComponent(edition.slug);
 
   const titleOf = edition => edition.title || DEFAULT_TITLE;
 
@@ -214,7 +214,7 @@
       contextLabel: hasAnalysis ? ANALYSIS_HEADING : WATCH_HEADING,
       category: DEFAULT_TITLE,
       kicker: [editionLabel(edition), formatPeriod(edition)].filter(Boolean).join(' · '),
-      url: window.KingsShare.permalink('/weekly', { slug: edition.slug })
+      url: window.KingsShare.permalink('/semanal', { slug: edition.slug })
     });
   };
 
@@ -269,7 +269,7 @@
     status.append(el('span', '', message));
     if (showArchiveLink) {
       const link = el('a', 'weekly-status-link', 'Ver todas as edições');
-      link.href = '/weekly';
+      link.href = '/semanal';
       status.append(link);
     }
   };
@@ -499,7 +499,7 @@
       actions.append(window.KingsShare.button({
         ...story,
         kicker: editionLabel(edition),
-        url: window.KingsShare.permalink('/weekly', { slug: edition.slug }, block.id)
+        url: window.KingsShare.permalink('/semanal', { slug: edition.slug }, block.id)
       }));
       block.append(actions);
     }
@@ -610,7 +610,7 @@
 
     pager.append(card(older, 'prev'));
     const all = el('a', 'weekly-pager-all', 'Todas as edições');
-    all.href = '/weekly';
+    all.href = '/semanal';
     all.prepend(icon('fa-table-list'));
     pager.append(all);
     pager.append(card(newer, 'next'));

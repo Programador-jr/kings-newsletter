@@ -1,0 +1,54 @@
+# King's Newsletter
+
+> Publicação digital independente em português (pt-BR) de notícias sobre Brasil e mundo, política, economia, tecnologia, Congresso e geopolítica, com resumo, contexto e fontes verificáveis. Também oferece guias cívicos aprofundados sobre o Estado brasileiro, história, ideologias e dados públicos em tempo real.
+
+- Site oficial: https://kingsnewsletter.com/
+- Idioma: pt-BR
+- Feed RSS: https://kingsnewsletter.com/rss.xml
+- Sitemap principal: https://kingsnewsletter.com/sitemap.xml
+- Sitemap de edições: https://kingsnewsletter.com/sitemap-edicoes.xml
+- Princípios editoriais: https://kingsnewsletter.com/sobre
+
+## Jornalismo e Edições
+
+- [Edições diárias (Notícias de hoje)](https://kingsnewsletter.com/edicoes): Cobertura diária com resumo, contexto e link para a fonte original. URLs individuais em `/edicoes?date=DD/MM/YYYY`.
+- [O Dia em Perspectiva (Resumo diário)](https://kingsnewsletter.com/resumo-diario): Principais notícias do dia em ordem de relevância editorial, com contexto e o que acompanhar. URLs individuais em `/resumo-diario?data=YYYY-MM-DD`.
+- [A Semana em Foco (Resumo semanal)](https://kingsnewsletter.com/semanal): Síntese semanal dos fatos que dominaram o Brasil e o mundo. URLs individuais em `/semanal?slug=...`.
+
+## Guias de Política, Estado Brasileiro e História
+
+- [Visão geral de Política](https://kingsnewsletter.com/politica): Porta de entrada para o guia cívico e de conceitos políticos.
+- [Como funciona o Estado brasileiro](https://kingsnewsletter.com/estado-brasileiro): União, estados, DF e municípios, competências constitucionais e administração pública.
+- [Três Poderes](https://kingsnewsletter.com/tres-poderes): Executivo, Legislativo e Judiciário, atribuições e freios e contrapesos.
+- [Cargos Públicos](https://kingsnewsletter.com/cargos-publicos): Quem faz o quê nos poderes e esferas de governo no Brasil.
+- [Políticas Públicas](https://kingsnewsletter.com/politicas-publicas): Ciclo de políticas públicas, do diagnóstico à avaliação.
+- [História do Brasil](https://kingsnewsletter.com/historia): Linha do tempo e contexto histórico do Brasil.
+- [Presidentes do Brasil](https://kingsnewsletter.com/presidentes): Catálogo histórico de presidentes da República.
+- [Ideologias Políticas](https://kingsnewsletter.com/ideologias): Explicação estruturada das principais correntes ideológicas.
+- [Fascismo e Nazismo](https://kingsnewsletter.com/fascismo-nazismo): Análise histórica e comparativa de regimes totalitários do século XX.
+- [Livros de Política e Economia](https://kingsnewsletter.com/livros): Obras de referência comentadas.
+
+## Dados Públicos e Transparência
+
+- [Panorama Econômico](https://kingsnewsletter.com/economia): Indicadores econômicos oficiais do Banco Central e IBGE explicados.
+- [Arrecadação](https://kingsnewsletter.com/arrecadacao): Como funcionam os tributos por esfera de governo no Brasil.
+- [Impostômetro](https://kingsnewsletter.com/impostometro): Acompanhamento em tempo real da arrecadação tributária brasileira.
+- [Gastômetro](https://kingsnewsletter.com/gastometro): Acompanhamento em tempo real dos gastos públicos federais.
+- [Gastos Públicos](https://kingsnewsletter.com/gastos-publicos): Etapas da despesa pública (empenhado, liquidado e pago).
+- [Gastos Parlamentares](https://kingsnewsletter.com/gastos-parlamentares): Consulta à Cota Parlamentar (CEAP) e emendas com dados abertos da Câmara e Transferegov.
+- [Como Fiscalizar](https://kingsnewsletter.com/como-fiscalizar): Guia prático de acesso à informação e portais de transparência.
+
+## Ferramentas Interativas (12 Eixos)
+
+- [Teste Político (12 Eixos)](https://kingsnewsletter.com/teste-politico): Questionário multidimensional de posicionamento político.
+- [Catálogo Político](https://kingsnewsletter.com/catalogo-politico): Valores e perfis políticos mapeados nos 12 eixos.
+- [Personalidades](https://kingsnewsletter.com/personalidades): Perfis políticos de figuras históricas e contemporâneas.
+- [Países e Regimes](https://kingsnewsletter.com/paises): Comparação de sistemas políticos e regimes pelo mundo.
+- [Partidos Políticos](https://kingsnewsletter.com/partidos): Catálogo de partidos brasileiros.
+- [Comparar Perfis](https://kingsnewsletter.com/comparar): Comparação lado a lado entre partidos, personalidades e países.
+
+## Família King's
+
+- [King's Economy](https://kingsnewsletter.com/economy): Indicadores oficiais, cotações da B3 e economia explicada do zero.
+- [King's Sports](https://kingsnewsletter.com/sports/): Competições, calendários, resultados e estatísticas esportivas.
+- [King's Legis](https://kingsnewsletter.com/legis): Acompanhamento da Câmara, Senado, Diário Oficial da União e tribunais com fonte oficial.
