@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js",
-    "test": "node --test test/admin-test-email.test.js test/admin-email-banner.test.js test/api.test.js test/news-edition.test.js test/weekly-editions.test.js test/admin-auth.test.js test/admin-metrics.test.js test/admin-updates.test.js test/config.test.js test/email.test.js test/lib.test.js test/notify.test.js test/r2.test.js test/rate-limiter.test.js test/read-response-limited.test.js test/public-cache.test.js test/impostometro.test.js test/gastometro.test.js test/vercel-config.test.js test/catalog-split.test.js test/media-proxy.test.js test/admin-editorial.test.js test/seo.test.js test/explainer-links.test.js test/share-image.test.js",
+    "test": "node --test test/admin-test-email.test.js test/admin-email-banner.test.js test/api.test.js test/news-edition.test.js test/weekly-editions.test.js test/admin-auth.test.js test/admin-metrics.test.js test/admin-updates.test.js test/config.test.js test/email.test.js test/lib.test.js test/notify.test.js test/r2.test.js test/rate-limiter.test.js test/read-response-limited.test.js test/public-cache.test.js test/impostometro.test.js test/gastometro.test.js test/vercel-config.test.js test/catalog-split.test.js test/media-proxy.test.js test/admin-editorial.test.js test/seo.test.js test/explainer-links.test.js test/share-image.test.js test/search-index.test.js test/search.test.js",
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "catalog:split": "node scripts/split-political-catalog.js",
@@ -14,7 +14,8 @@
     "migrate:r2-countries": "node scripts/migrate-r2-media.js countries",
     "migrate:r2-catalogs": "node scripts/migrate-r2-media.js catalogs",
     "migrate:r2-all": "node scripts/migrate-r2-media.js all",
-    "migrate:r2-external": "node scripts/migrate-external-media.js"
+    "migrate:r2-external": "node scripts/migrate-external-media.js",
+    "search:index": "node scripts/build-search-index.js"
   },
   "repository": {
     "type": "git",

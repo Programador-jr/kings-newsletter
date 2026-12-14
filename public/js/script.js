@@ -15,6 +15,68 @@ let searchInputBound = false;
 
 const asText = value => value == null ? '' : String(value);
 
+// Cache local das edições: o histórico e as edições passadas ficam guardados no
+// navegador e são renovados a cada 2 horas. A edição do dia nunca entra no cache,
+// porque a curadoria ainda acrescenta notícias a ela.
+const NEWS_CACHE_PREFIX = 'kn:news-cache:';
+const NEWS_CACHE_TTL = 2 * 60 * 60 * 1000;
+const NEWS_CACHE_MAX_EDITIONS = 20;
+const readNewsCache = key => {
+  try {
+    const entry = JSON.parse(localStorage.getItem(NEWS_CACHE_PREFIX + key) || 'null');
+    return entry && Number.isFinite(entry.savedAt) ? entry : null;
+  } catch {
+    return null;
+  }
+};
+const pruneNewsCache = () => {
+  try {
+    const editions = [];
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (key?.startsWith(NEWS_CACHE_PREFIX + 'date:')) editions.push({ key, savedAt: readNewsCache(key.slice(NEWS_CACHE_PREFIX.length))?.savedAt || 0 });
+    }
+    editions.sort((a, b) => b.savedAt - a.savedAt).slice(NEWS_CACHE_MAX_EDITIONS).forEach(item => localStorage.removeItem(item.key));
+  } catch { /* armazenamento indisponível */ }
+};
+const writeNewsCache = (key, data) => {
+  const value = JSON.stringify({ savedAt: Date.now(), data });
+  try {
+    localStorage.setItem(NEWS_CACHE_PREFIX + key, value);
+  } catch {
+    // Cota cheia: libera as edições mais antigas e tenta uma vez.
+    try {
+      Object.keys(localStorage).filter(item => item.startsWith(NEWS_CACHE_PREFIX + 'date:')).forEach(item => localStorage.removeItem(item));
+      localStorage.setItem(NEWS_CACHE_PREFIX + key, value);
+    } catch { /* sem cache, segue pela rede */ }
+  }
+  if (key.startsWith('date:')) pruneNewsCache();
+};
+const latestEditionDate = () => {
+  const history = readNewsCache('history')?.data;
+  return Array.isArray(history) ? asText(history[0]?.date) : '';
+};
+// Dentro das 2 horas devolve o que está guardado; depois busca de novo e, se a
+// rede falhar, usa a cópia antiga em vez de mostrar erro.
+const fetchNewsCached = async (key, url, { cacheable = () => true } = {}) => {
+  const cached = readNewsCache(key);
+  if (cached && Date.now() - cached.savedAt < NEWS_CACHE_TTL) return cached.data;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Falha ao carregar.');
+    const data = await response.json();
+    if (cacheable(data)) writeNewsCache(key, data);
+    return data;
+  } catch (error) {
+    if (cached) return cached.data;
+    throw error;
+  }
+};
+const fetchHistoryCached = () => fetchNewsCached('history', '/api/news?history=true', { cacheable: Array.isArray });
+const fetchEditionCached = date => fetchNewsCached(`date:${date}`, `/api/news?date=${encodeURIComponent(date)}`, {
+  cacheable: data => Array.isArray(data?.stories) && Boolean(latestEditionDate()) && date !== latestEditionDate()
+});
+
 const safeExternalUrl = value => {
   if (typeof value !== 'string' || !value.trim()) return null;
 
@@ -221,42 +283,32 @@ if (historyPanel && closeHistory && historyList) {
   });
 }
 
+// Baixa o histórico em segundo plano, quando o navegador fica ocioso, para o painel abrir na hora.
+if (historyList) {
+  const prefetchHistory = () => { void fetchHistoryCached().catch(() => {}); };
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(prefetchHistory, { timeout: 4000 });
+  else window.setTimeout(prefetchHistory, 2000);
+}
+
 async function loadHistoryList() {
   historyList.replaceChildren(createLoadingState('Carregando histórico...', 'data-loading-history'));
 
   try {
-    const response = await fetch("/api/news?history=true");
-    if (!response.ok) throw new Error("Não foi possível carregar o histórico.");
-
-    const archives = await response.json();
+    // A lista já traz a contagem de notícias de cada edição: não é preciso baixar uma por uma.
+    const archives = await fetchHistoryCached();
     if (!Array.isArray(archives)) throw new Error("Formato de histórico inválido.");
 
-    const archivesWithCounts = await Promise.all(
-      archives.map(async (archive) => {
-        const date = asText(archive?.date);
-        if (!isValidEditionDate(date)) {
-          return { date: '', title: 'Edição indisponível', stories: 0 };
-        }
-
-        try {
-          const archiveResponse = await fetch(`/api/news?date=${encodeURIComponent(date)}`);
-          if (!archiveResponse.ok) throw new Error("Arquivo não encontrado.");
-
-          const edition = await archiveResponse.json();
-          return {
-            ...archive,
-            date,
-            stories: Array.isArray(edition.stories) ? edition.stories.length : 0
-          };
-        } catch {
-          return {
-            ...archive,
-            date,
-            stories: Number.isFinite(archive?.stories) ? archive.stories : 0
-          };
-        }
-      })
-    );
+    const archivesWithCounts = archives.map(archive => {
+      const date = asText(archive?.date);
+      if (!isValidEditionDate(date)) {
+        return { date: '', title: 'Edição indisponível', stories: 0 };
+      }
+      return {
+        ...archive,
+        date,
+        stories: Number.isFinite(archive?.stories) ? archive.stories : 0
+      };
+    });
 
     const fragment = document.createDocumentFragment();
     archivesWithCounts.forEach(archive => {
@@ -309,11 +361,7 @@ window.loadArchiveEdition = function(date) {
     grid.replaceChildren(createLoadingState('Carregando edição...', 'data-loading-grid'));
   }
 
-  fetch(`/api/news?date=${encodeURIComponent(date)}`)
-    .then((r) => {
-      if (!r.ok) throw new Error('Edição não encontrada.');
-      return r.json();
-    })
+  fetchEditionCached(date)
     .then((data) => {
       const editionTitle = document.querySelector('#edition-title');
       if (editionTitle) {

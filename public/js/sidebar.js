@@ -464,51 +464,8 @@ const initializeNavigation = () => {
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
     return path === "/index.html" ? "/" : path.replace(/\.html$/, "");
   };
-  // Destinos fixos da barra inferior do celular; o resto abre pelo botão do meio.
+  // Destinos fixos da barra inferior do celular; no celular ficam fora do Explorar, no desktop entram todos.
   const primaryRoutes = ["/", "/resumo-diario", "/impostometro", "/historia"];
-  const featuredRoutes = new Set(["/edicoes", "/teste-politico"]);
-  const sectionDescriptions = {
-    "/": "Capa e destaques de hoje",
-    "/edicoes": "Todas as edições, por data",
-    "/semanal": "A retrospectiva de domingo",
-    "/resumo-diario": "As notícias do dia em ordem",
-    "/sobre": "Quem somos e como trabalhamos",
-    "/historia": "Linha do tempo do Brasil",
-    "/presidentes": "Todos os mandatos desde 1889",
-    "/politica": "Guia cívico e conceitos",
-    "/ideologias": "Correntes e ideias políticas",
-    "/livros": "Clássicos e obras essenciais",
-    "/fascismo-nazismo": "Análise histórica comparada",
-    "/estado-brasileiro": "Federação e administração",
-    "/tres-poderes": "Funções e freios recíprocos",
-    "/cargos-publicos": "Quem faz o quê no Estado",
-    "/politicas-publicas": "Do diagnóstico à avaliação",
-    "/teste-politico": "Descubra sua posição nos 12 eixos",
-    "/catalogo-politico": "Valores e perfis em 12 eixos",
-    "/personalidades": "Trajetórias e posicionamentos",
-    "/paises": "Sistemas e regimes no mundo",
-    "/partidos": "Perfis e programas no Brasil",
-    "/comparar": "Compare perfis lado a lado",
-    "/economia": "Indicadores oficiais explicados",
-    "/arrecadacao": "Tributos por esfera de governo",
-    "/impostometro": "Impostos em tempo real",
-    "/gastometro": "Gastos públicos em tempo real",
-    "/gastos-publicos": "Empenhado, liquidado e pago",
-    "/gastos-parlamentares": "Cota parlamentar e emendas Pix",
-    "/como-fiscalizar": "Portais e acesso à informação"
-  };
-
-  const escapeHtml = value => String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-
-  const normalizeSearch = value => String(value || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
 
   const syncActiveLinks = () => {
     const activePath = currentCanonicalPath();
@@ -542,47 +499,13 @@ const initializeNavigation = () => {
     }
   };
 
-  // Lançador de tela cheia: navegação completa em qualquer tela, no mesmo design do app móvel.
+  // Explorar em tela cheia: navegação completa em qualquer tela, no mesmo design da bottom navbar móvel.
   const bottomMore = document.getElementById("site-bottom-more");
   const mobileNavigation = window.matchMedia("(max-width: 768px)");
   let launcher = null;
   let launcherOpen = false;
   let lastTrigger = null;
-  let headlineCache = undefined;
-  let headlinePromise = null;
   const launcherIsOpen = () => launcherOpen;
-
-  const fetchLauncherHeadline = () => {
-    if (headlineCache !== undefined) return Promise.resolve(headlineCache);
-    if (headlinePromise) return headlinePromise;
-    headlinePromise = fetch("/api/news", { headers: { Accept: "application/json" } })
-      .then(response => (response.ok ? response.json() : null))
-      .then(data => {
-        const stories = Array.isArray(data?.stories) ? data.stories : [];
-        if (!stories.length) {
-          headlineCache = null;
-          return null;
-        }
-        const lead = stories.find(story => story?.headline === true) || stories[0];
-        const issueNumber = Number(data?.issueNumber);
-        const issue = Number.isFinite(issueNumber) && issueNumber > 0
-          ? `Edição #${String(issueNumber).padStart(3, "0")}`
-          : "";
-        headlineCache = {
-          title: lead?.title || "",
-          category: lead?.category || "",
-          date: data?.date || "",
-          issue,
-          count: stories.length
-        };
-        return headlineCache;
-      })
-      .catch(() => {
-        headlineCache = null;
-        return null;
-      });
-    return headlinePromise;
-  };
 
   function syncLauncherButton() {
     const open = launcherIsOpen();
@@ -591,9 +514,12 @@ const initializeNavigation = () => {
     openButton.classList.toggle("is-open", open);
     if (!bottomMore) return;
     const sectionIcon = bottomMore.dataset.sectionIcon;
-    const icon = bottomMore.querySelector("i") || bottomMore.appendChild(document.createElement("i"));
+    const circle = bottomMore.querySelector(".site-bottom-more-circle") || bottomMore;
+    const icon = circle.querySelector("i") || circle.appendChild(document.createElement("i"));
     icon.setAttribute("aria-hidden", "true");
     icon.className = open ? "fas fa-xmark" : (sectionIcon || "fas fa-plus");
+    const label = bottomMore.querySelector(".site-bottom-more-label");
+    if (label) label.textContent = open ? "Fechar" : "Explorar";
     bottomMore.classList.toggle("has-section", !open && Boolean(sectionIcon));
     bottomMore.setAttribute("aria-expanded", String(open));
     const sectionName = bottomMore.dataset.sectionName;
@@ -601,50 +527,6 @@ const initializeNavigation = () => {
       ? "Fechar seções"
       : sectionName ? `Abrir todas as seções (atual: ${sectionName})` : "Abrir todas as seções");
   }
-
-  const collectGroups = () => [...(sidebarNav?.querySelectorAll(".site-sidebar-group") || [])].map(group => {
-    const label = group.querySelector(".site-sidebar-label")?.textContent.trim() || "";
-    const items = [...group.querySelectorAll("a[href]")].map(link => {
-      const href = link.getAttribute("href") || "/";
-      const path = href.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
-      const name = link.textContent.trim();
-      const icon = link.querySelector("i")?.className || "fas fa-circle";
-      const description = sectionDescriptions[path] || "";
-      return { href, path, name, icon, description, group: label };
-    });
-    return { label, items };
-  });
-
-  const renderHeadlineSlot = container => {
-    if (!container) return;
-    if (!headlineCache?.title) {
-      container.innerHTML = "";
-      container.hidden = true;
-      return;
-    }
-    const metaParts = ["Manchete do dia", headlineCache.issue, headlineCache.date].filter(Boolean);
-    const categoryHtml = headlineCache.category
-      ? `<span class="site-launcher-pill">${escapeHtml(headlineCache.category)}</span>`
-      : "";
-    const countText = headlineCache.count === 1
-      ? "Ver a notícia da edição"
-      : `Ver as ${headlineCache.count} notícias da edição`;
-    container.hidden = false;
-    container.innerHTML = `
-      <a class="site-launcher-headline-card" href="/edicoes">
-        <div class="site-launcher-headline-body">
-          <div class="site-launcher-headline-meta"><span class="site-launcher-dot" aria-hidden="true"></span><span>${escapeHtml(metaParts.join(" · "))}</span></div>
-          <strong class="site-launcher-headline-title">${escapeHtml(headlineCache.title)}</strong>
-          ${categoryHtml}
-        </div>
-        <div class="site-launcher-headline-footer">
-          <span>${escapeHtml(countText)}</span>
-          <i class="fas fa-arrow-right" aria-hidden="true"></i>
-        </div>
-      </a>
-    `;
-    container.querySelector("a")?.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false }));
-  };
 
   const buildLauncher = () => {
     const element = document.createElement("div");
@@ -658,130 +540,202 @@ const initializeNavigation = () => {
     return element;
   };
 
+  // Texto vindo do HTML compartilhado ou da API entra sempre escapado.
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+  const normalizeSearch = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const linkPath = link => (link.getAttribute("href") || "/").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  // Manchete do dia no topo do Explorar: busca uma vez, só quando o painel abre.
+  let launcherHeadline = null;
+  const loadLauncherHeadline = async () => {
+    if (launcherHeadline) return launcherHeadline;
+    launcherHeadline = fetch("/api/news", { headers: { Accept: "application/json" } })
+      .then(response => (response.ok ? response.json() : null))
+      .then(data => {
+        const stories = Array.isArray(data?.stories) ? data.stories : [];
+        if (!stories.length) return null;
+        const story = stories.find(item => item?.headline === true) || stories[0];
+        const issue = Number(data?.issueNumber);
+        return {
+          title: String(story?.title || "").trim(),
+          category: String(story?.category || "").trim(),
+          issue: Number.isFinite(issue) && issue > 0 ? `#${String(issue).padStart(3, "0")}` : "",
+          date: /^\d{2}\/\d{2}\/\d{4}$/.test(String(data?.date || "")) ? data.date : "",
+          count: stories.length
+        };
+      })
+      .catch(() => null);
+    return launcherHeadline;
+  };
+  const fillLauncherHeadline = async () => {
+    const card = launcher?.querySelector(".site-launcher-feature");
+    if (!card) return;
+    const headline = await loadLauncherHeadline();
+    if (!launcher?.contains(card)) return;
+    if (!headline?.title) {
+      card.hidden = true;
+      return;
+    }
+    const meta = ["Manchete do dia", headline.issue && `Edição ${headline.issue}`, headline.date].filter(Boolean).join(" · ");
+    card.innerHTML = `
+      <a class="site-launcher-feature-main" href="/">
+        <span class="site-launcher-feature-meta"><span class="site-launcher-feature-dot" aria-hidden="true"></span>${escapeHtml(meta)}</span>
+        <strong class="site-launcher-feature-title">${escapeHtml(headline.title)}</strong>
+        ${headline.category ? `<span class="site-launcher-feature-chip">${escapeHtml(headline.category)}</span>` : ""}
+      </a>
+      <a class="site-launcher-feature-footer" href="/edicoes">
+        <span>Ver as ${headline.count} notícias da edição</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>`;
+    card.classList.remove("is-loading");
+    card.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false })));
+  };
+  // A pesquisa profunda só é baixada quando o Explorar abre.
+  let siteSearchScript = null;
+  const loadSiteSearch = () => {
+    if (window.KNSearch) return Promise.resolve();
+    siteSearchScript ||= new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "/js/site-search.js";
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        siteSearchScript = null;
+        script.remove();
+        reject(new Error("Pesquisa indisponível."));
+      };
+      document.head.append(script);
+    });
+    return siteSearchScript;
+  };
   const renderLauncher = () => {
     const activePath = currentCanonicalPath();
-    const groups = collectGroups();
-    const exampleTerms = ["Impostômetro", "Três Poderes", "Teste político", "Presidentes"];
-    const exampleButtons = exampleTerms
-      .map(term => `<button type="button" class="site-launcher-example" data-launcher-example="${escapeHtml(term)}">${escapeHtml(term)}</button>`)
-      .join('<span aria-hidden="true"> · </span>');
-
-    const featuredCards = [
-      { href: "/edicoes", icon: "fas fa-clock-rotate-left", name: "Edições", description: "Todas as edições, por data" },
-      { href: "/teste-politico", icon: "fas fa-list-check", name: "Teste político", description: "Descubra sua posição nos 12 eixos" }
-    ].map(item => {
-      const current = item.href === activePath ? ' aria-current="page"' : "";
-      return `
-        <a class="site-launcher-featured-card" href="${item.href}"${current}>
-          <span class="site-launcher-featured-icon"><i class="${item.icon}" aria-hidden="true"></i></span>
-          <span class="site-launcher-featured-copy">
-            <strong>${escapeHtml(item.name)}</strong>
-            <span>${escapeHtml(item.description)}</span>
-          </span>
-          <i class="fas fa-arrow-right site-launcher-featured-arrow" aria-hidden="true"></i>
-        </a>
-      `;
+    let order = 0;
+    const tile = (link, variant) => {
+      const href = link.getAttribute("href");
+      const icon = link.querySelector("i")?.className || "fas fa-circle";
+      const name = link.textContent.trim();
+      const desc = link.dataset.desc || "";
+      const current = linkPath(link) === activePath ? ' aria-current="page"' : "";
+      const delay = 40 + Math.min(order++, 18) * 18;
+      const search = escapeHtml(normalizeSearch(`${name} ${desc}`));
+      const arrow = variant === "wide" ? '<i class="fas fa-arrow-right site-launcher-arrow" aria-hidden="true"></i>' : "";
+      return `<a class="site-launcher-tile site-launcher-tile--${variant}" href="${escapeHtml(href)}" data-search="${search}" style="--tile-delay:${delay}ms"${current}><span class="site-launcher-icon"><i class="${escapeHtml(icon)}" aria-hidden="true"></i></span><span class="site-launcher-text"><span class="site-launcher-name">${escapeHtml(name)}</span>${desc ? `<small class="site-launcher-desc">${escapeHtml(desc)}</small>` : ""}</span>${arrow}</a>`;
+    };
+    const groups = [...(sidebarNav?.querySelectorAll(".site-sidebar-group") || [])];
+    const allLinks = groups.flatMap(group => [...group.querySelectorAll("a[href]")]);
+    const hidePrimary = mobileNavigation.matches;
+    const isHiddenPrimary = link => hidePrimary && primaryRoutes.includes(linkPath(link));
+    const wideLinks = allLinks.filter(link => link.hasAttribute("data-launcher-wide") && !isHiddenPrimary(link));
+    const wideHtml = wideLinks.map(link => tile(link, "wide")).join("");
+    const groupsHtml = groups.map(group => {
+      const links = [...group.querySelectorAll("a[href]")].filter(link => !isHiddenPrimary(link) && !link.hasAttribute("data-launcher-wide"));
+      if (!links.length) return "";
+      const label = group.querySelector(".site-sidebar-label")?.textContent.trim() || "";
+      return `<section class="site-launcher-group"><h2 class="site-launcher-label">${escapeHtml(label)}</h2><div class="site-launcher-grid">${links.map(link => tile(link, "grid")).join("")}</div></section>`;
     }).join("");
-
-    const canInstall = Boolean(window.KNInstall?.canInstall());
-
+    const examples = ["Impostômetro", "Três Poderes", "Teste político", "Presidentes"];
+    // Atalho para instalar o app, quando o navegador permite.
+    const installChip = window.KNInstall?.canInstall()
+      ? '<button type="button" class="site-launcher-chip site-launcher-install"><i class="fas fa-download" aria-hidden="true"></i><span>Instalar app</span></button>'
+      : "";
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     launcher.innerHTML = `
       <div class="site-launcher-inner">
         <div class="site-launcher-top">
-          <div class="site-launcher-search-wrap">
-            <i class="fas fa-magnifying-glass site-launcher-search-icon" aria-hidden="true"></i>
-            <input type="search" id="site-launcher-search" class="site-launcher-search" placeholder="Seção, tema ou ferramenta" aria-label="Buscar seção, tema ou ferramenta" autocomplete="off">
-          </div>
+          <label class="site-launcher-search">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" id="site-launcher-search" placeholder="Seção, tema ou ferramenta" aria-label="Buscar seções" autocomplete="off" enterkeyhint="go">
+          </label>
           <button type="button" class="site-launcher-close" id="site-launcher-close" aria-label="Fechar menu">
             <i class="fas fa-xmark" aria-hidden="true"></i>
           </button>
         </div>
-        <p class="site-launcher-examples"><span>Ex.: </span>${exampleButtons}</p>
-        <div class="site-launcher-highlights" id="site-launcher-highlights">
-          <div class="site-launcher-headline-slot" id="site-launcher-headline-slot" hidden></div>
-          <div class="site-launcher-featured">${featuredCards}</div>
-        </div>
-        <nav class="site-launcher-groups" id="site-launcher-groups" aria-label="Seções do site"></nav>
-        ${canInstall ? '<div class="site-launcher-install-wrap"><button type="button" class="site-launcher-install"><span class="site-launcher-item-icon"><i class="fas fa-download" aria-hidden="true"></i></span><span class="site-launcher-item-copy"><strong>Instalar aplicativo</strong><span>Acesso rápido na tela inicial</span></span></button></div>' : ""}
-      </div>
-    `;
-
-    const searchInput = launcher.querySelector("#site-launcher-search");
-    const highlights = launcher.querySelector("#site-launcher-highlights");
-    const headlineSlot = launcher.querySelector("#site-launcher-headline-slot");
-    const groupsContainer = launcher.querySelector("#site-launcher-groups");
-
-    const renderGroupsList = query => {
-      const normalized = normalizeSearch(query);
-      const isSearching = normalized.length > 0;
-      highlights.hidden = isSearching;
-
-      const sectionsHtml = groups.map(group => {
-        const items = group.items.filter(item => {
-          if (!isSearching) {
-            if (featuredRoutes.has(item.path)) return false;
-            if (mobileNavigation.matches && primaryRoutes.includes(item.path)) return false;
-            return true;
-          }
-          const haystack = normalizeSearch(`${item.name} ${item.description} ${item.group}`);
-          return haystack.includes(normalized);
-        });
-        if (!items.length) return "";
-        const itemsHtml = items.map(item => {
-          const current = item.path === activePath ? ' aria-current="page"' : "";
-          return `
-            <a class="site-launcher-item" href="${item.href}"${current}>
-              <span class="site-launcher-item-icon"><i class="${item.icon}" aria-hidden="true"></i></span>
-              <span class="site-launcher-item-copy">
-                <strong>${escapeHtml(item.name)}</strong>
-                <span>${escapeHtml(item.description)}</span>
-              </span>
-            </a>
-          `;
-        }).join("");
-        return `
-          <section class="site-launcher-group">
-            <h2 class="site-launcher-group-title">${escapeHtml(group.label)}</h2>
-            <div class="site-launcher-group-grid">${itemsHtml}</div>
-          </section>
-        `;
-      }).filter(Boolean).join("");
-
-      if (!sectionsHtml) {
-        groupsContainer.innerHTML = `<p class="site-launcher-empty">Nenhuma seção encontrada para "${escapeHtml(query.trim())}".</p>`;
-        return;
-      }
-      groupsContainer.innerHTML = sectionsHtml;
-      groupsContainer.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false }));
-      });
-    };
-
-    renderGroupsList("");
-    renderHeadlineSlot(headlineSlot);
-    if (headlineCache === undefined) {
-      fetchLauncherHeadline().then(() => {
-        if (launcher && !launcher.hidden) renderHeadlineSlot(launcher.querySelector("#site-launcher-headline-slot"));
-      });
-    }
-
-    searchInput?.addEventListener("input", () => renderGroupsList(searchInput.value));
-    launcher.querySelectorAll("[data-launcher-example]").forEach(button => {
-      button.addEventListener("click", () => {
-        if (!searchInput) return;
-        searchInput.value = button.dataset.launcherExample || "";
-        renderGroupsList(searchInput.value);
-        searchInput.focus();
-      });
-    });
+        <p class="site-launcher-hint">Ex.: ${examples.map(example => `<button type="button" class="site-launcher-example">${escapeHtml(example)}</button>`).join('<span aria-hidden="true"> · </span>')}</p>
+        <div class="site-launcher-feature is-loading" aria-live="polite"><span class="site-launcher-feature-skeleton" aria-hidden="true"></span></div>
+        <div class="site-launcher-wide">${wideHtml}</div>
+        ${groupsHtml}
+        <div class="site-search" hidden aria-live="polite"></div>
+        <footer class="site-launcher-footer">
+          <nav class="site-launcher-links" aria-label="Institucional">
+            <a href="/privacidade">Privacidade</a><a href="/termos">Termos</a>
+          </nav>
+          <div class="site-launcher-chips">
+            <a class="site-launcher-chip" href="/#subscription-title"><i class="fas fa-envelope" aria-hidden="true"></i><span>Receber por e-mail</span></a>
+            <button type="button" class="site-launcher-chip site-launcher-share"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i><span>Compartilhar</span></button>
+            ${installChip}
+            <button type="button" class="site-launcher-chip site-launcher-chip--icon site-launcher-theme" aria-label="${isDark ? "Ativar tema claro" : "Ativar tema escuro"}"><i class="fas ${isDark ? "fa-sun" : "fa-moon"}" aria-hidden="true"></i></button>
+          </div>
+        </footer>
+      </div>`;
+    launcher.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false })));
     launcher.querySelector("#site-launcher-close")?.addEventListener("click", () => setLauncherOpen(false));
-    launcher.querySelectorAll(".site-launcher-featured a").forEach(link => {
-      link.addEventListener("click", () => setLauncherOpen(false, { restoreFocus: false }));
-    });
     launcher.querySelector(".site-launcher-install")?.addEventListener("click", () => {
       setLauncherOpen(false, { restoreFocus: false });
       window.KNInstall?.install();
     });
+    launcher.querySelector(".site-launcher-share")?.addEventListener("click", async () => {
+      const data = { title: "King's Newsletter", text: "Notícias com fonte e contexto, todo dia.", url: window.location.origin + "/" };
+      if (typeof navigator.share === "function") {
+        try { await navigator.share(data); } catch { /* compartilhamento cancelado */ }
+        return;
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(`${data.text} ${data.url}`)}`, "_blank", "noopener");
+    });
+    launcher.querySelector(".site-launcher-theme")?.addEventListener("click", event => {
+      const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      localStorage.setItem("theme", theme);
+      setTheme(theme);
+      const button = event.currentTarget;
+      button.querySelector("i").className = `fas ${theme === "dark" ? "fa-sun" : "fa-moon"}`;
+      button.setAttribute("aria-label", theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
+    });
+    // A busca filtra os atalhos pelo nome e pela descrição e, abaixo deles,
+    // faz a pesquisa profunda em todo o site (páginas, catálogo e notícias).
+    const searchInput = launcher.querySelector("#site-launcher-search");
+    const deepSlot = launcher.querySelector(".site-search");
+    let deepSearch = null;
+    const runDeepSearch = query => {
+      if (deepSearch) {
+        deepSearch.run(query);
+        return;
+      }
+      loadSiteSearch().then(() => {
+        if (!launcher.contains(deepSlot) || !window.KNSearch) return;
+        deepSearch ||= window.KNSearch.attach(deepSlot);
+        deepSearch.run(searchInput.value);
+      }).catch(() => {});
+    };
+    const applySearch = () => {
+      const query = normalizeSearch(searchInput.value);
+      const searching = Boolean(query);
+      launcher.querySelectorAll(".site-launcher-tile[data-search]").forEach(item => {
+        item.hidden = searching && !item.dataset.search.includes(query);
+      });
+      launcher.querySelectorAll(".site-launcher-group").forEach(group => {
+        group.hidden = !group.querySelector(".site-launcher-tile:not([hidden])");
+      });
+      launcher.classList.toggle("is-searching", searching);
+      runDeepSearch(searchInput.value);
+    };
+    searchInput.addEventListener("input", applySearch);
+    searchInput.addEventListener("keydown", event => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      const first = launcher.querySelector(".site-launcher-tile[data-search]:not([hidden])");
+      if (first && normalizeSearch(first.textContent) === normalizeSearch(searchInput.value)) first.click();
+      // No celular, Enter fecha o teclado para o leitor ver os resultados.
+      else searchInput.blur();
+    });
+    // Os resultados são links: fecham o Explorar ao abrir.
+    deepSlot.addEventListener("click", event => {
+      if (event.target.closest("a[href]")) setLauncherOpen(false, { restoreFocus: false });
+    });
+    launcher.querySelectorAll(".site-launcher-example").forEach(button => button.addEventListener("click", () => {
+      searchInput.value = button.textContent;
+      applySearch();
+      searchInput.focus({ preventScroll: true });
+    }));
+    void fillLauncherHeadline();
+    void loadSiteSearch().catch(() => {});
   };
 
   let launcherCloseTimer = 0;
@@ -794,6 +748,7 @@ const initializeNavigation = () => {
       renderLauncher();
       launcher.hidden = false;
       launcher.scrollTop = 0;
+      // Dois quadros depois, para a transição partir do estado inicial.
       requestAnimationFrame(() => requestAnimationFrame(() => launcher.classList.add("is-open")));
       document.documentElement.classList.add("site-launcher-active");
       const focusTarget = launcher.querySelector("#site-launcher-search") || launcher.querySelector("a");

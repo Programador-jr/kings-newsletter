@@ -99,3 +99,38 @@ test('o app instalado abre com a animação completa da coroa', async ({ page })
   await page.goto('/historia', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('#page-loading-overlay')).not.toHaveClass(/is-splash/);
 });
+
+test('o Dia em Perspectiva guarda o ponto de cada edição e a entrada leva de volta a ela', async ({ page }) => {
+  const stories = Array.from({ length: 14 }, (_, index) => ({
+    category: index % 2 ? 'Brasil' : 'Mundo',
+    title: `Notícia ${index + 1} do resumo`,
+    summary: 'Resumo da notícia. '.repeat(40),
+    context: 'Contexto da notícia. '.repeat(20),
+    source: 'Agência'
+  }));
+  const digest = { date: '2026-12-05', issueNumber: 70, title: 'Resumo de teste', preheader: 'Prévia', stories };
+  await page.route('**/api/daily-digests**', route => route.fulfill({ json: { digest, digests: [digest] } }));
+
+  await page.goto('/resumo-diario?data=2026-12-05');
+  await expect(page.locator('#noticia-14')).toBeVisible();
+  await page.waitForFunction(() => document.querySelector('script[src="/js/continue-reading.js"]'));
+  await page.evaluate(() => document.getElementById('noticia-7').scrollIntoView());
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('kn:continue'))).toContain('/resumo-diario?data=2026-12-05');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kn:continue'))['/resumo-diario?data=2026-12-05']);
+  expect(saved.area).toBe('O Dia em Perspectiva');
+  // O progresso conta até o fim do texto, não até o arquivo abaixo dele.
+  expect(saved.percent).toBeGreaterThan(0.3);
+  expect(saved.percent).toBeLessThan(0.8);
+
+  // A entrada da seção oferece voltar à edição que ficou pela metade.
+  await page.goto('/resumo-diario');
+  const pill = page.locator('.continue-pill');
+  await expect(pill).toContainText('Continuar de onde parou');
+  await pill.locator('a.continue-pill-resume').click();
+  await expect(page).toHaveURL(/\/resumo-diario\?data=2026-12-05/);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+
+  // A página inicial também mostra o resumo na fileira.
+  await page.goto('/');
+  await expect(page.locator('.continue-card').filter({ hasText: 'O Dia em Perspectiva' })).toBeVisible();
+});

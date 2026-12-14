@@ -10,6 +10,8 @@ const { setPublicCache } = require('../lib/public-cache');
 // e o Mongo deixa de ser consultado a cada visita da home e do arquivo.
 const NEWS_CDN_SECONDS = 300;
 const NEWS_STALE_SECONDS = 86400;
+// O histórico e as edições passadas mudam pouco: a CDN renova a cada 2 horas.
+const ARCHIVE_CDN_SECONDS = 7200;
 
 function parseDate(value) {
   if (typeof value !== 'string') return null;
@@ -117,6 +119,7 @@ module.exports = async function handler(req, res) {
       ]);
       const latestDate = latestRows[0]?.editionDate || null;
       if (req.query.history === 'true') {
+        setPublicCache(res, ARCHIVE_CDN_SECONDS, NEWS_STALE_SECONDS);
         const pipeline = [
           { $addFields: { _editionSort: { $dateFromString: { dateString: '$editionDate', format: '%d/%m/%Y', onError: null, onNull: null } } } },
           { $match: { _editionSort: { $ne: null } } },
@@ -150,6 +153,8 @@ module.exports = async function handler(req, res) {
         if (!latestDate) return res.status(200).json({ date: null, stories: [] });
         date = latestDate;
       }
+
+      if (latestDate && date !== latestDate) setPublicCache(res, ARCHIVE_CDN_SECONDS, NEWS_STALE_SECONDS);
 
       const filter = { editionDate: date };
       const stories = await News.aggregate([

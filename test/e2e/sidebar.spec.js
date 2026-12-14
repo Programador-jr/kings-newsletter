@@ -49,14 +49,14 @@ test('fullscreen launcher replaces the sidebar on desktop and tablets', async ({
   expect(box.width).toBe(1280);
   expect(box.height).toBe(900);
 
-  await expect(launcher.locator('.site-launcher-featured-card[href="/edicoes"]')).toBeVisible();
-  await expect(launcher.locator('.site-launcher-featured-card[href="/teste-politico"]')).toBeVisible();
-  await expect(launcher.locator('.site-launcher-item[href="/semanal"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile--wide[href="/edicoes"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile--wide[href="/teste-politico"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile[href="/semanal"]')).toBeVisible();
 
   const search = launcher.locator('#site-launcher-search');
   await search.fill('Impostômetro');
-  await expect(launcher.locator('.site-launcher-item[href="/impostometro"]')).toBeVisible();
-  await expect(launcher.locator('.site-launcher-item[href="/semanal"]')).toHaveCount(0);
+  await expect(launcher.locator('.site-launcher-tile[href="/impostometro"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile[href="/semanal"]')).toBeHidden();
 
   await page.keyboard.press('Escape');
   await expect(launcher).toBeHidden();
@@ -130,13 +130,23 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
   await expect(more.locator('i')).toHaveClass(/fa-plus/);
   await expect(more).not.toHaveClass(/active/);
 
-  // O + abre as outras seções na tela toda e vira um X.
+  // O botão Explorar abre as outras seções na tela toda e vira um X com o nome Fechar.
+  await expect(more.locator('.site-bottom-more-label')).toHaveText('Explorar');
   await more.click();
   await expect(launcher).toBeVisible();
   await expect(more).toHaveAttribute('aria-expanded', 'true');
   await expect(more.locator('i')).toHaveClass(/fa-xmark/);
-  await expect(launcher.locator('.site-launcher-item[href="/ideologias"] .site-launcher-item-icon')).toBeVisible();
-  await expect(launcher.locator('.site-launcher-item[href="/historia"]')).toHaveCount(0);
+  await expect(launcher.locator('.site-launcher-tile[href="/ideologias"] .site-launcher-icon')).toBeVisible();
+  await expect(more.locator('.site-bottom-more-label')).toHaveText('Fechar');
+  await expect(launcher.locator('.site-launcher-tile[href="/historia"]')).toHaveCount(0);
+  // Atalhos em destaque e descrição em cada seção.
+  await expect(launcher.locator('.site-launcher-tile--wide[href="/teste-politico"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile[href="/ideologias"] .site-launcher-desc')).toHaveText('Esquerda, direita e além');
+  // A busca filtra as seções sem depender de acento.
+  await launcher.locator('#site-launcher-search').fill('tres poderes');
+  await expect(launcher.locator('.site-launcher-tile[href="/tres-poderes"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile[href="/ideologias"]')).toBeHidden();
+  await launcher.locator('#site-launcher-search').fill('');
   const box = await launcher.boundingBox();
   expect(box.width).toBe(390);
   expect(box.height).toBe(844);
@@ -152,7 +162,7 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
 
   // Ao abrir uma seção pelo lançador, o botão do meio assume o ícone dela.
   await more.click();
-  await launcher.locator('.site-launcher-item[href="/ideologias"]').click();
+  await launcher.locator('.site-launcher-tile[href="/ideologias"]').click();
   await expect(page).toHaveURL(/\/ideologias$/);
   await expect(more).toHaveClass(/active/);
   await expect(more.locator('i')).toHaveClass(/fa-scale-balanced/);
