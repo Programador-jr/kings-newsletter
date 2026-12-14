@@ -128,6 +128,26 @@
       "destination": "https://kings-legis.shardweb.app/brand/:path*"
     },
     {
+      "source": "/assets/style.css",
+      "destination": "https://kings-legis.shardweb.app/assets/style.css"
+    },
+    {
+      "source": "/assets/ilhas/:path*",
+      "destination": "https://kings-legis.shardweb.app/assets/ilhas/:path*"
+    },
+    {
+      "source": "/scripts/:path*",
+      "destination": "https://kings-legis.shardweb.app/scripts/:path*"
+    },
+    {
+      "source": "/fotos/:path*",
+      "destination": "https://kings-legis.shardweb.app/fotos/:path*"
+    },
+    {
+      "source": "/fonts/atkinson-hyperlegible-next-:file",
+      "destination": "https://kings-legis.shardweb.app/fonts/atkinson-hyperlegible-next-:file"
+    },
+    {
       "source": "/favicon.png",
       "destination": "https://kings-legis.shardweb.app/favicon.png"
     },

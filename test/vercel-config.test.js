@@ -63,3 +63,21 @@ test('legacy alias routes permanently redirect to canonical paths in vercel.json
     ), `falta redirect 301 de ${source} para ${destination}`);
   }
 });
+
+test('legis assets and scripts proxy to kings-legis.shardweb.app', () => {
+  const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  const expected = [
+    ['/assets/style.css', 'https://kings-legis.shardweb.app/assets/style.css'],
+    ['/assets/ilhas/:path*', 'https://kings-legis.shardweb.app/assets/ilhas/:path*'],
+    ['/scripts/:path*', 'https://kings-legis.shardweb.app/scripts/:path*'],
+    ['/fotos/:path*', 'https://kings-legis.shardweb.app/fotos/:path*'],
+    ['/fonts/atkinson-hyperlegible-next-:file', 'https://kings-legis.shardweb.app/fonts/atkinson-hyperlegible-next-:file'],
+    ['/brand/:path*', 'https://kings-legis.shardweb.app/brand/:path*']
+  ];
+  for (const [source, destination] of expected) {
+    assert.ok(config.rewrites.some(rule =>
+      rule.source === source &&
+      rule.destination === destination
+    ), `falta rewrite de ${source} para ${destination}`);
+  }
+});

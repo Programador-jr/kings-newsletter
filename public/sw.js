@@ -6,7 +6,7 @@
 // API, painel e as extensões (Legis, Sports, Economy) passam direto pela rede.
 //
 // Troque CACHE_VERSION quando mudar a lista de PRECACHE ou a estratégia.
-const CACHE_VERSION = 'kn-v3';
+const CACHE_VERSION = 'kn-v4';
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const OFFLINE_URL = '/offline.html';
@@ -15,7 +15,7 @@ const PRECACHE = [
   '/assets/icons/kn-crown-192.png',
   '/favicon.ico'
 ];
-const BYPASS = /^\/(api|admin|legis|sports|economy|radar|_next|brand)(\/|$|\.)/;
+const BYPASS = /^\/(api|admin|legis|sports|economy|radar|_next|brand|scripts|fotos|assets\/style\.css|assets\/ilhas|fonts\/atkinson-hyperlegible-next-)(\/|$|\.)/;
 const CACHE_FIRST = /^\/(fonts|assets)\//;
 const MAX_PAGES = 40;
 
