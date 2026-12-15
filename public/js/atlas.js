@@ -13,6 +13,8 @@
   const EIXOS = DATA.eixos;
   const FAMILIAS = DATA.familias || [];
   const AREAS = DATA.areas || {};
+  const CORES_LIVROS = DATA.coresLivros || {};
+  const HISTORIA = globalThis.HistoriaIndice || {};
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const COLECOES = {
@@ -53,6 +55,22 @@
   const familyById = (id) => FAMILIAS.find((familia) => familia.id === id);
   const areaLabel = (grupo, id) =>
     ({ personalidades: AREAS.personalidades, livros: AREAS.livros }[grupo] || []).find((area) => area.id === id)?.rotulo || id;
+
+  // Capa real do livro (arquivo do site, vindo do Wikimedia Commons) sobre a capa desenhada. O título e o
+  // autor continuam no cartão para leitores de tela; se a imagem não carregar,
+  // volta a capa desenhada.
+  function addRealCover(cover, item, className) {
+    const src = DATA.capaLivro?.(item);
+    if (!src) return;
+    const image = el("img", { class: className, src, alt: "", loading: "lazy", decoding: "async" });
+    cover.classList.add("has-cover");
+    cover.style.setProperty("--cover-url", 'url("' + src + '")');
+    cover.prepend(image);
+    image.addEventListener("error", () => {
+      image.remove();
+      cover.classList.remove("has-cover");
+    }, { once: true });
+  }
 
   function initials(name) {
     const words = String(name || "")
@@ -559,9 +577,9 @@
       colecao: "livros",
       singular: "livro",
       plural: "livros",
-      destaques: ["leviata", "o-manifesto-comunista", "raizes-do-brasil"],
+      destaques: ["brasil-uma-biografia", "raizes-do-brasil", "os-donos-do-poder"],
       busca: "Buscar título, autor, tema ou corrente...",
-      colorOf: (item) => CORES_AREA[item.area],
+      colorOf: (item) => CORES_LIVROS[item.area] || CORES_AREA[item.area],
       mark: (item) => String(item.ano),
       markClass: () => "atlas-mark-sigla",
       tags: (item) => [areaLabel("livros", item.area), DIFICULDADES[item.dificuldade], (item.temas || []).slice(0, 1)[0]],
@@ -576,7 +594,8 @@
           areaLabel("livros", item.area),
           DIFICULDADES[item.dificuldade],
           (item.temas || []).join(" "),
-          (item.ideologias || []).map((id) => relatedName("ideologias", id)).filter(Boolean).join(" ")
+          (item.ideologias || []).map((id) => relatedName("ideologias", id)).filter(Boolean).join(" "),
+          (item.historias || []).map((slug) => HISTORIA[slug]?.titulo).filter(Boolean).join(" ")
         ].join(" "),
       filters: [
         {
@@ -681,6 +700,7 @@
         el("h3", { text: item.titulo }),
         el("p", { text: item.autor })
       );
+      addRealCover(cover, item, "atlas-book-cover-image");
       card.append(cover, tags);
     } else {
       card.append(
@@ -777,6 +797,24 @@
     return wrap.childElementCount ? wrap : null;
   }
 
+  // Liga o livro às páginas /historia/<slug> (índice gerado por scripts/build-historia.js).
+  function historyLinks(item) {
+    const slugs = [...new Set([...(item.historias || []), HISTORIA[item.area] ? item.area : null].filter((slug) => slug && HISTORIA[slug]))];
+    if (!slugs.length) return null;
+    return el(
+      "div",
+      { class: "atlas-related" },
+      slugs.map((slug) =>
+        el(
+          "a",
+          { href: "/historia/" + encodeURIComponent(slug) },
+          icon(HISTORIA[slug].tipo === "periodo" ? "fa-landmark" : "fa-clock-rotate-left"),
+          el("span", { text: HISTORIA[slug].titulo + (HISTORIA[slug].ano ? " (" + HISTORIA[slug].ano + ")" : "") })
+        )
+      )
+    );
+  }
+
   function renderDialog(item, config) {
     const isBook = config.colecao === "livros";
     const dialog = document.getElementById(isBook ? "atlas-book-detail" : "atlas-dialog");
@@ -815,10 +853,11 @@
     let bookCover = null;
     const body = el("div", { class: "atlas-dialog-body" });
     if (config.colecao === "livros") {
-      if (item.imagePath) {
+      const realCover = DATA.capaLivro?.(item);
+      if (item.imagePath || realCover) {
         const coverImage = el("img", {
           class: "atlas-dialog-book-image",
-          src: resolveMediaPath(item.imagePath),
+          src: realCover || resolveMediaPath(item.imagePath),
           alt: item.imageAlt || "",
           loading: "lazy"
         });
@@ -830,7 +869,14 @@
           el("strong", { class: "atlas-dialog-cover-title", text: name }),
           el("span", { class: "atlas-dialog-cover-author", text: item.autor })
         );
-        coverImage.addEventListener("error", () => cover.classList.add("has-no-image"));
+        if (realCover) {
+          cover.classList.add("has-cover");
+          cover.style.setProperty("--cover-url", 'url("' + realCover + '")');
+        }
+        coverImage.addEventListener("error", () => {
+          cover.classList.remove("has-cover");
+          cover.classList.add("has-no-image");
+        });
         bookCover = cover;
       }
       if (bookCover) body.append(bookCover);
@@ -853,8 +899,11 @@
           { class: "atlas-dialog-list" },
           el("li", {}, el("span", { text: "Autor: " }), author),
           el("li", { text: "Publicação: " + item.ano }),
-          el("li", { text: "Área: " + areaLabel("livros", item.area) }),
-          el("li", { text: "Nível de leitura: " + (DIFICULDADES[item.dificuldade] || item.dificuldade || "Não informado") })
+          el("li", { text: "Período ou tema: " + areaLabel("livros", item.area) }),
+          el("li", { text: "Nível de leitura: " + (DIFICULDADES[item.dificuldade] || item.dificuldade || "Não informado") }),
+          item.capa?.credito
+            ? el("li", { class: "atlas-dialog-cover-credit" }, el("span", { text: "Imagem da capa: " + item.capa.credito + ", via " }), el("a", { href: item.capa.fonte, target: "_blank", rel: "noopener noreferrer", text: "Wikimedia Commons" }))
+            : null
         ),
         el("p", { class: "atlas-dialog-summary", text: item.resumo || "Ficha editorial não disponível." })
       );
@@ -863,6 +912,7 @@
         ficha.append(el("p", { class: "atlas-dialog-label", text: "Correntes relacionadas" }), relatedIdeologies);
       }
       addSection(body, "Ficha", "fa-circle-info", ficha);
+      addSection(body, "Na História do Brasil", "fa-landmark", historyLinks(item));
       addSection(body, "Por que ler", "fa-lightbulb", el("p", { class: "atlas-dialog-summary", text: item.porque || "Leia esta obra para conhecer os argumentos e o contexto de seu autor." }));
       const footer = el(
         "div",
@@ -1307,6 +1357,7 @@
       else if (key === "eixos") node.textContent = String(EIXOS.length);
       else if (key === "familias") node.textContent = String(FAMILIAS.length);
       else if (key === "areas") node.textContent = String((AREAS.livros || []).length);
+      else if (key === "historias") node.textContent = String(Object.keys(HISTORIA).length);
     });
   }
 
@@ -1319,7 +1370,7 @@
       el("span", { class: "atlas-book-spectrum-label", text: "Distribuição por área" }),
       el("div", { class: "atlas-book-spectrum-bar" }, areas.map((area, index) => {
         const count = state.items.filter((item) => item.area === area.id).length;
-        return el("span", { class: "atlas-book-spectrum-segment", style: { "--n": String(Math.max(1, count)), "--c": colors[index] || "#35608f" }, title: `${area.rotulo}: ${count} livros` }, el("b", { text: area.rotulo }), el("em", { text: String(count) }));
+        return el("span", { class: "atlas-book-spectrum-segment", style: { "--n": String(Math.max(1, count)), "--c": CORES_LIVROS[area.id] || colors[index] || "#35608f" }, title: `${area.rotulo}: ${count} livros` }, el("b", { text: area.rotulo }), el("em", { text: String(count) }));
       }))
     );
   }

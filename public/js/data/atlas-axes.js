@@ -181,21 +181,12 @@
       { id: "estadista", rotulo: "Estadistas" },
       { id: "autoritario", rotulo: "Autoritários" },
       { id: "intelectual", rotulo: "Intelectuais" }
-    ],
-    livros: [
-      { id: "politica", rotulo: "Política" },
-      { id: "teoria-politica", rotulo: "Teoria política" },
-      { id: "filosofia", rotulo: "Filosofia" },
-      { id: "economia", rotulo: "Economia" },
-      { id: "vida-intelectual", rotulo: "Vida intelectual" },
-      { id: "ativismo", rotulo: "Ativismo" },
-      { id: "religiao", rotulo: "Religião" },
-      { id: "empresariado", rotulo: "Empresariado" }
     ]
+    // As áreas dos livros vêm de /js/data/livros-historia.js.
   };
 
   globalThis.AtlasData = globalThis.AtlasData || {};
   globalThis.AtlasData.eixos = eixos;
   globalThis.AtlasData.familias = familias;
-  globalThis.AtlasData.areas = areas;
+  globalThis.AtlasData.areas = Object.assign(globalThis.AtlasData.areas || {}, areas);
 })();

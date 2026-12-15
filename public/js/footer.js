@@ -22,7 +22,7 @@ function stampFooterYear() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  await loadHTML('footer', 'footer.html');
+  await loadHTML('footer', '/footer.html');
   markCurrentFooterLink();
   stampFooterYear();
 });   

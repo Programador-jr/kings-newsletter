@@ -1,6 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
+const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { validateRuntimeEnvironment } = require('./lib/config');
@@ -96,6 +97,14 @@ app.get('/weekly', redirect301('/semanal'));
 
 app.get('/historia', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/historia.html'));
+});
+
+// Páginas dedicadas da linha do tempo, geradas por scripts/build-historia.js.
+app.get('/historia/:slug', (req, res, next) => {
+  if (!/^[a-z0-9-]+$/.test(req.params.slug)) return next();
+  const file = path.join(__dirname, 'public/historias', req.params.slug + '.html');
+  if (!fs.existsSync(file)) return next();
+  res.sendFile(file);
 });
 
 app.get('/presidentes', (req, res) => {

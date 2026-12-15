@@ -106,6 +106,26 @@ for (const page of pages) {
   });
 }
 
+// Páginas de história (/historia/<slug>), geradas por scripts/build-historia.js:
+// uma entrada por página, com título e resumo.
+const HISTORIA_DIR = path.join(PUBLIC, 'historias');
+const historiaEntries = fs.existsSync(HISTORIA_DIR)
+  ? fs.readdirSync(HISTORIA_DIR).filter(name => name.endsWith('.html')).sort().map(name => {
+    const html = fs.readFileSync(path.join(HISTORIA_DIR, name), 'utf8');
+    const heading = html.match(/<h1>([\s\S]*?)<\/h1>/);
+    const lead = html.match(/<p class="story-lead">([\s\S]*?)<\/p>/);
+    return {
+      k: 'page',
+      p: clean(heading ? heading[1] : name),
+      g: 'História do Brasil',
+      i: 'fas fa-landmark',
+      s: '',
+      u: '/historia/' + name.replace(/\.html$/, ''),
+      x: clip(clean(lead ? lead[1] : ''))
+    };
+  })
+  : [];
+
 // Catálogo político: cada perfil abre pelo #id na página do catálogo.
 const core = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'catalog', 'core.json'), 'utf8'));
 const CATALOGS = [
@@ -127,7 +147,7 @@ const catalogEntries = CATALOGS.flatMap(catalog => (core.profiles?.[catalog.key]
 
 const index = {
   version: 1,
-  entries: [...pageEntries, ...catalogEntries]
+  entries: [...pageEntries, ...historiaEntries, ...catalogEntries]
 };
 
 const output = `${JSON.stringify(index)}\n`;

@@ -322,6 +322,10 @@
       "destination": "/historia.html"
     },
     {
+      "source": "/historia/:slug",
+      "destination": "/historias/:slug.html"
+    },
+    {
       "source": "/presidentes",
       "destination": "/presidentes.html"
     },

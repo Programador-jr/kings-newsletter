@@ -288,6 +288,45 @@
   font-weight: 700;
 }
 
+/* Capa real (Open Library): inteira, sobre uma versão desfocada dela mesma.
+   Título e autor ficam visíveis só para leitores de tela, porque a capa já os mostra. */
+.books-page .atlas-book-cover.has-cover::after {
+  z-index: 0;
+  inset: -14%;
+  background: var(--cover-url) center / cover no-repeat;
+  filter: blur(18px) brightness(.72) saturate(.9);
+}
+
+.books-page .atlas-book-cover-image {
+  position: absolute;
+  z-index: 1;
+  top: 7%;
+  left: 50%;
+  height: 86%;
+  max-width: 84%;
+  object-fit: contain;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 18px rgb(0 0 0 / 38%);
+}
+
+.books-page .atlas-book-cover.has-cover .atlas-book-cover-area,
+.books-page .atlas-book-cover.has-cover h3,
+.books-page .atlas-book-cover.has-cover p,
+.atlas-dialog-book .atlas-dialog-book-cover.has-cover > span,
+.atlas-dialog-book .atlas-dialog-book-cover.has-cover > strong {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.books-page .atlas-book-cover.has-cover .atlas-book-cover-year {
+  z-index: 3;
+}
+
 .books-page .atlas-book-cover-year,
 .books-page .atlas-book-cover-area,
 .books-page .atlas-book-cover h3,
@@ -439,6 +478,26 @@
 .atlas-dialog-book .atlas-dialog-cover-author {
   margin-top: .35rem;
   font-size: .7rem;
+}
+
+.atlas-dialog-book .atlas-dialog-book-cover.has-cover {
+  padding: 0;
+  background: #18211e;
+}
+
+.atlas-dialog-book .atlas-dialog-book-cover.has-cover::after {
+  z-index: -3;
+  inset: -14%;
+  background: var(--cover-url) center / cover no-repeat;
+  filter: blur(18px) brightness(.72);
+}
+
+.atlas-dialog-book .atlas-dialog-book-cover.has-cover .atlas-dialog-book-image {
+  inset: 6% 8%;
+  width: 84%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 40%));
 }
 
 .atlas-dialog-book .atlas-dialog-book-cover.has-no-image {
@@ -967,7 +1026,7 @@
     gap: .5rem;
     margin: 0 1.25rem .65rem;
     padding: .55rem 0;
-    background: var(--bg-container);
+    background: var(--bg-page);
   }
 
   .books-page .atlas-search-dock {
@@ -1135,7 +1194,7 @@
   z-index: 10;
   margin: 0 3rem .75rem;
   padding: .65rem 0;
-  background: var(--bg-container);
+  background: var(--bg-page);
 }
 
 .books-page .atlas-search-dock .atlas-search {
@@ -1308,7 +1367,7 @@
     gap: .6rem;
     margin: 0 3rem .75rem;
     padding: .65rem 0;
-    background: var(--bg-container);
+    background: var(--bg-page);
   }
 
   .books-page .atlas-search-dock {

@@ -18,7 +18,6 @@
         "Testemunhou a guerra civil inglesa e escreveu que a vida sem um poder comum seria solitária, pobre e breve. Em Leviatã, justifica um soberano absoluto como forma de evitar a guerra de todos contra todos, ainda que reconheça direitos naturais ligados à autopreservação.",
       vetor: [10, 10, 95, 15, 70, 20, 45, 50, 65, 60, 20, 30],
       ideologia: "conservadorismo",
-      obras: ["leviata"],
       marcas: [
         "Soberania absoluta como remédio para o conflito civil.",
         "Direito natural à autopreservação, sem direito de resistência ao soberano."
@@ -35,7 +34,6 @@
         "Defendeu direitos naturais à vida, à liberdade e à propriedade, governo baseado no consentimento e direito de resistência à tirania. Suas teses sobre tolerância e governo limitado influenciaram as revoluções liberais e as constituições modernas.",
       vetor: [80, 92, 25, 70, 15, 85, 25, 15, 10, 65, 45, 60],
       ideologia: "liberalismo-classico",
-      obras: ["dois-tratados-sobre-o-governo"],
       marcas: [
         "Governo limitado e legitimado pelo consentimento dos governados.",
         "Propriedade como extensão do trabalho e direito natural."
@@ -52,7 +50,6 @@
         "Criticou a desigualdade produzida pela propriedade e pela vida social e propôs a soberania popular como fundamento da legitimidade. Sua ideia de vontade geral influenciou o republicanismo e a Revolução Francesa, ao mesmo tempo que levantou debates sobre o risco de unanimismo.",
       vetor: [55, 85, 35, 65, 10, 75, 60, 45, 40, 50, 70, 55],
       ideologia: "republicanismo",
-      obras: ["do-contrato-social"],
       marcas: [
         "Soberania popular e vontade geral como base da lei.",
         "Crítica da desigualdade e da propriedade concentrada."
@@ -69,7 +66,6 @@
         "Comparou regimes e leis em diferentes sociedades e defendeu a divisão do poder em Executivo, Legislativo e Judiciário como proteção contra o despotismo. Sua análise das instituições e dos costumes influenciou o constitucionalismo moderno.",
       vetor: [55, 90, 45, 60, 15, 75, 45, 35, 30, 55, 40, 50],
       ideologia: "republicanismo",
-      obras: ["o-espirito-das-leis"],
       marcas: [
         "Separação de poderes com freios e contrapesos.",
         "Leis devem ser compreendidas a partir do contexto social e histórico."
@@ -86,7 +82,6 @@
         "Criticou a ruptura radical da Revolução Francesa em nome da continuidade institucional e da experiência acumulada. Defendeu reformas graduais e o valor de instituições, costumes e vínculos locais, sendo lido como referência do conservadorismo moderno.",
       vetor: [50, 80, 65, 20, 45, 35, 30, 25, 30, 40, 10, 40],
       ideologia: "conservadorismo",
-      obras: ["reflexoes-sobre-a-revolucao-na-franca"],
       marcas: [
         "Mudança prudente em vez de ruptura revolucionária.",
         "Instituições e costumes como depósitos de experiência coletiva."
@@ -103,7 +98,6 @@
         "Formulou uma defesa influente da liberdade individual, limitando a coerção estatal aos danos a terceiros. Também defendeu o voto das mulheres, reformas sociais e uma economia com maior preocupação distributiva, afastando-se do liberalismo mais ortodoxo.",
       vetor: [70, 95, 20, 85, 10, 85, 30, 20, 10, 70, 85, 65],
       ideologia: "liberalismo-classico",
-      obras: ["da-liberdade"],
       marcas: [
         "Princípio do dano como limite à intervenção sobre a vida privada.",
         "Liberalismo político com abertura para reformas sociais."
@@ -120,7 +114,6 @@
         "Descreveu a divisão do trabalho, a formação dos preços e a importância da concorrência, mas também analisou monopólios, corporações e os efeitos sociais do comércio. Não foi um defensor da ausência total de regras, e sim de instituições que permitissem mercados amplos e produtivos.",
       vetor: [75, 80, 30, 70, 15, 85, 20, 10, 5, 55, 50, 65],
       ideologia: "liberalismo-classico",
-      obras: ["a-riqueza-das-nacoes"],
       marcas: [
         "Mercados amplos e concorrência como motores da produtividade.",
         "Crítica a monopólios e corporações que restringem a competição."
@@ -137,7 +130,6 @@
         "Argumentou que a economia pode permanecer abaixo do pleno emprego e que o Estado deve agir para sustentar a demanda em crises. Sua obra reorganizou a macroeconomia e influenciou o Estado de bem-estar, a regulação financeira e as políticas anticíclicas do pós-guerra.",
       vetor: [55, 88, 50, 70, 15, 75, 65, 55, 35, 50, 70, 65],
       ideologia: "liberalismo-social",
-      obras: ["teoria-geral-do-emprego-do-juro-e-da-moeda"],
       marcas: [
         "Intervenção pública para sustentar emprego e demanda.",
         "Instituições internacionais de coordenação econômica."
@@ -154,7 +146,6 @@
         "Defendeu que preços e concorrência transmitem informação dispersa que nenhum planejador central consegue reunir. Criticou o planejamento econômico e o Estado de bem-estar amplo como ameaças à liberdade, e teve influência decisiva no liberalismo econômico do século XX.",
       vetor: [70, 85, 25, 80, 15, 90, 10, 5, 5, 50, 45, 70],
       ideologia: "liberalismo-classico",
-      obras: ["o-caminho-da-servidao"],
       marcas: [
         "Conhecimento disperso torna o planejamento central problemático.",
         "Estado de direito e mercados como garantias da liberdade."
@@ -171,7 +162,6 @@
         "Defendeu regras monetárias estáveis, mercados competitivos e redução da intervenção estatal. Popularizou teses sobre escolha individual, liberdade econômica e políticas como o imposto de renda negativo, influenciando governos e debates sobre política econômica.",
       vetor: [65, 85, 20, 80, 20, 85, 5, 5, 5, 45, 50, 75],
       ideologia: "liberalismo-classico",
-      obras: ["capitalismo-e-liberdade"],
       marcas: [
         "Política monetária por regras, não por discricionariedade.",
         "Liberdade econômica como parte da liberdade política."
@@ -188,7 +178,6 @@
         "Analisou a formação econômica brasileira e a dependência estrutural dos países periféricos. Foi um dos formuladores do desenvolvimentismo latino-americano e teve papel central na criação da Sudene e no debate sobre planejamento e distribuição de renda.",
       vetor: [35, 85, 60, 45, 35, 30, 82, 65, 55, 50, 55, 65],
       ideologia: "desenvolvimentismo",
-      obras: ["formacao-economica-do-brasil"],
       marcas: [
         "Industrialização planejada como saída para o subdesenvolvimento.",
         "Distribuição de renda e reforma agrária como parte do desenvolvimento."
@@ -205,7 +194,6 @@
         "Desenvolveu uma crítica do capitalismo centrada na exploração do trabalho, na mercadoria e na acumulação de capital. Sua obra inspirou movimentos socialistas e comunistas, além de correntes acadêmicas, e permanece objeto de interpretações divergentes.",
       vetor: [25, 30, 65, 50, 25, 45, 95, 95, 80, 90, 65, 80],
       ideologia: "marxismo",
-      obras: ["o-manifesto-comunista", "o-capital"],
       marcas: [
         "Luta de classes como motor das transformações históricas.",
         "Superação da propriedade privada dos meios de produção."
@@ -222,7 +210,6 @@
         "Colaborador de Marx e autor de estudos sobre a condição operária e a origem da família e do Estado. Ajudou a organizar partidos socialistas e a difundir o materialismo histórico, com uma leitura própria sobre ciência e evolução social.",
       vetor: [25, 35, 65, 45, 25, 50, 92, 90, 80, 92, 65, 82],
       ideologia: "marxismo",
-      obras: ["o-manifesto-comunista"],
       marcas: [
         "Estudo da condição operária na primeira industrialização.",
         "Estado como produto histórico da divisão de classes."
@@ -239,7 +226,6 @@
         "Liderou a tomada do poder pelos bolcheviques em 1917 e fundou a União Soviética. Defendeu o partido de vanguarda, a ditadura do proletariado e o imperialismo como fase do capitalismo, moldando o comunismo do século XX e suas instituições de partido único.",
       vetor: [18, 25, 80, 30, 45, 25, 92, 95, 85, 90, 55, 75],
       ideologia: "marxismo-leninismo",
-      obras: ["o-estado-e-a-revolucao"],
       marcas: [
         "Partido de vanguarda como instrumento da revolução.",
         "Estado soviético e ditadura do proletariado como transição."
@@ -256,7 +242,6 @@
         "Dirigente bolchevique e comandante do Exército Vermelho, defendeu a revolução permanente e a expansão internacional do socialismo. Rompeu com Stalin, foi exilado e assassinado, tornando-se referência de correntes críticas ao stalinismo.",
       vetor: [35, 45, 55, 60, 25, 60, 90, 85, 75, 92, 70, 75],
       ideologia: "trotskismo",
-      obras: ["a-revolucao-permanente"],
       marcas: [
         "Revolução permanente e internacionalismo socialista.",
         "Crítica à burocratização do Estado soviético."
@@ -273,7 +258,6 @@
         "Criticou tanto o reformismo social-democrata quanto a centralização bolchevique, defendendo a greve de massas e a participação espontânea dos trabalhadores. Foi assassinada em 1919, após a repressão à revolta espartaquista em Berlim.",
       vetor: [50, 80, 30, 80, 10, 80, 88, 75, 65, 90, 85, 60],
       ideologia: "socialismo-democratico",
-      obras: ["reforma-ou-revolucao"],
       marcas: [
         "Greve de massas e ação coletiva contra o reformismo gradual.",
         "Liberdade de crítica como condição do socialismo."
@@ -290,7 +274,6 @@
         "Criticou o Estado e a autoridade como fontes de opressão e defendeu a revolução social conduzida por trabalhadores e camponeses. Rivalizou com Marx na Primeira Internacional e influenciou o anarquismo, o sindicalismo revolucionário e a crítica ao socialismo estatal.",
       vetor: [90, 60, 15, 85, 5, 85, 85, 60, 60, 85, 80, 45],
       ideologia: "anarcocomunismo",
-      obras: ["deus-e-o-estado"],
       marcas: [
         "Rejeição do Estado e de toda autoridade imposta.",
         "Revolução social por trabalhadores e camponeses organizados."
@@ -307,7 +290,6 @@
         "Defendeu o apoio mútuo como fator de evolução e a organização comunal como alternativa ao Estado e ao mercado. Suas obras combinaram geografia, biologia e teoria política, e deram forma ao anarcocomunismo moderno.",
       vetor: [85, 70, 20, 85, 5, 85, 90, 55, 70, 90, 85, 40],
       ideologia: "anarcocomunismo",
-      obras: ["a-conquista-do-pao"],
       marcas: [
         "Apoio mútuo e cooperação como bases da vida social.",
         "Comunas livres e federações no lugar do Estado."
@@ -324,7 +306,6 @@
         "Ficou conhecido pela frase de que a propriedade é um roubo, mas defendia a posse ligada ao trabalho e a organização de produtores associados. Propôs bancos mútuos e trocas sem exploração, sendo uma das primeiras vozes do anarquismo moderno.",
       vetor: [85, 70, 25, 80, 10, 85, 78, 45, 25, 70, 75, 50],
       ideologia: "mutualismo",
-      obras: ["o-que-e-a-propriedade"],
       marcas: [
         "Propriedade do trabalho contra rendas e privilégios.",
         "Crédito mútuo e cooperativas como alternativa ao capital."
@@ -341,7 +322,6 @@
         "Fundador do Partido Comunista Italiano, analisou a cultura, a educação e a sociedade civil como terrenos de disputa política. Preso pelo regime fascista, escreveu os Cadernos do Cárcere, nos quais desenvolveu os conceitos de hegemonia e intelectual orgânico.",
       vetor: [55, 80, 40, 70, 10, 75, 85, 75, 65, 85, 80, 60],
       ideologia: "socialismo-democratico",
-      obras: ["os-cadernos-do-carcere"],
       marcas: [
         "Hegemonia cultural como condição da transformação política.",
         "Intelectuais orgânicos e educação como disputa de sentido."
@@ -358,7 +338,6 @@
         "Governou o Brasil entre 1930 e 1945 e de 1951 a 1954, centralizando o poder, criando instituições econômicas e consolidando a legislação trabalhista. Seu governo combinou modernização, nacionalismo econômico e repressão política, sobretudo no Estado Novo.",
       vetor: [40, 60, 75, 30, 40, 35, 75, 65, 60, 45, 40, 55],
       ideologia: "trabalhismo",
-      obras: [],
       marcas: [
         "Legislação trabalhista e sindicatos vinculados ao Estado.",
         "Industrialização e centralização do poder federal."
@@ -375,7 +354,6 @@
         "Foi vice-presidente e presidente do Brasil entre 1961 e 1964, defendendo as reformas de base e a ampliação de direitos sociais. Seu governo enfrentou forte polarização e foi interrompido pelo golpe militar de 1964, que o levou ao exílio.",
       vetor: [45, 75, 55, 50, 25, 45, 75, 60, 55, 55, 60, 55],
       ideologia: "trabalhismo",
-      obras: [],
       marcas: [
         "Reformas de base, incluindo agrária, urbana e educacional.",
         "Defesa da legalidade e da ampliação de direitos sociais."
@@ -392,7 +370,6 @@
         "Líder sindical do ABC paulista, foi um dos fundadores do Partido dos Trabalhadores e governou o Brasil entre 2003 e 2010 e a partir de 2023. Seus governos combinaram transferência de renda, valorização do salário mínimo, expansão do ensino superior e políticas de crédito e investimento.",
       vetor: [50, 85, 55, 60, 15, 60, 70, 55, 50, 50, 65, 55],
       ideologia: "trabalhismo",
-      obras: [],
       marcas: [
         "Programas de transferência de renda e redução da pobreza.",
         "Estado indutor do investimento e da inclusão social."
@@ -409,7 +386,6 @@
         "Sociólogo dedicado ao estudo da dependência e da democracia, foi presidente do Brasil entre 1995 e 2003. Seu governo consolidou o Plano Real, a estabilização monetária, as privatizações e a expansão de programas sociais, em uma agenda liberal-social.",
       vetor: [60, 88, 45, 65, 15, 75, 48, 35, 25, 50, 60, 65],
       ideologia: "liberalismo-social",
-      obras: [],
       marcas: [
         "Estabilização monetária e abertura econômica.",
         "Reformas do Estado com políticas sociais focalizadas."
@@ -426,7 +402,6 @@
         "Militar reformado e deputado por quase três décadas, foi presidente do Brasil entre 2019 e 2023. Seu governo combinou agenda liberal na economia, pauta conservadora nos costumes, discurso nacionalista e críticas às instituições, além de polêmicas na condução da pandemia.",
       vetor: [30, 55, 85, 10, 75, 15, 45, 55, 60, 20, 10, 50],
       ideologia: "conservadorismo",
-      obras: [],
       marcas: [
         "Pauta conservadora nos costumes e retórica nacionalista.",
         "Tensão com instituições e questionamentos ao sistema eleitoral."
@@ -443,7 +418,6 @@
         "Militar e político, governou a Argentina em três períodos e construiu uma coalizão entre sindicatos, Estado e setores populares. Combinou políticas sociais, nacionalização e corporativismo, deixando uma herança disputada por diferentes correntes do peronismo.",
       vetor: [45, 55, 65, 30, 40, 30, 75, 65, 70, 40, 45, 55],
       ideologia: "peronismo",
-      obras: [],
       marcas: [
         "Justiça social e aliança entre Estado, sindicatos e massas.",
         "Liderança carismática com forte controle sobre a vida política."
@@ -460,7 +434,6 @@
         "Governou o Reino Unido entre 1979 e 1990 e ficou associada à desregulação, às privatizações e ao enfrentamento dos sindicatos. Combinou liberalização econômica com um discurso conservador sobre nação, família e autoridade.",
       vetor: [35, 85, 65, 35, 45, 30, 10, 5, 5, 40, 20, 65],
       ideologia: "conservadorismo",
-      obras: [],
       marcas: [
         "Privatizações e redução do papel econômico do Estado.",
         "Centralização do poder e confronto com sindicatos."
@@ -477,7 +450,6 @@
         "Governou os Estados Unidos entre 1981 e 1989, defendendo cortes de impostos, desregulação e aumento dos gastos militares. Sua política externa confrontou a União Soviética e seu discurso conservador marcou o realinhamento do Partido Republicano.",
       vetor: [50, 80, 60, 35, 70, 25, 15, 10, 10, 25, 30, 65],
       ideologia: "conservadorismo",
-      obras: [],
       marcas: [
         "Cortes de impostos e desregulação econômica.",
         "Confronto militar com a União Soviética e discurso nacionalista."
@@ -494,7 +466,6 @@
         "Jornalista e político socialista convertido ao nacionalismo, fundou os Fasci di Combattimento em 1919 e governou a Itália como ditador a partir de 1922. Combinou culto ao líder, partido único, propaganda e violência política, até a derrota e morte em 1945.",
       vetor: [10, 5, 95, 5, 85, 10, 55, 72, 80, 20, 20, 60],
       ideologia: "fascismo",
-      obras: ["doutrina-do-fascismo"],
       marcas: [
         "Estado totalitário e culto ao líder.",
         "Ultranacionalismo, expansionismo e violência política."
@@ -511,7 +482,6 @@
         "Líder do Partido Nazista e chanceler da Alemanha a partir de 1933, impôs uma ditadura racialista que perseguiu e exterminou judeus, ciganos, pessoas com deficiência e outros grupos. Sua política expansionista levou à Segunda Guerra Mundial e ao Holocausto.",
       vetor: [5, 2, 98, 2, 95, 5, 50, 85, 95, 15, 5, 70],
       ideologia: "nazismo",
-      obras: ["minha-luta"],
       marcas: [
         "Racismo biológico e antissemitismo de Estado.",
         "Expansionismo militar e extermínio organizado."
@@ -528,7 +498,6 @@
         "Professor de economia e chefe do governo português entre 1932 e 1968, construiu um regime autoritário, corporativo e católico. Manteve o império colonial, censurou a imprensa e usou a polícia política contra opositores, em nome de ordem e estabilidade.",
       vetor: [15, 10, 85, 10, 45, 20, 55, 55, 75, 3, 5, 25],
       ideologia: "salazarismo",
-      obras: [],
       marcas: [
         "Corporativismo, censura e polícia política.",
         "Catolicismo oficial e defesa do império colonial."
@@ -545,7 +514,6 @@
         "Liderou o golpe de 1973 que derrubou Salvador Allende e governou o Chile até 1990. Seu regime combinou repressão, tortura e desaparecimentos com uma das primeiras aplicações radicais de políticas de mercado, com forte impacto social.",
       vetor: [15, 5, 90, 15, 80, 10, 20, 15, 10, 30, 15, 55],
       ideologia: "conservadorismo",
-      obras: [],
       marcas: [
         "Repressão política e violações sistemáticas de direitos humanos.",
         "Reformas econômicas de mercado conduzidas sob ditadura."
@@ -562,7 +530,6 @@
         "Escritor e líder da Ação Integralista Brasileira, fundada em 1932, defendeu um Estado nacional-corporativo, o catolicismo social e a disciplina nacional. Após a proibição do movimento em 1937, afastou-se da política até retornar em partidos de direita nas décadas seguintes.",
       vetor: [30, 18, 85, 15, 55, 20, 58, 65, 75, 5, 10, 45],
       ideologia: "integralismo",
-      obras: ["o-integralismo-de-plinio-salgado"],
       marcas: [
         "Estado forte, corporativo e de inspiração católica.",
         "Nacionalismo e combate ao comunismo e ao liberalismo."
@@ -579,7 +546,6 @@
         "Ensaísta e professor autodidata, tornou-se referência de setores conservadores brasileiros com críticas ao que chamava de gramscianismo cultural e ao politicamente correto. Sua produção misturou filosofia, religião e polêmica, exercendo forte influência sobre a direita bolsonarista.",
       vetor: [35, 60, 70, 15, 65, 25, 40, 40, 45, 10, 10, 50],
       ideologia: "conservadorismo",
-      obras: [],
       marcas: [
         "Crítica cultural conservadora e anticomunismo.",
         "Influência sobre a formação intelectual da nova direita brasileira."
@@ -596,7 +562,6 @@
         "Desenvolveu uma pedagogia que parte da experiência dos estudantes e entende a educação como prática de liberdade. Exilado durante a ditadura militar, teve sua obra difundida internacionalmente e se tornou referência em alfabetização e educação popular.",
       vetor: [60, 90, 30, 80, 5, 80, 70, 50, 45, 65, 90, 60],
       ideologia: "socialismo-democratico",
-      obras: ["pedagogia-do-oprimido"],
       marcas: [
         "Educação dialógica como prática de liberdade.",
         "Alfabetização ligada à leitura crítica do mundo."
@@ -613,7 +578,6 @@
         "Líder do Congresso Nacional Africano, passou 27 anos preso por sua luta contra o apartheid e tornou-se o primeiro presidente negro da África do Sul, em 1994. Seu governo priorizou reconciliação, instituições democráticas e políticas de reparação social.",
       vetor: [55, 92, 45, 80, 5, 85, 65, 50, 45, 60, 85, 55],
       ideologia: "social-democracia",
-      obras: [],
       marcas: [
         "Fim do apartheid por negociação e mobilização de massas.",
         "Reconciliação nacional e construção institucional democrática."
@@ -630,7 +594,6 @@
         "Servidor da República de Florença, escreveu sobre a conquista e a conservação do poder separando a análise política da moral cristã. Em O Príncipe, descreve a ação dos governantes como ela é; nos Discursos, defende com mais clareza a república e o conflito civil como fonte de liberdade.",
       vetor: [55, 50, 65, 65, 60, 40, 55, 50, 55, 70, 55, 55],
       ideologia: "republicanismo",
-      obras: ["o-principe"],
       marcas: [
         "Realismo político e autonomia da política diante da moral religiosa.",
         "República, virtù cívica e conflito como antídoto contra a tirania."
@@ -647,7 +610,6 @@
         "Viajou pelos Estados Unidos e descreveu a igualdade de condições como tendência profunda das sociedades modernas. Ao mesmo tempo que defendeu a liberdade política e o associativismo, alertou para o conformismo e para um despotismo brando que poderia se instalar em nome da segurança.",
       vetor: [70, 90, 45, 70, 10, 80, 40, 30, 20, 45, 55, 60],
       ideologia: "liberalismo-classico",
-      obras: ["a-democracia-na-america"],
       marcas: [
         "Liberdade política depende de associações e costumes cívicos.",
         "Igualdade democrática pode produzir conformismo e centralização."
@@ -664,7 +626,6 @@
         "Jornalista e economista autodidata, sustentou que a pobreza persiste em meio ao progresso porque a renda da terra absorve o valor criado pela comunidade. Sua proposta de imposto único sobre o valor fundiário influenciou reformas tributárias e correntes de esquerda e de mercado.",
       vetor: [65, 88, 40, 80, 12, 82, 62, 52, 20, 55, 65, 65],
       ideologia: "georgismo",
-      obras: ["progresso-e-pobreza"],
       marcas: [
         "Renda da terra como fonte de desigualdade e especulação.",
         "Imposto único sobre o valor fundiário no lugar de outros tributos."
@@ -681,7 +642,6 @@
         "Defendeu que a economia não pode ser planejada centralmente porque os preços de mercado transmitem informação dispersa e permitem calcular custos. Sua crítica ao intervencionismo e sua teoria da ação humana deram base a correntes liberais e libertárias do século XX.",
       vetor: [75, 75, 15, 85, 15, 90, 5, 2, 2, 55, 50, 80],
       ideologia: "liberalismo-classico",
-      obras: ["acao-humana"],
       marcas: [
         "Impossibilidade do cálculo econômico sem preços livres.",
         "Mercado como processo de coordenação da ação individual."
@@ -698,7 +658,6 @@
         "Partiu dos direitos individuais para justificar um Estado mínimo e rejeitar a redistribuição obrigatória. Seu debate com John Rawls redefiniu a filosofia política contemporânea e deu forma acadêmica ao libertarianismo de mercado.",
       vetor: [80, 80, 15, 85, 12, 88, 8, 5, 5, 60, 55, 80],
       ideologia: "minarquismo",
-      obras: ["anarquia-estado-e-utopia"],
       marcas: [
         "Direitos individuais como limite à coerção estatal.",
         "Estado mínimo como solução compatível com a liberdade."
@@ -715,7 +674,6 @@
         "Combinou economia austríaca e ética dos direitos naturais para defender a abolição do Estado. Imaginou segurança, justiça e infraestrutura produzidas por agências privadas e associações voluntárias, tornando-se uma das principais referências do anarcocapitalismo.",
       vetor: [95, 50, 5, 95, 5, 95, 2, 2, 2, 60, 45, 85],
       ideologia: "anarcocapitalismo",
-      obras: ["a-etica-da-liberdade"],
       marcas: [
         "Autopropriedade e não agressão como princípios centrais.",
         "Ordem privada substituta de todas as funções estatais."
@@ -732,7 +690,6 @@
         "Analisou o totalitarismo, o antissemitismo e a condição humana, defendendo a política como espaço de pluralidade e ação conjunta. Sua obra combina filosofia, história e crítica cultural, e permanece central para pensar burocracia, violência e responsabilidade.",
       vetor: [55, 92, 35, 85, 5, 85, 50, 40, 35, 80, 80, 60],
       ideologia: "republicanismo",
-      obras: ["a-origem-do-totalitarismo"],
       marcas: [
         "Totalitarismo como ruptura da pluralidade e da ação política.",
         "Liberdade pública ligada à participação e ao aparecimento em comum."
@@ -749,7 +706,6 @@
         "Romancista e ensaísta socialista, lutou na Guerra Civil Espanhola e escreveu contra o totalitarismo soviético e as manipulações da linguagem política. Em 1984 e A Revolução dos Bichos, transformou a crítica política em imagens duradouras sobre poder, vigilância e propaganda.",
       vetor: [55, 90, 25, 80, 5, 85, 75, 55, 50, 85, 85, 55],
       ideologia: "socialismo-democratico",
-      obras: ["1984"],
       marcas: [
         "Linguagem e memória como terrenos de controle político.",
         "Socialismo democrático contra o totalitarismo de partido único."
@@ -766,7 +722,6 @@
         "Antropólogo e indigenista, dedicou-se à formação do povo brasileiro, à educação pública e à defesa dos povos indígenas. Sua obra combina pesquisa, ensaio e projeto político, e sua atuação incluiu a criação de universidades e a resistência à ditadura militar.",
       vetor: [55, 88, 35, 85, 5, 75, 78, 55, 55, 75, 90, 60],
       ideologia: "socialismo-democratico",
-      obras: ["o-povo-brasileiro"],
       marcas: [
         "Formação brasileira como encontro violento e projeto inconcluso.",
         "Educação pública e direitos indígenas como tarefas democráticas."
@@ -783,7 +738,6 @@
         "Psiquiatra e militante da independência argelina, analisou o colonialismo como sistema de violência e desumanização. Seus escritos sobre racismo, linguagem e libertação nacional influenciaram movimentos anticoloniais e estudos pós-coloniais.",
       vetor: [40, 65, 55, 65, 15, 60, 75, 60, 65, 75, 85, 65],
       ideologia: "pan-africanismo",
-      obras: ["os-condenados-da-terra"],
       marcas: [
         "Colonialismo como violência estrutural e negação de humanidade.",
         "Libertação nacional e reconstrução da subjetividade colonizada."
@@ -800,7 +754,6 @@
         "Liderou a independência de Gana em 1957 e tornou-se um dos principais defensores do pan-africanismo e da unidade continental. Seu governo combinou investimento estatal, projetos de industrialização e crítica ao neocolonialismo, até ser deposto em 1966.",
       vetor: [50, 60, 55, 55, 20, 55, 75, 65, 70, 65, 80, 65],
       ideologia: "pan-africanismo",
-      obras: ["neocolonialismo-ultimo-estagio-do-imperialismo"],
       marcas: [
         "Independência política sem independência econômica não basta.",
         "Unidade africana como resposta ao neocolonialismo."
@@ -817,7 +770,6 @@
         "Dirigiu o Partido Comunista Chinês na revolução de 1949 e governou a República Popular da China até 1976. Combinou mobilização camponesa, coletivização, campanhas de massa e rupturas políticas, deixando uma herança disputada e profundamente marcada por custos humanos.",
       vetor: [15, 20, 85, 20, 55, 15, 90, 95, 90, 95, 45, 82],
       ideologia: "maoismo",
-      obras: ["livro-vermelho"],
       marcas: [
         "Revolução camponesa e guerra popular como estratégia.",
         "Campanhas de massa e centralização partidária."
@@ -834,7 +786,6 @@
         "Filósofa existencialista e escritora, analisou a condição das mulheres como construção social e histórica. O Segundo Sexo tornou-se obra fundadora do feminismo contemporâneo ao separar biologia de destino e denunciar a subordinação feminina na cultura e na vida material.",
       vetor: [60, 90, 30, 90, 5, 85, 60, 45, 40, 85, 98, 70],
       ideologia: "feminismo",
-      obras: ["o-segundo-sexo"],
       marcas: [
         "A mulher não nasce mulher: torna-se, em condições históricas dadas.",
         "Liberdade existencial e crítica das estruturas que a limitam."
@@ -851,7 +802,6 @@
         "Escritora e filósofa, defendeu a educação das mulheres e sua participação como cidadãs racionais. Em Reivindicação dos Direitos da Mulher, criticou a educação ornamental e a exclusão política feminina, articulando liberalismo, república e emancipação.",
       vetor: [60, 85, 35, 85, 10, 80, 55, 40, 35, 75, 95, 60],
       ideologia: "feminismo",
-      obras: ["vindicacao-dos-direitos-da-mulher"],
       marcas: [
         "Educação igualitária como base da cidadania feminina.",
         "Crítica da dependência econômica e da exclusão política das mulheres."
@@ -868,7 +818,6 @@
         "Propôs pensar a justiça a partir de um contrato hipotético em que pessoas escolheriam princípios sem saber sua posição social. Sua teoria combina liberdades básicas com a defesa de que desigualdades só se justificam se beneficiarem os menos favorecidos.",
       vetor: [65, 95, 40, 80, 12, 80, 55, 45, 30, 55, 75, 65],
       ideologia: "liberalismo-social",
-      obras: ["uma-teoria-da-justica"],
       marcas: [
         "Posição original e véu da ignorância como experimento moral.",
         "Princípio da diferença e prioridade das liberdades básicas."
@@ -885,7 +834,6 @@
         "Formulou a falseabilidade como critério de cientificidade e defendeu a sociedade aberta contra o historicismo e o autoritarismo. Sua crítica a Platão, Hegel e Marx combinou epistemologia e política, em defesa de instituições corrigíveis e pluralismo.",
       vetor: [70, 95, 40, 85, 12, 85, 45, 35, 25, 70, 75, 70],
       ideologia: "liberalismo-social",
-      obras: ["a-sociedade-aberta-e-seus-inimigos"],
       marcas: [
         "Conhecimento como conjectura e refutação, não revelação.",
         "Sociedade aberta e reformas graduais contra o historicismo."
@@ -902,7 +850,6 @@
         "Jurista conservador que definiu o político pela distinção entre amigo e inimigo e criticou o liberalismo por diluir a soberania. Sua obra influenciou debates sobre exceção e poder constituinte, mas seu envolvimento com o regime nazista torna sua recepção inseparável dessa história.",
       vetor: [25, 15, 85, 10, 70, 15, 50, 60, 70, 25, 15, 50],
       ideologia: "conservadorismo",
-      obras: ["o-conceito-do-politico"],
       marcas: [
         "Soberania como decisão sobre o estado de exceção.",
         "Crítica ao liberalismo e à mediação parlamentar."
@@ -919,7 +866,6 @@
         "Autor de O Único e sua Propriedade, atacou Estado, religião e moral como poderes que subordinam o indivíduo a abstrações. Sua obra influenciou o anarquismo individualista e correntes libertárias, embora ofereça pouca orientação para organização coletiva.",
       vetor: [95, 50, 10, 85, 10, 85, 15, 5, 5, 65, 80, 80],
       ideologia: "anarcoindividualismo",
-      obras: ["o-unico-e-sua-propriedade"],
       marcas: [
         "O indivíduo como única realidade e limite de toda autoridade.",
         "Crítica de Estado, Igreja e moral como poderes alienantes."
@@ -936,7 +882,6 @@
         "Historiador e crítico literário, interpretou a formação brasileira a partir da família patriarcal, do personalismo e da dificuldade de construir instituições impessoais. Raízes do Brasil tornou-se leitura central sobre patrimonialismo, cordialidade e modernização.",
       vetor: [60, 85, 45, 75, 10, 70, 55, 40, 35, 60, 80, 65],
       ideologia: "desenvolvimentismo",
-      obras: ["raizes-do-brasil"],
       marcas: [
         "Patrimonialismo e personalismo como heranças da formação brasileira.",
         "Modernização sem ruptura completa com o privado no espaço público."
