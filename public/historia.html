@@ -86,8 +86,8 @@
         </div>
         <div>
           <span class="eyebrow">Como navegar</span>
-          <h2>Escolha um período para conhecer a história</h2>
-          <p>Basta clicar em qualquer período da linha do tempo para abrir os detalhes e ler a história daquele momento do Brasil.</p>
+          <h2>A história contada em capítulos</h2>
+          <p>Cada capítulo da linha do tempo é uma página aprofundada sobre um período, com o contexto, os governantes, os marcos, leituras recomendadas e fontes. Busque um acontecimento, como “AI-5” ou “Lei Áurea”, para achar o capítulo em que ele é contado.</p>
         </div>
       </section>
 
@@ -95,7 +95,7 @@
         <div class="filter-group" id="filter-group"></div>
         <label class="search-field">
           <i class="fas fa-search" aria-hidden="true"></i>
-          <input id="search-field" type="search" placeholder="Buscar período ou governante..." autocomplete="off">
+          <input id="search-field" type="search" placeholder="Buscar período, governante ou acontecimento..." autocomplete="off">
         </label>
       </section>
 
@@ -103,20 +103,12 @@
         <div class="section-heading">
           <div>
             <span class="eyebrow">Linha do tempo</span>
-            <h2 id="timeline-title">Linha do tempo da história do Brasil</h2>
+            <h2 id="timeline-title">Da Colônia à Nova República</h2>
           </div>
           <p id="timeline-count"></p>
         </div>
-        <div class="timeline-view-options" role="group" aria-label="Modo de visualização da linha do tempo">
-          <button class="timeline-view-button active" type="button" data-timeline-view="globe" aria-pressed="true">Linha do tempo</button>
-          <button class="timeline-view-button" type="button" data-timeline-view="reel" aria-pressed="false">Rolo de filme</button>
-          <button class="timeline-view-button" type="button" data-timeline-view="list" aria-pressed="false">Lista</button>
-          <button class="timeline-view-button" type="button" data-timeline-view="grid" aria-pressed="false">Grade</button>
-        </div>
         <div class="timeline" id="timeline"></div>
       </section>
-
-      <section class="detail-panel" id="detail-panel" aria-live="polite"></section>
 
       
       <section class="history-section history-reference-grid" id="governos" aria-labelledby="governos-title">
@@ -173,20 +165,20 @@
       <section class="history-section" id="marcos-historicos" aria-labelledby="marcos-title">
         <div class="history-section-heading"><span class="eyebrow">Marcos históricos</span><h2 id="marcos-title">Acontecimentos que mudaram o país</h2><p>Independência, Abolição, República, Revolução de 1930, Estado Novo, Brasília, golpe de 1964, redemocratização, Constituição de 1988 e Plano Real são alguns dos marcos que serão contextualizados ao longo da narrativa.</p></div>
         <div class="history-chip-list">
-          <button type="button" data-history-event="1822|Independência do Brasil">Independência — 1822</button>
-          <button type="button" data-history-event="1831|Abdicação de D. Pedro I">Abdicação — 1831</button>
-          <button type="button" data-history-event="1864|Início da Guerra do Paraguai">Guerra do Paraguai — 1864–1870</button>
-          <button type="button" data-history-event="1888|Lei Áurea">Abolição — 1888</button>
-          <button type="button" data-history-event="1889|Proclamação da República">República — 1889</button>
-          <button type="button" data-history-event="1930|Revolução de 1930">Revolução de 1930</button>
-          <button type="button" data-history-event="1937|Estado Novo">Estado Novo — 1937</button>
-          <button type="button" data-history-event="1960|Inauguração de Brasília">Brasília — 1960</button>
-          <button type="button" data-history-event="1964|Ruptura institucional">1964 e regime militar</button>
-          <button type="button" data-history-event="1968|AI-5">AI-5 — 1968</button>
-          <button type="button" data-history-event="1979|Lei da Anistia">Anistia — 1979</button>
-          <button type="button" data-history-event="1983–1984|Diretas Já">Diretas Já</button>
-          <button type="button" data-history-event="1988|Constituição Federal">Constituição — 1988</button>
-          <button type="button" data-history-event="1994|Plano Real">Plano Real — 1994</button>
+          <a href="/historia/independencia-do-brasil-1822">Independência — 1822</a>
+          <a href="/historia/abdicacao-de-d-pedro-i-1831">Abdicação — 1831</a>
+          <a href="/historia/inicio-da-guerra-do-paraguai-1864">Guerra do Paraguai — 1864–1870</a>
+          <a href="/historia/lei-aurea-1888">Abolição — 1888</a>
+          <a href="/historia/proclamacao-da-republica-1889">República — 1889</a>
+          <a href="/historia/revolucao-de-1930">Revolução de 1930</a>
+          <a href="/historia/estado-novo-1937">Estado Novo — 1937</a>
+          <a href="/historia/inauguracao-de-brasilia-1960">Brasília — 1960</a>
+          <a href="/historia/ruptura-institucional-1964">1964 e regime militar</a>
+          <a href="/historia/ai-5-1968">AI-5 — 1968</a>
+          <a href="/historia/lei-da-anistia-1979">Anistia — 1979</a>
+          <a href="/historia/diretas-ja-1983-1984">Diretas Já</a>
+          <a href="/historia/constituicao-federal-1988">Constituição — 1988</a>
+          <a href="/historia/plano-real-1994">Plano Real — 1994</a>
         </div>
       </section>
       <section class="history-section history-reference-grid" id="guerras-conflitos" aria-labelledby="conflitos-title">
@@ -251,8 +243,8 @@
   <script src="/js/accordion-motion.js"></script>
   <script src="/js/sidebar.js"></script>
   <script src="/js/footer.js"></script>
-  <script src="/js/media-url.js"></script>
-  <script src="/js/data/president-portraits.js"></script>
+  <script src="/js/data/historia-data.js"></script>
+  <script src="/js/data/historia-indice.js"></script>
   <script src="/js/historia.js"></script>
 </body>
 </html>

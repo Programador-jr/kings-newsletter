@@ -32,11 +32,15 @@
   --radius-card: 14px;
   --shadow-card: 0 2px 8px rgb(16 36 32 / 4%);
   --shadow-card-hover: 0 10px 26px rgb(16 36 32 / 9%);
+  /* Fundo da área de conteúdo (.container). Barras fixas sobre a página usam
+     este valor para não aparecerem como uma faixa de outra cor. */
+  --bg-page: var(--bg-container);
 }
 
 [data-theme="dark"] {
   --bg-body: #0d1117;
   --bg-container: #161d27;
+  --bg-page: var(--bg-body);
   --bg-container-bottom-navbar: #212c3b;
   --text-main: #e6edf3;
   --text-muted: #9aa7b8;
@@ -220,6 +224,16 @@ main a:not(.cta-button):not(.error-btn):not(.source-link):not( .subscription-sec
   text-decoration-color: transparent;
   text-underline-offset: 0.18em;
   transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+/* Link dentro de um texto corrido: cor do destaque, sublinhado ao passar o mouse. */
+main a.text-link {
+  color: var(--primary);
+}
+
+main a.text-link:hover,
+main a.text-link:focus-visible {
+  text-decoration-color: currentColor;
 }
 
 .nav-search {
@@ -3070,6 +3084,25 @@ main[tabindex="-1"]:focus {
 }
 
 /* Tema e paleta ficam na barra superior em todas as telas. */
+
+/* Em telas estreitas o logotipo encolhe para caber ao lado de tema e paleta,
+   que mantêm o tamanho (antes eles avançavam sobre o logotipo). */
+@media (max-width: 640px) {
+  .site-header > .logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .site-header .logo-img {
+    width: min(230px, 100%);
+  }
+
+  .site-header > .header-main-nav {
+    flex: 0 0 auto;
+    min-width: max-content;
+  }
+}
 .site-header .header-mobile-preferences {
   display: flex;
   align-items: center;

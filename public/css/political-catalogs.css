@@ -799,7 +799,7 @@
   align-items: center;
   margin: 0 var(--catalog-content-gutter) 1.5rem;
   padding: .65rem 0;
-  background: var(--bg-container);
+  background: var(--bg-page);
 }
 
 .political-catalog-page .catalog-ideology-view .catalog-search {
@@ -816,7 +816,7 @@
   gap: .6rem;
   margin: 0 var(--catalog-content-gutter) .75rem;
   padding: .65rem 0;
-  background: var(--bg-container);
+  background: var(--bg-page);
 }
 
 .political-catalog-page .catalog-generic-view .atlas-controls {

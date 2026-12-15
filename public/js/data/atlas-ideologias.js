@@ -22,7 +22,6 @@
       ],
       pensadores: ["keynes", "gramsci"],
       partidos: ["spd", "pt", "psdb"],
-      livros: ["teoria-geral-do-emprego-do-juro-e-da-moeda"]
     },
     {
       id: "socialismo-democratico",
@@ -39,7 +38,6 @@
       ],
       pensadores: ["rosa-luxemburgo", "gramsci"],
       partidos: ["psol", "la-france-insoumise"],
-      livros: ["reforma-ou-revolucao"]
     },
     {
       id: "trabalhismo",
@@ -56,7 +54,6 @@
       ],
       pensadores: ["getulio-vargas", "joao-goulart", "lula"],
       partidos: ["ptb-1945", "pdt", "pt"],
-      livros: ["raizes-do-brasil"]
     },
     {
       id: "marxismo",
@@ -73,7 +70,6 @@
       ],
       pensadores: ["karl-marx", "friedrich-engels"],
       partidos: [],
-      livros: ["o-manifesto-comunista", "o-capital"]
     },
     {
       id: "marxismo-leninismo",
@@ -90,7 +86,6 @@
       ],
       pensadores: ["lenin", "karl-marx", "friedrich-engels"],
       partidos: ["pcdo-b"],
-      livros: ["o-estado-e-a-revolucao", "o-manifesto-comunista"]
     },
     {
       id: "comunismo-de-conselhos",
@@ -107,7 +102,6 @@
       ],
       pensadores: ["rosa-luxemburgo", "gramsci"],
       partidos: [],
-      livros: []
     },
     {
       id: "ecossocialismo",
@@ -124,7 +118,6 @@
       ],
       pensadores: ["karl-marx"],
       partidos: ["psol"],
-      livros: []
     },
     {
       id: "liberalismo-social",
@@ -141,7 +134,6 @@
       ],
       pensadores: ["keynes", "mill"],
       partidos: ["partido-democrata-eua", "partido-trabalhista-reino-unido", "psdb"],
-      livros: ["teoria-geral-do-emprego-do-juro-e-da-moeda"]
     },
     {
       id: "democracia-crista",
@@ -158,7 +150,6 @@
       ],
       pensadores: ["burke"],
       partidos: ["cdu", "psdb"],
-      livros: []
     },
     {
       id: "desenvolvimentismo",
@@ -175,7 +166,6 @@
       ],
       pensadores: ["celso-furtado", "getulio-vargas"],
       partidos: ["psdb", "mdb", "pdt"],
-      livros: ["formacao-economica-do-brasil"]
     },
     {
       id: "liberalismo-classico",
@@ -192,7 +182,6 @@
       ],
       pensadores: ["locke", "adam-smith", "mill"],
       partidos: ["novo", "partido-republicano-eua"],
-      livros: ["dois-tratados-sobre-o-governo", "a-riqueza-das-nacoes"]
     },
     {
       id: "conservadorismo",
@@ -209,7 +198,6 @@
       ],
       pensadores: ["burke", "montesquieu"],
       partidos: ["partido-conservador-reino-unido", "partido-republicano-eua", "pp"],
-      livros: ["reflexoes-sobre-a-revolucao-na-franca"]
     },
     {
       id: "nacionalismo-civico",
@@ -226,7 +214,6 @@
       ],
       pensadores: [],
       partidos: ["fidesz", "bjp"],
-      livros: []
     },
     {
       id: "ordoliberalismo",
@@ -243,7 +230,6 @@
       ],
       pensadores: ["hayek"],
       partidos: ["cdu"],
-      livros: []
     },
     {
       id: "republicanismo",
@@ -260,7 +246,6 @@
       ],
       pensadores: ["rousseau", "montesquieu"],
       partidos: [],
-      livros: ["do-contrato-social"]
     },
     {
       id: "fascismo",
@@ -277,7 +262,6 @@
       ],
       pensadores: ["mussolini"],
       partidos: [],
-      livros: ["doutrina-do-fascismo"]
     },
     {
       id: "nazismo",
@@ -294,7 +278,6 @@
       ],
       pensadores: ["hitler"],
       partidos: [],
-      livros: ["minha-luta"]
     },
     {
       id: "integralismo",
@@ -311,7 +294,6 @@
       ],
       pensadores: ["plinio-salgado"],
       partidos: ["aib"],
-      livros: ["o-integralismo-de-plinio-salgado"]
     },
     {
       id: "minarquismo",
@@ -328,7 +310,6 @@
       ],
       pensadores: ["hayek"],
       partidos: [],
-      livros: ["anarquia-estado-e-utopia"]
     },
     {
       id: "anarcocapitalismo",
@@ -345,7 +326,6 @@
       ],
       pensadores: [],
       partidos: [],
-      livros: ["a-etica-da-liberdade"]
     },
     {
       id: "georgismo",
@@ -362,7 +342,6 @@
       ],
       pensadores: [],
       partidos: [],
-      livros: ["progresso-e-pobreza"]
     },
     {
       id: "anarcocomunismo",
@@ -379,7 +358,6 @@
       ],
       pensadores: ["kropotkin", "bakunin"],
       partidos: [],
-      livros: ["a-conquista-do-pao"]
     },
     {
       id: "anarcossindicalismo",
@@ -396,7 +374,6 @@
       ],
       pensadores: ["bakunin"],
       partidos: [],
-      livros: []
     },
     {
       id: "mutualismo",
@@ -413,7 +390,6 @@
       ],
       pensadores: ["proudhon", "bakunin"],
       partidos: [],
-      livros: ["o-que-e-a-propriedade"]
     },
     {
       id: "peronismo",
@@ -430,7 +406,6 @@
       ],
       pensadores: ["juan-peron"],
       partidos: [],
-      livros: []
     },
     {
       id: "nacional-sindicalismo",
@@ -447,7 +422,6 @@
       ],
       pensadores: ["salazar"],
       partidos: [],
-      livros: []
     },
     {
       id: "salazarismo",
@@ -464,7 +438,6 @@
       ],
       pensadores: ["salazar"],
       partidos: [],
-      livros: []
     },
     {
       id: "comunismo",
@@ -481,7 +454,6 @@
       ],
       pensadores: ["karl-marx", "friedrich-engels", "rosa-luxemburgo"],
       partidos: ["pcdo-b"],
-      livros: ["o-manifesto-comunista", "o-capital"]
     },
     {
       id: "trotskismo",
@@ -498,7 +470,6 @@
       ],
       pensadores: ["trotsky", "rosa-luxemburgo"],
       partidos: ["psol"],
-      livros: ["a-revolucao-permanente", "reforma-ou-revolucao"]
     },
     {
       id: "maoismo",
@@ -515,7 +486,6 @@
       ],
       pensadores: ["mao"],
       partidos: ["partido-comunista-chines"],
-      livros: ["livro-vermelho"]
     },
     {
       id: "anarcoindividualismo",
@@ -532,7 +502,6 @@
       ],
       pensadores: ["stirner"],
       partidos: [],
-      livros: ["o-unico-e-sua-propriedade"]
     },
     {
       id: "feminismo",
@@ -549,7 +518,6 @@
       ],
       pensadores: ["wollstonecraft", "beauvoir"],
       partidos: ["psol", "pt"],
-      livros: ["vindicacao-dos-direitos-da-mulher", "o-segundo-sexo"]
     },
     {
       id: "pan-africanismo",
@@ -566,7 +534,6 @@
       ],
       pensadores: ["nkrumah", "fanon", "nelson-mandela"],
       partidos: ["anc"],
-      livros: ["os-condenados-da-terra", "neocolonialismo-ultimo-estagio-do-imperialismo"]
     },
     {
       id: "neoliberalismo",
@@ -583,7 +550,6 @@
       ],
       pensadores: ["friedman", "hayek"],
       partidos: ["novo", "partido-republicano-eua", "partido-conservador-reino-unido"],
-      livros: ["capitalismo-e-liberdade", "o-caminho-da-servidao"]
     },
     {
       id: "populismo",
@@ -600,7 +566,6 @@
       ],
       pensadores: ["juan-peron"],
       partidos: ["movimento-5-estrelas"],
-      livros: []
     }
   ];
 

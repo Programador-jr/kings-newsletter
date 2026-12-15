@@ -84,13 +84,12 @@ test('o questionário curto calcula o perfil e abre o resultado completo', async
     '03 Países',
     '04 Personalidades',
     '05 Áreas',
-    '06 Livros',
-    '07 Partidos',
-    '08 Valores',
-    '09 Ideologias',
-    '10 Bússola',
-    '11 Comparar',
-    '12 Análise completa'
+    '06 Partidos',
+    '07 Valores',
+    '08 Ideologias',
+    '09 Bússola',
+    '10 Comparar',
+    '11 Análise completa'
   ]);
   const sectionOrder = await page.locator('#quiz-results > section[id]').evaluateAll((nodes) => nodes.map((node) => node.id));
   expect(sectionOrder).toEqual([
@@ -99,7 +98,6 @@ test('o questionário curto calcula o perfil e abre o resultado completo', async
     'resultado-paises',
     'resultado-figuras',
     'areas',
-    'resultado-livros',
     'resultado-partidos',
     'valores',
     'resultado-ideologias',
@@ -131,7 +129,7 @@ test('o questionário curto calcula o perfil e abre o resultado completo', async
   await expect(page.locator('#assinatura .quiz-distinction-poles')).toHaveCount(2);
   await expect(page.locator('#areas .quiz-rank-row')).toHaveCount(8);
   await expect(page.locator('#valores .quiz-value-card')).toHaveCount(6);
-  await expect(page.locator('.quiz-books .quiz-book-card')).toHaveCount(6);
+  await expect(page.locator('#resultado-livros')).toHaveCount(0);
   await expect(page.locator('#analise-completa')).toBeVisible();
   await expect(page.locator('#analise-completa .quiz-analysis-module')).toHaveCount(5);
   await expect(page.locator('#analise-completa .quiz-analysis-axis')).toHaveCount(12);
@@ -161,10 +159,6 @@ test('o resultado importado mostra eixos, afinidades, leituras e reinício', asy
   await expect(page.locator('#quiz-results details')).toHaveCount(0);
   await expect(page.locator('.quiz-result-axis .quiz-axis-help')).toHaveCount(12);
   await expect(page.locator('.quiz-match-card').first().getByRole('button', { name: /^Comparar os 12 eixos com / })).toBeVisible();
-  await expect(page.locator('.quiz-books .section-heading p')).toContainText('não endossos');
-  await expect(page.locator('.quiz-book-card').first().locator('.quiz-book-cover-title')).not.toBeEmpty();
-  await expect(page.locator('.quiz-book-card').first().locator('.quiz-book-cover')).toBeVisible();
-  await expect(page.locator('.quiz-book-card').first().locator('.quiz-book-cover-image, .quiz-book-cover-fallback')).toHaveCount(1);
 
   await expect(page.locator('#bussola')).toBeVisible();
   await expect(page.locator('#bussola .section-heading .eyebrow')).toHaveText('Sua posição calibrada');
@@ -226,18 +220,6 @@ test('o resultado concentra detalhes em pop-ups com links internos', async ({ pa
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('#result-help-dialog-title')).toHaveText(/^Sobre /);
   await expect(dialog).toContainText('Sua proximidade');
-  await page.locator('#result-help-close').click();
-  await expect(dialog).not.toBeVisible();
-
-  const bookCard = page.locator('.quiz-book-card').first();
-  const bookTitle = await bookCard.locator('.quiz-book-cover-title').innerText();
-  await bookCard.locator('.quiz-book-cta').click();
-  await expect(dialog).toBeVisible();
-  await expect(dialog.locator('#result-help-dialog-title')).toHaveText(bookTitle);
-  await expect(dialog.locator('#result-help-dialog-kicker')).toContainText('Biblioteca');
-  await expect(dialog.locator('.quiz-book-cover')).toBeVisible();
-  await expect(dialog).toContainText('Ficha');
-  await expect(dialog).toContainText('Nesta lista');
   await page.locator('#result-help-close').click();
   await expect(dialog).not.toBeVisible();
 
