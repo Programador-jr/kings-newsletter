@@ -210,8 +210,8 @@ test('cards do catálogo seguem o padrão de livros', async ({ page }) => {
 
 test('busca e filtros permanecem fixos durante a rolagem', async ({ page }) => {
   for (const viewport of [
-    { width: 1280, height: 800, top: 88 },
-    { width: 390, height: 844, top: 76 },
+    { width: 1280, height: 800 },
+    { width: 390, height: 844 },
   ]) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
@@ -222,9 +222,12 @@ test('busca e filtros permanecem fixos durante a rolagem', async ({ page }) => {
       await page.goto(catalog.url);
       const controls = page.locator(catalog.selector);
       await expect(controls).toHaveCSS('position', 'sticky');
-      await expect(controls).toHaveCSS('top', `${viewport.top}px`);
+      // A barra fica colada na base do cabeçalho fixo, cuja altura varia com a tela.
+      const headerHeight = await page.locator('.site-header').evaluate(el => el.getBoundingClientRect().height);
+      const controlsTop = await controls.evaluate(el => parseFloat(getComputedStyle(el).top));
+      expect(controlsTop).toBeCloseTo(headerHeight, 0);
       await page.evaluate(() => window.scrollTo(0, 3000));
-      await expect.poll(async () => (await controls.boundingBox()).y).toBeCloseTo(viewport.top, 0);
+      await expect.poll(async () => (await controls.boundingBox()).y).toBeCloseTo(headerHeight, 0);
     }
   }
 });

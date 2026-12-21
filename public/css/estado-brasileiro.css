@@ -65,14 +65,14 @@
 .decision-flow article > span {
   display: block;
   color: var(--primary);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .flow article > span {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .decision-flow article > span {

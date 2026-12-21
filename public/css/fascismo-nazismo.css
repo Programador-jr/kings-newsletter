@@ -124,7 +124,7 @@ body.detail-panel-open {
   }
 
   .historical-context .timeline.mode-globe .timeline-year {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -153,7 +153,7 @@ body.detail-panel-open {
   }
 
   .historical-context .timeline.mode-list .timeline-year {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
 
   .historical-context .timeline.mode-globe {
@@ -170,7 +170,7 @@ body.detail-panel-open {
   display: block;
   margin-bottom: 0.15rem;
   color: var(--primary);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -182,7 +182,7 @@ body.detail-panel-open {
   gap: 0.4rem;
   margin-top: 0.35rem;
   color: var(--primary);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -417,7 +417,7 @@ body.detail-panel-open {
   display: block;
   margin-bottom: 0.4rem;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 750;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -468,7 +468,7 @@ body.detail-panel-open {
   gap: 0.5rem;
   margin: 1rem 0 0;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .human-consequences-grid {
@@ -540,7 +540,7 @@ body.detail-panel-open {
   display: block;
   margin-bottom: 0.5rem;
   color: var(--primary);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -583,7 +583,7 @@ body.detail-panel-open {
   .comparison-tabs [role="tab"] {
     min-width: 0;
     text-align: left;
-    font-size: 0.74rem;
+    font-size: 0.75rem;
     padding: 0.6rem;
   }
 
@@ -693,7 +693,7 @@ body.detail-panel-open {
 }
 
 .gallery-filters button span {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   opacity: 0.8;
 }
 
@@ -759,7 +759,7 @@ body.detail-panel-open {
   border-radius: 6px;
   background: rgba(15, 23, 42, 0.82);
   color: #fff;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -775,7 +775,7 @@ body.detail-panel-open {
 .gallery-card-meta {
   display: block;
   color: var(--primary);
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.035em;
   text-transform: uppercase;
@@ -885,7 +885,7 @@ body.detail-panel-open {
 .gallery-viewer-credit {
   margin: 0.6rem 0 0;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.55;
 }
 
@@ -964,6 +964,7 @@ body.detail-panel-open {
 }
 
 .civic-sources > p {
+  max-width: 72ch;
   color: var(--text-muted);
   font-size: 0.82rem;
   line-height: 1.65;

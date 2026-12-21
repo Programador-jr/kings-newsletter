@@ -66,7 +66,7 @@
   background: var(--card-bg);
   color: var(--text-muted);
   font: inherit;
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
@@ -126,7 +126,7 @@
   border: 1px solid color-mix(in srgb, var(--profile-color, var(--primary)) 35%, var(--border));
   border-radius: 999px;
   color: var(--text-muted);
-  font-size: .65rem;
+  font-size: 0.75rem;
 }
 
 .catalog-profile-hero h1 {
@@ -175,7 +175,7 @@
 
 .catalog-country-kpis small {
   color: var(--text-muted);
-  font-size: .62rem;
+  font-size: 0.75rem;
 }
 
 .catalog-profile-hero-media,
@@ -242,7 +242,7 @@
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: .74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
@@ -367,7 +367,7 @@
 .catalog-related-kind {
   overflow: hidden;
   color: var(--text-muted);
-  font-size: .62rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: .02em;
   text-overflow: ellipsis;
@@ -391,7 +391,7 @@
   align-items: center;
   gap: .45rem;
   color: var(--text-muted);
-  font-size: .62rem;
+  font-size: 0.75rem;
 }
 
 .catalog-related-meter {
@@ -414,7 +414,7 @@
 
 .catalog-related-go {
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   transition: color 160ms ease, transform 160ms ease;
 }
 
@@ -451,7 +451,7 @@
 
 .catalog-profile-badge {
   color: var(--profile-color, var(--primary));
-  font-size: .64rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -469,7 +469,7 @@
 .catalog-profile-muted {
   margin: 0;
   color: var(--text-muted);
-  font-size: .74rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 
@@ -565,7 +565,7 @@
 
 .catalog-profile-phrase figcaption {
   color: var(--text-muted);
-  font-size: .68rem;
+  font-size: 0.75rem;
 }
 
 .catalog-profile-quote {
@@ -684,20 +684,20 @@
 
 .catalog-profile-reference small {
   color: var(--text-muted);
-  font-size: .62rem;
+  font-size: 0.75rem;
 }
 
 .catalog-profile-reference b {
   overflow: hidden;
   color: var(--text-main);
-  font-size: .72rem;
+  font-size: 0.75rem;
   text-overflow: ellipsis;
 }
 
 .catalog-profile-reference em {
   overflow: hidden;
   color: var(--text-muted);
-  font-size: .62rem;
+  font-size: 0.75rem;
   font-style: normal;
   text-overflow: ellipsis;
 }
@@ -796,7 +796,7 @@
   justify-content: space-between;
   gap: .75rem;
   color: var(--text-muted);
-  font-size: .68rem;
+  font-size: 0.75rem;
 }
 
 .catalog-dialog .atlas-axis-pole-label {

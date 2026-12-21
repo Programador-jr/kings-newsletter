@@ -188,7 +188,7 @@
   align-items: center;
   gap: .5rem;
   color: var(--primary);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -278,9 +278,11 @@
 
 .tax-history-note,
 .tax-history-status {
+  max-width: 72ch;
   margin: .8rem 0 0;
   color: var(--text-muted);
   font-size: .78rem;
+  line-height: 1.6;
 }
 
 .tax-history-status {

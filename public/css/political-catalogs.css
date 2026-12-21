@@ -84,7 +84,7 @@
 
 .political-catalog-page .catalog-stat-label {
   color: var(--text-muted);
-  font-size: .7rem;
+  font-size: 0.75rem;
 }
 
 .political-catalog-page .catalog-spectrum {
@@ -95,7 +95,7 @@
   display: block;
   margin-bottom: .6rem;
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -120,7 +120,7 @@
 
 .political-catalog-page .catalog-spectrum .atlas-book-spectrum-head span {
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
 }
 
 .political-catalog-page .catalog-spectrum .atlas-book-spectrum-bar {
@@ -141,7 +141,7 @@
   border-radius: 7px;
   background: var(--card-bg);
   color: var(--text-main);
-  font-size: .73rem;
+  font-size: 0.75rem;
 }
 
 .political-catalog-page .catalog-spectrum .atlas-book-spectrum-segment b {
@@ -198,7 +198,7 @@
 }
 
 .political-catalog-page .catalog-filters-title {
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -218,7 +218,7 @@
   background: var(--bg-container);
   color: var(--text-muted);
   font: inherit;
-  font-size: .7rem;
+  font-size: 0.75rem;
   cursor: pointer;
   transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
@@ -258,7 +258,7 @@
 
 .political-catalog-page .catalog-active-label {
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -277,7 +277,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--c) 8%, var(--card-bg));
   color: var(--text-main);
-  font-size: .68rem;
+  font-size: 0.75rem;
 }
 
 .political-catalog-page .catalog-active-pill button {
@@ -310,6 +310,7 @@
 
 .political-catalog-page .catalog-method-note,
 .political-catalog-page .catalog-dna-note {
+  max-width: 72ch;
   padding: .8rem 1rem;
   border: 1px solid var(--border);
   border-left: 3px solid var(--primary);
@@ -349,7 +350,7 @@
 
 .political-catalog-page .catalog-legend-name {
   color: var(--text-main);
-  font-size: .68rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -365,7 +366,7 @@
   gap: .25rem;
   min-width: 0;
   color: var(--text-muted);
-  font-size: .62rem;
+  font-size: 0.75rem;
 }
 
 .political-catalog-page .catalog-legend-pole span {
@@ -427,7 +428,7 @@
 .political-catalog-page .catalog-group-count {
   flex: none;
   color: var(--text-muted);
-  font-size: .7rem;
+  font-size: 0.75rem;
 }
 
 .political-catalog-page .catalog-group-count b {
@@ -500,10 +501,21 @@
   border-radius: 4px;
   background: color-mix(in srgb, var(--c) 10%, var(--card-bg));
   color: var(--c);
-  font-size: .62rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .06em;
   text-transform: uppercase;
+}
+
+/* No tema escuro as cores fixas de --c (categorias) são escuras demais para
+   texto sobre o cartão; clarear texto e fundo mantém a identidade da cor. */
+[data-theme="dark"] .political-catalog-page .catalog-idea-kind {
+  background: color-mix(in srgb, var(--c) 22%, var(--card-bg));
+  color: color-mix(in srgb, var(--c) 45%, #ffffff);
+}
+
+[data-theme="dark"] .political-catalog-page .catalog-dna {
+  color: color-mix(in srgb, var(--c, var(--primary)) 55%, #ffffff);
 }
 
 .political-catalog-page .catalog-idea-card h3 {
@@ -626,13 +638,14 @@
 }
 
 .political-catalog-page .catalog-disclaimer {
+  max-width: 72ch;
   margin: 0 var(--catalog-content-gutter);
   padding: .9rem 1rem;
   border: 1px solid var(--border);
   border-radius: 9px;
   background: var(--bg-body);
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   line-height: 1.65;
 }
 
@@ -748,7 +761,7 @@
 
   .political-catalog-page .catalog-breadcrumb {
     margin-top: .9rem;
-    font-size: .68rem;
+    font-size: 0.75rem;
   }
 
   .political-catalog-page .catalog-hero {
@@ -791,7 +804,7 @@
 
 .political-catalog-page .catalog-ideology-view .catalog-controls {
   position: sticky;
-  top: 5.5rem;
+  top: var(--site-header-height);
   z-index: 10;
   display: grid;
   grid-template-columns: auto minmax(220px, 1fr) auto;
@@ -809,7 +822,7 @@
 
 .political-catalog-page .catalog-generic-view .atlas-controls-shell {
   position: sticky;
-  top: 5.5rem;
+  top: var(--site-header-height);
   z-index: 10;
   display: flex;
   align-items: center;
@@ -889,7 +902,7 @@
 
 @media (max-width: 768px) {
   .political-catalog-page .catalog-ideology-view .catalog-controls {
-    top: 4.75rem;
+    top: var(--site-header-height);
     grid-template-columns: 2.75rem minmax(0, 1fr);
     gap: .5rem;
     align-items: center;
@@ -902,7 +915,7 @@
   }
 
   .political-catalog-page .catalog-generic-view .atlas-controls-shell {
-    top: 4.75rem;
+    top: var(--site-header-height);
     display: grid;
     grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
     gap: .5rem;
@@ -1256,7 +1269,7 @@
     min-height: 2.3rem;
     margin-top: 0;
     padding: .45rem .6rem;
-    font-size: .74rem;
+    font-size: 0.75rem;
   }
 
   .political-catalog-page .catalog-idea-filter-accordion {

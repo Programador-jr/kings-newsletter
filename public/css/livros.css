@@ -345,14 +345,14 @@
   border: 1px solid rgb(255 255 255 / 45%);
   border-radius: 3px;
   background: rgb(12 19 18 / 42%);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
 .books-page .atlas-book-cover-area {
   align-self: flex-start;
   margin-bottom: .55rem;
-  font-size: .63rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -410,7 +410,7 @@
   border-radius: 0;
   background: transparent;
   color: var(--primary);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -465,7 +465,7 @@
 
 .atlas-dialog-book .atlas-dialog-cover-area {
   margin-bottom: auto;
-  font-size: .62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -477,7 +477,7 @@
 
 .atlas-dialog-book .atlas-dialog-cover-author {
   margin-top: .35rem;
-  font-size: .7rem;
+  font-size: 0.75rem;
 }
 
 .atlas-dialog-book .atlas-dialog-book-cover.has-cover {
@@ -565,7 +565,7 @@
 .atlas-dialog-book .atlas-dialog-label {
   margin: 1.25rem 0 .55rem;
   color: var(--text-main);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -872,7 +872,7 @@
     min-height: 2.3rem;
     margin-top: 0;
     padding: .45rem .6rem;
-    font-size: .74rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -1018,7 +1018,7 @@
 @media (max-width: 768px) {
   .books-page .atlas-controls-shell {
     position: sticky;
-    top: 4.75rem;
+    top: var(--site-header-height);
     z-index: 10;
     display: grid;
     grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
@@ -1190,7 +1190,7 @@
 
 .books-page .atlas-search-dock {
   position: sticky;
-  top: 5.5rem;
+  top: var(--site-header-height);
   z-index: 10;
   margin: 0 3rem .75rem;
   padding: .65rem 0;
@@ -1254,7 +1254,7 @@
 
 @media (max-width: 768px) {
   .books-page .atlas-search-dock {
-    top: 4.75rem;
+    top: var(--site-header-height);
     margin: 0 1.25rem .65rem;
     padding: .55rem 0;
   }
@@ -1360,7 +1360,7 @@
 
   .books-page .atlas-controls-shell {
     position: sticky;
-    top: 5.5rem;
+    top: var(--site-header-height);
     z-index: 10;
     display: flex;
     align-items: center;
@@ -1507,7 +1507,7 @@
 
   .books-page .atlas-sort-label {
     font-weight: 600;
-    font-size: .7rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: .04em;
     color: var(--text-muted);

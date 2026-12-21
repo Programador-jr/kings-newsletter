@@ -177,7 +177,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 .atlas-card h3 {
@@ -430,7 +430,7 @@
   border: 1px solid var(--primary);
   border-radius: 7px;
   background: var(--primary);
-  color: var(--bg-container);
+  color: var(--on-primary);
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -556,7 +556,7 @@
   .atlas-filter-btn,
   .atlas-filter-accordion > summary {
     padding: 0 .5rem;
-    font-size: .7rem;
+    font-size: 0.75rem;
   }
 
   .atlas-filter-btn span b,
@@ -566,7 +566,7 @@
 
   .atlas-scope-btn {
     padding: 0 .5rem;
-    font-size: .65rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -606,7 +606,7 @@
 .atlas-filter.active {
   border-color: var(--primary);
   background: var(--primary);
-  color: var(--bg-body);
+  color: var(--on-primary);
 }
 
 /* Botão Filtros (accordion summary) — mesmo estilo do .atlas-filter */
@@ -713,7 +713,7 @@
 }
 
 .atlas-filter-accordion .atlas-filters-title {
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -721,7 +721,7 @@
 }
 
 .atlas-filter-accordion .atlas-filters-count {
-  font-size: .65rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -867,7 +867,7 @@
 
 .atlas-sort-label {
   font-weight: 600;
-  font-size: .7rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: .04em;
   color: var(--text-muted);
@@ -979,7 +979,7 @@
   background: transparent;
   color: var(--text-muted);
   font: inherit;
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
@@ -999,7 +999,7 @@
 .atlas-scope-btn[aria-pressed="true"] {
   border-color: var(--primary);
   background: var(--primary);
-  color: var(--bg-body);
+  color: var(--on-primary);
 }
 
 /* ==========================================================================
@@ -1017,7 +1017,7 @@
   display: block;
   margin-bottom: .6rem;
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -1041,7 +1041,7 @@
   border-radius: 7px;
   background: var(--card-bg);
   color: var(--text-main);
-  font-size: .73rem;
+  font-size: 0.75rem;
 }
 
 .atlas-book-spectrum-segment b {

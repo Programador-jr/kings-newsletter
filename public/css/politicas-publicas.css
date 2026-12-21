@@ -20,7 +20,7 @@
 
 .policy-cycle span {
   color: var(--primary);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -100,7 +100,7 @@
 
 .policy-timeline span {
   color: var(--text-muted);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   line-height: 1.5;
 }
 
@@ -140,7 +140,7 @@
 
 .policy-predecessor-grid article > span {
   color: var(--primary);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   line-height: 1.5;
 }
@@ -159,7 +159,7 @@
 .policy-predecessor-grid a {
   margin-top: auto;
   color: var(--primary);
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-decoration: none;
 }

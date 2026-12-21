@@ -184,7 +184,7 @@
   padding-top: 0.75rem;
   border-top: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -210,7 +210,7 @@
 
 .weekly-meta-number {
   color: var(--primary);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -228,7 +228,7 @@
 }
 
 .weekly-meta-kicker {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -296,7 +296,7 @@
 
 .weekly-issue-contents li > small {
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .weekly-issue-footer {
@@ -338,7 +338,7 @@
 .weekly-archive-month {
   margin: 0 0 0.5rem;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -451,8 +451,8 @@
 
 .weekly-toc {
   position: sticky;
-  top: 6.5rem;
-  max-height: calc(100vh - 8rem);
+  top: calc(var(--site-header-height) + 1rem);
+  max-height: calc(100vh - var(--site-header-height) - 2.5rem);
   overflow-y: auto;
   padding-right: 0.25rem;
 }
@@ -483,7 +483,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -577,11 +577,11 @@
 
 .weekly-chapter {
   margin-bottom: 3rem;
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: calc(var(--site-header-height) + 1rem);
 }
 
 .weekly-story {
-  scroll-margin-top: 6.5rem;
+  scroll-margin-top: calc(var(--site-header-height) + 1rem);
 }
 
 .weekly-chapter > h2 {
@@ -713,7 +713,7 @@
 
 .weekly-pager-label {
   color: var(--primary);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -728,7 +728,7 @@
 
 .weekly-pager-meta {
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .weekly-pager-all {
