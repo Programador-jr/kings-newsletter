@@ -192,6 +192,18 @@
       "destination": "https://kings-economy.vercel.app/economy/:path*"
     },
     {
+      "source": "/finance/",
+      "destination": "https://kings-finance-seven.vercel.app/finance"
+    },
+    {
+      "source": "/finance",
+      "destination": "https://kings-finance-seven.vercel.app/finance"
+    },
+    {
+      "source": "/finance/:path*",
+      "destination": "https://kings-finance-seven.vercel.app/finance/:path*"
+    },
+    {
       "source": "/_next/:path*",
       "destination": "https://kings-legis.shardweb.app/_next/:path*"
     },

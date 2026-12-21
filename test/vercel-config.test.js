@@ -81,3 +81,18 @@ test('legis assets and scripts proxy to kings-legis.shardweb.app', () => {
     ), `falta rewrite de ${source} para ${destination}`);
   }
 });
+
+test('finance routes proxy to kings-finance-seven.vercel.app', () => {
+  const config = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  const expected = [
+    ['/finance/', 'https://kings-finance-seven.vercel.app/finance'],
+    ['/finance', 'https://kings-finance-seven.vercel.app/finance'],
+    ['/finance/:path*', 'https://kings-finance-seven.vercel.app/finance/:path*']
+  ];
+  for (const [source, destination] of expected) {
+    assert.ok(config.rewrites.some(rule =>
+      rule.source === source &&
+      rule.destination === destination
+    ), `falta rewrite de ${source} para ${destination}`);
+  }
+});
