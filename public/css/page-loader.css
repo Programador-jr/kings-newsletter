@@ -113,7 +113,7 @@
 .page-loading-tagline {
   color: var(--pl-muted);
   font-family: var(--font-mono, "IBM Plex Mono", monospace);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }

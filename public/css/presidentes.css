@@ -65,7 +65,7 @@
   top: -.15rem;
   white-space: nowrap;
   color: var(--text-muted);
-  font-size: .67rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -92,7 +92,7 @@
 
 .mandate-era {
   color: var(--primary);
-  font-size: .68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -118,7 +118,7 @@
   border-radius: 999px;
   color: var(--text-muted);
   background: var(--bg-body);
-  font-size: .63rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .04em;
@@ -130,7 +130,7 @@
 }
 
 .mandate-context strong {
-  font-size: .72rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: .1em;
 }
@@ -188,7 +188,7 @@
   padding: .75rem 1.45rem;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: .68rem;
+  font-size: 0.75rem;
 }
 
 .mandate-card-footer a {
@@ -344,11 +344,11 @@
   }
 
   .mandate-card-top .mandate-era {
-    font-size: .6rem;
+    font-size: 0.75rem;
   }
 
   .mandate-card-top .mandate-badge {
-    font-size: .56rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -387,7 +387,7 @@
   color: var(--text-main);
   padding: .45rem .7rem;
   font: inherit;
-  font-size: .68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -447,7 +447,7 @@
 }
 
 .timeline-node-year {
-  font-size: .66rem;
+  font-size: 0.75rem;
   font-weight: 800;
   color: var(--primary);
   white-space: nowrap;
@@ -464,13 +464,13 @@
 }
 
 .president-timeline-node strong {
-  font-size: .7rem;
+  font-size: 0.75rem;
   line-height: 1.25;
   max-width: 112px;
 }
 
 .president-timeline-node small {
-  font-size: .58rem;
+  font-size: 0.75rem;
   line-height: 1.25;
   color: var(--text-muted);
   max-width: 112px;
@@ -573,7 +573,7 @@
 
 .mandate-accordion .accordion-title small {
   color: var(--text-muted);
-  font-size: .65rem;
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 
@@ -695,14 +695,14 @@
 }
 
 .mandate-portrait-placeholder span {
-  font-size: .65rem;
+  font-size: 0.75rem;
   line-height: 1.35;
 }
 
 .mandate-portrait-credit:not([hidden]) {
   padding: .35rem .4rem;
   color: var(--text-muted);
-  font-size: .55rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   text-align: center;
 }
@@ -724,6 +724,6 @@
   }
 
   .mandate-portrait-credit:not([hidden]) {
-    font-size: .48rem;
+    font-size: 0.75rem;
   }
 }

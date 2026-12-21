@@ -276,7 +276,7 @@
 .quiz-choice-kicker,
 .quiz-choice-recommended {
   color: var(--primary);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .09em;
   text-transform: uppercase;
@@ -378,7 +378,7 @@
   padding-top: .7rem;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
-  font-size: .74rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 
@@ -386,7 +386,7 @@
 .quiz-axis-limit strong,
 .quiz-axis-risk strong {
   color: var(--text-main);
-  font-size: .72rem;
+  font-size: 0.75rem;
   letter-spacing: .05em;
   text-transform: uppercase;
 }
@@ -1023,7 +1023,7 @@
 
 .quiz-axis-number {
   color: var(--primary);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .1em;
 }
@@ -1043,7 +1043,7 @@
   border-radius: 7px;
   background: color-mix(in srgb, var(--primary) 6%, var(--bg-container));
   color: var(--text-muted);
-  font-size: .68rem;
+  font-size: 0.75rem;
 }
 
 .quiz-axis-poles > span {
@@ -1519,7 +1519,7 @@ body.quiz-fullscreen-active .quiz-navigation {
 .quiz-resume-kicker {
   display: block;
   color: var(--primary);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;

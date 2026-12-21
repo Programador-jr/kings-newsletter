@@ -31,7 +31,7 @@
 .economy-indicator-label {
   margin: 0 0 .45rem;
   color: var(--primary);
-  font-size: .68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -211,7 +211,7 @@
 .indicator-period {
   margin: 0 0 .75rem !important;
   color: var(--text-muted) !important;
-  font-size: .72rem !important;
+  font-size: 0.75rem !important;
 }
 
 .economy-detail-button {
@@ -356,7 +356,7 @@
 
 .economy-modal-explainer span {
   color: var(--primary);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -599,7 +599,7 @@
 
 .economy-flow-step > span {
   color: var(--primary);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -609,7 +609,7 @@
 
 .economy-flow-step small {
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -821,7 +821,7 @@
   border-radius: 999px;
   background: var(--tint);
   color: var(--primary);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -910,7 +910,7 @@
   position: absolute;
   top: calc(100% + .3rem);
   color: var(--text-muted);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   transform: translateX(-50%);
 }
@@ -949,7 +949,7 @@
 
 .economy-rule-bars small {
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
 }
 
 .economy-rule-bars span {
@@ -962,7 +962,7 @@
   border-radius: 6px;
   background: var(--primary);
   color: var(--bg-body);
-  font-size: .72rem;
+  font-size: 0.75rem;
 }
 
 .economy-rule-bars > div + div span {
@@ -1058,7 +1058,7 @@
   top: calc(100% + .3rem);
   left: 50%;
   color: var(--text-muted);
-  font-size: .65rem;
+  font-size: 0.75rem;
   white-space: nowrap;
   transform: translateX(-50%);
 }
@@ -1262,7 +1262,7 @@
   border-radius: 999px;
   background: var(--tint);
   color: var(--primary);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -1401,7 +1401,7 @@
     display: block;
     margin-bottom: .2rem;
     color: var(--text-muted);
-    font-size: .7rem;
+    font-size: 0.75rem;
     font-weight: 700;
   }
 
@@ -1506,7 +1506,7 @@
 
 .economy-chart-label {
   fill: var(--text-muted);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1664,7 +1664,7 @@
 
 .economy-chart-tooltip span {
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
@@ -1676,7 +1676,7 @@
 
 .economy-chart-tooltip small {
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

@@ -12,7 +12,7 @@ html body main :is(.lab-chip, .lab-ghost-button, .lab-segmented button)[hidden] 
   display: block;
   margin-bottom: .5rem;
   color: var(--primary);
-  font-size: .68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -43,6 +43,10 @@ html body main :is(.lab-chip, .lab-ghost-button, .lab-segmented button)[hidden] 
   color: var(--text-muted);
   font-size: .84rem;
   line-height: 1.7;
+}
+
+.lab-note {
+  max-width: 72ch;
 }
 
 @media (max-width: 760px) {
@@ -279,6 +283,7 @@ html body main .lab-ghost-button span {
 }
 
 .lab-result-detail {
+  max-width: 72ch;
   margin: 0;
   color: var(--text-muted);
   font-size: .84rem;
@@ -305,7 +310,7 @@ html body main .lab-ghost-button span {
   align-items: center;
   gap: .35rem;
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
 }
 
 .lab-result-stats dd {
@@ -344,7 +349,7 @@ html body main .lab-ghost-button span {
 
 .lab-compare-bars small {
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -432,7 +437,7 @@ html body main .lab-segmented button[aria-pressed="true"] {
   justify-content: space-between;
   gap: .25rem .75rem;
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
 }
 
 .lab-split-legend span {
@@ -511,7 +516,7 @@ html body main .lab-segmented.is-compact button {
 
 .lab-stats dt {
   color: var(--text-muted);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -542,7 +547,7 @@ html body main .lab-segmented.is-compact button {
 .lab-stats dd.lab-stat-note {
   margin-top: .1rem;
   color: var(--text-muted);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 

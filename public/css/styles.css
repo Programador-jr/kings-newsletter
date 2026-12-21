@@ -11,6 +11,7 @@
   --text-muted: #536762;
   --primary: #0b766b;
   --primary-hover: #095f56;
+  --on-primary: #ffffff;
   --border: #d8e5e1;
   --switch-focus: #6345ed;
   --switch-bg: #a5a4a4;
@@ -35,6 +36,9 @@
   /* Fundo da área de conteúdo (.container). Barras fixas sobre a página usam
      este valor para não aparecerem como uma faixa de outra cor. */
   --bg-page: var(--bg-container);
+  /* Altura real do cabeçalho fixo, medida por sidebar.js em runtime; o valor
+     abaixo cobre a primeira pintura. Barras sticky se apoiam logo abaixo dele. */
+  --site-header-height: 4.25rem;
 }
 
 [data-theme="dark"] {
@@ -46,6 +50,8 @@
   --text-muted: #9aa7b8;
   --primary: #6345ed;
   --primary-hover: #7b61ff;
+  /* Texto sobre superfícies --primary; cada paleta escura sobrescreve abaixo. */
+  --on-primary: #ffffff;
   --border: #2b3647;
   --switch-bg: #344256;
   --switch-circle: #0d1117;
@@ -58,6 +64,12 @@
   --sidebar-hover: #212c3b;
   --shadow-card: 0 4px 16px rgb(0 0 0 / 35%), inset 0 1px 0 rgb(255 255 255 / 5%);
   --shadow-card-hover: 0 12px 28px rgb(0 0 0 / 48%), inset 0 1px 0 rgb(255 255 255 / 8%);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --site-header-height: 4.75rem;
+  }
 }
 
 * {
@@ -97,11 +109,13 @@ body {
 }
 
 html {
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: var(--site-header-height);
 }
 
 body {
   font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
   background: var(--bg-body);
   color: var(--text-main);
   display: flex;
@@ -280,7 +294,7 @@ main a.text-link:focus-visible {
   display: block;
   margin-bottom: 18px;
   color: var(--primary);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -406,7 +420,7 @@ main h4 {
   margin: 0 0 0.9rem;
   color: var(--text-main);
   font-family: inherit;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -654,7 +668,7 @@ main h4 {
 @media (max-width: 360px) {
 
   .site-header nav a {
-    font-size: 0.74rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -877,7 +891,7 @@ main h4 {
 .site-sidebar-label {
   margin: 0.5rem 0 0.45rem 0.7rem;
   color: var(--text-muted);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1798,13 +1812,13 @@ body.sidebar-open {
 }
 
 .site-update-brand-copy strong {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.07em;
 }
 
 .site-update-brand-copy small {
   color: var(--text-muted);
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -1840,7 +1854,7 @@ body.sidebar-open {
 .site-update-eyebrow {
   display: block;
   color: var(--primary);
-  font-size: 0.61rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1918,7 +1932,7 @@ body.sidebar-open {
   border: 1px solid var(--border);
   border-radius: 7px;
   background: var(--card-bg);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .site-update-markdown code {
@@ -1982,7 +1996,7 @@ body.sidebar-open {
   }
 
   .site-update-brand-copy small {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
 
   .site-update-close {
@@ -2057,7 +2071,7 @@ body.sidebar-open {
   }
 
   .site-update-brand-copy strong {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
 
   .site-update-panel h2 {
@@ -2152,7 +2166,7 @@ body.sidebar-open {
   margin: 0;
   overflow: hidden;
   color: var(--sidebar-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.25;
   text-overflow: ellipsis;
@@ -2207,7 +2221,7 @@ body.sidebar-open {
   background: var(--bg-container);
   color: var(--sidebar-text);
   font-family: inherit;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.2;
   text-align: left;
@@ -2323,6 +2337,11 @@ body.sidebar-open {
   --switch-focus: #f5c518;
 }
 
+/* Nas paletas escuras o --primary é claro; o texto sobre ele precisa ser escuro. */
+:root[data-theme="dark"][data-palette] {
+  --on-primary: #0d1117;
+}
+
 @media (max-width: 480px) {
   .site-sidebar .site-palette-toggle {
     gap: 0.5rem;
@@ -2335,7 +2354,7 @@ body.sidebar-open {
 
   .site-palette-picker .site-palette-option {
     padding-inline: 0.35rem;
-    font-size: 0.67rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -2740,13 +2759,13 @@ main[tabindex="-1"]:focus {
 
 .site-update-brand-copy strong {
   color: var(--text-main);
-  font: 700 11px IBM Plex Sans, sans-serif;
+  font: 700 0.75rem IBM Plex Sans, sans-serif;
   letter-spacing: 0.07em;
 }
 
 .site-update-brand-copy small {
   color: var(--text-muted);
-  font: 700 9px IBM Plex Sans, sans-serif;
+  font: 700 0.75rem IBM Plex Sans, sans-serif;
   letter-spacing: 0.12em;
 }
 
@@ -2754,7 +2773,7 @@ main[tabindex="-1"]:focus {
   display: block;
   margin-bottom: 8px;
   color: var(--primary);
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -2929,7 +2948,7 @@ main[tabindex="-1"]:focus {
     display: block;
     max-width: 100%;
     overflow: hidden;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.15;
@@ -3004,7 +3023,7 @@ main[tabindex="-1"]:focus {
   }
 
   .site-bottom-more-label {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1.15;
@@ -3402,7 +3421,7 @@ html.site-launcher-active body {
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   letter-spacing: 0.01em;
   opacity: 0.7;
 }
@@ -3742,7 +3761,7 @@ html.site-launcher-active body {
 
 .site-search-block h3 span {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -3880,7 +3899,7 @@ html.site-launcher-active body {
 
 .site-search-meta {
   font-family: var(--font-mono);
-  font-size: 0.72rem !important;
+  font-size: 0.75rem !important;
   letter-spacing: 0.01em;
 }
 
@@ -4442,7 +4461,7 @@ button.site-launcher-tile {
     margin: 0 0 0.35rem;
     color: var(--text-muted);
     font-family: var(--font-mono);
-    font-size: 0.69rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;

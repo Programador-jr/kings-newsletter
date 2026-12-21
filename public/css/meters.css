@@ -53,7 +53,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--text-muted);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -251,7 +251,7 @@
 
 .tax-meter-rates dt {
   color: var(--text-muted);
-  font-size: .68rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: .04em;
   text-transform: uppercase;

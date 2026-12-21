@@ -8,7 +8,7 @@
 .story-page main {
   --story-gutter: clamp(1.25rem, 4vw, 3rem);
   --story-measure: 44rem;
-  --story-header: 5.5rem;
+  --story-header: var(--site-header-height);
   padding-bottom: 3rem;
 }
 
@@ -288,7 +288,7 @@
   padding-top: 0.1rem;
   color: var(--primary);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 .story-toc a:hover,
@@ -479,7 +479,7 @@
   display: block;
   margin-bottom: 0.5rem;
   color: var(--box-accent);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -557,7 +557,7 @@
 .story-leader h4 {
   margin: 0 0 0.4rem;
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -679,7 +679,7 @@
   background: var(--tint);
   color: var(--primary);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .story-link-card.is-period {
@@ -763,7 +763,7 @@
 
 .story-book-cover span {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   opacity: 0.85;
 }
 
@@ -773,7 +773,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 5;
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   line-height: 1.2;
   overflow-wrap: anywhere;
   hyphens: auto;
@@ -782,7 +782,7 @@
 
 .story-book-cover small {
   margin-top: auto;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   line-height: 1.3;
   opacity: 0.9;
 }
@@ -906,7 +906,7 @@
 
 .story-pager small {
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1012,7 +1012,6 @@
 
 @media (max-width: 768px) {
   .story-page main {
-    --story-header: 4.5rem;
     padding-bottom: 6rem;
   }
 
@@ -1097,7 +1096,7 @@
 
   .story-book-cover strong {
     -webkit-line-clamp: 4;
-    font-size: 0.64rem;
+    font-size: 0.75rem;
   }
 
   .story-book-cover small {

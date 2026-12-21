@@ -72,7 +72,7 @@
 
 :is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-stat-label {
   color: var(--text-muted);
-  font-size: .7rem;
+  font-size: 0.75rem;
 }
 
 :is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-spectrum-panel {
@@ -84,7 +84,7 @@
 :is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-spectrum-panel .atlas-book-spectrum-label {
   margin: 0;
   color: var(--text-muted);
-  font-size: .68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -106,13 +106,13 @@
 
 :is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-spectrum-panel .atlas-book-spectrum-segment b {
   color: var(--text-main);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 650;
 }
 
 :is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-spectrum-panel .atlas-book-spectrum-segment em {
   color: var(--text-muted);
-  font-size: .7rem;
+  font-size: 0.75rem;
 }
 
 .dedicated-catalog-page .catalog-generic-view .atlas-controls-shell {
@@ -144,7 +144,7 @@
   max-width: 720px;
   margin: 0;
   color: var(--text-muted);
-  font-size: .74rem;
+  font-size: 0.75rem;
   line-height: 1.6;
 }
 

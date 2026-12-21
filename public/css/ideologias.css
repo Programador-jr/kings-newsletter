@@ -63,7 +63,7 @@
 .history-columns span {
   display: block;
   color: var(--primary);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -297,7 +297,7 @@
 
 .term-table th {
   color: var(--primary);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: color-mix(in srgb, var(--primary) 4%, var(--card-bg));
@@ -446,7 +446,7 @@
   align-items: center;
   gap: 0.8rem;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .idea-axis-scale span:last-child {
@@ -479,7 +479,7 @@
   .idea-axis-scale {
     grid-template-columns: 1fr 1.5fr 1fr;
     gap: 0.4rem;
-    font-size: 0.64rem;
+    font-size: 0.75rem;
   }
 
   .idea-axis-control {

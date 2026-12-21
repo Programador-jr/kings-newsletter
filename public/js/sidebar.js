@@ -447,6 +447,19 @@ const initializeNavigation = () => {
 
   if (!sidebar || !backdrop || !openButton || !sidebarNav || !headerNav) return;
 
+  // O topo das barras sticky (controles dos catálogos) acompanha a altura real
+  // do cabeçalho fixo, que varia com a largura da tela e o conteúdo do header.
+  const syncHeaderHeight = () => {
+    if (!header) return;
+    document.documentElement.style.setProperty(
+      "--site-header-height",
+      `${header.getBoundingClientRect().height}px`
+    );
+  };
+  syncHeaderHeight();
+  if (typeof ResizeObserver === "function") new ResizeObserver(syncHeaderHeight).observe(header);
+  window.addEventListener("resize", syncHeaderHeight);
+
   // A barra lateral foi substituída pelo lançador de tela cheia; mantém o <aside>
   // apenas como fonte de dados das seções carregadas de navigation.html.
   sidebar.hidden = true;

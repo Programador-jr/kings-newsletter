@@ -7,7 +7,7 @@
 
 .history-overview-grid span {
   color: var(--primary);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -208,7 +208,7 @@
   border-radius: 7px;
   background: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
   color: var(--primary);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   line-height: 1.2;
   text-align: center;
@@ -300,7 +300,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   color: var(--text-muted);
-  font-size: 0.73rem;
+  font-size: 0.75rem;
 }
 
 @media (max-width: 768px) {
@@ -325,7 +325,7 @@
     grid-column: 1;
     grid-row: 1;
     padding: 0.25rem 0.42rem;
-    font-size: 0.66rem;
+    font-size: 0.75rem;
   }
 
   .accordion-intro {
@@ -345,7 +345,7 @@
   .detail-section-title small {
     flex: 0 0 auto;
     padding-top: 0.25rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   .history-accordion-list {
@@ -375,7 +375,7 @@
 
 .history-overview-grid span {
   color: var(--primary);
-  font-size: .72rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -507,7 +507,7 @@
   border-radius: 999px;
   background: var(--card-bg);
   color: var(--text-muted);
-  font-size: .7rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -572,7 +572,7 @@
   border-radius: 7px;
   background: color-mix(in srgb, var(--primary) 6%, var(--card-bg));
   color: var(--primary);
-  font-size: .73rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-align: center;
   white-space: nowrap;
@@ -720,7 +720,7 @@
   }
 
   .constitution-summary small {
-    font-size: .72rem;
+    font-size: 0.75rem;
   }
 
   .constitution-content {
@@ -857,7 +857,7 @@
   }
 
   .history-topic-summary small {
-    font-size: .72rem;
+    font-size: 0.75rem;
   }
 
   .history-topic-content {
@@ -967,7 +967,7 @@ a.timeline-item {
   margin-top: 1.35rem;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   text-align: right;
 }
@@ -1001,7 +1001,7 @@ a.timeline-item {
 .timeline.mode-chronicle .timeline-card small {
   color: var(--primary);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
