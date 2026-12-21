@@ -22,8 +22,7 @@
   // inteira, como a vinheta de abertura de um app de streaming. No site, o
   // carregamento é rápido demais para ela aparecer, e isso é bom.
   const SPLASH_KEY = "kn:splash-shown";
-  const SPLASH_REVEAL = 1650; // a coroa termina de aparecer em ~1,1 s; segura até aqui
-  const SPLASH_MIN = 2300;
+  const SPLASH_MIN = 2500;
   const isInstalledApp = () => {
     try {
       return window.matchMedia("(display-mode: standalone)").matches
@@ -54,15 +53,71 @@
     overlay.setAttribute("role", "status");
     overlay.setAttribute("aria-live", "polite");
     overlay.setAttribute("aria-label", "Carregando");
-    // A pena mergulha no tinteiro, a gota cai e a mancha de tinta revela a coroa (1,8 s).
-    // A coroa fica sempre visível bem clara por trás, para cargas rápidas não mostrarem
-    // só a pena. Com "reduzir movimento", o CSS mostra a coroa parada.
+    // Navegação: junção "Lacre & Selo" + "Escreve & Vira a Página".
+    // Abertura do PWA (.is-splash): "Gota & Onda 2.0" com a coroa oficial.
+    // Com "reduzir movimento", o CSS exibe apenas a coroa parada (.page-loading-still).
     overlay.innerHTML = `
       <div class="page-loading-mark" aria-hidden="true">
-        <svg class="page-loading-ink" viewBox="100 130 800 760" focusable="false"><defs><mask id="page-loading-blot" maskUnits="userSpaceOnUse" x="-500" y="-500" width="2000" height="2000"><g transform="translate(520 560)"><g><animateTransform attributeName="transform" type="scale" values="0;0;1;1" keyTimes="0;0.36;0.6;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.8 0.3 1;0 0 1 1" dur="1.8s" repeatCount="indefinite"/><path d="M505,0 L504,44 L485,85 L471,126 L462,168 L444,207 L412,238 L379,266 L358,300 L337,337 L301,359 L250,358 L204,354 L175,376 L156,428 L129,483 L90,510 L45,509 L0,501 L-43,494 L-85,480 L-120,449 L-151,416 L-186,399 L-230,398 L-272,389 L-298,355 L-308,308 L-324,272 L-365,256 L-422,244 L-467,218 L-487,177 L-491,132 L-493,87 L-489,43 L-465,0 L-430,-38 L-410,-72 L-419,-112 L-439,-160 L-437,-204 L-405,-234 L-366,-257 L-345,-289 L-337,-337 L-324,-387 L-294,-420 L-252,-437 L-211,-452 L-168,-463 L-122,-457 L-76,-430 L-35,-404 L-0,-409 L39,-445 L84,-477 L128,-477 L164,-450 L198,-424 L239,-413 L284,-405 L321,-383 L347,-347 L371,-312 L398,-279 L415,-240 L409,-191 L389,-141 L385,-103 L419,-74 L471,-41Z" fill="#fff"/></g></g></mask></defs><g class="page-loading-ink-ghost"><path d="${P.crown}" fill-rule="evenodd"/><path d="${P.book}" fill-rule="evenodd"/></g><g class="page-loading-ink-well"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.34;0.42;1" dur="1.8s" repeatCount="indefinite"/><ellipse class="page-loading-ink-soft" cx="510" cy="868" rx="70" ry="14"/><path d="M455,800 Q455,782 470,780 H550 Q565,782 565,800 V850 Q565,868 545,868 H475 Q455,868 455,850 Z"/><rect x="478" y="762" width="64" height="22" rx="6"/><ellipse class="page-loading-ink-dark" cx="510" cy="764" rx="26" ry="6"/></g><g transform="translate(520 560)"><g><animateTransform attributeName="transform" type="scale" values="0;0;1;1" keyTimes="0;0.36;0.6;1" calcMode="spline" keySplines="0 0 1 1;0.15 0.8 0.3 1;0 0 1 1" dur="1.8s" repeatCount="indefinite"/><path class="page-loading-ink-stain" d="M505,0 L504,44 L485,85 L471,126 L462,168 L444,207 L412,238 L379,266 L358,300 L337,337 L301,359 L250,358 L204,354 L175,376 L156,428 L129,483 L90,510 L45,509 L0,501 L-43,494 L-85,480 L-120,449 L-151,416 L-186,399 L-230,398 L-272,389 L-298,355 L-308,308 L-324,272 L-365,256 L-422,244 L-467,218 L-487,177 L-491,132 L-493,87 L-489,43 L-465,0 L-430,-38 L-410,-72 L-419,-112 L-439,-160 L-437,-204 L-405,-234 L-366,-257 L-345,-289 L-337,-337 L-324,-387 L-294,-420 L-252,-437 L-211,-452 L-168,-463 L-122,-457 L-76,-430 L-35,-404 L-0,-409 L39,-445 L84,-477 L128,-477 L164,-450 L198,-424 L239,-413 L284,-405 L321,-383 L347,-347 L371,-312 L398,-279 L415,-240 L409,-191 L389,-141 L385,-103 L419,-74 L471,-41Z" opacity="0"><animate attributeName="opacity" values="0;0;0.16;0.16;0;0" keyTimes="0;0.36;0.38;0.62;0.8;1" dur="1.8s" repeatCount="indefinite"/></path></g></g><g mask="url(#page-loading-blot)"><path d="${P.crown}" fill-rule="evenodd"/><path d="${P.book}" fill-rule="evenodd"/></g><circle cx="552" cy="585" r="11" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.28;0.29;0.36;0.37;1" dur="1.8s" repeatCount="indefinite"/><animate attributeName="cy" values="585;585;585;640;640" keyTimes="0;0.28;0.29;0.37;1" dur="1.8s" repeatCount="indefinite"/><animate attributeName="r" values="11;11;11;16;16" keyTimes="0;0.28;0.29;0.37;1" dur="1.8s" repeatCount="indefinite"/></circle><g><animateTransform attributeName="transform" type="translate" values="0 -60;-40 150;-40 136;-40 150;0 -40;0 0;0 0" keyTimes="0;0.12;0.17;0.21;0.3;0.38;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.3 0 0.4 1;0.4 0 0.6 1;0 0 1 1" dur="1.8s" repeatCount="indefinite"/><path d="${P.quill}" fill-rule="evenodd"/></g></svg>
+        <svg class="page-loading-book" viewBox="0 0 220 220" focusable="false">
+          <circle class="pl-seal-track" cx="110" cy="110" r="94" />
+          <circle class="pl-seal-ring" cx="110" cy="110" r="94" />
+          <circle class="pl-seal-warm" cx="110" cy="110" r="85" />
+          <g transform="translate(110 116) scale(0.72) translate(-110 -110)">
+            <ellipse class="pl-book-shadow" cx="110" cy="149" rx="68" ry="6" />
+            <path class="pl-book-base" d="M40 137 C65 133 89 134 110 140 C131 134 155 133 180 137 L180 143 C155 139 131 140 110 146 C89 140 65 139 40 143 Z" />
+            <path class="pl-page" d="M110 84 C90 76 66 75 44 79 L44 135 C66 131 90 132 110 140 Z" />
+            <g class="pl-left-lines">
+              <line x1="56" y1="95" x2="96" y2="95" />
+              <line x1="56" y1="108" x2="92" y2="108" />
+              <line x1="56" y1="121" x2="82" y2="121" />
+            </g>
+            <path class="pl-page" d="M110 84 C130 76 154 75 176 79 L176 135 C154 131 130 132 110 140 Z" />
+            <g class="pl-right-lines">
+              <line class="pl-line pl-line-1" x1="122" y1="95" x2="164" y2="95" />
+              <line class="pl-line pl-line-2" x1="122" y1="108" x2="160" y2="108" />
+              <line class="pl-line pl-line-3" x1="122" y1="121" x2="152" y2="121" />
+            </g>
+            <g class="pl-turning-page">
+              <path class="pl-page-tint" d="M110 84 C130 76 154 75 176 79 L176 135 C154 131 130 132 110 140 Z" />
+              <line class="pl-turn-line pl-turn-line-1" x1="122" y1="95" x2="164" y2="95" />
+              <line class="pl-turn-line" x1="122" y1="108" x2="160" y2="108" />
+              <line class="pl-turn-line pl-turn-line-3" x1="122" y1="121" x2="152" y2="121" />
+            </g>
+            <line class="pl-spine" x1="110" y1="84" x2="110" y2="144" />
+            <g class="pl-quill">
+              <g class="pl-quill-wobble">
+                <g transform="rotate(34)">
+                  <path class="pl-quill-nib" d="M0 0 L-3.6 -9.5 L-2 -14.5 L2 -14.5 L3.6 -9.5 Z" />
+                  <line class="pl-quill-slit" x1="0" y1="0" x2="0" y2="-7.5" />
+                  <rect class="pl-quill-collar" x="-2.4" y="-17.2" width="4.8" height="2.6" rx="1" />
+                  <path class="pl-quill-feather" fill-rule="evenodd" d="M0 -64 C7 -56 10.5 -45 9 -35 L4.6 -32.4 L8.5 -29.6 C7.6 -24 4.8 -20 1.8 -17.5 L-1.8 -17.5 C-4.8 -20 -7.6 -24 -8.5 -29.6 L-4.6 -32.4 L-9 -35 C-10.5 -45 -7 -56 0 -64 Z M-0.9 -18 L0.9 -18 L0.6 -52 L-0.6 -52 Z" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+        <svg class="page-loading-splash" viewBox="100 130 800 720" focusable="false">
+          <defs>
+            <mask id="page-loading-wave-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+              <circle class="pl-splash-mask" cx="500" cy="675" r="460" fill="#ffffff" />
+            </mask>
+          </defs>
+          <g class="pl-splash-ghost">
+            <path d="${P.crown}" fill-rule="evenodd" />
+            <path d="${P.book}" fill-rule="evenodd" />
+          </g>
+          <circle class="pl-splash-ripple" cx="500" cy="675" r="340" />
+          <g class="pl-splash-reveal" mask="url(#page-loading-wave-mask)">
+            <path d="${P.crown}" fill-rule="evenodd" />
+            <path d="${P.book}" fill-rule="evenodd" />
+          </g>
+          <path class="pl-splash-drop" d="M552 612 C552 612 566 632 566 641 A14 14 0 1 1 538 641 C538 632 552 612 552 612 Z" />
+          <path class="pl-splash-quill" d="${P.quill}" fill-rule="evenodd" />
+        </svg>
         <svg class="page-loading-still" viewBox="100 130 800 760" focusable="false"><path d="${P.crown}" fill-rule="evenodd"/><path d="${P.book}" fill-rule="evenodd"/><path d="${P.quill}" fill-rule="evenodd"/></svg>
       </div>
-      <p class="page-loading-wordmark" aria-hidden="true">King&#39;s <span>Newsletter</span></p>`;
+      <p class="page-loading-wordmark" aria-hidden="true">King&#39;s <span>Newsletter</span></p>
+      <p class="page-loading-tagline" aria-hidden="true">O dia em perspectiva</p>`;
 
     (document.body || document.documentElement).append(overlay);
     return overlay;
@@ -71,15 +126,9 @@
   const show = ({ splash = false } = {}) => {
     const overlay = getOverlay();
     overlay.classList.toggle("is-splash", splash);
-    // Cada vez que aparece, a animação da pena recomeça do início.
-    const ink = overlay.querySelector(".page-loading-ink");
-    if (ink && typeof ink.setCurrentTime === "function") {
-      ink.setCurrentTime(0);
-      ink.unpauseAnimations?.();
-      // Na abertura do app a animação roda uma vez e para com a coroa pronta.
-      if (splash) window.setTimeout(() => ink.pauseAnimations?.(), SPLASH_REVEAL);
-    }
-    overlay.classList.remove("is-hidden");
+    overlay.classList.remove("is-animating", "is-hidden");
+    void overlay.offsetWidth;
+    overlay.classList.add("is-animating");
     overlay.setAttribute("aria-hidden", "false");
     document.documentElement.classList.add("page-loader-active");
   };
@@ -103,6 +152,7 @@
   const hide = () => {
     clearNavigationTimer();
     const overlay = getOverlay();
+    overlay.classList.remove("is-animating");
     overlay.classList.add("is-hidden");
     overlay.setAttribute("aria-hidden", "true");
     document.documentElement.classList.remove("page-loader-active");
