@@ -3,10 +3,10 @@
 // Rede primeiro para páginas, CSS, JS e dados: o site continua sempre atualizado
 // (as URLs não levam query de versão) e a cópia salva só entra sem conexão.
 // Fontes e imagens de /assets usam a cópia salva primeiro, porque raramente mudam.
-// API, painel e as extensões (Legis, Sports, Economy) passam direto pela rede.
+// API, painel e as extensões (Legis, Sports, Economy, Finance) passam direto pela rede.
 //
 // Troque CACHE_VERSION quando mudar a lista de PRECACHE ou a estratégia.
-const CACHE_VERSION = 'kn-v4';
+const CACHE_VERSION = 'kn-v5';
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const OFFLINE_URL = '/offline.html';
@@ -15,7 +15,7 @@ const PRECACHE = [
   '/assets/icons/kn-crown-192.png',
   '/favicon.ico'
 ];
-const BYPASS = /^\/(api|admin|legis|sports|economy|radar|_next|brand|scripts|fotos|assets\/style\.css|assets\/ilhas|fonts\/atkinson-hyperlegible-next-)(\/|$|\.)/;
+const BYPASS = /^\/(api|admin|legis|sports|economy|finance|radar|_next|brand|scripts|fotos|assets\/style\.css|assets\/ilhas|fonts\/atkinson-hyperlegible-next-)(\/|$|\.)/;
 const CACHE_FIRST = /^\/(fonts|assets)\//;
 const MAX_PAGES = 40;
 

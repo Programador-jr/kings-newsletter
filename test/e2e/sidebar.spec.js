@@ -29,29 +29,41 @@ const routes = [
   '/not-found'
 ];
 
-test('fullscreen launcher replaces the sidebar on desktop and tablets', async ({ page }) => {
+test('desktop menu opens as a dropdown below the header without covering the full page', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
+  const header = page.locator('.site-header');
   const openButton = page.locator('#sidebar-toggle');
+  const primaryLinks = page.locator('.header-primary-links a');
   const launcher = page.getByRole('dialog', { name: 'Todas as seções' });
 
   await expect(page.locator('#site-sidebar')).toBeHidden();
   await expect(page.locator('.site-bottom-nav')).toBeHidden();
+  await expect(page.locator('#header-search-toggle')).toHaveCount(0);
   await expect(openButton).toBeVisible();
+  await expect(openButton).toContainText('Menu');
+  await expect(primaryLinks).toHaveCount(5);
+  await expect(primaryLinks.first()).toBeVisible();
   await expect(page.locator('.header-nav-actions #theme-toggle')).toBeVisible();
   await expect(page.locator('.header-nav-actions #site-palette-toggle')).toBeVisible();
 
   await openButton.click();
   await expect(launcher).toBeVisible();
   await expect(openButton).toHaveAttribute('aria-expanded', 'true');
+  await expect(openButton).toContainText('Fechar');
+  await expect(launcher.locator('#site-launcher-search')).toBeFocused();
+
+  const headerBox = await header.boundingBox();
   const box = await launcher.boundingBox();
   expect(box.width).toBe(1280);
-  expect(box.height).toBe(900);
+  expect(box.y).toBeGreaterThanOrEqual(Math.floor(headerBox.height) - 2);
+  expect(box.height).toBeLessThan(900 - headerBox.height);
 
   await expect(launcher.locator('.site-launcher-tile--wide[href="/edicoes"]')).toBeVisible();
   await expect(launcher.locator('.site-launcher-tile--wide[href="/teste-politico"]')).toBeVisible();
   await expect(launcher.locator('.site-launcher-tile[href="/semanal"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-tile[href="/finance"]')).toBeVisible();
 
   const search = launcher.locator('#site-launcher-search');
   await search.fill('Impostômetro');
@@ -59,6 +71,14 @@ test('fullscreen launcher replaces the sidebar on desktop and tablets', async ({
   await expect(launcher.locator('.site-launcher-tile[href="/semanal"]')).toBeHidden();
 
   await page.keyboard.press('Escape');
+  await expect(launcher).toBeHidden();
+  await expect(openButton).toHaveAttribute('aria-expanded', 'false');
+  await expect(openButton).toContainText('Menu');
+
+  // Clicar fora do dropdown também fecha o menu no desktop.
+  await openButton.click();
+  await expect(launcher).toBeVisible();
+  await page.mouse.click(640, 880);
   await expect(launcher).toBeHidden();
   await expect(openButton).toHaveAttribute('aria-expanded', 'false');
 });
@@ -87,7 +107,7 @@ test('os atalhos de catálogo abrem as páginas dedicadas', async ({ page }) => 
   await expect(page.locator('#site-launcher a[href="/catalogo-politico"]')).toHaveAttribute('aria-current', 'page');
 });
 
-test('fullscreen launcher works on tablets', async ({ page }) => {
+test('dropdown menu works on tablets', async ({ page }) => {
   for (const route of ['/subscription-status.html?status=confirmed', '/not-found']) {
     await page.setViewportSize({ width: 900, height: 844 });
     await page.goto(route, { waitUntil: 'domcontentloaded' });
@@ -98,9 +118,12 @@ test('fullscreen launcher works on tablets', async ({ page }) => {
     await expect(page.locator('#site-sidebar'), route).toBeHidden();
     await expect(page.locator('.site-bottom-nav'), route).toBeHidden();
     await expect(openButton, route).toBeVisible();
+    await expect(openButton, route).toContainText('Menu');
     await openButton.click();
     await expect(launcher, route).toBeVisible();
     await expect(openButton, route).toHaveAttribute('aria-expanded', 'true');
+    const box = await launcher.boundingBox();
+    expect(box.height).toBeLessThan(844);
 
     await page.keyboard.press('Escape');
     await expect(launcher, route).toBeHidden();

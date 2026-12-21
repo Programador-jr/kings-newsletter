@@ -906,8 +906,11 @@
 }
 
 .family-tile-economy { --family-accent: #0f8a5f; }
+.family-tile-finance { --family-accent: #1d4e89; }
 .family-tile-sports { --family-accent: #2563eb; }
 .family-tile-legis { --family-accent: #7c3aed; }
+
+[data-theme="dark"] .family-tile-finance { --family-accent: #5b93d6; }
 
 .family-tile:hover,
 .family-tile:focus-visible {
@@ -989,8 +992,9 @@
 }
 
 
-/* Ícone vetorial do King's Sports: não depende do subconjunto de Font Awesome. */
-.family-tile-icon-sports svg {
+/* Ícones vetoriais da Família King's: não dependem do subconjunto de Font Awesome. */
+.family-tile-icon-sports svg,
+.family-tile-icon-finance svg {
   width: 1.45rem;
   height: 1.45rem;
   fill: none;

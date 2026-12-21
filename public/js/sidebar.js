@@ -511,7 +511,10 @@ const initializeNavigation = () => {
     const open = launcherIsOpen();
     openButton.setAttribute("aria-expanded", String(open));
     openButton.setAttribute("aria-label", open ? "Fechar menu de navegação" : "Abrir menu de navegação");
+    openButton.setAttribute("title", open ? "Fechar menu" : "Abrir menu");
     openButton.classList.toggle("is-open", open);
+    const openLabel = openButton.querySelector(".sidebar-toggle-label");
+    if (openLabel) openLabel.textContent = open ? "Fechar" : "Menu";
     if (!bottomMore) return;
     const sectionIcon = bottomMore.dataset.sectionIcon;
     const circle = bottomMore.querySelector(".site-bottom-more-circle") || bottomMore;
@@ -606,19 +609,27 @@ const initializeNavigation = () => {
     });
     return siteSearchScript;
   };
+  const CUSTOM_LAUNCHER_ICONS = {
+    finance: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>',
+    sports: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-7-4h6l1 4H8l1-4Z"/></svg>'
+  };
   const renderLauncher = () => {
     const activePath = currentCanonicalPath();
     let order = 0;
     const tile = (link, variant) => {
       const href = link.getAttribute("href");
+      const customIcon = CUSTOM_LAUNCHER_ICONS[link.dataset.iconKey];
       const icon = link.querySelector("i")?.className || "fas fa-circle";
+      const iconMarkup = customIcon || `<i class="${escapeHtml(icon)}" aria-hidden="true"></i>`;
       const name = link.textContent.trim();
       const desc = link.dataset.desc || "";
       const current = linkPath(link) === activePath ? ' aria-current="page"' : "";
       const delay = 40 + Math.min(order++, 18) * 18;
       const search = escapeHtml(normalizeSearch(`${name} ${desc}`));
-      const arrow = variant === "wide" ? '<i class="fas fa-arrow-right site-launcher-arrow" aria-hidden="true"></i>' : "";
-      return `<a class="site-launcher-tile site-launcher-tile--${variant}" href="${escapeHtml(href)}" data-search="${search}" style="--tile-delay:${delay}ms"${current}><span class="site-launcher-icon"><i class="${escapeHtml(icon)}" aria-hidden="true"></i></span><span class="site-launcher-text"><span class="site-launcher-name">${escapeHtml(name)}</span>${desc ? `<small class="site-launcher-desc">${escapeHtml(desc)}</small>` : ""}</span>${arrow}</a>`;
+      const arrow = variant === "wide"
+        ? '<i class="fas fa-arrow-right site-launcher-arrow" aria-hidden="true"></i>'
+        : '<i class="fas fa-chevron-down site-launcher-chevron" aria-hidden="true"></i>';
+      return `<a class="site-launcher-tile site-launcher-tile--${variant}" href="${escapeHtml(href)}" data-search="${search}" style="--tile-delay:${delay}ms"${current}><span class="site-launcher-icon">${iconMarkup}</span><span class="site-launcher-text"><span class="site-launcher-name">${escapeHtml(name)}</span>${desc ? `<small class="site-launcher-desc">${escapeHtml(desc)}</small>` : ""}</span>${arrow}</a>`;
     };
     const groups = [...(sidebarNav?.querySelectorAll(".site-sidebar-group") || [])];
     const allLinks = groups.flatMap(group => [...group.querySelectorAll("a[href]")]);
@@ -640,19 +651,23 @@ const initializeNavigation = () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     launcher.innerHTML = `
       <div class="site-launcher-inner">
-        <div class="site-launcher-top">
-          <label class="site-launcher-search">
-            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" id="site-launcher-search" placeholder="Seção, tema ou ferramenta" aria-label="Buscar seções" autocomplete="off" enterkeyhint="go">
-          </label>
-          <button type="button" class="site-launcher-close" id="site-launcher-close" aria-label="Fechar menu">
-            <i class="fas fa-xmark" aria-hidden="true"></i>
-          </button>
+        <div class="site-launcher-head">
+          <div class="site-launcher-search-col">
+            <div class="site-launcher-top">
+              <label class="site-launcher-search">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="site-launcher-search" placeholder="Seção, tema ou ferramenta" aria-label="Buscar seções" autocomplete="off" enterkeyhint="go">
+              </label>
+              <button type="button" class="site-launcher-close" id="site-launcher-close" aria-label="Fechar menu">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="site-launcher-hint">Ex.: ${examples.map(example => `<button type="button" class="site-launcher-example">${escapeHtml(example)}</button>`).join('<span aria-hidden="true"> · </span>')}</p>
+          </div>
+          <div class="site-launcher-wide">${wideHtml}</div>
         </div>
-        <p class="site-launcher-hint">Ex.: ${examples.map(example => `<button type="button" class="site-launcher-example">${escapeHtml(example)}</button>`).join('<span aria-hidden="true"> · </span>')}</p>
         <div class="site-launcher-feature is-loading" aria-live="polite"><span class="site-launcher-feature-skeleton" aria-hidden="true"></span></div>
-        <div class="site-launcher-wide">${wideHtml}</div>
-        ${groupsHtml}
+        <div class="site-launcher-columns">${groupsHtml}</div>
         <div class="site-search" hidden aria-live="polite"></div>
         <footer class="site-launcher-footer">
           <nav class="site-launcher-links" aria-label="Institucional">
@@ -739,6 +754,11 @@ const initializeNavigation = () => {
   };
 
   let launcherCloseTimer = 0;
+  const syncLauncherOffset = () => {
+    if (!header || !launcher) return;
+    const rect = header.getBoundingClientRect();
+    launcher.style.setProperty("--site-header-bottom", `${Math.max(0, Math.round(rect.bottom))}px`);
+  };
   const setLauncherOpen = (open, { restoreFocus = true, trigger = null } = {}) => {
     window.clearTimeout(launcherCloseTimer);
     launcherOpen = Boolean(open);
@@ -746,18 +766,20 @@ const initializeNavigation = () => {
       lastTrigger = trigger || (mobileNavigation.matches ? bottomMore : openButton);
       launcher ||= buildLauncher();
       renderLauncher();
+      syncLauncherOffset();
+      launcher.setAttribute("aria-modal", mobileNavigation.matches ? "true" : "false");
       launcher.hidden = false;
       launcher.scrollTop = 0;
       // Dois quadros depois, para a transição partir do estado inicial.
       requestAnimationFrame(() => requestAnimationFrame(() => launcher.classList.add("is-open")));
-      document.documentElement.classList.add("site-launcher-active");
+      if (mobileNavigation.matches) document.documentElement.classList.add("site-launcher-active");
       const focusTarget = launcher.querySelector("#site-launcher-search") || launcher.querySelector("a");
-      focusTarget?.focus({ preventScroll: true });
+      if (!mobileNavigation.matches) focusTarget?.focus({ preventScroll: true });
     } else if (launcher && !launcher.hidden) {
       launcher.classList.remove("is-open");
       document.documentElement.classList.remove("site-launcher-active");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      launcherCloseTimer = window.setTimeout(() => { launcher.hidden = true; }, reduceMotion ? 0 : 240);
+      launcherCloseTimer = window.setTimeout(() => { launcher.hidden = true; }, reduceMotion ? 0 : 220);
       if (restoreFocus) (lastTrigger || (mobileNavigation.matches ? bottomMore : openButton))?.focus();
     }
     syncLauncherButton();
@@ -785,10 +807,21 @@ const initializeNavigation = () => {
     : callback => window.setTimeout(callback, 1);
   scheduleIdle(() => void initializeUpdateNotice(headerActions), { timeout: 2000 });
 
-  openButton.addEventListener("click", () => setLauncherOpen(!launcherIsOpen(), { trigger: openButton }));
+  openButton.addEventListener("click", event => {
+    event.stopPropagation();
+    setLauncherOpen(!launcherIsOpen(), { trigger: openButton });
+  });
   bottomMore?.addEventListener("click", () => setLauncherOpen(!launcherIsOpen(), { trigger: bottomMore }));
   mobileNavigation.addEventListener("change", () => {
-    if (launcherIsOpen()) renderLauncher();
+    if (launcherIsOpen()) setLauncherOpen(false, { restoreFocus: false });
+  });
+  window.addEventListener("resize", () => {
+    if (launcherIsOpen() && !mobileNavigation.matches) syncLauncherOffset();
+  });
+  document.addEventListener("click", event => {
+    if (!launcherIsOpen() || mobileNavigation.matches || !launcher) return;
+    if (launcher.contains(event.target) || openButton.contains(event.target)) return;
+    setLauncherOpen(false, { restoreFocus: false });
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && launcherIsOpen()) {

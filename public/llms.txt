@@ -50,5 +50,6 @@
 ## Família King's
 
 - [King's Economy](https://kingsnewsletter.com/economy): Indicadores oficiais, cotações da B3 e economia explicada do zero.
+- [King's Finance](https://kingsnewsletter.com/finance): Educação financeira para quem vive de salário, com calculadoras de salário líquido, 13º, férias, rescisão e guias práticos para o bolso.
 - [King's Sports](https://kingsnewsletter.com/sports/): Competições, calendários, resultados e estatísticas esportivas.
 - [King's Legis](https://kingsnewsletter.com/legis): Acompanhamento da Câmara, Senado, Diário Oficial da União e tribunais com fonte oficial.

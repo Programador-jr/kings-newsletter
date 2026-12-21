@@ -1,13 +1,22 @@
 <header class="site-header">
   <a class="logo" href="/" aria-label="Página inicial"><span class="logo-img" role="img" aria-label="King's Newsletter"></span></a>
   <nav class="header-main-nav" aria-label="Navegação principal">
+    <div class="header-primary-links">
+      <a href="/edicoes">Edições</a>
+      <a href="/resumo-diario">Perspectiva</a>
+      <a href="/politica">Política</a>
+      <a href="/historia">História</a>
+      <a href="/impostometro">Impostômetro</a>
+    </div>
     <div class="nav-search" id="shared-nav-search" hidden>
       <input type="text" id="search-input" placeholder="Buscar notícias..." aria-label="Buscar notícias">
       <i class="fas fa-search" aria-hidden="true"></i>
     </div>
     <div class="header-nav-actions">
-      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menu de navegação" aria-controls="site-sidebar" aria-expanded="false" title="Abrir menu">
+      <span class="header-actions-sep" aria-hidden="true"></span>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menu de navegação" aria-controls="site-launcher" aria-expanded="false" title="Abrir menu">
         <span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sidebar-toggle-label">Menu</span>
       </button>
     </div>
   </nav>
@@ -61,6 +70,12 @@
       <a href="/gastos-publicos" data-desc="Para onde vai o dinheiro"><i class="fas fa-chart-pie" aria-hidden="true"></i><span>Gastos públicos</span></a>
       <a href="/gastos-parlamentares" data-desc="A cota de cada deputado"><i class="fas fa-receipt" aria-hidden="true"></i><span>Gastos parlamentares</span></a>
       <a href="/como-fiscalizar" data-desc="Guia para o cidadão"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><span>Como fiscalizar</span></a>
+    </div>
+    <div class="site-sidebar-group"><span class="site-sidebar-label">Família King's</span>
+      <a href="/economy" data-desc="Economia explicada do zero"><i class="fas fa-chart-line" aria-hidden="true"></i><span>King's Economy</span></a>
+      <a href="/finance" data-desc="Finanças pessoais e calculadoras" data-icon-key="finance"><i class="fas fa-coins" aria-hidden="true"></i><span>King's Finance</span></a>
+      <a href="/sports" data-desc="Competições e estatísticas esportivas" data-icon-key="sports"><i class="fas fa-flag" aria-hidden="true"></i><span>King's Sports</span></a>
+      <a href="/legis" data-desc="Congresso, DOU e tribunais"><i class="fas fa-landmark" aria-hidden="true"></i><span>King's Legis</span></a>
     </div>
   </nav>
   <div class="site-sidebar-preferences">
