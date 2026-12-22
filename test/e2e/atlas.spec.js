@@ -43,13 +43,22 @@ test('a ficha de um livro mostra ficha, histórias relacionadas e por que ler', 
   await expect(dialog).toContainText('Na História do Brasil');
   await expect(dialog.locator('a[href="/historia/segundo-reinado"]')).toBeVisible();
   await expect(dialog).toContainText('Por que ler');
-  await expect(dialog.locator('.atlas-dialog-book-cover.has-cover img')).toHaveAttribute('src', /-L\.jpg$/);
+  // Este livro não tem capa local: a ficha abre sem o bloco da capa.
+  await expect(dialog.locator('.atlas-dialog-book-cover')).toHaveCount(0);
   await expect(dialog.locator('.atlas-book-card-image, .atlas-book-card-fallback')).toHaveCount(0);
   await expect(dialog.locator('.atlas-axis-row')).toHaveCount(0);
   await expect(dialog.locator('.atlas-nearby-item')).toHaveCount(0);
 
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
+});
+
+test('a ficha de um livro com capa local mostra a capa', async ({ page }) => {
+  await page.goto('/livros#1808-laurentino-gomes');
+  const dialog = page.locator('#atlas-book-detail [role="dialog"]');
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('.atlas-dialog-book-cover.has-cover img'))
+    .toHaveAttribute('src', '/assets/livros/capas/1808-laurentino-gomes.jpg');
 });
 
 test.describe('filtros no celular', () => {

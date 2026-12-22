@@ -54,7 +54,8 @@ test('bottom navbar has its own background shade in dark mode', async ({ page })
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/historia');
   const shade = () => page.locator('.site-bottom-nav').evaluate(nav => getComputedStyle(nav, '::before').backgroundColor);
-  await expect.poll(shade).toBe('rgb(18, 20, 22)');
+  // --bg-container-bottom-navbar do modo escuro (#212c3b).
+  await expect.poll(shade).toBe('rgb(33, 44, 59)');
   await page.evaluate(() => { localStorage.setItem('theme', 'light'); document.documentElement.dataset.theme = 'light'; });
   await expect.poll(shade).toBe('rgb(255, 255, 255)');
 });

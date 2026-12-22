@@ -103,7 +103,8 @@ test('share image colors can follow the page theme or stay at the original desig
   await expect(dialog.locator('.share-image-color-modes')).toBeVisible();
   await expect.poll(() => image.evaluate(node => node.naturalHeight)).toBe(1440);
   expect(await pixelAt(2, 2)).toEqual([96, 165, 250]);
-  expect(await pixelAt(1079, 1439)).toEqual([0, 0, 0]);
+  // Seguindo o tema, o fundo é o --bg-container do modo escuro (#161d27).
+  expect(await pixelAt(1079, 1439)).toEqual([22, 29, 39]);
 
   await dialog.locator('.share-image-color-mode-options .share-format').filter({ hasText: 'Design original' }).click();
   await expect.poll(() => pixelAt(2, 2)).toEqual([52, 168, 154]);

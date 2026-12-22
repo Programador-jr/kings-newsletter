@@ -8,9 +8,10 @@ test('exibe e encerra o carregamento global da página', async ({ page }) => {
   // Só a coroa: as vinhetas por seção saíram.
   await expect(overlay).toHaveAttribute('aria-label', 'Carregando');
   await expect(overlay.locator('.page-loading-section')).toHaveCount(0);
-  // A marca é a coroa do logo (coroa, livro e pena): animada com a tinta e parada para "reduzir movimento".
-  await expect(overlay.locator('svg.page-loading-ink')).toHaveCount(1);
-  await expect(overlay.locator('svg.page-loading-ink mask#page-loading-blot')).toHaveCount(1);
+  // Navegação usa o livro com a pena; a abertura do app, a coroa com a gota;
+  // com "reduzir movimento", a coroa parada.
+  await expect(overlay.locator('svg.page-loading-book')).toHaveCount(1);
+  await expect(overlay.locator('svg.page-loading-splash mask#page-loading-wave-mask')).toHaveCount(1);
   await expect(overlay.locator('svg.page-loading-still path')).toHaveCount(3);
   await expect(overlay).toHaveAttribute('aria-hidden', 'true');
   await expect(overlay).toHaveCSS('visibility', 'hidden');
