@@ -67,7 +67,7 @@ test('robots.txt lets crawlers render public data but keeps admin APIs blocked',
 test('central sitemap index references every module and the Newsletter static sitemap', () => {
   const sitemap = fs.readFileSync(path.join(PUBLIC, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /<sitemapindex\s/);
-  for (const child of ['sitemap-newsletter.xml', 'sitemap-edicoes.xml', 'sports/sitemap.xml', 'economy/sitemap.xml', 'legis/sitemap.xml']) {
+  for (const child of ['sitemap-newsletter.xml', 'sitemap-edicoes.xml', 'sports/sitemap.xml', 'economy/sitemap.xml', 'finance/sitemap.xml', 'legis/sitemap.xml']) {
     assert.ok(sitemap.includes(`<loc>${SITE}/${child}</loc>`), `${child} ausente do índice central`);
   }
   const newsletterSitemap = fs.readFileSync(path.join(PUBLIC, 'sitemap-newsletter.xml'), 'utf8');
