@@ -172,6 +172,10 @@
       "destination": "https://kingssports.shardweb.app"
     },
     {
+      "source": "/sports/sitemap.xml",
+      "destination": "https://kingssports.shardweb.app/sports/sitemap.xml"
+    },
+    {
       "source": "/sports/:path*",
       "destination": "https://kingssports.shardweb.app/:path*"
     },
