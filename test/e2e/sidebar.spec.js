@@ -63,7 +63,7 @@ test('desktop menu opens as a dropdown below the header without covering the ful
   await expect(launcher.locator('.site-launcher-tile--wide[href="/edicoes"]')).toBeVisible();
   await expect(launcher.locator('.site-launcher-tile--wide[href="/teste-politico"]')).toBeVisible();
   await expect(launcher.locator('.site-launcher-tile[href="/semanal"]')).toBeVisible();
-  await expect(launcher.locator('.site-launcher-tile[href="/finance"]')).toBeVisible();
+  await expect(launcher.locator('.site-launcher-family .site-launcher-tile[href="https://kingsnewsletter.com/finance"]')).toBeVisible();
 
   const search = launcher.locator('#site-launcher-search');
   await search.fill('Impostômetro');

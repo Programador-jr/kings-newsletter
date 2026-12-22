@@ -4740,3 +4740,290 @@ button.site-launcher-tile {
     transition: none;
   }
 }
+
+/* ============================================================
+   Família Kings e Buscar — padrão comum da família, com as cores da Newsletter
+   ============================================================ */
+
+/* No celular a Família Kings e a busca ficam no Explorar da barra inferior. */
+.kings-family,
+.site-search-toggle {
+  display: none;
+}
+
+.site-search-toggle[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 769px) {
+  .kings-family {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  .kings-family-toggle,
+  .site-header .site-search-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 38px;
+    min-width: 38px;
+    margin: 0;
+    padding: 0 0.7rem;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  }
+
+  .kings-family-toggle:hover,
+  .kings-family-toggle[aria-expanded="true"],
+  .site-header .site-search-toggle:hover,
+  .site-header .site-search-toggle[aria-expanded="true"] {
+    border-color: var(--primary);
+    color: var(--text-main);
+  }
+
+  .kings-family-toggle:focus-visible,
+  .site-header .site-search-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .kings-family-toggle > i:first-child,
+  .site-header .site-search-toggle > i {
+    color: var(--primary);
+    font-size: 0.85rem;
+  }
+
+  .kings-family-chevron {
+    font-size: 0.62rem;
+    opacity: 0.7;
+    transition: transform 200ms ease;
+  }
+
+  .kings-family-toggle[aria-expanded="true"] .kings-family-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Rótulos só aparecem quando sobra espaço; abaixo disso fica o ícone. */
+  .kings-family-toggle-label,
+  .kings-family-chevron,
+  .site-search-toggle-label {
+    display: none;
+  }
+
+  .kings-family-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 1004;
+    width: 18.5rem;
+    margin: 0;
+    padding: 0.45rem;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    box-shadow: 0 16px 38px rgb(16 36 32 / 14%);
+    animation: kings-family-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  [data-theme="dark"] .kings-family-menu {
+    box-shadow: 0 18px 44px rgb(0 0 0 / 50%);
+  }
+
+  .kings-family-menu[hidden] {
+    display: none;
+  }
+
+  .kings-family-title {
+    display: block;
+    padding: 0.35rem 0.6rem 0.4rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .site-header .kings-family-list {
+    display: grid;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header .kings-family-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    color: var(--text-main);
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  .site-header .kings-family-list a:hover {
+    background: var(--tint);
+  }
+
+  .site-header .kings-family-list a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+  }
+
+  .site-header .kings-family-list a > i {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 8px;
+    background: var(--tint);
+    color: var(--primary);
+    font-size: 0.82rem;
+  }
+
+  .site-header .kings-family-list .kings-family-svg svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .site-header .kings-family-list a > span {
+    display: grid;
+    min-width: 0;
+    gap: 0.1rem;
+  }
+
+  .site-header .kings-family-list b {
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .site-header .kings-family-list small {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+
+  .site-header .kings-family-list a[aria-current="page"] {
+    background: var(--tint);
+  }
+
+  .site-header .kings-family-list a[aria-current="page"] b {
+    color: var(--primary);
+  }
+
+  /* No Explorar do computador, a Família Kings vira uma faixa própria abaixo das seções. */
+  .site-launcher-family {
+    margin: 0.25rem 0 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .site-launcher-family .site-launcher-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  .site-launcher-family .site-launcher-tile--grid {
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .site-launcher-family .site-launcher-tile--grid:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-launcher-family .site-launcher-tile--grid:hover {
+    padding-left: 0.65rem;
+    border-color: var(--primary);
+  }
+
+  .site-launcher-family .site-launcher-tile--grid .site-launcher-desc {
+    display: -webkit-box;
+  }
+
+  .site-launcher-family .site-launcher-tile--grid[aria-current="page"] {
+    background: var(--tint);
+    border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+  }
+}
+
+@media (min-width: 1100px) {
+  .site-search-toggle-label {
+    display: inline;
+  }
+}
+
+@media (min-width: 1440px) {
+  .kings-family-toggle-label,
+  .kings-family-chevron {
+    display: inline;
+  }
+}
+
+@keyframes kings-family-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* No celular, a Família Kings é um bloco próprio no fim do Explorar. */
+@media (max-width: 768px) {
+  .site-launcher-family {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .site-launcher-family .site-launcher-tile[aria-current="page"] {
+    background: var(--tint);
+  }
+
+  .site-launcher-family .site-launcher-tile[aria-current="page"] .site-launcher-desc {
+    color: var(--primary);
+    font-weight: 600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kings-family-toggle,
+  .kings-family-chevron,
+  .site-header .kings-family-list a,
+  .site-header .site-search-toggle {
+    transition: none;
+  }
+
+  .kings-family-menu {
+    animation: none;
+  }
+}
