@@ -2,11 +2,14 @@
 //
 // Rede primeiro para páginas, CSS, JS e dados: o site continua sempre atualizado
 // (as URLs não levam query de versão) e a cópia salva só entra sem conexão.
+// CSS, JS e dados são conferidos com o servidor a cada visita (cache: 'no-cache'):
+// sem mudança, a resposta é um 304 sem corpo; com mudança, vem o arquivo novo. Sem isso,
+// o fetch leria o cache HTTP do navegador, que o Cloudflare estende para 4 horas.
 // Fontes e imagens de /assets usam a cópia salva primeiro, porque raramente mudam.
 // API, painel e as extensões (Legis, Sports, Economy, Finance) passam direto pela rede.
 //
 // Troque CACHE_VERSION quando mudar a lista de PRECACHE ou a estratégia.
-const CACHE_VERSION = 'kn-v5';
+const CACHE_VERSION = 'kn-v6';
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const OFFLINE_URL = '/offline.html';
@@ -43,15 +46,23 @@ const trimCache = async (name, limit) => {
   await Promise.all(keys.slice(0, Math.max(0, keys.length - limit)).map(key => cache.delete(key)));
 };
 
+// Devolve a resposta à página com Cache-Control: no-cache. Senão a aba guarda o arquivo na
+// memória pelas 4 horas do cabeçalho e nem chega a perguntar ao service worker.
+const revalidating = response => {
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'no-cache');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+};
+
 const networkFirst = async (request, cacheName) => {
   try {
-    const response = await fetch(request);
+    const response = await (request.mode === 'navigate' ? fetch(request) : fetch(request, { cache: 'no-cache' }));
     if (response.ok && response.type === 'basic') {
       const cache = await caches.open(cacheName);
       await cache.put(request, response.clone());
       if (cacheName === PAGES_CACHE) trimCache(PAGES_CACHE, MAX_PAGES);
     }
-    return response;
+    return request.mode === 'navigate' || !response.ok ? response : revalidating(response);
   } catch (error) {
     const cached = await caches.match(request, { ignoreSearch: request.mode !== 'navigate' });
     if (cached) return cached;
