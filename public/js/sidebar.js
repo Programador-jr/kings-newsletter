@@ -444,6 +444,9 @@ const initializeNavigation = () => {
   const palettePicker = sidebarPreferences?.querySelector(".site-palette-picker");
   const headerLinks = header?.querySelector(".header-primary-links");
   const headerNav = header?.querySelector(".header-main-nav");
+  const searchButton = document.getElementById("site-search-toggle");
+  const familyToggle = document.getElementById("kings-family-toggle");
+  const familyMenu = document.getElementById("kings-family-menu");
 
   if (!sidebar || !backdrop || !openButton || !sidebarNav || !headerNav) return;
 
@@ -472,6 +475,7 @@ const initializeNavigation = () => {
   if (!isEditionsRoute) initializeBackToTop();
   document.getElementById("shared-nav-search")?.toggleAttribute("hidden", !isEditionsRoute);
   if (isEditionsRoute) headerNav.classList.add("header-main-nav-editions");
+  if (searchButton) searchButton.hidden = isEditionsRoute;
 
   const currentCanonicalPath = () => {
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -528,6 +532,7 @@ const initializeNavigation = () => {
     openButton.classList.toggle("is-open", open);
     const openLabel = openButton.querySelector(".sidebar-toggle-label");
     if (openLabel) openLabel.textContent = open ? "Fechar" : "Menu";
+    searchButton?.setAttribute("aria-expanded", String(open));
     if (!bottomMore) return;
     const sectionIcon = bottomMore.dataset.sectionIcon;
     const circle = bottomMore.querySelector(".site-bottom-more-circle") || bottomMore;
@@ -656,6 +661,20 @@ const initializeNavigation = () => {
       const label = group.querySelector(".site-sidebar-label")?.textContent.trim() || "";
       return `<section class="site-launcher-group"><h2 class="site-launcher-label">${escapeHtml(label)}</h2><div class="site-launcher-grid">${links.map(link => tile(link, "grid")).join("")}</div></section>`;
     }).join("");
+    // Família Kings: bloco próprio no fim do Explorar, com os sites irmãos e o atual marcado.
+    const familyLinks = [...(familyMenu?.querySelectorAll("a[href]") || [])];
+    const familyHtml = familyLinks.length
+      ? `<section class="site-launcher-group site-launcher-family" aria-labelledby="site-launcher-family-label"><h2 class="site-launcher-label" id="site-launcher-family-label">Família Kings</h2><div class="site-launcher-grid">${familyLinks.map(link => {
+        const customIcon = CUSTOM_LAUNCHER_ICONS[link.dataset.iconKey];
+        const icon = link.querySelector("i")?.className || "fas fa-circle";
+        const iconMarkup = customIcon || `<i class="${escapeHtml(icon)}" aria-hidden="true"></i>`;
+        const name = link.querySelector("b")?.textContent.trim() || link.textContent.trim();
+        const desc = link.dataset.desc || "";
+        const isCurrent = link.getAttribute("aria-current") === "page";
+        const search = escapeHtml(normalizeSearch(`${name} ${desc} familia kings`));
+        return `<a class="site-launcher-tile site-launcher-tile--grid site-launcher-family-tile" href="${escapeHtml(link.getAttribute("href"))}" data-search="${search}" style="--tile-delay:${40 + Math.min(order++, 18) * 18}ms"${isCurrent ? ' aria-current="page"' : ""}><span class="site-launcher-icon">${iconMarkup}</span><span class="site-launcher-text"><span class="site-launcher-name">${escapeHtml(name)}</span><small class="site-launcher-desc">${isCurrent ? "Você está aqui" : escapeHtml(desc)}</small></span></a>`;
+      }).join("")}</div></section>`
+      : "";
     const examples = ["Impostômetro", "Três Poderes", "Teste político", "Presidentes"];
     // Atalho para instalar o app, quando o navegador permite.
     const installChip = window.KNInstall?.canInstall()
@@ -681,6 +700,7 @@ const initializeNavigation = () => {
         </div>
         <div class="site-launcher-feature is-loading" aria-live="polite"><span class="site-launcher-feature-skeleton" aria-hidden="true"></span></div>
         <div class="site-launcher-columns">${groupsHtml}</div>
+        ${familyHtml}
         <div class="site-search" hidden aria-live="polite"></div>
         <footer class="site-launcher-footer">
           <nav class="site-launcher-links" aria-label="Institucional">
@@ -787,7 +807,8 @@ const initializeNavigation = () => {
       requestAnimationFrame(() => requestAnimationFrame(() => launcher.classList.add("is-open")));
       if (mobileNavigation.matches) document.documentElement.classList.add("site-launcher-active");
       const focusTarget = launcher.querySelector("#site-launcher-search") || launcher.querySelector("a");
-      if (!mobileNavigation.matches) focusTarget?.focus({ preventScroll: true });
+      if (!mobileNavigation.matches || trigger === searchButton) focusTarget?.focus({ preventScroll: true });
+      setFamilyOpen(false);
     } else if (launcher && !launcher.hidden) {
       launcher.classList.remove("is-open");
       document.documentElement.classList.remove("site-launcher-active");
@@ -825,6 +846,38 @@ const initializeNavigation = () => {
     setLauncherOpen(!launcherIsOpen(), { trigger: openButton });
   });
   bottomMore?.addEventListener("click", () => setLauncherOpen(!launcherIsOpen(), { trigger: bottomMore }));
+  searchButton?.addEventListener("click", event => {
+    event.stopPropagation();
+    if (launcherIsOpen() && lastTrigger === searchButton) setLauncherOpen(false);
+    else {
+      if (launcherIsOpen()) setLauncherOpen(false, { restoreFocus: false });
+      setLauncherOpen(true, { trigger: searchButton });
+    }
+  });
+
+  // Seletor discreto da Família Kings na navbar do computador.
+  function setFamilyOpen(open, { restoreFocus = false } = {}) {
+    if (!familyToggle || !familyMenu) return;
+    const isOpen = familyToggle.getAttribute("aria-expanded") === "true";
+    if (isOpen === open) return;
+    familyToggle.setAttribute("aria-expanded", String(open));
+    familyMenu.hidden = !open;
+    if (!open && restoreFocus) familyToggle.focus();
+  }
+  familyToggle?.addEventListener("click", event => {
+    event.stopPropagation();
+    const open = familyToggle.getAttribute("aria-expanded") !== "true";
+    if (open && launcherIsOpen()) setLauncherOpen(false, { restoreFocus: false });
+    setFamilyOpen(open);
+  });
+  familyMenu?.addEventListener("click", event => {
+    if (event.target.closest("a[href]")) setFamilyOpen(false);
+  });
+  document.addEventListener("click", event => {
+    if (familyToggle?.getAttribute("aria-expanded") !== "true") return;
+    if (familyToggle.closest(".kings-family")?.contains(event.target)) return;
+    setFamilyOpen(false);
+  });
   mobileNavigation.addEventListener("change", () => {
     if (launcherIsOpen()) setLauncherOpen(false, { restoreFocus: false });
   });
@@ -833,13 +886,13 @@ const initializeNavigation = () => {
   });
   document.addEventListener("click", event => {
     if (!launcherIsOpen() || mobileNavigation.matches || !launcher) return;
-    if (launcher.contains(event.target) || openButton.contains(event.target)) return;
+    if (launcher.contains(event.target) || openButton.contains(event.target) || searchButton?.contains(event.target)) return;
     setLauncherOpen(false, { restoreFocus: false });
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && launcherIsOpen()) {
-      setLauncherOpen(false);
-    }
+    if (event.key !== "Escape") return;
+    if (familyToggle?.getAttribute("aria-expanded") === "true") setFamilyOpen(false, { restoreFocus: true });
+    else if (launcherIsOpen()) setLauncherOpen(false);
   });
 };
 
