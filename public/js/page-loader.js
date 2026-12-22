@@ -22,7 +22,7 @@
   // inteira, como a vinheta de abertura de um app de streaming. No site, o
   // carregamento é rápido demais para ela aparecer, e isso é bom.
   const SPLASH_KEY = "kn:splash-shown";
-  const SPLASH_MIN = 2500;
+  const SPLASH_MIN = 2650;
   const isInstalledApp = () => {
     try {
       return window.matchMedia("(display-mode: standalone)").matches
@@ -43,6 +43,18 @@
     }
   };
   let splashUntil = 0;
+  let splashTimer = null;
+  // Saída da abertura: a coroa voa até o logo e a página abre num círculo.
+  const SPLASH_LEAVE = 520;
+
+  // Cada letra do nome entra em sequência na abertura do app.
+  const letters = (text, start) => [...text]
+    .map((char, i) => `<span class="pl-l" style="--i:${start + i}">${char === " " ? "&nbsp;" : char}</span>`)
+    .join("");
+  // Respingos da gota ao bater no livro (deslocamento e altura do salto).
+  const SPLASH_DROPLETS = [[-150, -70], [-95, -100], [-40, -120], [40, -115], [95, -95], [150, -65]]
+    .map(([dx, dy]) => `<circle class="pl-splash-droplet" cx="552" cy="682" r="8" style="--dx:${dx}px;--dy:${dy}px" />`)
+    .join("");
 
   const getOverlay = () => {
     let overlay = document.getElementById(OVERLAY_ID);
@@ -54,7 +66,7 @@
     overlay.setAttribute("aria-live", "polite");
     overlay.setAttribute("aria-label", "Carregando");
     // Navegação: junção "Lacre & Selo" + "Escreve & Vira a Página".
-    // Abertura do PWA (.is-splash): "Gota & Onda 2.0" com a coroa oficial.
+    // Abertura do PWA (.is-splash): "Gota & Onda 3.0" com a coroa oficial, sobre o verde do app.
     // Com "reduzir movimento", o CSS exibe apenas a coroa parada (.page-loading-still).
     overlay.innerHTML = `
       <div class="page-loading-mark" aria-hidden="true">
@@ -101,23 +113,40 @@
             <mask id="page-loading-wave-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
               <circle class="pl-splash-mask" cx="500" cy="675" r="460" fill="#ffffff" />
             </mask>
+            <mask id="page-loading-crown-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+              <g fill="#ffffff">
+                <path d="${P.crown}" fill-rule="evenodd" />
+                <path d="${P.book}" fill-rule="evenodd" />
+              </g>
+            </mask>
           </defs>
           <g class="pl-splash-ghost">
             <path d="${P.crown}" fill-rule="evenodd" />
             <path d="${P.book}" fill-rule="evenodd" />
           </g>
           <circle class="pl-splash-ripple" cx="500" cy="675" r="340" />
+          <circle class="pl-splash-ripple pl-splash-ripple-2" cx="500" cy="675" r="340" />
           <g class="pl-splash-reveal" mask="url(#page-loading-wave-mask)">
             <path d="${P.crown}" fill-rule="evenodd" />
             <path d="${P.book}" fill-rule="evenodd" />
           </g>
+          <g mask="url(#page-loading-crown-mask)">
+            <g transform="skewX(-20)"><rect class="pl-splash-shine" x="-300" y="150" width="120" height="800" /></g>
+          </g>
           <path class="pl-splash-drop" d="M552 612 C552 612 566 632 566 641 A14 14 0 1 1 538 641 C538 632 552 612 552 612 Z" />
+          ${SPLASH_DROPLETS}
           <path class="pl-splash-quill" d="${P.quill}" fill-rule="evenodd" />
         </svg>
         <svg class="page-loading-still" viewBox="100 130 800 760" focusable="false"><path d="${P.crown}" fill-rule="evenodd"/><path d="${P.book}" fill-rule="evenodd"/><path d="${P.quill}" fill-rule="evenodd"/></svg>
       </div>
-      <p class="page-loading-wordmark" aria-hidden="true">King&#39;s <span>Newsletter</span></p>
-      <p class="page-loading-tagline" aria-hidden="true">O dia em perspectiva</p>`;
+      <p class="page-loading-wordmark" aria-hidden="true">${letters("King's", 0)}${letters(" ", 6)}<span class="pl-wm-rest">${letters("Newsletter", 7)}</span></p>
+      <p class="page-loading-tagline" aria-hidden="true">As notícias que importam</p>`;
+    // Tocar na abertura do app pula a vinheta.
+    overlay.addEventListener("pointerdown", () => {
+      if (!overlay.classList.contains("is-splash")) return;
+      splashUntil = 0;
+      if (initialLoadFinished) leaveSplash();
+    });
 
     (document.body || document.documentElement).append(overlay);
     return overlay;
@@ -125,6 +154,10 @@
 
   const show = ({ splash = false } = {}) => {
     const overlay = getOverlay();
+    if (splashTimer) window.clearTimeout(splashTimer);
+    splashTimer = null;
+    overlay.classList.remove("is-leaving");
+    overlay.querySelector(".page-loading-mark").style.transformOrigin = "";
     overlay.classList.toggle("is-splash", splash);
     overlay.classList.remove("is-animating", "is-hidden");
     void overlay.offsetWidth;
@@ -158,14 +191,67 @@
     document.documentElement.classList.remove("page-loader-active");
   };
 
+  const prefersReducedMotion = () => {
+    try {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      return false;
+    }
+  };
+
+  const findVisibleLogo = () => [...document.querySelectorAll(".logo-img")].find(logo => {
+    const rect = logo.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+  });
+
+  // Fim da abertura do app: a coroa encolhe até o logo do cabeçalho enquanto a
+  // página aparece num círculo que se abre a partir dela. Fora da abertura, ou
+  // com "reduzir movimento", o overlay só some.
+  const leaveSplash = () => {
+    const overlay = getOverlay();
+    if (overlay.classList.contains("is-leaving")) return;
+    if (!overlay.classList.contains("is-splash") || overlay.classList.contains("is-hidden") || prefersReducedMotion()) {
+      hide();
+      return;
+    }
+    if (splashTimer) window.clearTimeout(splashTimer);
+
+    const mark = overlay.querySelector(".page-loading-mark");
+    const art = overlay.querySelector(".page-loading-splash").getBoundingClientRect();
+    const markRect = mark.getBoundingClientRect();
+    // viewBox "100 130 800 720": a coroa tem centro em (500, 500) e 726 de largura.
+    const cx = art.left + art.width * 0.5;
+    const cy = art.top + art.height * ((500 - 130) / 720);
+    const crownWidth = art.width * (726 / 800);
+    let fly = "translate(0px, -24px) scale(0.6)";
+    const logo = findVisibleLogo();
+    if (logo && crownWidth > 0) {
+      // No PNG do logo (900 × 107), a coroa ocupa os primeiros 150 px.
+      const rect = logo.getBoundingClientRect();
+      const targetX = rect.left + rect.width * (75 / 900);
+      const targetY = rect.top + rect.height * 0.5;
+      const scale = (rect.width * (150 / 900)) / crownWidth;
+      fly = `translate(${targetX - cx}px, ${targetY - cy}px) scale(${scale})`;
+    }
+    const far = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy));
+
+    mark.style.transformOrigin = `${cx - markRect.left}px ${cy - markRect.top}px`;
+    overlay.style.setProperty("--pl-fly", fly);
+    overlay.style.setProperty("--pl-hole-x", `${cx}px`);
+    overlay.style.setProperty("--pl-hole-y", `${cy}px`);
+    overlay.style.setProperty("--pl-hole-end", `${Math.ceil(far) + 2}px`);
+    overlay.classList.add("is-leaving");
+    splashTimer = window.setTimeout(hide, SPLASH_LEAVE);
+  };
+
   const finishInitialLoad = () => {
     if (initialLoadFinished) return;
     initialLoadFinished = true;
     if (fallbackTimer) window.clearTimeout(fallbackTimer);
     // A abertura do app espera a animação terminar, mesmo com a página pronta.
     const wait = splashUntil - Date.now();
-    if (wait > 0) window.setTimeout(hide, wait);
-    else hide();
+    if (wait > 0) splashTimer = window.setTimeout(leaveSplash, wait);
+    else leaveSplash();
   };
 
   const isNavigableInternalLink = anchor => {
