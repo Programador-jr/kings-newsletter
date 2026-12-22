@@ -1,4 +1,4 @@
-/* CARREGAMENTO GLOBAL — Lacre & Selo + Livro Abrindo/Pena Escrevendo (navegação) e Gota & Onda 2.0 (splash PWA). */
+/* CARREGAMENTO GLOBAL — Lacre & Selo + Livro Abrindo/Pena Escrevendo (navegação) e Gota & Onda 3.0 (splash PWA). */
 
 #page-loading-overlay {
   --pl-accent: var(--primary, #064e46);
@@ -64,15 +64,57 @@
   fill: var(--pl-accent);
 }
 
+/* A abertura do app usa o verde do manifest em qualquer tema: assim ela
+   continua a tela de abertura do sistema sem piscar. O fundo fica num
+   pseudo-elemento para abrir o furo da saída sem levar a coroa junto. */
+@property --pl-hole {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 #page-loading-overlay.is-splash {
+  --pl-splash-bg: #064e46;
+  --pl-splash-ink: #f4efe2;
+  --pl-splash-warm: #e8846c;
   grid-template-rows: auto auto auto;
   align-content: center;
   gap: 0.45rem;
-  background: var(--bg-container, #f7faf8);
+  background: transparent;
 }
 
-[data-theme="dark"] #page-loading-overlay.is-splash {
-  background: var(--bg-body, #0d1117);
+#page-loading-overlay.is-splash::before {
+  --pl-hole: 0px;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pl-splash-bg);
+  -webkit-mask-image: radial-gradient(circle at var(--pl-hole-x, 50%) var(--pl-hole-y, 50%), transparent var(--pl-hole), #000 calc(var(--pl-hole) + 1px));
+  mask-image: radial-gradient(circle at var(--pl-hole-x, 50%) var(--pl-hole-y, 50%), transparent var(--pl-hole), #000 calc(var(--pl-hole) + 1px));
+  transition: --pl-hole 500ms cubic-bezier(.65, 0, .35, 1);
+}
+
+#page-loading-overlay.is-splash > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Saída: a coroa encolhe até o logo do cabeçalho e o fundo abre um círculo. */
+#page-loading-overlay.is-splash.is-leaving::before {
+  --pl-hole: var(--pl-hole-end, 150vmax);
+}
+
+#page-loading-overlay.is-splash.is-leaving .page-loading-mark {
+  animation: none;
+  transform: var(--pl-fly, scale(0.6));
+  opacity: 0;
+  transition: transform 450ms cubic-bezier(.65, 0, .35, 1), opacity 140ms ease 340ms;
+}
+
+#page-loading-overlay.is-splash.is-leaving .page-loading-wordmark,
+#page-loading-overlay.is-splash.is-leaving .page-loading-tagline {
+  opacity: 0;
+  transition: opacity 200ms ease;
 }
 
 #page-loading-overlay.is-splash .page-loading-mark {
@@ -105,7 +147,7 @@
   text-transform: uppercase;
 }
 
-.page-loading-wordmark span {
+.page-loading-wordmark .pl-wm-rest {
   color: var(--pl-text);
   opacity: 0.84;
 }
@@ -118,14 +160,29 @@
   text-transform: uppercase;
 }
 
+.page-loading-wordmark .pl-l {
+  display: inline-block;
+}
+
 #page-loading-overlay.is-splash .page-loading-wordmark {
   display: block;
-  animation: page-loading-wordmark-in 600ms 880ms cubic-bezier(.2, .8, .2, 1) both;
+  color: var(--pl-splash-ink);
+}
+
+#page-loading-overlay.is-splash .page-loading-wordmark .pl-wm-rest {
+  color: var(--pl-splash-ink);
+  opacity: 0.72;
+}
+
+/* As letras do nome sobem uma a uma depois que a coroa aparece. */
+#page-loading-overlay.is-splash .pl-l {
+  animation: page-loading-letter-in 380ms calc(1600ms + var(--i) * 34ms) cubic-bezier(.2, .8, .2, 1) both;
 }
 
 #page-loading-overlay.is-splash .page-loading-tagline {
   display: block;
-  animation: page-loading-wordmark-in 600ms 1020ms cubic-bezier(.2, .8, .2, 1) both;
+  color: #9fd1c4;
+  animation: page-loading-tagline-in 500ms 1950ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
 html.page-loader-active {
@@ -301,32 +358,48 @@ html.page-loader-active {
 }
 
 /* ================================================================
-   MODO SPLASH PWA — GOTA & ONDA 2.0 (FIXO, 2.0s 1x FORWARDS)
+   MODO SPLASH PWA — GOTA & ONDA 3.0 (FIXO, 2.5s 1x + SAÍDA)
    ================================================================ */
 
 .pl-splash-ghost {
-  fill: var(--pl-accent);
+  fill: var(--pl-splash-ink);
   opacity: 0.12;
 }
 
 .pl-splash-reveal,
 .pl-splash-quill {
-  fill: var(--pl-accent);
+  fill: var(--pl-splash-ink);
+}
+
+.page-loading-splash {
+  transform-origin: 50% 51%;
 }
 
 .pl-splash-drop {
-  fill: var(--pl-warm);
+  fill: var(--pl-splash-warm);
   opacity: 0;
   transform-box: view-box;
-  transform-origin: 552px 635px;
+  transform-origin: 552px 618px;
+}
+
+.pl-splash-droplet {
+  fill: var(--pl-splash-warm);
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 552px 682px;
 }
 
 .pl-splash-ripple {
   fill: none;
-  stroke: var(--pl-warm);
+  stroke: var(--pl-splash-warm);
   opacity: 0;
   transform-box: view-box;
   transform-origin: 500px 675px;
+}
+
+.pl-splash-shine {
+  fill: #ffffff;
+  opacity: 0;
 }
 
 .pl-splash-mask {
@@ -340,20 +413,39 @@ html.page-loader-active {
   transform-origin: 545px 600px;
 }
 
+/* Linha do tempo (2,5 s): a pena pousa (0–820 ms), a gota se forma na ponta
+   (470–720 ms) e cai (760–960 ms); no impacto saem respingos e duas ondas, e a
+   coroa se revela (960–1600 ms), respira e recebe um reflexo (1500–2100 ms). */
+#page-loading-overlay.is-animating.is-splash .page-loading-splash {
+  animation: pl-splash-breathe 2.5s ease-in-out 1 both;
+}
+
 #page-loading-overlay.is-animating.is-splash .pl-splash-quill {
-  animation: pl-splash-quill 2.0s cubic-bezier(0.32, 0, 0.22, 1) 1 forwards;
+  animation: pl-splash-quill 2.5s linear 1 both;
 }
 
 #page-loading-overlay.is-animating.is-splash .pl-splash-drop {
-  animation: pl-splash-drop 2.0s cubic-bezier(0.4, 0, 0.6, 1) 1 forwards;
+  animation: pl-splash-drop 2.5s linear 1 both;
+}
+
+#page-loading-overlay.is-animating.is-splash .pl-splash-droplet {
+  animation: pl-splash-droplet 2.5s linear 1 both;
 }
 
 #page-loading-overlay.is-animating.is-splash .pl-splash-ripple {
-  animation: pl-splash-ripple 2.0s cubic-bezier(0.18, 0.85, 0.32, 1) 1 forwards;
+  animation: pl-splash-ripple 2.5s linear 1 both;
+}
+
+#page-loading-overlay.is-animating.is-splash .pl-splash-ripple-2 {
+  animation-name: pl-splash-ripple-2;
 }
 
 #page-loading-overlay.is-animating.is-splash .pl-splash-mask {
-  animation: pl-splash-mask 2.0s cubic-bezier(0.16, 0.85, 0.3, 1) 1 forwards;
+  animation: pl-splash-mask 2.5s linear 1 both;
+}
+
+#page-loading-overlay.is-animating.is-splash .pl-splash-shine {
+  animation: pl-splash-shine 2.5s linear 1 both;
 }
 
 /* ================================================================
@@ -364,13 +456,6 @@ html.page-loader-active {
   from {
     opacity: 0;
     transform: scale(.92);
-  }
-}
-
-@keyframes page-loading-wordmark-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
   }
 }
 
@@ -545,62 +630,161 @@ html.page-loader-active {
   }
 }
 
+@keyframes page-loading-letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes page-loading-tagline-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.35em;
+  }
+}
+
+@keyframes pl-splash-breathe {
+  0%, 60% {
+    transform: scale(1);
+    animation-timing-function: ease-out;
+  }
+  67% {
+    transform: scale(1.035);
+    animation-timing-function: ease-in-out;
+  }
+  74%, 100% {
+    transform: scale(1);
+  }
+}
+
 @keyframes pl-splash-quill {
   0% {
-    transform: translate(18px, -78px) rotate(8deg);
+    transform: translate(24px, -90px) rotate(10deg);
+    animation-timing-function: cubic-bezier(.2, .8, .3, 1);
   }
-  20% {
-    transform: translate(0, 12px) rotate(-3deg);
+  20.8% {
+    transform: translate(0, 6px) rotate(-2deg);
+    animation-timing-function: ease-in-out;
   }
-  30% {
-    transform: translate(0, -14px) rotate(1deg);
+  27.2% {
+    transform: translate(0, -3px) rotate(1deg);
+    animation-timing-function: ease-in-out;
   }
-  46%, 100% {
+  32.8%, 100% {
     transform: translate(0, 0) rotate(0deg);
   }
 }
 
 @keyframes pl-splash-drop {
-  0%, 19% {
+  0%, 18.7% {
     opacity: 0;
-    transform: translateY(-25px) scale(0.5);
+    transform: translateY(0) scale(0);
   }
-  22% {
+  18.8% {
+    opacity: 1;
+    transform: translateY(0) scale(0);
+    animation-timing-function: cubic-bezier(.2, .8, .3, 1);
+  }
+  28.8%, 30.4% {
     opacity: 1;
     transform: translateY(0) scale(1);
+    animation-timing-function: cubic-bezier(.5, 0, .9, .5);
   }
-  34% {
+  38.4% {
     opacity: 1;
-    transform: translateY(42px) scale(0.85, 1.25);
+    transform: translateY(44px) scale(0.8, 1.32);
   }
-  37%, 100% {
+  38.6%, 100% {
     opacity: 0;
-    transform: translateY(46px) scale(1.6, 0.3);
+    transform: translateY(44px) scale(0.8, 1.32);
+  }
+}
+
+@keyframes pl-splash-droplet {
+  0%, 38.3% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  38.4% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    animation-timing-function: cubic-bezier(.2, .7, .4, 1);
+  }
+  46% {
+    opacity: 0.9;
+    transform: translate(calc(var(--dx) * 0.55), var(--dy)) scale(0.75);
+    animation-timing-function: cubic-bezier(.6, 0, .8, .4);
+  }
+  56%, 100% {
+    opacity: 0;
+    transform: translate(var(--dx), 20px) scale(0.3);
   }
 }
 
 @keyframes pl-splash-ripple {
-  0%, 33% {
+  0%, 38.4% {
     opacity: 0;
     transform: scale(0.05);
-    stroke-width: 18px;
+    stroke-width: 10px;
+    animation-timing-function: linear;
   }
-  38% {
-    opacity: 0.55;
+  41.6% {
+    opacity: 0.6;
+    animation-timing-function: cubic-bezier(.2, .8, .3, 1);
+  }
+  68%, 100% {
+    opacity: 0;
+    transform: scale(1.2);
+    stroke-width: 1.6px;
+  }
+}
+
+@keyframes pl-splash-ripple-2 {
+  0%, 44.4% {
+    opacity: 0;
+    transform: scale(0.05);
+    stroke-width: 10px;
+    animation-timing-function: linear;
+  }
+  47.6% {
+    opacity: 0.35;
+    animation-timing-function: cubic-bezier(.2, .8, .3, 1);
   }
   74%, 100% {
     opacity: 0;
-    transform: scale(1.18);
-    stroke-width: 2px;
+    transform: scale(1.2);
+    stroke-width: 1.6px;
   }
 }
 
 @keyframes pl-splash-mask {
-  0%, 33% {
+  0%, 38.4% {
     transform: scale(0);
+    animation-timing-function: cubic-bezier(.2, .8, .3, 1);
   }
-  68%, 100% {
+  64%, 100% {
     transform: scale(1.15);
+  }
+}
+
+@keyframes pl-splash-shine {
+  0%, 61.9% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  62% {
+    opacity: 0.5;
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(.3, .6, .4, 1);
+  }
+  84% {
+    opacity: 0.5;
+    transform: translateX(1450px);
+  }
+  84.1%, 100% {
+    opacity: 0;
+    transform: translateX(1450px);
   }
 }
 
@@ -631,7 +815,12 @@ html.page-loader-active {
   }
 
   #page-loading-overlay.is-splash .page-loading-wordmark,
-  #page-loading-overlay.is-splash .page-loading-tagline {
+  #page-loading-overlay.is-splash .page-loading-tagline,
+  #page-loading-overlay.is-splash .pl-l {
     animation: none;
+  }
+
+  #page-loading-overlay.is-splash .page-loading-still {
+    fill: var(--pl-splash-ink);
   }
 }

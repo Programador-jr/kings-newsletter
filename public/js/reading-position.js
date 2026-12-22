@@ -95,7 +95,8 @@
     for (const element of document.querySelectorAll(ANCHOR_SELECTOR)) {
       if (!element.getClientRects().length) continue;
       const top = absoluteTop(element) + lockedOffset;
-      if (top <= scrollY + 1) anchor = { id: element.id, offset: Math.round(scrollY - top) };
+      // Guarda o deslocamento com fração: arredondar aqui tira o retorno do lugar em até 1 px.
+      if (top <= scrollY + 1) anchor = { id: element.id, offset: Math.round((scrollY - top) * 100) / 100 };
       else break;
     }
     return anchor;

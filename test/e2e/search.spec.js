@@ -24,7 +24,8 @@ test('a pesquisa profunda acha o termo em várias páginas, no catálogo e nas n
   await expect(results.locator('.site-search-summary')).toContainText('aparece em');
   const pages = results.locator('.site-search-page');
   expect(await pages.count()).toBeGreaterThan(2);
-  await expect(results.locator('.site-search-page-head', { hasText: 'Três Poderes' })).toBeVisible();
+  // Os marcos da História com o termo no título vêm primeiro.
+  await expect(results.locator('.site-search-page-head', { hasText: 'Constituição Federal' })).toBeVisible();
   await expect(results.locator('.site-search-hit mark').first()).toHaveText(/constitui/i);
 
   // O banco responde com notícias e resumos.
