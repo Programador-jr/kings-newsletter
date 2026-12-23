@@ -925,6 +925,59 @@
   }
   loadHistoryChart();
 
+  /* ------------------------------------------- uma atividade por vez, em abas */
+
+  const activateByHash = [];
+  document.querySelectorAll('[data-economy-tabs]').forEach(list => {
+    const tabs = [...list.querySelectorAll('a')];
+    const panels = tabs.map(tab => document.querySelector(tab.hash)?.closest('.lab-panel'));
+    if (panels.some(panel => !panel)) return;
+    const select = (index, focus = false) => {
+      tabs.forEach((tab, position) => {
+        tab.setAttribute('aria-selected', String(position === index));
+        tab.tabIndex = position === index ? 0 : -1;
+        panels[position].hidden = position !== index;
+      });
+      if (focus) tabs[index].focus();
+    };
+    list.setAttribute('role', 'tablist');
+    tabs.forEach((tab, index) => {
+      tab.id = tab.hash.slice(1).replace(/-title$/, '') + '-tab';
+      tab.setAttribute('role', 'tab');
+      panels[index].id = tab.id.replace(/-tab$/, '-panel');
+      tab.setAttribute('aria-controls', panels[index].id);
+      panels[index].setAttribute('role', 'tabpanel');
+      panels[index].setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('click', event => {
+        event.preventDefault();
+        select(index);
+      });
+      tab.addEventListener('keydown', event => {
+        const offset = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        const target = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+          : offset ? (index + offset + tabs.length) % tabs.length : event.key === ' ' ? index : -1;
+        if (target < 0) return;
+        event.preventDefault();
+        select(target, true);
+      });
+    });
+    select(0);
+    activateByHash.push(id => {
+      const index = panels.findIndex(panel => panel.contains(document.getElementById(id)));
+      if (index >= 0) select(index);
+      return index >= 0;
+    });
+  });
+  // A pesquisa do site leva direto a uma atividade: abre a aba dela antes de rolar.
+  const openFromHash = () => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id && document.getElementById(id) && activateByHash.some(activate => activate(id))) {
+      document.getElementById(id).scrollIntoView();
+    }
+  };
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
   const modal = document.getElementById('economy-modal');
   let modalReturnFocus = null;
   let modalScrollY = 0;
@@ -963,19 +1016,32 @@
       '<div class="detail-panel-backdrop" aria-hidden="true"></div>' +
       '<div class="detail-panel-dialog" role="dialog" aria-modal="true" aria-labelledby="economy-modal-title">' +
         '<div class="detail-header">' +
-          '<div><span class="detail-kicker">Guia de economia</span><h2 id="economy-modal-title">' + item.title + '</h2></div>' +
-          '<button class="accordion-close" type="button" aria-label="Fechar explicação"><i class="fas fa-times" aria-hidden="true"></i></button>' +
+          '<h2 id="economy-modal-title">' + item.title + '</h2>' +
+          '<button class="accordion-close" type="button" aria-label="Fechar explicação"><i class="fas fa-xmark" aria-hidden="true"></i></button>' +
         '</div>' +
         '<div class="detail-lead economy-modal-body">' + item.body + '</div>' +
         // Explicador do King's Economy sobre o mesmo indicador, quando existe.
         (item.explainer ? '<a class="economy-modal-explainer" href="' + item.explainer.path + '"><span>Aprofunde no King&#39;s Economy</span><strong>' + item.explainer.title + '</strong></a>' : '') +
-        '<div class="economy-modal-footer"><a href="' + item.source + '" target="_blank" rel="noopener noreferrer">Consultar fonte oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a><button type="button" class="cta-button economy-modal-done">Fechar</button></div>' +
+        '<div class="economy-modal-footer"><a href="' + item.source + '" target="_blank" rel="noopener noreferrer">Consultar fonte oficial <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>' +
       '</div>';
+    // Cada trecho vira um bloco; o termo em destaque no começo vira o título dele.
+    modal.querySelectorAll('.economy-modal-body > *').forEach((node, index, all) => {
+      const block = element('section', 'economy-modal-block');
+      const lead = node.tagName === 'P' && node.firstChild?.nodeName === 'STRONG' ? node.firstChild : null;
+      if (index === 0 || lead) block.append(element('h3', '', lead ? lead.textContent.replace(/[:.]$/, '') : 'O que é'));
+      if (lead) {
+        lead.remove();
+        const text = node.firstChild;
+        if (text?.nodeType === Node.TEXT_NODE) text.data = text.data.trimStart().replace(/^./, letter => letter.toUpperCase());
+      }
+      if (index > 0 && index === all.length - 1) block.classList.add('is-note');
+      node.replaceWith(block);
+      block.append(node);
+    });
     lockModalPageScroll();
     modal.classList.add('open');
     modal.querySelector('.detail-panel-backdrop')?.addEventListener('click', closeModal);
     modal.querySelector('.accordion-close')?.addEventListener('click', closeModal);
-    modal.querySelector('.economy-modal-done')?.addEventListener('click', closeModal);
     modal.querySelector('.accordion-close')?.focus();
   };
   document.querySelectorAll('[data-modal]').forEach(button => button.addEventListener('click', () => openModal(button.dataset.modal, button)));
