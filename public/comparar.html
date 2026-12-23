@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="/css/atlas.css">
   <link rel="stylesheet" href="/css/catalog-ficha.css">
   <link rel="stylesheet" href="/css/political-compare.css">
+  <link rel="stylesheet" href="/css/axis-row.css">
   <script src="/js/vercel-observability.js" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -69,44 +70,35 @@
       </nav>
 
       <header class="compare-hero">
-        <span class="eyebrow">Comparação de perfis · 12 eixos</span>
-        <h1>Três perfis. Doze eixos. <em>Nenhum veredito.</em></h1>
-        <p class="compare-hero-lead">Escolha até três perfis do catálogo para ver onde as posições convergem, onde se afastam e o que muda a leitura. A comparação é uma ferramenta de contexto, não uma nota de identidade.</p>
-        <div class="compare-hero-links">
-          <a class="atlas-button" href="/catalogo-politico"><i class="fas fa-table-cells-large" aria-hidden="true"></i> Explorar o catálogo</a>
-          <a class="atlas-button atlas-button-ghost" href="/teste-politico"><i class="fas fa-list-check" aria-hidden="true"></i> Fazer o teste político</a>
-        </div>
+        <h1>Compare até três perfis</h1>
+        <p class="compare-hero-lead">Escolha ideologias, pessoas, países, partidos ou valores e veja onde concordam e onde se separam nos 12 eixos.</p>
       </header>
-
-      <section class="method-card" aria-labelledby="compare-method-title">
-        <div class="method-icon"><i class="fas fa-code-compare" aria-hidden="true"></i></div>
-        <div>
-          <span class="eyebrow">Como ler esta comparação</span>
-          <h2 id="compare-method-title">Convergência não significa equivalência.</h2>
-          <p>O encontro mostra onde as posições coincidem; o atrito, onde os vetores se afastam. Os percentuais descrevem posições nos eixos, não identidade, filiação ou voto.</p>
-          <div class="compare-stats" id="compare-stats" aria-label="Escopo do comparador"></div>
-        </div>
-      </section>
 
       <section class="compare-workbench" id="compare-workbench" aria-labelledby="compare-selection-title" aria-busy="true">
         <div class="compare-workbench-head">
-          <div>
-            <h2 id="compare-selection-title">Perfis na comparação</h2>
-          </div>
-          <button class="compare-clear atlas-button atlas-button-ghost" id="compare-clear" type="button" hidden><i class="fas fa-rotate-left" aria-hidden="true"></i> Limpar seleção</button>
+          <h2 id="compare-selection-title" tabindex="-1">Quem você quer comparar?</h2>
+          <button class="compare-clear atlas-button atlas-button-ghost" id="compare-clear" type="button" hidden><i class="fas fa-rotate-left" aria-hidden="true"></i> Começar de novo</button>
         </div>
 
         <div class="compare-selected" id="compare-selected"></div>
 
         <div class="compare-picker" id="compare-picker">
-          <label class="compare-search-label" for="compare-search">Adicionar um perfil</label>
+          <div class="compare-kinds" id="compare-kinds" role="group" aria-label="Tipo de perfil">
+            <button class="compare-kind" type="button" aria-pressed="true" data-kind="">Todos</button>
+            <button class="compare-kind" type="button" aria-pressed="false" data-kind="ideologias">Ideologias</button>
+            <button class="compare-kind" type="button" aria-pressed="false" data-kind="personalidades">Pessoas</button>
+            <button class="compare-kind" type="button" aria-pressed="false" data-kind="paises">Países</button>
+            <button class="compare-kind" type="button" aria-pressed="false" data-kind="partidos">Partidos</button>
+            <button class="compare-kind" type="button" aria-pressed="false" data-kind="valores">Valores</button>
+          </div>
+          <label class="sr-only" for="compare-search">Buscar um perfil para comparar</label>
           <div class="compare-field">
             <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
             <input
               class="compare-input"
               id="compare-search"
               type="search"
-              placeholder="Buscar ideologia, personalidade, país, partido ou valor"
+              placeholder="Buscar pelo nome"
               autocomplete="off"
               role="combobox"
               aria-expanded="false"
@@ -116,16 +108,12 @@
             <kbd aria-hidden="true">/</kbd>
           </div>
           <ul class="compare-options" id="compare-options" role="listbox" aria-label="Perfis para comparar" hidden></ul>
-          <p class="compare-hint" id="compare-hint">Você pode comparar até três perfis do catálogo.</p>
           <p class="sr-only" id="compare-status" role="status" aria-live="polite"></p>
         </div>
 
-        <p class="compare-limit" id="compare-limit" hidden>Você já comparou com três perfis. Remova um para escolher outro.</p>
+        <p class="compare-limit" id="compare-limit" hidden>A comparação está completa. Para trocar alguém, remova um dos três.</p>
 
-        <div class="compare-empty" id="compare-empty">
-          <i class="fas fa-code-compare" aria-hidden="true"></i>
-          <p>Selecione dois ou três perfis do catálogo para comparar as posições nos 12 eixos.</p>
-        </div>
+        <div class="compare-empty" id="compare-empty"></div>
 
         <p class="compare-error" id="compare-error" role="alert" hidden>Não foi possível carregar o comparador. Recarregue a página para tentar novamente.</p>
       </section>
@@ -133,14 +121,26 @@
       <section class="compare-results" id="compare-results" aria-labelledby="compare-results-title" hidden>
         <div class="compare-results-head">
           <div>
-            <h2 id="compare-results-title">O que aproxima e o que separa</h2>
+            <h2 id="compare-results-title" tabindex="-1">O que aproxima e o que separa</h2>
             <p class="compare-summary" id="compare-summary"></p>
           </div>
         </div>
 
         <div class="compare-pairs" id="compare-pairs" aria-label="Compatibilidade entre os perfis"></div>
 
-        <section class="compare-section compare-ideology" id="compare-ideology" aria-labelledby="compare-ideology-title">
+        <div class="compare-readout" id="compare-readout"></div>
+
+        <div class="compare-sections-tabs" id="compare-sections" role="tablist" aria-label="Partes da comparação">
+          <button type="button" role="tab" id="compare-tab-axes" aria-controls="compare-axes-section">Os 12 eixos</button>
+          <button type="button" role="tab" id="compare-tab-ideology" aria-controls="compare-ideology">Ideologia</button>
+          <button type="button" role="tab" id="compare-tab-countries" aria-controls="compare-countries-section">Países</button>
+          <button type="button" role="tab" id="compare-tab-personalities" aria-controls="compare-personalities-section">Pessoas</button>
+          <button type="button" role="tab" id="compare-tab-parties" aria-controls="compare-parties-section">Partidos</button>
+          <button type="button" role="tab" id="compare-tab-values" aria-controls="compare-values-section">Valores</button>
+          <button type="button" role="tab" id="compare-tab-compass" aria-controls="compare-compass">Mapa</button>
+        </div>
+
+        <section class="compare-section compare-ideology" id="compare-ideology" role="tabpanel" tabindex="0" aria-labelledby="compare-tab-ideology">
           <div class="compare-section-head">
             <div>
               <h3 id="compare-ideology-title">Ideologia mais próxima</h3>
@@ -150,18 +150,17 @@
           <div id="compare-ideology-content"></div>
         </section>
 
-        <section class="compare-section compare-axes-section" aria-labelledby="compare-axes-title">
+        <section class="compare-section compare-axes-section" id="compare-axes-section" role="tabpanel" tabindex="0" aria-labelledby="compare-tab-axes">
           <div class="compare-section-head">
             <div>
               <h3 id="compare-axes-title">As posições de cada perfil</h3>
             </div>
-            <div class="compare-legend" id="compare-legend"></div>
+            <div class="axis-legend compare-legend" id="compare-legend"></div>
           </div>
-          <div class="compare-axes" id="compare-axes"></div>
-          <div class="compare-readout" id="compare-readout"></div>
+          <div class="axis-rows" id="compare-axes"></div>
         </section>
 
-        <section class="compare-section compare-countries" id="compare-countries-section" aria-labelledby="compare-countries-title">
+        <section class="compare-section compare-countries" id="compare-countries-section" role="tabpanel" tabindex="0" aria-labelledby="compare-tab-countries">
           <div class="compare-section-head">
             <div>
               <h3 id="compare-countries-title">Países mais próximos</h3>
@@ -175,7 +174,7 @@
           <div class="compare-near-grid" id="compare-countries"></div>
         </section>
 
-        <section class="compare-section compare-personalities" id="compare-personalities-section" aria-labelledby="compare-personalities-title">
+        <section class="compare-section compare-personalities" id="compare-personalities-section" role="tabpanel" tabindex="0" aria-labelledby="compare-tab-personalities">
           <div class="compare-section-head">
             <div>
               <h3 id="compare-personalities-title">Personalidades mais próximas</h3>
@@ -185,7 +184,7 @@
           <div class="compare-near-grid" id="compare-personalities"></div>
         </section>
 
-        <section class="compare-section compare-parties" id="compare-parties-section" aria-labelledby="compare-parties-title">
+        <section class="compare-section compare-parties" id="compare-parties-section" role="tabpanel" tabindex="0" aria-labelledby="compare-tab-parties">
           <div class="compare-section-head">
             <div>
               <h3 id="compare-parties-title">Partidos mais próximos</h3>
@@ -199,7 +198,7 @@
           <div class="compare-near-grid" id="compare-parties"></div>
         </section>
 
-        <section class="compare-section compare-values-section" id="compare-values-section" aria-labelledby="compare-values-title">
+        <section class="compare-section compare-values-section" id="compare-values-section" role="tabpanel" tabindex="0" aria-labelledby="compare-tab-values">
           <div class="compare-section-head">
             <div>
               <h3 id="compare-values-title">As famílias de valores mais próximas</h3>
@@ -209,7 +208,7 @@
           <div class="compare-values-grid" id="compare-values"></div>
         </section>
 
-        <section class="compare-section compare-compass" id="compare-compass" aria-labelledby="compare-compass-title">
+        <section class="compare-section compare-compass" id="compare-compass" role="tabpanel" tabindex="0" aria-labelledby="compare-tab-compass">
           <div class="compare-section-head">
             <div>
               <h3 id="compare-compass-title">O mapa de cinco eixos</h3>
@@ -219,33 +218,20 @@
           <div id="compare-compass-content"></div>
         </section>
 
-        <p class="compare-method">A compatibilidade usa o mesmo cálculo de proximidade do quiz: combina a semelhança eixo a eixo, a direção geral dos vetores e a intensidade das posições. As seções de proximidade aplicam esse cálculo aos demais perfis do catálogo; valores usam apenas os eixos que declaram. A barra dos 12 eixos segue a convenção do catálogo: o polo à esquerda corresponde a 100 e o polo à direita, a 0. A amplitude mostra a distância entre a maior e a menor posição do conjunto naquele eixo.</p>
       </section>
 
-      <section class="compare-explainer" aria-labelledby="compare-explainer-title">
-        <div class="compare-explainer-head">
+      <section class="compare-explainer" aria-label="Sobre a comparação">
+        <details class="topic-accordion compare-about">
+          <summary>Como a comparação é feita <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
           <div>
-            <h2 id="compare-explainer-title">Três camadas, não um veredito</h2>
-          </div>
-          <p>O comparador ajuda a localizar diferenças entre modelos editoriais. Ele não mede identidade, intenção ou filiação.</p>
-        </div>
-        <div class="compare-explainer-grid">
-          <article>
-            <h3>Posição</h3>
-            <p>Cada perfil tem um vetor de 12 eixos independentes. O valor indica a proximidade de um dos polos, não uma nota de qualidade.</p>
-          </article>
-          <article>
-            <h3>Similaridade</h3>
-            <p>A compatibilidade combina a semelhança eixo a eixo, a direção geral dos vetores e a intensidade das posições. Ela não mede identidade política, filiação ou intenção de voto.</p>
-          </article>
-          <article>
-            <h3>Contexto</h3>
+            <p>Cada perfil tem uma posição em cada um dos 12 eixos. A porcentagem mostra de que lado ele está e com que força. Não é nota de qualidade, nem indica filiação ou voto.</p>
+            <p>A compatibilidade usa o mesmo cálculo de proximidade do quiz: combina a semelhança eixo a eixo, a direção geral dos vetores e a intensidade das posições. As seções de proximidade aplicam esse cálculo aos demais perfis do catálogo; valores usam apenas os eixos que declaram. A barra dos 12 eixos segue a convenção do catálogo: o polo à esquerda corresponde a 100 e o polo à direita, a 0. A amplitude mostra a distância entre a maior e a menor posição do conjunto naquele eixo.</p>
             <p>Dois perfis podem coincidir em um eixo e divergir em outro. Leia o conjunto, a ficha e as fontes antes de tirar conclusões.</p>
-          </article>
-        </div>
+          </div>
+        </details>
         <div class="source-list">
-          <a href="/teste-politico" rel="noopener noreferrer">Fazer o teste e comparar com o seu perfil</a>
-          <a href="/catalogo-politico" rel="noopener noreferrer">Voltar ao catálogo político</a>
+          <a href="/teste-politico">Fazer o teste e comparar com o seu perfil</a>
+          <a href="/catalogo-politico">Ver o catálogo político</a>
         </div>
       </section>
     </main>
@@ -260,6 +246,7 @@
   <script src="/js/sidebar.js"></script>
   <script src="/js/footer.js"></script>
   <script src="/js/axis-icons.js"></script>
+  <script src="/js/axis-row.js"></script>
   <script src="/js/media-url.js"></script>
   <script src="/js/catalog-data.js"></script>
   <script src="/js/political-catalogs.js"></script>

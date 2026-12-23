@@ -28,7 +28,7 @@ test('subscription form exposes a resend confirmation action after a request', a
   await resendButton.click();
 
   expect(requestCount).toBe(2);
-  await expect(page.getByRole('status')).toContainText('Se este endereço puder receber');
+  await expect(page.locator('#subscription-message')).toContainText('Se este endereço puder receber');
 });
 
 test('expired confirmation status links back to the resend flow', async ({ page }) => {

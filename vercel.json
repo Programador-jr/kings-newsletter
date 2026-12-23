@@ -362,6 +362,10 @@
       "destination": "/results-12axes.html"
     },
     {
+      "source": "/resultado-exemplo",
+      "destination": "/results-12axes.html"
+    },
+    {
       "source": "/catalogo-politico",
       "destination": "/catalogo-politico.html"
     },

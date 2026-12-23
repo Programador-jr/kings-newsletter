@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="/css/atlas.css">
   <link rel="stylesheet" href="/css/political-catalogs.css">
   <link rel="stylesheet" href="/css/catalog-ficha.css">
+  <link rel="stylesheet" href="/css/axis-row.css">
   <script src="/js/vercel-observability.js" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -78,28 +79,34 @@
           <a class="atlas-button atlas-button-ghost" href="/comparar"><i class="fas fa-code-compare" aria-hidden="true"></i> Comparar perfis</a>
           <a class="atlas-button atlas-button-ghost" href="/ideologias"><i class="fas fa-scale-balanced" aria-hidden="true"></i> Guia de ideologias</a>
         </div>
-        <div class="catalog-stats atlas-hero-stats" id="catalog-stats" aria-label="Resumo do catálogo"></div>
-        <div class="catalog-spectrum" id="catalog-spectrum" aria-label="Distribuição do catálogo por famílias e grupos"></div>
       </section>
 
       <div class="catalog-ideology-view" id="catalog-ideology-view">
-        <section class="atlas-controls catalog-controls" id="catalog-controls" role="search" aria-label="Busca e filtros">
-          <details class="atlas-filter-accordion catalog-idea-filter-accordion" id="catalog-filter-accordion">
-            <summary><span><i class="fas fa-sliders" aria-hidden="true"></i><b>Filtros</b></span><i class="fas fa-chevron-down atlas-filter-chevron" aria-hidden="true"></i></summary>
-            <div class="atlas-filters catalog-filters" id="catalog-filters"></div>
-          </details>
-          <label class="atlas-search catalog-search">
-            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-            <input id="catalog-search" type="search" autocomplete="off" placeholder="Buscar ideologia, valor, ideia ou pensador..." aria-label="Buscar no catálogo de ideologias e valores">
-          </label>
-          <div class="atlas-scope catalog-scope" id="catalog-scope" role="group" aria-label="Recorte do catálogo"></div>
-        </section>
+        <div class="atlas-controls-shell">
+          <section class="atlas-controls" aria-label="Pesquisa, filtros e ordenação">
+            <details class="atlas-filter-accordion" id="catalog-filter-accordion">
+              <summary><span><i class="fas fa-sliders" aria-hidden="true"></i><b>Filtros</b></span><i class="fas fa-chevron-down atlas-filter-chevron" aria-hidden="true"></i></summary>
+              <div class="atlas-filters" id="catalog-filters"></div>
+            </details>
+            <div class="atlas-search-dock" role="search">
+              <label class="atlas-search">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="catalog-search" type="search" autocomplete="off" placeholder="Buscar ideologia, valor, ideia ou pensador..." aria-label="Buscar no catálogo de ideologias e valores">
+              </label>
+            </div>
+            <div class="atlas-sort" id="catalog-generic-sort">
+              <button class="atlas-sort-trigger" id="catalog-generic-sort-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="catalog-generic-sort-menu">
+                <i class="fas fa-arrow-down-wide-short" aria-hidden="true"></i>
+                <span class="atlas-sort-label"></span>
+                <span class="atlas-sort-value" id="catalog-generic-sort-value">Ordem editorial</span>
+                <i class="fas fa-chevron-down atlas-sort-chevron" aria-hidden="true"></i>
+              </button>
+              <ul class="atlas-sort-menu" id="catalog-generic-sort-menu" role="listbox" aria-label="Ordenar ideologias e valores" hidden></ul>
+            </div>
+          </section>
+        </div>
 
-        <p class="catalog-result-info" id="catalog-result-count" role="status" aria-live="polite"></p>
-        <div class="catalog-method-note" id="catalog-method-note" hidden></div>
-
-        <p class="catalog-dna-note"><b>Como ler a faixa de 12 ícones:</b> cada ícone é um eixo e mostra o polo para onde o item pende. Quanto mais forte o ícone, mais intensa a posição. Passe o mouse para ver o valor.</p>
-        <ul class="catalog-legend" id="catalog-legend" aria-label="Polos de cada eixo, na ordem da faixa"></ul>
+        <p class="sr-only" id="catalog-result-count" role="status" aria-live="polite"></p>
 
         <div class="catalog-sections" id="catalog-sections" aria-label="Ideologias e valores" aria-busy="true">
           <p class="catalog-loading">Carregando o catálogo…</p>
@@ -127,6 +134,7 @@
   <script src="/js/sidebar.js"></script>
   <script src="/js/footer.js"></script>
   <script src="/js/axis-icons.js"></script>
+  <script src="/js/axis-row.js"></script>
   <script src="/js/media-url.js"></script>
   <script src="/js/catalog-data.js"></script>
   <script src="/js/political-catalogs.js"></script>

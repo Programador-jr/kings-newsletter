@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const IDEA_TITLE = "Ideologias e valores em doze dimensões.";
   const IDEA_DESCRIPTION =
-    "Correntes e conceitos que disputam o poder, a economia e os costumes. Cada ficha reúne contexto, origem do vetor e uma impressão digital de doze eixos independentes.";
+    "Correntes e conceitos que disputam o poder, a economia e os costumes. Cada ficha reúne contexto e uma impressão digital de doze eixos independentes.";
 
   const state = {
     tab: "ideologias",
@@ -91,8 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
   let MAPS;
   let TABS;
   let AXIS_INDEX;
-  let FAMILY_COUNTS;
-  let GROUP_COUNTS;
   let lastFocus = null;
 
   const normalize = (value) =>
@@ -154,9 +152,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const isUnverifiedImage = (item) =>
     Boolean(item.imageLicenseUnverified) ||
     /não verificada|deve ser conferida/i.test(`${item.imageNote || ""} ${item.logoNote || ""}`);
-
-  const vectorSourceLabel = (item) =>
-    item.vectorLabel || (item.vectorSource === "atlas" ? "Vetor atlas" : "12axes convertido");
 
   const matchScore = (vectorA, vectorB) => {
     if (!Array.isArray(vectorA) || !Array.isArray(vectorB) || vectorA.length !== 12 || vectorB.length !== 12) return 0;
@@ -280,8 +275,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const familyIdForItem = (item) => (itemKind(item) === "valor" ? item.groupId : item.familia);
 
-  const familyCount = (id) => FAMILY_COUNTS.get(id) || 0;
-  const groupCount = (id) => GROUP_COUNTS.get(id) || 0;
 
   const relatedNames = (ids, getName) => (ids || []).map(getName).filter(Boolean).join(" ");
 
@@ -384,8 +377,8 @@ document.addEventListener("DOMContentLoaded", () => {
       markClass: "",
       tags: (item) =>
         itemKind(item) === "valor"
-          ? [item.group, "Valor", vectorSourceLabel(item)]
-          : [familyOf(item)?.rotulo, item.periodo, vectorSourceLabel(item)],
+          ? [item.group, "Valor"]
+          : [familyOf(item)?.rotulo, item.periodo],
       subtitle: (item) =>
         itemKind(item) === "valor"
           ? [item.group, `${(item.knownAxes || []).length} de 12 eixos definidos`].filter(Boolean).join(" · ")
@@ -428,7 +421,7 @@ document.addEventListener("DOMContentLoaded", () => {
       colorOf: (item) => colorFor(item, "personalidades"),
       mark: (item) => markFor(item, "personalidades"),
       markClass: "",
-      tags: (item) => [item.areaLabel || areaOf(item)?.rotulo, item.periodo, vectorSourceLabel(item)],
+      tags: (item) => [item.areaLabel || areaOf(item)?.rotulo, item.periodo],
       subtitle: (item) => [item.papel || item.role, item.pais].filter(Boolean).join(" · "),
       summary: (item) => item.resumo || item.summary,
       descriptionText: (item) => item.longDescription || item.description || item.resumo,
@@ -445,9 +438,7 @@ document.addEventListener("DOMContentLoaded", () => {
           item.summary,
           areaOf(item)?.rotulo,
           ideologyName(item.ideologia),
-          relatedNames(item.obras, bookName),
-          item.imageCredit,
-          item.imageSourceName
+          relatedNames(item.obras, bookName)
         ].join(" "),
       filters: [
         {
@@ -483,8 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
       markClass: "atlas-mark-sigla",
       tags: (item) => [
         item.tipo === "regime" ? "Regime" : "País",
-        item.regiao || item.periodo,
-        vectorSourceLabel(item)
+        item.regiao || item.periodo
       ],
       subtitle: (item) => [item.periodo, item.regiao, item.categoria].filter(Boolean).join(" · "),
       summary: (item) => item.resumo || item.summary,
@@ -543,7 +533,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tags: (item) => [
         item.category || "Partido",
         placeName(item.paisId),
-        item.periodo || vectorSourceLabel(item)
+        item.periodo
       ],
       subtitle: (item) => [item.orientacao, item.periodo].filter(Boolean).join(" · "),
       summary: (item) => item.resumo || item.summary,
@@ -577,15 +567,6 @@ document.addEventListener("DOMContentLoaded", () => {
             ...new Set(DATA.profiles.parties.map((item) => item.category).filter(Boolean))
           ].map((category) => ({ value: category, label: category })),
           get: (item) => item.category
-        },
-        {
-          key: "origem",
-          label: "Vetor",
-          options: [
-            { value: "atlas", label: "Vetor atlas" },
-            { value: "12axes", label: "12axes convertido" }
-          ],
-          get: (item) => item.vectorSource
         },
         {
           key: "ideologia",
@@ -654,56 +635,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return "Ideologias e valores";
   };
 
-  const renderStats = () => {
-    const stats = document.getElementById("catalog-stats");
-    if (!stats) return;
-    let entries;
-    if (state.tab === "ideologias") {
-      entries = [
-        [DATA.profiles.ideologies.length, "ideologias"],
-        [DATA.profiles.values.length, "valores"],
-        [12, "eixos"],
-        [DATA.families.length + (DATA.valueGroups || []).length, "recortes"]
-      ];
-    } else if (state.tab === "paises") {
-      entries = [
-        [DATA.profiles.countries.length + DATA.profiles.regimes.length, "perfis"],
-        [DATA.profiles.countries.length, "países atuais"],
-        [DATA.profiles.regimes.length, "regimes históricos"],
-        [12, "eixos"]
-      ];
-    } else if (state.tab === "personalidades") {
-      entries = [
-        [DATA.profiles.figures.length, "personalidades"],
-        [(DATA.areas || []).length, "áreas de atuação"],
-        [12, "eixos por perfil"]
-      ];
-    } else if (state.tab === "partidos") {
-      entries = [
-        [DATA.profiles.parties.length, "perfis"],
-        [DATA.profiles.parties.filter((item) => !item.historico).length, "organizações atuais"],
-        [DATA.profiles.parties.filter((item) => item.historico).length, "históricos"],
-        [12, "eixos"]
-      ];
-    } else {
-      const config = currentConfig();
-      const atlasCount = config.items.filter((item) => item.vectorSource === "atlas").length;
-      entries = [[config.items.length, config.plural], [12, "eixos"]];
-      if (atlasCount) entries.push([atlasCount, "vetores do atlas"]);
-    }
-    stats.classList.toggle("catalog-stats--three", entries.length === 3);
-    stats.replaceChildren(
-      ...entries.map(([value, label]) =>
-        el(
-          "div",
-          { class: "catalog-stat" },
-          el("strong", { text: String(value) }),
-          el("span", { class: "catalog-stat-label", text: label })
-        )
-      )
-    );
-  };
-
   const renderHero = () => {
     const isIdeologies = state.tab === "ideologias";
     const config = currentConfig();
@@ -725,163 +656,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (genericSearch && config.searchPlaceholder) genericSearch.placeholder = isCountries ? "Buscar país ou regime..." : config.searchPlaceholder;
     const genericTitle = document.getElementById("catalog-generic-grid-title");
     if (genericTitle) genericTitle.textContent = isCountries ? "Países e regimes" : state.tab === "partidos" ? "Partidos e organizações" : "Explore as fichas";
-    renderStats();
-    renderCountrySpectrum();
-    renderPersonalitySpectrum();
-    renderPartySpectrum();
-  };
-
-  const renderCountrySpectrum = () => {
-    const spectrum = document.getElementById("catalog-country-spectrum");
-    if (!spectrum) return;
-    if (state.tab !== "paises") {
-      spectrum.hidden = true;
-      spectrum.replaceChildren();
-      return;
-    }
-    const countries = DATA.profiles.countries || [];
-    const periods = ["Antiguidade", "Idade Média", "Idade Moderna", "Século XIX", "Séculos XX e XXI"];
-    const counts = new Map(periods.map((period) => [period, DATA.profiles.regimes.filter((item) => periodBucket(item) === period).length]));
-    const current = countries.length;
-    spectrum.hidden = false;
-    spectrum.replaceChildren(
-      el("span", { class: "atlas-book-spectrum-label", text: "Recorte histórico" }),
-      el("div", { class: "atlas-book-spectrum-bar" },
-        el("span", { class: "atlas-book-spectrum-segment", style: { "--c": "#35608f" }, title: `${current} países atuais` }, el("b", { text: "Países atuais" }), el("em", { text: String(current) })),
-        ...periods.map((period) => el("span", { class: "atlas-book-spectrum-segment", style: { "--c": "#7a4090" }, title: `${counts.get(period) || 0} em ${period}` }, el("b", { text: period }), el("em", { text: String(counts.get(period) || 0) })))
-      )
-    );
-  };
-
-  const renderPersonalitySpectrum = () => {
-    const spectrum = document.getElementById("catalog-personality-spectrum");
-    if (!spectrum) return;
-    if (state.tab !== "personalidades") {
-      spectrum.hidden = true;
-      spectrum.replaceChildren();
-      return;
-    }
-    const items = DATA.profiles.figures || [];
-    const areas = DATA.areas || [];
-    const counts = new Map(areas.map((area) => [area.id, items.filter((item) => item.area === area.id).length]));
-    spectrum.hidden = false;
-    spectrum.replaceChildren(
-      el("span", { class: "atlas-book-spectrum-label", text: "Distribuição por área" }),
-      el("div", { class: "atlas-book-spectrum-bar" }, areas.map((area) => el("span", { class: "atlas-book-spectrum-segment", style: { "--c": area.cor || "#35608f" }, title: `${area.rotulo}: ${counts.get(area.id) || 0}` }, el("b", { text: area.rotulo }), el("em", { text: String(counts.get(area.id) || 0) }))))
-    );
-  };
-
-  const renderPartySpectrum = () => {
-    const spectrum = document.getElementById("catalog-party-spectrum");
-    if (!spectrum) return;
-    if (state.tab !== "partidos") {
-      spectrum.hidden = true;
-      spectrum.replaceChildren();
-      return;
-    }
-    const items = DATA.profiles.parties || [];
-    const categories = ["Partido", "Movimento", "Casa dinástica", "Organização armada"];
-    const counts = new Map(categories.map((category) => [category, items.filter((item) => item.category === category).length]));
-    const colors = ["#35608f", "#a33a57", "#8f5a2e", "#5a3b28"];
-    const labels = {
-      Partido: "Partidos",
-      Movimento: "Movimentos",
-      "Casa dinástica": "Casas dinásticas",
-      "Organização armada": "Organizações armadas"
-    };
-    spectrum.hidden = false;
-    spectrum.replaceChildren(
-      el("span", { class: "atlas-book-spectrum-label", text: "Distribuição por tipo de organização" }),
-      el("div", { class: "atlas-book-spectrum-bar" }, categories.map((category, index) => el("span", { class: "atlas-book-spectrum-segment", style: { "--c": colors[index] }, title: `${category}: ${counts.get(category) || 0}` }, el("b", { text: labels[category] || category }), el("em", { text: String(counts.get(category) || 0) }))))
-    );
   };
 
   const poleName = (axis, pole) => (pole === "a" ? axis.a : axis.b);
 
   const axisSvg = (axis, pole, size) => globalThis.AxisIcons.create(axis.id, pole, size);
 
-  const renderSpectrum = () => {
-    const spectrum = document.getElementById("catalog-spectrum");
-    if (!spectrum) return;
-    if (state.tab !== "ideologias") {
-      spectrum.hidden = true;
-      spectrum.replaceChildren();
-      return;
-    }
-    spectrum.hidden = false;
-    const rows = [
-      { label: "Ideologias", kind: "ideologia", items: DATA.families, count: familyCount },
-      {
-        label: "Valores",
-        kind: "valor",
-        items: (DATA.valueGroups || []).map((group) => groupMeta(group.id)).filter(Boolean),
-        count: groupCount
-      }
-    ];
-    spectrum.replaceChildren(
-      el("span", { class: "atlas-book-spectrum-label", text: "Distribuição por famílias e grupos" }),
-      ...rows.map((row) =>
-        el(
-          "div",
-          { class: "atlas-book-spectrum-row" },
-          el(
-            "div",
-            { class: "atlas-book-spectrum-head" },
-            el("strong", { text: row.label }),
-            el("span", { text: `${row.items.length} ${row.kind === "valor" ? "grupos" : "famílias"}` })
-          ),
-          el(
-            "div",
-            { class: "atlas-book-spectrum-bar" },
-            ...row.items.map((meta) =>
-              el(
-                "span",
-                {
-                  class: "atlas-book-spectrum-segment",
-                  style: { "--c": meta.cor },
-                  title: `${meta.rotulo}: ${row.count(meta.id)} ${row.kind === "valor" ? "valores" : "ideologias"}`
-                },
-                el("b", { text: meta.rotulo }),
-                el("em", { text: String(row.count(meta.id)) })
-              )
-            )
-          )
-        )
-      )
-    );
-  };
-
-  const renderScope = () => {
-    const container = document.getElementById("catalog-scope");
-    if (!container) return;
-    const options = [
-      {
-        value: "tudo",
-        label: "Tudo",
-        count: DATA.profiles.ideologies.length + DATA.profiles.values.length
-      },
-      { value: "ideologias", label: "Ideologias", count: DATA.profiles.ideologies.length },
-      { value: "valores", label: "Valores", count: DATA.profiles.values.length }
-    ];
-    container.replaceChildren(
-      ...options.map((option) => {
-        const button = el("button", {
-          class: "atlas-scope-btn catalog-scope-button",
-          type: "button",
-          "aria-pressed": String(state.scope === option.value),
-          "aria-label": `${option.label}: ${option.count} fichas`
-        });
-        button.textContent = option.label;
-        button.addEventListener("click", () => applyScope(option.value));
-        return button;
-      })
-    );
-  };
-
   const refreshScopeControls = () => {
     renderHero();
-    renderSpectrum();
-    renderScope();
     renderChips();
   };
 
@@ -913,94 +695,77 @@ document.addEventListener("DOMContentLoaded", () => {
     applyIdeaFilters(true);
   };
 
+  // Painel de filtros das ideias, com a mesma marcação dos outros catálogos.
   const renderChips = () => {
     const container = document.getElementById("catalog-filters");
     if (!container || !DATA) return;
-    const entries = [];
+    const focused = container.contains(document.activeElement) ? document.activeElement.dataset.key : "";
 
-    if (state.scope !== "valores") {
-      (Array.isArray(DATA.families) ? DATA.families : []).forEach((family) => {
-        if (!family?.id) return;
-        const source = familyMeta(family.id) || family;
-        const label =
-          source.rotulo || source.label || source.nome || source.name ||
-          family.rotulo || family.label || family.nome || family.name ||
-          String(family.id).replace(/[-_]/g, " ");
-        const color =
-          source.cor || source.color || source.corHex ||
-          family.cor || family.color || family.corHex || "var(--primary)";
-        const meta = { id: family.id, rotulo: label, cor: color };
-        const count = familyCount(family.id);
-        entries.push({ meta, kind: "ideologia", count });
+    const makeChip = (key, label, pressed, onClick) => {
+      const chip = el("button", {
+        class: "atlas-chip",
+        type: "button",
+        "aria-pressed": String(pressed),
+        "data-key": key
       });
-    }
-
-    if (state.scope !== "ideologias") {
-      (Array.isArray(DATA.valueGroups) ? DATA.valueGroups : []).forEach((group) => {
-        const source = groupMeta(group.id);
-        if (!source) return;
-        const meta = {
-          id: source.id,
-          rotulo: source.rotulo || source.label || String(source.id).replace(/[-_]/g, " "),
-          cor: source.cor || source.color || "var(--primary)"
-        };
-        const count = groupCount(group.id);
-        entries.push({ meta, kind: "valor", count });
-      });
-    }
-
-    const chipRow = el(
-      "div",
-      { class: "atlas-chips-row" },
-      ...entries.map(({ meta, kind, count }) => {
-        const pressed = state.family === meta.id && state.familyType === kind;
-        const chip = el("button", {
-          class: "catalog-chip",
-          type: "button",
-          style: { "--c": meta.cor },
-          "aria-pressed": String(pressed),
-          title: `${meta.rotulo}: ${count} ${kind === "valor" ? "valores" : "ideologias"}`
-        });
-        chip.append(
-          el("span", { text: meta.rotulo }),
-          el("em", { text: String(count) })
-        );
-        chip.addEventListener("click", () => toggleFamily(meta.id, kind));
-        return chip;
-      })
-    );
-
-    container.replaceChildren(chipRow);
-  };
-
-  const renderLegend = () => {
-    const list = document.getElementById("catalog-legend");
-    if (!list) return;
-    list.replaceChildren(
-      ...DATA.axes.map((axis) =>
-        el(
-          "li",
-          {},
-          el("span", { class: "catalog-legend-name", text: axis.name }),
-          el(
-            "span",
-            { class: "catalog-legend-poles" },
-            el(
-              "span",
-              { class: "catalog-legend-pole", title: axis.aDesc || axis.a },
-              axisSvg(axis, "a", 13),
-              el("span", { text: axis.a })
-            ),
-            el(
-              "span",
-              { class: "catalog-legend-pole", title: axis.bDesc || axis.b },
-              axisSvg(axis, "b", 13),
-              el("span", { text: axis.b })
-            )
+      chip.textContent = label;
+      chip.addEventListener("click", onClick);
+      return chip;
+    };
+    const makeGroup = (label, id, chips) =>
+      el(
+        "div",
+        { class: "atlas-filter-group", id },
+        el("span", { class: "atlas-filter-label", text: label }),
+        el("div", { class: "atlas-chips-row" }, ...chips)
+      );
+    const familyChips = (metas, kind) => [
+      makeChip(`${kind}:`, "Todas", state.familyType !== kind, () => {
+        if (state.familyType === kind) toggleFamily(state.family, kind);
+      }),
+      ...metas
+        .filter(Boolean)
+        .map((meta) =>
+          makeChip(
+            `${kind}:${meta.id}`,
+            meta.rotulo,
+            state.family === meta.id && state.familyType === kind,
+            () => toggleFamily(meta.id, kind)
           )
         )
-      )
+    ];
+
+    const groups = [
+      makeGroup("Mostrar", "catalog-scope", [
+        makeChip("tudo", "Tudo", state.scope === "tudo", () => applyScope("tudo")),
+        makeChip("ideologias", "Ideologias", state.scope === "ideologias", () => applyScope("ideologias")),
+        makeChip("valores", "Valores", state.scope === "valores", () => applyScope("valores"))
+      ])
+    ];
+    if (state.scope !== "valores") {
+      groups.push(makeGroup("Família", "catalog-families", familyChips(DATA.families, "ideologia")));
+    }
+    if (state.scope !== "ideologias") {
+      groups.push(
+        makeGroup(
+          "Valores",
+          "catalog-value-groups",
+          familyChips((DATA.valueGroups || []).map((group) => groupMeta(group.id)), "valor")
+        )
+      );
+    }
+
+    const clear = el("button", { class: "atlas-clear", type: "button", id: "catalog-clear", hidden: true, text: "Limpar filtros" });
+    clear.addEventListener("click", () => {
+      clearIdeaFilters();
+      document.getElementById("catalog-search")?.focus();
+    });
+    container.replaceChildren(
+      ...groups,
+      clear,
+      el("p", { class: "atlas-filters-count", id: "catalog-filter-count" })
     );
+    if (focused) container.querySelector(`[data-key="${focused}"]`)?.focus();
   };
 
   const isAxisKnown = (item, axisId) => {
@@ -1089,6 +854,15 @@ document.addEventListener("DOMContentLoaded", () => {
       buckets.get(id).push(item);
     });
     const groups = [];
+    if (state.sort !== "curadoria") {
+      const direction = state.sort === "za" ? "Z a A" : "A a Z";
+      [["ideologia", "Ideologias"], ["valor", "Valores"]].forEach(([kind, rotulo]) => {
+        const items = sortItems(state.filteredIdeas.filter((item) => itemKind(item) === kind));
+        if (!items.length) return;
+        groups.push({ meta: { id: `lista-${kind}`, rotulo, descricao: `Em ordem alfabética, de ${direction}.`, cor: "var(--primary)" }, kind, items });
+      });
+      return groups;
+    }
     if (state.scope !== "valores") {
       DATA.families.forEach((meta) => {
         const items = buckets.get(meta.id);
@@ -1162,6 +936,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const node = document.getElementById("catalog-result-count");
     if (!node) return;
     const total = state.filteredIdeas.length;
+    const all = TABS.ideologias.items.length;
+    const filterCount = document.getElementById("catalog-filter-count");
+    if (filterCount) filterCount.textContent = total === all ? `${all} fichas` : `${total} de ${all} fichas`;
+    const clear = document.getElementById("catalog-clear");
+    if (clear) clear.hidden = !hasIdeaFilters() && state.scope === "tudo";
     if (!total) {
       node.textContent = "Nenhum resultado encontrado.";
       return;
@@ -1175,18 +954,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ? `${total} ${total === 1 ? "resultado" : "resultados"}`
       : `${total} fichas`;
     node.textContent = `${prefix}: ${parts.join(" e ")}.`;
-  };
-
-  const renderMethodNote = () => {
-    const note = document.getElementById("catalog-method-note");
-    if (!note) return;
-    const values = DATA.profiles.values || [];
-    const partial = values.filter((item) => (item.knownAxes || []).length < 12).length;
-    const show = state.scope !== "ideologias" && partial > 0;
-    note.hidden = !show;
-    if (show) {
-      note.textContent = `${partial} dos ${values.length} valores têm posição definida em apenas parte dos 12 eixos. Onde não há posição, o cartão mostra um ponto neutro e a ficha indica "Sem posição definida".`;
-    }
   };
 
   const renderSections = () => {
@@ -1217,7 +984,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const nodes = [];
     let partAdded = false;
     groups.forEach((group) => {
-      if (state.scope === "tudo" && group.kind === "valor" && !partAdded) {
+      if (state.scope === "tudo" && state.sort === "curadoria" && group.kind === "valor" && !partAdded) {
         nodes.push(valuesPartHead());
         partAdded = true;
       }
@@ -1247,7 +1014,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const applyIdeaFilters = () => {
     state.filteredIdeas = TABS.ideologias.items.filter(matchesIdea);
-    renderMethodNote();
     renderSections();
     renderActiveFilters();
   };
@@ -1331,6 +1097,10 @@ document.addEventListener("DOMContentLoaded", () => {
     state.familyType = "";
     state.axes = {};
     state.intensity = "any";
+    state.scope = "tudo";
+    state.sort = "curadoria";
+    setGenericSortValue("curadoria", { apply: false });
+    syncCatalogUrl();
     const search = document.getElementById("catalog-search");
     if (search) search.value = "";
     refreshScopeControls();
@@ -1344,7 +1114,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const hidden = DATA.profiles.figures.filter(isUnverifiedImage).length;
       if (hidden > 0) {
         notice.hidden = false;
-        notice.textContent = `${hidden} retratos com licença não verificada não são exibidos. O crédito e a origem aparecem na ficha.`;
+        notice.textContent = `${hidden} retratos com licença não verificada não são exibidos.`;
         return;
       }
     }
@@ -1370,7 +1140,11 @@ document.addEventListener("DOMContentLoaded", () => {
       option.setAttribute("aria-selected", String(selected));
       option.tabIndex = selected ? 0 : -1;
     });
-    if (apply) applyFilters(true);
+    // Antes de os dados chegarem, a escolha só fica guardada para a primeira lista.
+    if (apply && TABS) {
+      if (state.tab === "ideologias") applyIdeaFilters();
+      else applyFilters(true);
+    }
     if (close) closeGenericSortMenu({ restoreFocus: true });
   };
 
@@ -1598,7 +1372,6 @@ document.addEventListener("DOMContentLoaded", () => {
         loading: "lazy",
         decoding: "async"
       });
-      if (item.imageNote) image.title = item.imageNote;
       image.addEventListener(
         "error",
         () => {
@@ -1830,45 +1603,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const buildAxes = (item) => {
     if (!Array.isArray(item.vetor) || item.vetor.length !== 12) return null;
-    const list = el("ul", { class: "atlas-axis-list" });
-    DATA.axes.forEach((axis, index) => {
-      const poles = el(
-        "div",
-        { class: "atlas-axis-poles-row" },
-        el("span", { class: "atlas-axis-pole-label" }, axisSvg(axis, "a", 15), el("span", { text: axis.a })),
-        el("span", { class: "atlas-axis-pole-label" }, el("span", { text: axis.b }), axisSvg(axis, "b", 15))
-      );
-      if (!isAxisKnown(item, axis.id)) {
-        const unknown = el("li", { class: "atlas-axis-row is-unknown" });
-        unknown.append(
-          el("div", { class: "atlas-axis-row-head" },
-            el("span", { class: "atlas-axis-name" }, axisSvg(axis, "a", 16), el("span", { text: axis.name })),
-            el("strong", { class: "text-muted", text: "Sem posição definida" })
-          ),
-          el("div", { class: "atlas-axis-track is-empty" }),
-          poles
-        );
-        list.append(unknown);
-        return;
-      }
-      const value = Math.max(0, Math.min(100, Number(item.vetor[index]) || 0));
-      const poleKey = value >= 50 ? "a" : "b";
-      const row = el("li", { class: "atlas-axis-row" });
-      row.style.setProperty("--ca", `var(--ax-${axis.id}-a)`);
-      row.style.setProperty("--cb", `var(--ax-${axis.id}-b)`);
-      row.style.setProperty("--marker", `var(--ax-${axis.id}-${poleKey})`);
-      row.append(
-        el("div", { class: "atlas-axis-row-head" },
-          el("span", { class: "atlas-axis-name" }, axisSvg(axis, poleKey, 16), el("span", { text: axis.name })),
-          el("strong", { text: `${Math.round(Math.max(value, 100 - value))}% ${poleKey === "a" ? axis.a : axis.b}` })
-        ),
-        el("div", { class: "atlas-axis-track" }, el("span", { class: "atlas-axis-marker" })),
-        poles
-      );
-      row.querySelector(".atlas-axis-marker").style.setProperty("--position", `${100 - value}%`);
-      list.append(row);
-    });
-    return list;
+    return el("ul", { class: "axis-rows" }, DATA.axes.map((axis) => profileAxisRow(item, axis)));
   };
 
   // Fichas relacionadas abrem sobre a página atual (ver openItem). O href
@@ -1956,66 +1691,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const unique = (values) => [...new Set((values || []).filter(Boolean))];
 
-  const creditNode = (item) => {
-    const isLogo = Boolean(item.logoPath);
-    const credit = isLogo ? item.logoSourceName : item.imageCredit;
-    const url = isLogo ? item.logoSourceUrl : item.imageSourceUrl;
-    const note = isLogo ? item.logoNote : item.imageNote;
-    if (!credit && !url && !note && !isUnverifiedImage(item)) return null;
-    const lines = el("div", { class: "catalog-dialog-credit" });
-    if (credit) {
-      const line = el("p", {}, `Imagem: ${credit}`);
-      if (url) {
-        line.append(
-          document.createTextNode(" · "),
-          el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: "ver origem" })
-        );
-      }
-      lines.append(line);
-    } else if (url) {
-      lines.append(el("p", {}, el("a", { href: url, target: "_blank", rel: "noopener noreferrer", text: "Ver origem da imagem" })));
-    }
-    if (note) lines.append(el("p", { text: note }));
-    if (isUnverifiedImage(item)) {
-      lines.append(
-        el("p", {
-          text: "O retrato não é exibido no catálogo porque a licença ainda não foi verificada."
-        })
-      );
-    }
-    return lines;
-  };
-
-  const sourceNode = (item) => {
-    const lines = el("div", { class: "catalog-dialog-credit" });
-    lines.append(el("p", { text: `Vetor: ${vectorSourceLabel(item)}.` }));
-    if (item.source) {
-      lines.append(
-        el(
-          "p",
-          {},
-          "Fonte e contexto: ",
-          el("a", {
-            href: item.source,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            text: "12 Axes"
-          })
-        )
-      );
-    }
-    if (item.vectorSource === "atlas") {
-      lines.append(el("p", { text: "Perfil curado pelo atlas político do King's Newsletter." }));
-    } else {
-      lines.append(
-        el("p", {
-          text: "Perfil do 12 Axes convertido para a régua do atlas: 100 corresponde ao primeiro polo local."
-        })
-      );
-    }
-    return lines;
-  };
-
   const buildNearby = (item, tab) => {
     const isValue = itemKind(item) === "valor";
     const items = MAPS.byTab[tab];
@@ -2044,58 +1719,12 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   };
 
-  const profileAxisRow = (item, axis) => {
-    const value = axisValue(item, axis.id);
-    const unknown = value == null;
-    const row = el("li", { class: `atlas-axis-row${unknown ? " is-unknown" : ""}` });
-    row.style.setProperty("--ca", `var(--ax-${axis.id}-a)`);
-    row.style.setProperty("--cb", `var(--ax-${axis.id}-b)`);
-
-    const pole = unknown ? "a" : value >= 50 ? "a" : "b";
-    row.style.setProperty("--marker", `var(--ax-${axis.id}-${pole})`);
-
-    const name = el(
-      "span",
-      { class: "atlas-axis-name" },
-      axisSvg(axis, pole, 16),
-      el("span", { text: axis.name })
-    );
-
-    if (unknown) {
-      row.append(
-        el(
-          "div",
-          { class: "atlas-axis-row-head" },
-          name,
-          el("span", { class: "text-muted", text: "Sem posição definida" })
-        ),
-        el("p", { class: "text-muted", text: "Este eixo não foi avaliado para este conceito." })
-      );
-      return row;
-    }
-
-    const strength = Math.max(value, 100 - value);
-    const direction = value >= 50 ? axis.a : axis.b;
-    const level = strength >= 75 ? "Muito forte" : strength >= 60 ? "Forte" : strength > 50 ? "Inclinado" : "Equilibrado";
-
-    row.style.setProperty("--position", `${100 - value}%`);
-    row.append(
-      el(
-        "div",
-        { class: "atlas-axis-row-head" },
-        name,
-        el("strong", { text: `${level} · ${direction}` })
-      ),
-      el("div", { class: "atlas-axis-track" }, el("span", { class: "atlas-axis-marker" })),
-      el(
-        "div",
-        { class: "atlas-axis-poles-row" },
-        el("span", { class: "atlas-axis-pole-label" }, axisSvg(axis, "a", 14), el("span", { text: axis.a })),
-        el("span", { class: "atlas-axis-pole-label" }, axisSvg(axis, "b", 14), el("span", { text: axis.b }))
-      )
-    );
-    return row;
-  };
+  // Mesma régua do resultado do teste (ver /js/axis-row.js).
+  const profileAxisRow = (item, axis) => globalThis.AxisRow.create({
+    axis,
+    tag: "li",
+    points: [{ name: item.nome, value: axisValue(item, axis.id) }]
+  });
 
   const profileReference = (item, tab, label) => {
     if (!item) return null;
@@ -2163,7 +1792,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       tabs.append(tab);
     });
-    const axesPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "eixos" }, el("span", { class: "eyebrow", text: "Eixos políticos" }), el("h2", { text: "Perfil nos 12 eixos" }), el("ul", { class: "catalog-profile-axis-list" }, DATA.axes.map((axis) => profileAxisRow(item, axis))));
+    const axesPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "eixos" }, el("span", { class: "eyebrow", text: "Eixos políticos" }), el("h2", { text: "Perfil nos 12 eixos" }), el("ul", { class: "axis-rows catalog-profile-axis-list" }, DATA.axes.map((axis) => profileAxisRow(item, axis))));
     const figureIds = figures.map((figure) => figure.id);
     const placeIds = places.map((place) => place.id);
     const peoplePanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "personalidades", hidden: true }, el("h2", { text: "Personalidades" }), relatedCards("personalidades", figureIds, item) || el("p", { class: "catalog-profile-muted", text: "Nenhuma personalidade de referência foi encontrada." }));
@@ -2209,7 +1838,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       tabs.append(tab);
     });
-    const axesPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "eixos" }, el("span", { class: "eyebrow", text: "Eixos políticos" }), el("h2", { text: "Perfil nos 12 eixos" }), el("ul", { class: "catalog-profile-axis-list" }, DATA.axes.map((axis) => profileAxisRow(item, axis))));
+    const axesPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "eixos" }, el("span", { class: "eyebrow", text: "Eixos políticos" }), el("h2", { text: "Perfil nos 12 eixos" }), el("ul", { class: "axis-rows catalog-profile-axis-list" }, DATA.axes.map((axis) => profileAxisRow(item, axis))));
     const ideologyPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "ideologias", hidden: true }, el("h2", { text: "Proximidade ideológica" }), relatedCards("ideologias", nearestIdeologies.map((entry) => entry.id), item) || el("p", { class: "catalog-profile-muted", text: "Nenhuma ideologia relacionada foi encontrada." }));
     const peoplePanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "personalidades", hidden: true }, el("h2", { text: "Personalidade mais próxima" }), relatedCards("personalidades", nearestFigures.map((entry) => entry.id), item) || el("p", { class: "catalog-profile-muted", text: "Nenhuma personalidade próxima foi encontrada." }));
     const countryPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "paises", hidden: true }, el("h2", { text: item.tipo === "regime" ? "Regimes e países parecidos" : "Países parecidos" }), relatedCards("paises", nearbyCountries.map((entry) => entry.id), item) || el("p", { class: "catalog-profile-muted", text: "Nenhum perfil parecido foi encontrado." }));
@@ -2254,7 +1883,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const tabs = el("div", { class: "catalog-profile-tabs", role: "tablist", "aria-label": "Seções da personalidade" });
     const panels = [];
     const definitions = [
-      { name: "eixos", content: [el("span", { class: "eyebrow", text: "Eixos políticos" }), el("h2", { text: "Perfil nos 12 eixos" }), el("ul", { class: "catalog-profile-axis-list" }, DATA.axes.map((axis) => profileAxisRow(item, axis)))] },
+      { name: "eixos", content: [el("span", { class: "eyebrow", text: "Eixos políticos" }), el("h2", { text: "Perfil nos 12 eixos" }), el("ul", { class: "axis-rows catalog-profile-axis-list" }, DATA.axes.map((axis) => profileAxisRow(item, axis)))] },
       { name: "ideologias", content: [el("h2", { text: "Ideologias mais próximas" }), relatedCards("ideologias", ideologies.map((entry) => entry.id), item) || el("p", { class: "catalog-profile-muted", text: "Nenhuma ideologia com proximidade suficiente foi encontrada." })] },
       { name: "personalidades", content: [el("h2", { text: "Personalidades mais próximas" }), relatedCards("personalidades", people.map((entry) => entry.id), item) || el("p", { class: "catalog-profile-muted", text: "Nenhuma personalidade com proximidade suficiente foi encontrada." })] },
       { name: "paises", content: [el("h2", { text: "Países mais próximos" }), relatedCards("paises", countries.map((entry) => entry.id), item) || el("p", { class: "catalog-profile-muted", text: "Nenhum país com proximidade suficiente foi encontrado." })] }
@@ -2324,7 +1953,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       tabs.append(tab);
     });
-    const axesPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "eixos" }, el("span", { class: "eyebrow", text: "Eixos políticos" }), el("h2", { text: "Perfil nos 12 eixos" }), el("ul", { class: "catalog-profile-axis-list" }, DATA.axes.map((axis) => profileAxisRow(item, axis))));
+    const axesPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "eixos" }, el("span", { class: "eyebrow", text: "Eixos políticos" }), el("h2", { text: "Perfil nos 12 eixos" }), el("ul", { class: "axis-rows catalog-profile-axis-list" }, DATA.axes.map((axis) => profileAxisRow(item, axis))));
     const ideologyPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "ideologias", hidden: true }, el("h2", { text: "Ideologias mais próximas" }), relatedCards("ideologias", ideologies.slice(0, 3).map((entry) => entry.id), item) || el("p", { class: "catalog-profile-muted", text: "Nenhuma ideologia próxima foi encontrada." }));
     const peoplePanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "personalidades", hidden: true }, el("h2", { text: "Personalidades mais próximas" }), relatedCards("personalidades", people.map((entry) => entry.id), item) || el("p", { class: "catalog-profile-muted", text: "Nenhuma personalidade próxima foi encontrada." }));
     const partyPanel = el("section", { class: "catalog-profile-tab-panel", "data-panel": "partidos", hidden: true }, el("h2", { text: "Partidos e organizações parecidos" }), relatedCards("partidos", parties.map((entry) => entry.id), item) || el("p", { class: "catalog-profile-muted", text: "Nenhum perfil parecido foi encontrado." }));
@@ -2471,8 +2100,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     addSection(body, "Retrato em 12 eixos", "fa-chart-simple", buildAxes(item));
     addSection(body, "Perfis próximos", "fa-diagram-project", buildNearby(item, tab));
-    addSection(body, "Imagem e créditos", "fa-camera", creditNode(item));
-    addSection(body, "Fonte e vetor", "fa-link", sourceNode(item));
 
     const footer = el(
       "div",
@@ -2592,10 +2219,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderAll = () => {
     renderHero();
-    renderLegend();
-    renderSpectrum();
     if (state.tab === "ideologias") {
-      renderScope();
       renderChips();
       applyIdeaFilters();
     } else {
@@ -2605,7 +2229,6 @@ document.addEventListener("DOMContentLoaded", () => {
         genericSearch.placeholder = currentConfig().searchPlaceholder || "Buscar no catálogo...";
         genericSearch.setAttribute("aria-label", `Buscar ${currentConfig().plural}`);
       }
-      renderSort();
       renderFilters();
       renderFeatured();
       applyFilters(true);
@@ -2644,6 +2267,12 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const init = async () => {
+    // O menu "Ordenar" responde desde a abertura, mesmo com os dados a caminho.
+    if (main) renderSort();
+    // Os filtros começam fechados; quem os abrir durante o carregamento os mantém abertos.
+    document.querySelectorAll("#catalog-generic-filter-accordion, #catalog-filter-accordion").forEach((accordion) => {
+      accordion.open = false;
+    });
     try {
       // O core traz todos os perfis (nome, vetor, imagem); os textos chegam por
       // seção. A página baixa já os da própria seção, usados nos cards e na
@@ -2655,16 +2284,6 @@ document.addEventListener("DOMContentLoaded", () => {
         throw new Error("Base do catálogo inválida");
       }
       AXIS_INDEX = new Map(DATA.axes.map((axis, index) => [axis.id, index]));
-      FAMILY_COUNTS = new Map();
-      GROUP_COUNTS = new Map();
-      DATA.profiles.ideologies.forEach((item) => {
-        if (!item.familia) return;
-        FAMILY_COUNTS.set(item.familia, (FAMILY_COUNTS.get(item.familia) || 0) + 1);
-      });
-      DATA.profiles.values.forEach((item) => {
-        if (!item.groupId) return;
-        GROUP_COUNTS.set(item.groupId, (GROUP_COUNTS.get(item.groupId) || 0) + 1);
-      });
       const ideaItems = buildIdeaItems(DATA);
       MAPS = buildMaps(DATA, ideaItems);
       TABS = buildTabs(ideaItems);
@@ -2760,18 +2379,15 @@ document.addEventListener("DOMContentLoaded", () => {
       window.addEventListener("resize", updateStickyOffset);
       if (document.fonts?.ready) document.fonts.ready.then(updateStickyOffset).catch(() => {});
 
+      // Busca digitada enquanto os dados carregavam.
+      const typed = state.tab === "ideologias" ? search : genericSearch;
+      if (typed?.value) {
+        state.query = normalize(typed.value);
+        state.queryText = typed.value.trim();
+      }
+
       updateStickyOffset();
       renderAll();
-
-      // Initialize filter accordion as closed (like atlas.js does)
-      const genericFilterAccordion = document.getElementById("catalog-generic-filter-accordion");
-      if (genericFilterAccordion) {
-        genericFilterAccordion.open = false;
-      }
-      const ideaFilterAccordion = document.getElementById("catalog-filter-accordion");
-      if (ideaFilterAccordion) {
-        ideaFilterAccordion.open = false;
-      }
 
       const id = hashId();
       if (id) {

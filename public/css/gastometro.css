@@ -322,3 +322,106 @@
     font-size: .78rem;
   }
 }
+
+/* Cinco notas: três na primeira linha e duas largas na segunda, sem espaço vazio. */
+@media (min-width: 901px) {
+  .spend-meter-page main .tax-meter-notes {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .spend-meter-page main .tax-meter-notes li {
+    grid-column: span 2;
+  }
+
+  .spend-meter-page main .tax-meter-notes li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+/* Gasto por cargo */
+
+.spend-roles {
+  margin-bottom: 2.5rem;
+}
+
+.spend-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.spend-roles-panel h3 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.spend-roles-panel .spend-powers-note:last-child {
+  margin: .9rem 0 0;
+}
+
+.spend-roles-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.spend-roles-table th,
+.spend-roles-table td {
+  padding: .65rem 0 .65rem .8rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: .9rem;
+  text-align: right;
+  vertical-align: middle;
+}
+
+.spend-roles-table th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.spend-roles-table thead th {
+  border-top: 0;
+  color: var(--text-muted);
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.spend-roles-table small {
+  display: block;
+  color: var(--text-muted);
+  font-size: .8rem;
+  font-weight: 400;
+}
+
+.spend-roles > .page-prose {
+  margin-bottom: 1rem;
+}
+
+.spend-roles-parts {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.spend-roles-parts th,
+.spend-roles-parts td {
+  padding-block: .75rem;
+}
+
+@media (max-width: 900px) {
+  .spend-roles-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .spend-roles-table th,
+  .spend-roles-table td {
+    padding-left: .5rem;
+    font-size: .82rem;
+  }
+}

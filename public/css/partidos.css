@@ -104,10 +104,6 @@
 }
 
 @media (max-width: 768px) {
-  .dedicated-parties-page .catalog-party-spectrum {
-    margin-right: var(--catalog-content-gutter);
-    margin-left: var(--catalog-content-gutter);
-  }
 
   .dedicated-parties-page .catalog-profile-dialog .catalog-party-profile-hero {
     grid-template-columns: 1fr;
@@ -122,8 +118,7 @@
 @media (prefers-reduced-motion: reduce) {
   .dedicated-parties-page .catalog-party-card,
   .dedicated-parties-page .catalog-party-card,
-  .dedicated-parties-page .catalog-party-card .catalog-party-logo,
-  .dedicated-parties-page .catalog-party-spectrum .atlas-book-spectrum-segment {
+  .dedicated-parties-page .catalog-party-card .catalog-party-logo{
     animation: none;
     transition: none;
   }

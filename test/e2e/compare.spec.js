@@ -13,11 +13,11 @@ test('comparação direta mostra os 12 eixos e a compatibilidade par a par', asy
     'Angela Davis'
   ]);
   await expect(page.locator('#compare-results')).toBeVisible();
-  await expect(page.locator('.compare-axis')).toHaveCount(12);
-  await expect(page.locator('.compare-axis .compare-marker')).toHaveCount(36);
-  await expect(page.locator('.compare-axis .compare-poles .axis-icon')).toHaveCount(24);
-  await expect(page.locator('.compare-axis .compare-axis-help')).toHaveCount(12);
-  await expect(page.locator('.compare-axis .compare-value')).toHaveCount(36);
+  await expect(page.locator('#compare-axes .axis-row')).toHaveCount(12);
+  await expect(page.locator('#compare-axes .axis-row-marker')).toHaveCount(36);
+  await expect(page.locator('#compare-axes .axis-row-poles .axis-icon')).toHaveCount(24);
+  await expect(page.locator('#compare-axes .axis-row-help')).toHaveCount(12);
+  await expect(page.locator('#compare-axes .axis-row-values li')).toHaveCount(36);
   await expect(page.locator('#compare-compass .compare-compass-body')).toHaveCount(1);
   await expect(page.locator('.compare-pair')).toHaveCount(3);
   await expect(page.locator('.compare-pair-score')).toHaveCount(3);
@@ -33,6 +33,7 @@ test('busca, teclado e limite de três perfis', async ({ page }) => {
   await page.goto('/comparar');
   await expect(page.locator('#compare-workbench')).toHaveAttribute('aria-busy', 'false');
 
+  await expect(page.locator('.compare-slot')).toHaveCount(3);
   const input = page.locator('#compare-search');
   await page.keyboard.press('/');
   await expect(input).toBeFocused();
@@ -64,7 +65,7 @@ test('busca, teclado e limite de três perfis', async ({ page }) => {
   await expect(page.locator('.compare-profile')).toHaveCount(3);
   await expect(page.locator('#compare-picker')).toBeHidden();
   await expect(page.locator('#compare-limit')).toBeVisible();
-  await expect(page.locator('.compare-axis')).toHaveCount(12);
+  await expect(page.locator('#compare-axes .axis-row')).toHaveCount(12);
   await expect(page.locator('.compare-pair')).toHaveCount(3);
   await expect(page).toHaveURL(/perfis=paises:brasil,ideologias:social-democracia/);
   await expect(page).toHaveURL(/personalidades:angela-davis/);
@@ -130,6 +131,7 @@ test('fichas do catálogo apontam para o comparador', async ({ page }) => {
 test('fichas de proximidade abrem sem sair da comparação', async ({ page }) => {
   await page.goto('/comparar?perfis=ideologias:social-democracia,personalidades:angela-davis');
 
+  await page.getByRole('tab', { name: 'Pessoas' }).click();
   const link = page.locator('#compare-personalities .compare-near-link').first();
   await expect(link).toBeVisible();
   const currentUrl = page.url();
@@ -147,15 +149,21 @@ test('fichas de proximidade abrem sem sair da comparação', async ({ page }) =>
 test('explicação de cada eixo abre na própria comparação', async ({ page }) => {
   await page.goto('/comparar?perfis=ideologias:social-democracia,personalidades:angela-davis');
 
-  await page.locator('.compare-axis-help').first().click();
+  await page.locator('#compare-axes .axis-row-help').first().click();
   await expect(page).toHaveURL(/comparar\?perfis=/);
   await expect(page.locator('#compare-axis-dialog')).toBeVisible();
-  await expect(page.locator('#compare-axis-dialog-title')).toHaveText('Estrutura');
+  await expect(page.locator('#compare-axis-dialog-title')).toHaveText('Sobre o eixo Estrutura');
+
+  // Em telas grandes a janela fica no meio da página.
+  const dialog = page.locator('#compare-axis-dialog');
+  await dialog.evaluate((node) => Promise.all(node.getAnimations().map((animation) => animation.finished)));
+  const box = await dialog.boundingBox();
+  expect(Math.abs(box.y + box.height / 2 - page.viewportSize().height / 2)).toBeLessThan(3);
   await expect(page.locator('.compare-axis-dialog-poles')).toContainText('Federal');
   await expect(page.locator('.compare-axis-dialog-poles')).toContainText('Unitário');
 });
 
-test('links no formato do 12 Axes abrem a mesma comparação', async ({ page }) => {
+test('links no formato antigo abrem a mesma comparação', async ({ page }) => {
   await page.goto(
     '/comparar?items=personality:renan-santos,personality:lula-da-silva'
   );
@@ -183,12 +191,12 @@ test('links no formato do 12 Axes abrem a mesma comparação', async ({ page }) 
 test('conceitos com perfil parcial comparam apenas os eixos definidos', async ({ page }) => {
   await page.goto('/comparar?perfis=valores:democracia,ideologias:social-democracia');
 
-  await expect(page.locator('.compare-axis')).toHaveCount(12);
-  await expect(page.locator('.compare-axis .compare-marker')).toHaveCount(15);
-  await expect(page.locator('.compare-axis .compare-value.is-unknown')).toHaveCount(9);
+  await expect(page.locator('#compare-axes .axis-row')).toHaveCount(12);
+  await expect(page.locator('#compare-axes .axis-row-marker')).toHaveCount(15);
+  await expect(page.locator('#compare-axes .axis-row-values .is-unknown')).toHaveCount(9);
   await expect(page.locator('.compare-pair-note')).toContainText('3 de 12 eixos em comum');
-  await expect(page.locator('.compare-values .compare-value.is-unknown').first()).toContainText(
-    'sem posição'
+  await expect(page.locator('#compare-axes .axis-row-values .is-unknown').first()).toContainText(
+    'Sem posição'
   );
 });
 
@@ -197,7 +205,7 @@ test('o comparador responde no mobile e no tema escuro', async ({ page }) => {
   await page.goto('/comparar?perfis=ideologias:social-democracia,regimes:uniao-sovietica');
 
   await expect(page.locator('.compare-profile')).toHaveCount(2);
-  await expect(page.locator('.compare-axis')).toHaveCount(12);
+  await expect(page.locator('#compare-axes .axis-row')).toHaveCount(12);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
@@ -229,6 +237,7 @@ test('seções de proximidade mostram ideologia, países, personalidades e parti
   await expect(page.locator('#compare-personalities.compare-near-grid .compare-near-card')).toHaveCount(2);
   await expect(page.locator('#compare-parties.compare-near-grid .compare-near-card')).toHaveCount(2);
 
+  await page.getByRole('tab', { name: 'Países' }).click();
   await page.locator('#compare-country-tabs [data-mode="historical"]').click();
   await expect(page.locator('#compare-country-tabs [data-mode="historical"]')).toHaveAttribute(
     'aria-pressed',
@@ -246,6 +255,7 @@ test('seções de proximidade mostram ideologia, países, personalidades e parti
     'Partido Missão (MISSÃO)',
     'Partido dos Trabalhadores'
   ]);
+  await page.getByRole('tab', { name: 'Partidos' }).click();
   await page.locator('#compare-party-tabs [data-mode="historical"]').click();
   await expect(currentParties).toHaveText([
     'Liberais italianos (Giolitti)',
@@ -295,4 +305,47 @@ test('Lula fica mais próximo do PT do que do PDT', async ({ page }) => {
   await expect(pairs.nth(0).locator('.compare-pair-score')).toHaveText('99,3%');
   await expect(pairs.nth(1)).toContainText('Partido Democrático Trabalhista');
   await expect(pairs.nth(1).locator('.compare-pair-score')).toHaveText('96,1%');
+});
+
+test('comparação pronta, busca por tipo e sugestões levam ao resultado', async ({ page }) => {
+  await page.goto('/comparar');
+  await expect(page.locator('.compare-starter')).toHaveCount(4);
+  await page.getByRole('button', { name: /Dois países/ }).click();
+  await expect(page.locator('.compare-profile .compare-name')).toHaveText(['Brasil', 'Estados Unidos']);
+  await expect(page.locator('#compare-empty')).toBeHidden();
+  await expect(page.locator('#compare-results')).toBeVisible();
+  await expect(page.locator('#compare-options')).toBeHidden();
+
+  await page.getByRole('button', { name: 'Começar de novo' }).click();
+  await expect(page.locator('.compare-profile')).toHaveCount(0);
+  await expect(page.locator('#compare-options')).toBeHidden();
+
+  // O filtro de tipo vale para a lista aberta e para a busca.
+  await page.getByRole('button', { name: 'Partidos', exact: true }).click();
+  await expect(page.locator('#compare-options .compare-option')).toHaveCount(9);
+  await expect(page.locator('#compare-options .compare-option-type').filter({ hasNotText: 'Partido' })).toHaveCount(0);
+  await page.locator('#compare-options .compare-option').first().click();
+  await expect(page.locator('.compare-starter')).toHaveCount(4);
+  await page.locator('.compare-starter').last().click();
+  await expect(page.locator('.compare-profile')).toHaveCount(2);
+  await expect(page.locator('#compare-results')).toBeVisible();
+});
+
+test('o resultado mostra uma parte por vez, também pelo teclado', async ({ page }) => {
+  await page.goto('/comparar?perfis=ideologias:social-democracia,paises:brasil');
+  const visible = page.locator('#compare-results [role="tabpanel"]:visible');
+  await expect(visible).toHaveCount(1);
+  await expect(visible).toHaveAttribute('id', 'compare-axes-section');
+  await page.getByRole('tab', { name: 'Os 12 eixos' }).press('ArrowRight');
+  await expect(page.getByRole('tab', { name: 'Ideologia' })).toBeFocused();
+  await expect(visible).toHaveCount(1);
+  await expect(visible).toHaveAttribute('id', 'compare-ideology');
+});
+
+test('no celular, a comparação pronta desce até o resultado', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/comparar');
+  await page.getByRole('button', { name: /Dois países/ }).click();
+  await expect(page.locator('#compare-results-title')).toBeInViewport();
+  await expect(page.locator('.compare-pair-score')).toBeInViewport();
 });

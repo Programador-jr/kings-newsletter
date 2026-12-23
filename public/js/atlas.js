@@ -900,10 +900,7 @@
           el("li", {}, el("span", { text: "Autor: " }), author),
           el("li", { text: "Publicação: " + item.ano }),
           el("li", { text: "Período ou tema: " + areaLabel("livros", item.area) }),
-          el("li", { text: "Nível de leitura: " + (DIFICULDADES[item.dificuldade] || item.dificuldade || "Não informado") }),
-          item.capa?.credito
-            ? el("li", { class: "atlas-dialog-cover-credit" }, el("span", { text: "Imagem da capa: " + item.capa.credito + ", via " }), el("a", { href: item.capa.fonte, target: "_blank", rel: "noopener noreferrer", text: "Wikimedia Commons" }))
-            : null
+          el("li", { text: "Nível de leitura: " + (DIFICULDADES[item.dificuldade] || item.dificuldade || "Não informado") })
         ),
         el("p", { class: "atlas-dialog-summary", text: item.resumo || "Ficha editorial não disponível." })
       );
@@ -1350,31 +1347,6 @@
     if (label) label.textContent = "Seleção editorial de " + state.config.plural;
   }
 
-  function renderStats() {
-    document.querySelectorAll("[data-atlas-stat]").forEach((node) => {
-      const key = node.dataset.atlasStat;
-      if (key === "total") node.textContent = String(state.items.length);
-      else if (key === "eixos") node.textContent = String(EIXOS.length);
-      else if (key === "familias") node.textContent = String(FAMILIAS.length);
-      else if (key === "areas") node.textContent = String((AREAS.livros || []).length);
-      else if (key === "historias") node.textContent = String(Object.keys(HISTORIA).length);
-    });
-  }
-
-  function renderBookSpectrum() {
-    const spectrum = document.getElementById("atlas-book-spectrum");
-    if (!spectrum || state.config.colecao !== "livros") return;
-    const areas = AREAS.livros || [];
-    const colors = ["#35608f", "#526e9b", "#7a4090", "#8a6522", "#3f7c5a", "#a33a57", "#8f5a2e", "#5a3b28"];
-    spectrum.replaceChildren(
-      el("span", { class: "atlas-book-spectrum-label", text: "Distribuição por área" }),
-      el("div", { class: "atlas-book-spectrum-bar" }, areas.map((area, index) => {
-        const count = state.items.filter((item) => item.area === area.id).length;
-        return el("span", { class: "atlas-book-spectrum-segment", style: { "--n": String(Math.max(1, count)), "--c": CORES_LIVROS[area.id] || colors[index] || "#35608f" }, title: `${area.rotulo}: ${count} livros` }, el("b", { text: area.rotulo }), el("em", { text: String(count) }));
-      }))
-    );
-  }
-
   function handleHash() {
     const id = decodeURIComponent(window.location.hash.replace(/^#/, ""));
     if (!id) {
@@ -1405,8 +1377,6 @@
     renderLegend();
     renderFamilies();
     initExplorer();
-    renderStats();
-    renderBookSpectrum();
     renderSort();
     renderFilters();
 

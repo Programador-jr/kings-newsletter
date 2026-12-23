@@ -59,318 +59,9 @@
   min-height: 42px;
 }
 
-.political-catalog-page .catalog-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-  margin-top: 1.5rem;
-}
-
-.political-catalog-page .catalog-stat {
-  display: grid;
-  gap: .12rem;
-  min-width: 112px;
-  padding: .7rem .85rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--card-bg);
-}
-
-.political-catalog-page .catalog-stat strong {
-  color: var(--primary);
-  font-size: 1.2rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.political-catalog-page .catalog-stat-label {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-
-.political-catalog-page .catalog-spectrum {
-  margin-top: 1.25rem;
-}
-
-.political-catalog-page .catalog-spectrum .atlas-book-spectrum-label {
-  display: block;
-  margin-bottom: .6rem;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.political-catalog-page .catalog-spectrum .atlas-book-spectrum-row {
-  display: grid;
-  gap: .6rem;
-  margin-top: .8rem;
-}
-
-.political-catalog-page .catalog-spectrum .atlas-book-spectrum-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.political-catalog-page .catalog-spectrum .atlas-book-spectrum-head strong {
-  color: var(--text-main);
-}
-
-.political-catalog-page .catalog-spectrum .atlas-book-spectrum-head span {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-
-.political-catalog-page .catalog-spectrum .atlas-book-spectrum-bar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .5rem;
-}
-
-.political-catalog-page .catalog-spectrum .atlas-book-spectrum-segment {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-  padding: .55rem .65rem;
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--c);
-  border-radius: 7px;
-  background: var(--card-bg);
-  color: var(--text-main);
-  font-size: 0.75rem;
-}
-
-.political-catalog-page .catalog-spectrum .atlas-book-spectrum-segment b {
-  overflow: hidden;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.political-catalog-page .catalog-spectrum .atlas-book-spectrum-segment em {
-  flex: none;
-  color: var(--text-muted);
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Responsivo do spectrum */
-
-@media (max-width: 768px) {
-  .political-catalog-page .catalog-spectrum .atlas-book-spectrum-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 420px) {
-  .political-catalog-page .catalog-spectrum .atlas-book-spectrum-bar {
-    grid-template-columns: 1fr;
-  }
-}
-
 .political-catalog-page .catalog-ideology-view,
 .political-catalog-page .catalog-generic-view {
   min-width: 0;
-}
-
-/* Page-specific spacing for global controls */
-
-.political-catalog-page .catalog-controls {
-  margin: 0 var(--catalog-content-gutter) 1.5rem;
-}
-
-/* Accordion filter content - page-specific layout for chips inside */
-
-/* Layout is now handled by global .atlas-filter-accordion .atlas-filters in atlas.css */
-
-.political-catalog-page .catalog-filters-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-  margin-bottom: .65rem;
-  padding-bottom: .5rem;
-  border-bottom: 1px solid var(--border);
-}
-
-.political-catalog-page .catalog-filters-title {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-/* Chips (family/group filters) - page-specific adjustments */
-
-.political-catalog-page .catalog-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  min-height: 32px;
-  padding: .35rem .6rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg-container);
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 0.75rem;
-  cursor: pointer;
-  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
-}
-
-.political-catalog-page .catalog-chip em {
-  color: var(--text-muted);
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-}
-
-.political-catalog-page .catalog-chip[aria-pressed="true"],
-.political-catalog-page .catalog-chip:hover {
-  border-color: var(--c, var(--primary));
-  background: color-mix(in srgb, var(--c, var(--primary)) 8%, var(--card-bg));
-  color: var(--text-main);
-}
-
-.political-catalog-page .catalog-chip[aria-pressed="true"] em {
-  color: var(--text-main);
-}
-
-/* Chips row layout inside accordion */
-
-.political-catalog-page .catalog-filters .atlas-chips-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-}
-
-.political-catalog-page .catalog-active-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem;
-  margin: 0 var(--catalog-content-gutter) 1rem;
-}
-
-.political-catalog-page .catalog-active-label {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 800;
-}
-
-.political-catalog-page .catalog-active-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
-}
-
-.political-catalog-page .catalog-active-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .3rem .5rem;
-  border: 1px solid color-mix(in srgb, var(--c) 45%, var(--border));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--c) 8%, var(--card-bg));
-  color: var(--text-main);
-  font-size: 0.75rem;
-}
-
-.political-catalog-page .catalog-active-pill button {
-  display: grid;
-  width: 19px;
-  height: 19px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-}
-
-.political-catalog-page .catalog-result-info,
-.political-catalog-page .catalog-method-note,
-.political-catalog-page .catalog-dna-note,
-.political-catalog-page .catalog-legend {
-  margin-right: var(--catalog-content-gutter);
-  margin-left: var(--catalog-content-gutter);
-}
-
-.political-catalog-page .catalog-result-info {
-  margin-top: 0;
-  margin-bottom: .65rem;
-  color: var(--text-muted);
-  font-size: .78rem;
-  font-weight: 700;
-}
-
-.political-catalog-page .catalog-method-note,
-.political-catalog-page .catalog-dna-note {
-  max-width: 72ch;
-  padding: .8rem 1rem;
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--primary);
-  border-radius: 8px;
-  background: var(--card-bg);
-  color: var(--text-muted);
-  font-size: .75rem;
-  line-height: 1.65;
-}
-
-.political-catalog-page .catalog-method-note {
-  margin-bottom: .8rem;
-}
-
-.political-catalog-page .catalog-dna-note {
-  margin-top: 0;
-  margin-bottom: .8rem;
-}
-
-.political-catalog-page .catalog-legend {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .45rem;
-  padding: 0;
-  list-style: none;
-}
-
-.political-catalog-page .catalog-legend li {
-  display: grid;
-  gap: .3rem;
-  min-width: 0;
-  padding: .55rem .65rem;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--card-bg);
-}
-
-.political-catalog-page .catalog-legend-name {
-  color: var(--text-main);
-  font-size: 0.75rem;
-  font-weight: 800;
-}
-
-.political-catalog-page .catalog-legend-poles {
-  display: flex;
-  justify-content: space-between;
-  gap: .4rem;
-}
-
-.political-catalog-page .catalog-legend-pole {
-  display: inline-flex;
-  align-items: center;
-  gap: .25rem;
-  min-width: 0;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-
-.political-catalog-page .catalog-legend-pole span {
-  overflow-wrap: anywhere;
 }
 
 .political-catalog-page .catalog-sections {
@@ -674,12 +365,6 @@
   margin-top: 1rem;
 }
 
-.political-catalog-page .catalog-country-spectrum,
-.political-catalog-page .catalog-personality-spectrum,
-.political-catalog-page .catalog-party-spectrum {
-  margin: 0 var(--catalog-content-gutter) 1.2rem;
-}
-
 .political-catalog-page .catalog-personality-card {
   display: flex;
   min-width: 0;
@@ -748,10 +433,6 @@
   .political-catalog-page .catalog-ideas-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .political-catalog-page .catalog-legend {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 768px) {
@@ -776,10 +457,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .political-catalog-page .catalog-legend {
-    grid-template-columns: 1fr;
-  }
-
   .political-catalog-page .catalog-group {
     padding: .8rem;
   }
@@ -794,33 +471,9 @@
     align-items: flex-start;
     flex-direction: column;
   }
-
-  .political-catalog-page .catalog-stat {
-    flex: 1 1 calc(50% - .6rem);
-  }
 }
 
-/* CATÁLOGO POLÍTICO · controles isolados da biblioteca e dos demais catálogos. */
-
-.political-catalog-page .catalog-ideology-view .catalog-controls {
-  position: sticky;
-  top: var(--site-header-height);
-  z-index: 10;
-  display: grid;
-  grid-template-columns: auto minmax(220px, 1fr) auto;
-  gap: .6rem;
-  align-items: center;
-  margin: 0 var(--catalog-content-gutter) 1.5rem;
-  padding: .65rem 0;
-  background: var(--bg-page);
-}
-
-.political-catalog-page .catalog-ideology-view .catalog-search {
-  width: 100%;
-  min-width: 0;
-}
-
-.political-catalog-page .catalog-generic-view .atlas-controls-shell {
+.political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-controls-shell {
   position: sticky;
   top: var(--site-header-height);
   z-index: 10;
@@ -832,11 +485,11 @@
   background: var(--bg-page);
 }
 
-.political-catalog-page .catalog-generic-view .atlas-controls {
+.political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-controls {
   display: contents;
 }
 
-.political-catalog-page .catalog-generic-view .atlas-search-dock {
+.political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-search-dock {
   position: static;
   flex: 1 1 auto;
   min-width: 0;
@@ -845,17 +498,17 @@
   background: transparent;
 }
 
-.political-catalog-page .catalog-generic-view .atlas-search-dock .atlas-search {
+.political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-search-dock .atlas-search {
   width: 100%;
   max-width: none;
   flex: 1 1 auto;
 }
 
-.political-catalog-page details#catalog-generic-filter-accordion {
+.political-catalog-page details:is(#catalog-generic-filter-accordion, #catalog-filter-accordion) {
   position: relative;
 }
 
-.political-catalog-page #catalog-generic-filters .atlas-clear {
+.political-catalog-page :is(#catalog-generic-filters, #catalog-filters) .atlas-clear {
   align-self: center;
   height: 34px;
   min-height: 34px;
@@ -865,27 +518,27 @@
   font-weight: 600;
 }
 
-.political-catalog-page #catalog-generic-filters .atlas-clear:hover {
+.political-catalog-page :is(#catalog-generic-filters, #catalog-filters) .atlas-clear:hover {
   border-color: var(--primary);
   color: var(--primary);
 }
 
-.political-catalog-page .catalog-generic-view .atlas-sort {
+.political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort {
   flex: none;
 }
 
 /* Desktop control bar: filters, search and sort share the same height. */
 
 @media (min-width: 769px) {
-  .political-catalog-page details#catalog-generic-filter-accordion {
+  .political-catalog-page details:is(#catalog-generic-filter-accordion, #catalog-filter-accordion) {
     position: static;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-filter-accordion .atlas-filters {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-filter-accordion .atlas-filters {
     margin: 0;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-sort-trigger {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort-trigger {
     height: 42px;
     min-height: 42px;
     padding: 0 1rem 0 .9rem;
@@ -895,26 +548,14 @@
     font-size: .8rem;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-sort-value {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort-value {
     font-size: .8rem;
   }
 }
 
 @media (max-width: 768px) {
-  .political-catalog-page .catalog-ideology-view .catalog-controls {
-    top: var(--site-header-height);
-    grid-template-columns: 2.75rem minmax(0, 1fr);
-    gap: .5rem;
-    align-items: center;
-    margin-bottom: 1rem;
-    padding: .55rem 0;
-  }
 
-  .political-catalog-page .catalog-ideology-view .catalog-scope {
-    width: 100%;
-  }
-
-  .political-catalog-page .catalog-generic-view .atlas-controls-shell {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-controls-shell {
     top: var(--site-header-height);
     display: grid;
     grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
@@ -923,40 +564,40 @@
     padding: .55rem 0;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-search-dock {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-search-dock {
     grid-column: 2;
     grid-row: 1;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-controls {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-controls {
     display: contents;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-filter-accordion,
-  .political-catalog-page .catalog-generic-view .atlas-sort {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-filter-accordion,
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort {
     grid-row: 1;
   }
 
-  .political-catalog-page details#catalog-generic-filter-accordion {
+  .political-catalog-page details:is(#catalog-generic-filter-accordion, #catalog-filter-accordion) {
     grid-column: 1;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-filter-accordion .atlas-filters {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-filter-accordion .atlas-filters {
     flex-wrap: nowrap;
   }
 
-  .political-catalog-page #catalog-generic-filters .atlas-chip,
-  .political-catalog-page #catalog-generic-filters .atlas-clear {
+  .political-catalog-page :is(#catalog-generic-filters, #catalog-filters) .atlas-chip,
+  .political-catalog-page :is(#catalog-generic-filters, #catalog-filters) .atlas-clear {
     min-height: 38px;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-sort {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort {
     grid-column: 3;
     width: 2.75rem;
     height: 2.75rem;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-sort-trigger {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort-trigger {
     display: grid;
     width: 2.75rem;
     height: 2.75rem;
@@ -965,8 +606,8 @@
     padding: 0;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-sort-label,
-  .political-catalog-page .catalog-generic-view .atlas-sort-value {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort-label,
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort-value {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -975,11 +616,11 @@
     white-space: nowrap;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-sort-chevron {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort-chevron {
     display: none;
   }
 
-  .political-catalog-page .catalog-generic-view .atlas-sort-menu {
+  .political-catalog-page :is(.catalog-generic-view, .catalog-ideology-view) .atlas-sort-menu {
     right: 0;
     width: min(15rem, calc(100vw - 2.5rem));
   }
@@ -1130,10 +771,6 @@
   margin: .1rem 0 .4rem;
 }
 
-.political-catalog-page .catalog-idea-filter-accordion {
-  position: relative;
-}
-
 .political-catalog-page details#catalog-generic-filter-accordion,
 .political-catalog-page details#catalog-filter-accordion {
   flex: none;
@@ -1208,22 +845,6 @@
   color: var(--primary);
 }
 
-.political-catalog-page .catalog-idea-filter-accordion .catalog-filters {
-  left: 0;
-  min-width: min(34rem, calc(100vw - 2.5rem));
-  max-width: min(34rem, calc(100vw - 2.5rem));
-}
-
-.political-catalog-page .catalog-idea-filter-accordion .atlas-filters-count {
-  margin: .6rem 0 0;
-}
-
-.political-catalog-page .catalog-idea-filter-accordion .atlas-chips-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem;
-}
-
 @media (max-width: 768px) {
   .political-catalog-page .catalog-ideas-grid,
   .political-catalog-page .catalog-generic-view .atlas-featured-grid,
@@ -1272,11 +893,6 @@
     font-size: 0.75rem;
   }
 
-  .political-catalog-page .catalog-idea-filter-accordion {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
   .political-catalog-page details#catalog-generic-filter-accordion > summary,
   .political-catalog-page details#catalog-filter-accordion > summary {
     display: grid;
@@ -1304,23 +920,6 @@
   .political-catalog-page details#catalog-filter-accordion > summary span b,
   .political-catalog-page details#catalog-filter-accordion > summary > .atlas-filter-chevron {
     display: none;
-  }
-
-  .political-catalog-page .catalog-idea-filter-accordion .catalog-filters {
-    left: 0;
-    min-width: min(34rem, calc(100vw - 2.5rem));
-    max-width: calc(100vw - 2.5rem);
-  }
-
-  .political-catalog-page .catalog-ideology-view .catalog-search {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .political-catalog-page .catalog-ideology-view .catalog-scope {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    width: 100%;
   }
 
   .political-catalog-page .catalog-generic-view .atlas-card .catalog-card-summary {

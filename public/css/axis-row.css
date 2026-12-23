@@ -1,0 +1,360 @@
+/*
+ * Régua dos 12 eixos: um só desenho no resultado do teste, nas fichas do catálogo e
+ * no comparador. A marcação vem de /js/axis-row.js.
+ */
+.axis-rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.axis-row {
+  min-width: 0;
+}
+
+.axis-row-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: .8rem;
+}
+
+.axis-row-name {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: .4rem;
+}
+
+.axis-row-name strong {
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+
+.axis-row-help {
+  display: inline-grid;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: none;
+  color: var(--text-muted);
+  font: 800 .62rem/1 var(--font-body);
+  cursor: pointer;
+}
+
+.axis-row-help:hover,
+.axis-row-help:focus-visible {
+  color: var(--primary);
+}
+
+.axis-row-percent {
+  color: color-mix(in srgb, var(--axis-color) 82%, var(--text-main));
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.axis-row-note,
+.axis-row:is(.is-balanced, .is-unknown) .axis-row-percent {
+  color: var(--text-muted);
+}
+
+.axis-row-note {
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+}
+
+/* Régua */
+.axis-row-scale {
+  position: relative;
+  height: .65rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--text-main) 11%, var(--card-bg));
+}
+
+/* Marca do centro, sempre visível atrás do marcador. */
+.axis-row-scale::after {
+  position: absolute;
+  top: -.28rem;
+  bottom: -.28rem;
+  left: calc(50% - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--text-muted);
+  opacity: .6;
+  content: "";
+}
+
+.axis-row-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--point-color);
+}
+
+.axis-row-fill.is-other {
+  opacity: .35;
+}
+
+.axis-row-marker {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+}
+
+.axis-row-marker:not(.is-profile),
+.axis-row-ring {
+  box-sizing: border-box;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: .34rem solid var(--point-color, var(--primary));
+  border-radius: 50%;
+  background: var(--card-bg);
+}
+
+.axis-row-marker:not(.is-profile) {
+  transform: translate(-50%, -50%);
+}
+
+/* Foto do perfil comparado: a haste marca a posição exata na régua. */
+.axis-row.is-comparison .axis-row-heading {
+  margin-bottom: 2.9rem;
+}
+
+.axis-row-marker.is-profile {
+  z-index: 2;
+  width: 0;
+  height: 0;
+}
+
+.axis-row-marker.is-profile::before {
+  position: absolute;
+  bottom: -.55rem;
+  left: -1.5px;
+  width: 3px;
+  height: 1.25rem;
+  border-radius: 3px;
+  background: var(--point-color);
+  box-shadow: 0 0 0 1px var(--card-bg);
+  content: "";
+}
+
+.axis-row-marker.is-profile .axis-avatar {
+  position: absolute;
+  bottom: .65rem;
+  left: 0;
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+}
+
+.axis-avatar {
+  display: inline-grid;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--point-color, var(--primary));
+  border-radius: 50%;
+  background: var(--card-bg);
+  color: var(--text-main);
+  font: 700 .62rem/1 var(--font-body);
+}
+
+.axis-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.axis-avatar.is-flag img {
+  object-position: center;
+}
+
+.axis-avatar.is-logo {
+  background: #fff;
+}
+
+.axis-avatar.is-logo img {
+  padding: 2px;
+  object-fit: contain;
+}
+
+/* Polos */
+.axis-row-poles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: .75rem;
+}
+
+.axis-row-poles span {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .7rem;
+  border: 1px solid transparent;
+  border-radius: .9rem;
+  color: var(--text-muted);
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.axis-row-poles span:first-child:not(.is-win) {
+  padding-left: 0;
+}
+
+.axis-row-poles span:last-child:not(.is-win) {
+  padding-right: 0;
+}
+
+.axis-row-poles .is-win {
+  border-color: color-mix(in srgb, var(--pole-color) 45%, transparent);
+  background: color-mix(in srgb, var(--pole-color) 14%, var(--card-bg));
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.axis-row-poles .axis-icon {
+  flex: none;
+  color: var(--axis-color);
+  opacity: .8;
+}
+
+.axis-row-poles .is-win .axis-icon {
+  color: var(--pole-color);
+}
+
+/* Valores de cada perfil comparado */
+.axis-row-values {
+  display: grid;
+  gap: .4rem;
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.axis-row-values li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem;
+  color: var(--text-muted);
+  font-size: .85rem;
+  line-height: 1.35;
+}
+
+.axis-row-values strong {
+  color: color-mix(in srgb, var(--point-color) 82%, var(--text-main));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.axis-row-values .is-unknown strong {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.axis-row-values :is(.axis-avatar, .axis-row-ring),
+.axis-legend-item :is(.axis-avatar, .axis-row-ring) {
+  width: 24px;
+  height: 24px;
+}
+
+.axis-row-values .axis-row-ring,
+.axis-legend-item .axis-row-ring {
+  justify-self: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-width: .27rem;
+}
+
+/* Linha curta acima do nome e leitura abaixo da régua (opcionais) */
+.axis-row-kicker {
+  margin: 0 0 .3rem;
+  color: var(--primary);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.axis-row-text {
+  max-width: 62ch;
+  margin: .75rem 0 0;
+  color: var(--text-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+/* Legenda */
+.axis-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.1rem;
+}
+
+.axis-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--text-main);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.quiz-compare-subhead + .axis-rows {
+  margin-top: 1rem;
+}
+
+.quiz-axis-comparison-legend {
+  margin-bottom: 1.5rem;
+}
+
+/* Tema escuro: clareia as cores dos polos para manter o contraste do texto. */
+[data-theme="dark"] .axis-row-percent {
+  color: color-mix(in srgb, var(--axis-color) 55%, #fff);
+}
+
+[data-theme="dark"] .axis-row-values strong {
+  color: color-mix(in srgb, var(--point-color) 55%, #fff);
+}
+
+[data-theme="dark"] .axis-row-poles .axis-icon {
+  color: color-mix(in srgb, var(--axis-color) 65%, #fff);
+}
+
+[data-theme="dark"] .axis-row-poles .is-win .axis-icon {
+  color: color-mix(in srgb, var(--pole-color) 65%, #fff);
+}
+
+[data-theme="dark"] .axis-row:is(.is-balanced, .is-unknown) .axis-row-percent,
+[data-theme="dark"] .axis-row-values .is-unknown strong {
+  color: var(--text-muted);
+}
+
+@media (min-width: 760px) {
+  .axis-rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

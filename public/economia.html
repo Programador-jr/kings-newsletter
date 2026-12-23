@@ -68,14 +68,13 @@
 
     <main id="main" tabindex="-1">
       <section class="page-hero">
-        <span class="eyebrow">Economia · Brasil</span>
         <h1>Entenda os números da economia.</h1>
         <p>Indicadores econômicos ajudam a explicar preços, crédito, emprego e contas públicas. Nesta página, cada conceito é explicado em linguagem direta; as fontes oficiais ficam disponíveis para conferir os dados publicados.</p>
       </section>
 
       <section class="page-section" aria-labelledby="economy-indicators-title">
         <div class="section-heading stacked">
-          <div><span class="eyebrow">01 · Indicadores</span><h2 id="economy-indicators-title">Os números mais recentes</h2></div>
+          <div><h2 id="economy-indicators-title">Os números mais recentes</h2></div>
           <p>Valores carregados de séries oficiais do Banco Central e do IBGE. Cada cartão mostra a última observação, a variação em relação à anterior e a trajetória recente.</p>
         </div>
         <div class="economy-indicator-grid live-indicators" id="economy-indicators" aria-live="polite">
@@ -127,7 +126,7 @@
 
       <section class="page-section" aria-labelledby="economy-fiscal-title">
         <div class="section-heading stacked">
-          <div><span class="eyebrow">02 · Regras fiscais</span><h2 id="economy-fiscal-title">Como funciona o arcabouço fiscal?</h2></div>
+          <div><h2 id="economy-fiscal-title">Como funciona o arcabouço fiscal?</h2></div>
         </div>
         <div class="economy-fiscal-intro">
           <p>O arcabouço fiscal federal estabelece limites para o crescimento real das despesas primárias e metas para o resultado primário. Ele não é um orçamento fixo nem garante, sozinho, superávit ou redução da dívida.</p>
@@ -157,11 +156,11 @@
 
       <section class="page-section" aria-labelledby="economy-lab-title">
         <div class="section-heading stacked">
-          <div><span class="eyebrow">03 · Laboratório interativo</span><h2 id="economy-lab-title">Explore a economia na prática</h2></div>
+          <div><h2 id="economy-lab-title">Explore a economia na prática</h2></div>
           <p>Altere valores, siga o caminho do dinheiro público e observe séries oficiais. Os exemplos de preços são fictícios e editáveis; não representam uma pesquisa de mercado.</p>
         </div>
 
-        <nav class="lab-index" aria-label="Exemplos do laboratório">
+        <nav class="lab-index economy-tabs" data-economy-tabs aria-label="Exemplos do laboratório">
           <a href="#price-lab-title"><i class="fas fa-receipt" aria-hidden="true"></i> Inflação no bolso</a>
           <a href="#purchasing-title"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i> Poder de compra</a>
           <a href="#compound-title"><i class="fas fa-coins" aria-hidden="true"></i> Juros compostos</a>
@@ -170,7 +169,7 @@
         </nav>
 
         <article class="lab-panel" aria-labelledby="price-lab-title">
-          <div class="lab-heading"><span class="lab-kicker">01 · Inflação no seu bolso</span><h3 id="price-lab-title">Compare preços e veja o impacto no orçamento</h3><p>Os valores iniciais são apenas demonstrações. Troque-os pelos preços que você pagava antes e paga hoje, ou adicione itens da sua lista. A comparação pessoal não substitui o IPCA, calculado pelo IBGE com uma cesta ampla e metodologia própria.</p></div>
+          <div class="lab-heading"><h3 id="price-lab-title">Compare preços e veja o impacto no orçamento</h3><p>Os valores iniciais são apenas demonstrações. Troque-os pelos preços que você pagava antes e paga hoje, ou adicione itens da sua lista. A comparação pessoal não substitui o IPCA, calculado pelo IBGE com uma cesta ampla e metodologia própria.</p></div>
           <div class="economy-price-table-wrap">
             <table class="economy-price-table">
               <thead><tr><th scope="col">Produto</th><th scope="col">Preço anterior (R$)</th><th scope="col">Preço atual (R$)</th><th scope="col">Variação</th><th scope="col"><span class="sr-only">Remover</span></th></tr></thead>
@@ -195,7 +194,7 @@
         </article>
 
         <article class="lab-panel" aria-labelledby="purchasing-title">
-          <div class="lab-heading"><span class="lab-kicker">02 · Poder de compra</span><h3 id="purchasing-title">Quanto vale hoje um valor do passado?</h3><p>Corrige um valor pelo IPCA mensal oficial (IBGE, série 433 do Banco Central), do mês escolhido até o último mês divulgado. Útil para comparar salários, aluguéis ou preços de anos diferentes.</p></div>
+          <div class="lab-heading"><h3 id="purchasing-title">Quanto vale hoje um valor do passado?</h3><p>Corrige um valor pelo IPCA mensal oficial (IBGE, série 433 do Banco Central), do mês escolhido até o último mês divulgado. Útil para comparar salários, aluguéis ou preços de anos diferentes.</p></div>
           <div class="lab-split">
             <div class="lab-form-grid">
               <div class="lab-field"><label for="purchasing-value">Valor na época (R$)</label><input id="purchasing-value" type="number" min="0" max="100000000" step="0.01" value="100" inputmode="decimal"></div>
@@ -221,7 +220,7 @@
         </article>
 
         <article class="lab-panel" aria-labelledby="compound-title">
-          <div class="lab-heading"><span class="lab-kicker">03 · Juros compostos</span><h3 id="compound-title">Veja o dinheiro crescer com o tempo</h3><p>Simule aportes mensais com uma taxa anual fixa. A taxa inicial usa a Selic mais recente como referência para aplicações pós-fixadas; ajuste-a à vontade.</p></div>
+          <div class="lab-heading"><h3 id="compound-title">Veja o dinheiro crescer com o tempo</h3><p>Simule aportes mensais com uma taxa anual fixa. A taxa inicial usa a Selic mais recente como referência para aplicações pós-fixadas; ajuste-a à vontade.</p></div>
           <div class="lab-split">
             <div class="lab-form-grid">
               <div class="lab-field"><label for="compound-initial">Aporte inicial (R$)</label><input id="compound-initial" type="number" min="0" max="100000000" step="100" value="1000" inputmode="decimal"></div>
@@ -243,7 +242,7 @@
         </article>
 
         <article class="lab-panel" aria-labelledby="money-flow-title">
-          <div class="lab-heading"><span class="lab-kicker">04 · O caminho do dinheiro público</span><h3 id="money-flow-title">Clique em uma etapa para entender a ligação</h3><p>O orçamento conecta arrecadação, prestação de serviços e resultado fiscal. O esquema é conceitual e não representa a distribuição exata de cada real arrecadado.</p></div>
+          <div class="lab-heading"><h3 id="money-flow-title">Clique em uma etapa para entender a ligação</h3><p>O orçamento conecta arrecadação, prestação de serviços e resultado fiscal. O esquema é conceitual e não representa a distribuição exata de cada real arrecadado.</p></div>
           <div class="economy-flow" role="group" aria-label="Etapas do fluxo fiscal">
             <button type="button" class="economy-flow-step is-active" data-flow="revenue" aria-pressed="true"><span><i class="fas fa-coins" aria-hidden="true"></i> 01</span><strong>Arrecadação</strong><small>Tributos e outras receitas</small></button>
             <span class="economy-flow-arrow" aria-hidden="true"><i class="fas fa-arrow-right"></i></span>
@@ -258,7 +257,7 @@
         </article>
 
         <article class="lab-panel economy-trend-panel" aria-labelledby="economy-trends-title">
-          <div class="lab-heading"><span class="lab-kicker">05 · Economia em perspectiva</span><h3 id="economy-trends-title">Acompanhe a trajetória dos indicadores</h3><p>Compare até cinco anos dos valores publicados. A Meta Selic é diária e aparece pelo último valor de cada mês; o IPCA em 12 meses é mensal e calculado pelo IBGE.</p></div>
+          <div class="lab-heading"><h3 id="economy-trends-title">Acompanhe a trajetória dos indicadores</h3><p>Compare até cinco anos dos valores publicados. A Meta Selic é diária e aparece pelo último valor de cada mês; o IPCA em 12 meses é mensal e calculado pelo IBGE.</p></div>
           <div class="economy-trend-toolbar">
             <div class="lab-segmented" role="group" aria-label="Indicador exibido">
               <button type="button" data-chart-series="432" aria-pressed="true"><i class="fas fa-building-columns" aria-hidden="true"></i> Meta Selic</button>
@@ -290,12 +289,11 @@
 
       <section class="page-section" aria-labelledby="economy-examples-title">
         <div class="section-heading stacked">
-          <div><span class="eyebrow">04 · Decisões de crédito</span><h2 id="economy-examples-title">Como a Selic afeta seu bolso?</h2></div>
+          <div><h2 id="economy-examples-title">Como a Selic afeta seu bolso?</h2></div>
           <p>Comece pela ideia principal e depois experimente os exemplos. Os resultados são ilustrativos, não previsões nem ofertas financeiras.</p>
         </div>
         <div class="economy-selic-guide">
           <div class="economy-selic-explanation">
-            <span class="lab-kicker">Em palavras simples</span>
             <h3>A Selic não é a taxa do seu empréstimo</h3>
             <p>A Selic é a taxa básica de juros definida pelo Banco Central. Ela serve como referência para o custo do dinheiro na economia, mas o banco também considera risco de inadimplência, prazo, custos e margem de lucro. Por isso, os juros de um empréstimo costumam ser diferentes da Selic.</p>
           </div>
@@ -311,35 +309,53 @@
             </div>
           </div>
         </div>
+        <nav class="lab-index economy-tabs economy-calculator-tabs" data-economy-tabs aria-label="Calculadoras">
+          <a href="#basket-title"><i class="fas fa-receipt" aria-hidden="true"></i> Cesta de compras</a>
+          <a href="#loan-title"><i class="fas fa-calculator" aria-hidden="true"></i> Empréstimo</a>
+          <a href="#real-title"><i class="fas fa-scale-balanced" aria-hidden="true"></i> Juro real</a>
+          <a href="#fiscal-title"><i class="fas fa-gauge-high" aria-hidden="true"></i> Limite de despesa</a>
+        </nav>
         <div class="economy-interactive-grid">
-          <article class="economy-learning-card economy-calculator">
-            <span class="lab-kicker"><i class="fas fa-receipt" aria-hidden="true"></i> Inflação e orçamento</span><h3>Quanto passa a custar sua cesta?</h3>
-            <p>Informe o valor atual das compras e uma variação hipotética de preços.</p>
-            <label for="basket-value">Valor atual (R$)</label><input id="basket-value" type="number" min="0" max="10000000" step="0.01" value="200" inputmode="decimal">
-            <label for="basket-inflation">Aumento de preços (%)</label><div class="lab-range-pair"><input type="range" min="-10" max="30" step="0.5" value="5" data-sync="basket-inflation" aria-label="Aumento de preços, controle deslizante"><input id="basket-inflation" type="number" min="-99" max="1000" step="0.1" value="5" inputmode="decimal"></div>
-            <div class="economy-calculation-result" aria-live="polite"><span>Novo custo estimado</span><strong id="basket-result">R$ 210,00</strong><small id="basket-difference">Aumento de R$ 10,00</small><div class="lab-compare-bars is-compact" aria-hidden="true"><div><small>Hoje</small><span id="basket-bar-now"></span></div><div><small>Depois</small><span id="basket-bar-after"></span></div></div></div>
+          <article class="lab-panel economy-calculator" aria-labelledby="basket-title">
+            <div class="lab-heading"><h3 id="basket-title">Quanto passa a custar sua cesta?</h3><p>Informe o valor atual das compras e uma variação hipotética de preços.</p></div>
+            <div class="lab-split">
+              <div class="economy-calculator-fields">
+                <label for="basket-value">Valor atual (R$)</label><input id="basket-value" type="number" min="0" max="10000000" step="0.01" value="200" inputmode="decimal">
+                <label for="basket-inflation">Aumento de preços (%)</label><div class="lab-range-pair"><input type="range" min="-10" max="30" step="0.5" value="5" data-sync="basket-inflation" aria-label="Aumento de preços, controle deslizante"><input id="basket-inflation" type="number" min="-99" max="1000" step="0.1" value="5" inputmode="decimal"></div>
+              </div>
+              <div class="economy-calculation-result" aria-live="polite"><span>Novo custo estimado</span><strong id="basket-result">R$ 210,00</strong><small id="basket-difference">Aumento de R$ 10,00</small><div class="lab-compare-bars is-compact" aria-hidden="true"><div><small>Hoje</small><span id="basket-bar-now"></span></div><div><small>Depois</small><span id="basket-bar-after"></span></div></div></div>
+            </div>
           </article>
-          <article class="economy-learning-card economy-calculator">
-            <span class="lab-kicker"><i class="fas fa-calculator" aria-hidden="true"></i> Crédito e juros</span><h3>Veja como os juros mudam a parcela</h3>
-            <p>Mude a taxa mensal e o prazo e veja quanto pagaria em parcelas fixas. A taxa abaixo é a do empréstimo, <strong>não a Selic</strong>; o cálculo não inclui tarifas, seguros ou impostos.</p>
-            <label for="loan-value">Valor emprestado (R$)</label><input id="loan-value" type="number" min="1" max="10000000" step="100" value="1000" inputmode="decimal">
-            <label for="loan-rate">Juros do empréstimo ao mês (%)</label><div class="lab-range-pair"><input type="range" min="0" max="15" step="0.1" value="2" data-sync="loan-rate" aria-label="Juros ao mês, controle deslizante"><input id="loan-rate" type="number" min="0" max="100" step="0.1" value="2" inputmode="decimal"></div>
-            <label for="loan-months">Prazo (meses)</label><div class="lab-range-pair"><input type="range" min="1" max="120" step="1" value="12" data-sync="loan-months" aria-label="Prazo em meses, controle deslizante"><input id="loan-months" type="number" min="1" max="360" step="1" value="12" inputmode="numeric"></div>
-            <div class="economy-calculation-result" aria-live="polite"><span>Parcela aproximada</span><strong id="loan-result">R$ 94,56</strong><small id="loan-total">Total estimado: R$ 1.134,72</small><small id="loan-interest">Juros estimados: R$ 134,72</small><div class="lab-split-bar" aria-hidden="true"><span class="is-base" id="loan-bar-principal"></span><span class="is-gain" id="loan-bar-interest"></span></div><small class="lab-split-legend"><span><i class="lab-swatch is-base"></i>Valor emprestado</span><span><i class="lab-swatch is-gain"></i>Juros</span></small></div>
+          <article class="lab-panel economy-calculator" aria-labelledby="loan-title">
+            <div class="lab-heading"><h3 id="loan-title">Veja como os juros mudam a parcela</h3><p>Mude a taxa mensal e o prazo e veja quanto pagaria em parcelas fixas. A taxa abaixo é a do empréstimo, <strong>não a Selic</strong>; o cálculo não inclui tarifas, seguros ou impostos.</p></div>
+            <div class="lab-split">
+              <div class="economy-calculator-fields">
+                <label for="loan-value">Valor emprestado (R$)</label><input id="loan-value" type="number" min="1" max="10000000" step="100" value="1000" inputmode="decimal">
+                <label for="loan-rate">Juros do empréstimo ao mês (%)</label><div class="lab-range-pair"><input type="range" min="0" max="15" step="0.1" value="2" data-sync="loan-rate" aria-label="Juros ao mês, controle deslizante"><input id="loan-rate" type="number" min="0" max="100" step="0.1" value="2" inputmode="decimal"></div>
+                <label for="loan-months">Prazo (meses)</label><div class="lab-range-pair"><input type="range" min="1" max="120" step="1" value="12" data-sync="loan-months" aria-label="Prazo em meses, controle deslizante"><input id="loan-months" type="number" min="1" max="360" step="1" value="12" inputmode="numeric"></div>
+              </div>
+              <div class="economy-calculation-result" aria-live="polite"><span>Parcela aproximada</span><strong id="loan-result">R$ 94,56</strong><small id="loan-total">Total estimado: R$ 1.134,72</small><small id="loan-interest">Juros estimados: R$ 134,72</small><div class="lab-split-bar" aria-hidden="true"><span class="is-base" id="loan-bar-principal"></span><span class="is-gain" id="loan-bar-interest"></span></div><small class="lab-split-legend"><span><i class="lab-swatch is-base"></i>Valor emprestado</span><span><i class="lab-swatch is-gain"></i>Juros</span></small></div>
+            </div>
           </article>
-          <article class="economy-learning-card economy-calculator">
-            <span class="lab-kicker"><i class="fas fa-scale-balanced" aria-hidden="true"></i> Juro real</span><h3>Quanto sobra acima da inflação?</h3>
-            <p>O juro real desconta a inflação do juro nominal: (1 + juro) ÷ (1 + inflação) − 1. Os valores iniciais são a Selic e o IPCA em 12 meses mais recentes, quando disponíveis.</p>
-            <label for="real-nominal">Juro nominal ao ano (%)</label><div class="lab-range-pair"><input type="range" min="0" max="25" step="0.25" value="10" data-sync="real-nominal" aria-label="Juro nominal, controle deslizante"><input id="real-nominal" type="number" min="-50" max="500" step="0.01" value="10" inputmode="decimal"></div>
-            <label for="real-inflation">Inflação no período (%)</label><div class="lab-range-pair"><input type="range" min="-2" max="15" step="0.1" value="4.5" data-sync="real-inflation" aria-label="Inflação, controle deslizante"><input id="real-inflation" type="number" min="-50" max="500" step="0.01" value="4.5" inputmode="decimal"></div>
-            <div class="economy-calculation-result" aria-live="polite"><span>Juro real</span><strong id="real-result">—</strong><small id="real-explanation">—</small><div class="economy-gauge" aria-hidden="true"><span class="economy-gauge-zero"></span><span class="economy-gauge-marker" id="real-marker"></span></div><small class="lab-split-legend"><span>Negativo</span><span>0%</span><span>Positivo</span></small></div>
+          <article class="lab-panel economy-calculator" aria-labelledby="real-title">
+            <div class="lab-heading"><h3 id="real-title">Quanto sobra acima da inflação?</h3><p>O juro real desconta a inflação do juro nominal: (1 + juro) ÷ (1 + inflação) − 1. Os valores iniciais são a Selic e o IPCA em 12 meses mais recentes, quando disponíveis.</p></div>
+            <div class="lab-split">
+              <div class="economy-calculator-fields">
+                <label for="real-nominal">Juro nominal ao ano (%)</label><div class="lab-range-pair"><input type="range" min="0" max="25" step="0.25" value="10" data-sync="real-nominal" aria-label="Juro nominal, controle deslizante"><input id="real-nominal" type="number" min="-50" max="500" step="0.01" value="10" inputmode="decimal"></div>
+                <label for="real-inflation">Inflação no período (%)</label><div class="lab-range-pair"><input type="range" min="-2" max="15" step="0.1" value="4.5" data-sync="real-inflation" aria-label="Inflação, controle deslizante"><input id="real-inflation" type="number" min="-50" max="500" step="0.01" value="4.5" inputmode="decimal"></div>
+              </div>
+              <div class="economy-calculation-result" aria-live="polite"><span>Juro real</span><strong id="real-result">—</strong><small id="real-explanation">—</small><div class="economy-gauge" aria-hidden="true"><span class="economy-gauge-zero"></span><span class="economy-gauge-marker" id="real-marker"></span></div><small class="lab-split-legend"><span>Negativo</span><span>0%</span><span>Positivo</span></small></div>
+            </div>
           </article>
-          <article class="economy-learning-card economy-calculator">
-            <span class="lab-kicker"><i class="fas fa-gauge-high" aria-hidden="true"></i> Arcabouço fiscal</span><h3>Simule um limite de despesa</h3>
-            <p>Exemplo hipotético da regra de crescimento: parte da variação real da receita, com piso de 0,6% e teto de 2,5% para o crescimento real das despesas, conforme as condições legais.</p>
-            <label for="revenue-growth">Variação real da receita (%)</label><div class="lab-range-pair"><input type="range" min="-5" max="8" step="0.1" value="3" data-sync="revenue-growth" aria-label="Variação real da receita, controle deslizante"><input id="revenue-growth" type="number" min="-20" max="20" step="0.1" value="3" inputmode="decimal"></div>
-            <label class="economy-picker-field"><span class="picker-label">Cumpriu a meta fiscal?</span><span class="picker-select"><i class="fas fa-scale-balanced picker-select-icon" aria-hidden="true"></i><select id="fiscal-target"><option value="yes" data-meta="70%">Sim, cumpriu a meta</option><option value="no" data-meta="50%">Não cumpriu a meta</option></select><i class="fas fa-chevron-down picker-select-chevron" aria-hidden="true"></i></span></label>
-            <div class="economy-calculation-result" aria-live="polite"><span>Crescimento real ilustrativo</span><strong id="fiscal-result">2,1%</strong><small id="fiscal-explanation">70% de 3,0%, dentro do intervalo de 0,6% a 2,5%.</small><div class="economy-rule-band is-interactive" aria-hidden="true"><span class="economy-rule-band-range"></span><span class="economy-rule-band-marker" id="fiscal-marker"></span><small class="economy-rule-band-min">0,6%</small><small class="economy-rule-band-max">2,5%</small></div></div>
+          <article class="lab-panel economy-calculator" aria-labelledby="fiscal-title">
+            <div class="lab-heading"><h3 id="fiscal-title">Simule um limite de despesa</h3><p>Exemplo hipotético da regra de crescimento: parte da variação real da receita, com piso de 0,6% e teto de 2,5% para o crescimento real das despesas, conforme as condições legais.</p></div>
+            <div class="lab-split">
+              <div class="economy-calculator-fields">
+                <label for="revenue-growth">Variação real da receita (%)</label><div class="lab-range-pair"><input type="range" min="-5" max="8" step="0.1" value="3" data-sync="revenue-growth" aria-label="Variação real da receita, controle deslizante"><input id="revenue-growth" type="number" min="-20" max="20" step="0.1" value="3" inputmode="decimal"></div>
+                <label class="economy-picker-field"><span class="picker-label">Cumpriu a meta fiscal?</span><span class="picker-select"><i class="fas fa-scale-balanced picker-select-icon" aria-hidden="true"></i><select id="fiscal-target"><option value="yes" data-meta="70%">Sim, cumpriu a meta</option><option value="no" data-meta="50%">Não cumpriu a meta</option></select><i class="fas fa-chevron-down picker-select-chevron" aria-hidden="true"></i></span></label>
+              </div>
+              <div class="economy-calculation-result" aria-live="polite"><span>Crescimento real ilustrativo</span><strong id="fiscal-result">2,1%</strong><small id="fiscal-explanation">70% de 3,0%, dentro do intervalo de 0,6% a 2,5%.</small><div class="economy-rule-band is-interactive" aria-hidden="true"><span class="economy-rule-band-range"></span><span class="economy-rule-band-marker" id="fiscal-marker"></span><small class="economy-rule-band-min">0,6%</small><small class="economy-rule-band-max">2,5%</small></div></div>
+            </div>
           </article>
         </div>
         <p class="economy-source-note">Simulações educativas com fórmulas simplificadas. A aplicação real do arcabouço depende da legislação vigente, da base de cálculo, de exceções e da apuração oficial das metas.</p>
@@ -347,21 +363,14 @@
 
       <div class="detail-panel economy-detail" id="economy-modal" aria-live="polite"></div>
 
-      <section class="cta-banner" aria-labelledby="economy-kings-economy-title">
-        <div><span class="eyebrow">Família King's</span><h2 id="economy-kings-economy-title">Quer ir além dos indicadores?</h2><p>O King's Economy é o caderno de economia da família King's: cotações da B3, notícias econômicas do dia e lições para iniciantes, com cada termo técnico explicado.</p></div>
-        <a class="cta-button" href="/economy">Abrir o King's Economy</a>
-      </section>
-
-      <section class="cta-banner" aria-labelledby="economy-kings-finance-title">
-        <div><span class="eyebrow">Família King's</span><h2 id="economy-kings-finance-title">Como isso entra no seu bolso?</h2><p>A King's Finance é o caderno de educação financeira para quem vive de salário: calculadoras de salário líquido, 13º, férias e rescisão, além de guias práticos sobre dívidas e direitos.</p></div>
-        <a class="cta-button" href="/finance">Abrir a King's Finance</a>
-      </section>
-
-      <section class="cta-banner" aria-label="King&#39;s Sports"><div><span class="eyebrow">Família King&#39;s</span><h2>Economia também joga futebol</h2><p>Receitas, dívidas e a virada para SAF: o King&#39;s Sports explica de onde vem o dinheiro dos clubes e o que muda quando um clube vira empresa.</p></div><a class="cta-button" href="/sports/explica/receitas-dos-clubes">Ler no King&#39;s Sports</a></section>
-
-      <section class="cta-banner" aria-label="Conteúdo relacionado">
-        <div><span class="eyebrow">Conteúdo relacionado</span><h2>Dinheiro público e orçamento</h2><p>Entenda de onde vêm as receitas do Estado, como os tributos são distribuídos e como as despesas públicas são registradas.</p></div>
-        <a class="cta-button" href="/arrecadacao">Ler sobre dinheiro público</a>
+      <section class="page-section economy-next" aria-labelledby="economy-next-title">
+        <div class="section-heading"><h2 id="economy-next-title">Continue por aqui</h2></div>
+        <div class="economy-next-grid">
+          <a href="/economy"><i class="fas fa-chart-line" aria-hidden="true"></i><strong>King's Economy</strong><span>Cotações da B3, notícias econômicas do dia e lições para iniciantes, com cada termo técnico explicado.</span></a>
+          <a href="/finance"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><strong>King's Finance</strong><span>Calculadoras de salário líquido, 13º, férias e rescisão, além de guias práticos sobre dívidas e direitos.</span></a>
+          <a href="/sports/explica/receitas-dos-clubes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8v3a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1a4 4 0 0 0 4 4M16 6h3v1a4 4 0 0 1-4 4M12 11v5m-4 4h8m-7-4h6l1 4H8l1-4Z"/></svg><strong>King's Sports</strong><span>De onde vem o dinheiro dos clubes de futebol e o que muda quando um clube vira empresa.</span></a>
+          <a href="/arrecadacao"><i class="fas fa-landmark" aria-hidden="true"></i><strong>Dinheiro público e orçamento</strong><span>De onde vêm as receitas do Estado, como os tributos são distribuídos e como as despesas são registradas.</span></a>
+        </div>
       </section>
     </main>
     <div id="footer"></div>

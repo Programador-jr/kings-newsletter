@@ -47,74 +47,6 @@
   min-height: 42px;
 }
 
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .55rem;
-  margin-top: 1.5rem;
-}
-
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-stat {
-  display: grid;
-  gap: .12rem;
-  min-width: 112px;
-  padding: .7rem .85rem;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--card-bg);
-}
-
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-stat strong {
-  color: var(--primary);
-  font-size: 1.2rem;
-  font-variant-numeric: tabular-nums;
-}
-
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-stat-label {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-spectrum-panel {
-  display: grid;
-  gap: .6rem;
-  margin-top: .8rem;
-}
-
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-spectrum-panel .atlas-book-spectrum-label {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-spectrum-panel .atlas-book-spectrum-bar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .45rem;
-}
-
-.dedicated-catalog-page .catalog-spectrum-panel .atlas-book-spectrum-segment {
-  min-height: 40px;
-  border-top: 2px solid var(--c, var(--primary));
-  border-radius: 7px;
-  background: var(--bg-container);
-  transition: border-color 160ms ease, background-color 160ms ease;
-}
-
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-spectrum-panel .atlas-book-spectrum-segment b {
-  color: var(--text-main);
-  font-size: 0.75rem;
-  font-weight: 650;
-}
-
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-spectrum-panel .atlas-book-spectrum-segment em {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-
 .dedicated-catalog-page .catalog-generic-view .atlas-controls-shell {
   margin-bottom: 1.6rem;
 }
@@ -209,18 +141,8 @@
   scroll-margin-top: 1rem;
 }
 
-:is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-profile-dialog .catalog-profile-axis-list {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 :is(.dedicated-parties-page, .dedicated-personalities-page) [hidden] {
   display: none !important;
-}
-
-@media (max-width: 1000px) {
-  .dedicated-catalog-page .catalog-spectrum-panel .atlas-book-spectrum-bar {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 768px) {
@@ -240,10 +162,6 @@
     flex: 1 1 180px;
   }
 
-  .dedicated-catalog-page .catalog-spectrum-panel .atlas-book-spectrum-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   :is(.dedicated-parties-page, .dedicated-personalities-page) #catalog-featured,
   :is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-section {
     margin-right: var(--catalog-content-gutter);
@@ -256,16 +174,7 @@
   }
 }
 
-@media (max-width: 640px) {
-  :is(.dedicated-parties-page, .dedicated-personalities-page) .catalog-profile-dialog .catalog-profile-axis-list {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 520px) {
-  :is(.dedicated-parties-page, .dedicated-countries-page) .catalog-spectrum-panel .atlas-book-spectrum-bar {
-    grid-template-columns: 1fr;
-  }
 
   .dedicated-catalog-page #catalog-featured-grid,
   .dedicated-catalog-page #catalog-generic-grid {

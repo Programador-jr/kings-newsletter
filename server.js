@@ -134,7 +134,8 @@ app.get('/teste-politico', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/teste-politico.html'));
 });
 
-app.get('/resultado-politico', (req, res) => {
+// O exemplo usa a mesma página; ideology-quiz.js reconhece o endereço e mostra um perfil fictício.
+app.get(['/resultado-politico', '/resultado-exemplo'], (req, res) => {
   res.sendFile(path.join(__dirname, 'public/results-12axes.html'));
 });
 

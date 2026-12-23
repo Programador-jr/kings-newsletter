@@ -951,3 +951,52 @@ window.addEventListener("load", () => {
   installScript.defer = true;
   document.body.append(installScript);
 }, { once: true });
+
+/*
+ * Pop-ups que sobem da base da tela (estilo em components.css): arrastar o topo
+ * para baixo fecha, pelo mesmo caminho do Esc ou do toque no fundo.
+ */
+(() => {
+  const SHEETS = "dialog[open], .detail-panel.open .detail-panel-dialog, .subscription-popup[aria-hidden='false'] .subscription-popup-card";
+  const GRAB_AREA = 56;
+  const CLOSE_AT = 90;
+  let drag = null;
+
+  const dismiss = (sheet) => {
+    if (sheet.tagName === "DIALOG") {
+      if (sheet.dispatchEvent(new Event("cancel", { cancelable: true }))) sheet.close();
+      return;
+    }
+    sheet.parentElement?.querySelector(".detail-panel-backdrop, .subscription-popup-backdrop")?.click();
+  };
+
+  document.addEventListener("touchstart", (event) => {
+    drag = null;
+    if (event.touches.length !== 1 || !(event.target instanceof Element)) return;
+    const sheet = event.target.closest(SHEETS);
+    if (!sheet || event.target.closest("button, a, input, select, textarea")) return;
+    const y = event.touches[0].clientY;
+    const offset = y - sheet.getBoundingClientRect().top;
+    if (offset < 0 || offset > GRAB_AREA) return;
+    drag = { sheet, start: y, distance: 0 };
+  }, { passive: true });
+
+  document.addEventListener("touchmove", (event) => {
+    if (!drag) return;
+    drag.distance = Math.max(0, event.touches[0].clientY - drag.start);
+    if (event.cancelable) event.preventDefault();
+    drag.sheet.style.setProperty("transition", "none");
+    drag.sheet.style.setProperty("translate", `0 ${drag.distance}px`);
+  }, { passive: false });
+
+  const finish = (cancelled) => {
+    if (!drag) return;
+    const { sheet, distance } = drag;
+    drag = null;
+    sheet.style.removeProperty("transition");
+    sheet.style.removeProperty("translate");
+    if (!cancelled && distance > CLOSE_AT) dismiss(sheet);
+  };
+  document.addEventListener("touchend", () => finish(false));
+  document.addEventListener("touchcancel", () => finish(true));
+})();

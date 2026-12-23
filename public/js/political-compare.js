@@ -112,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
     byKey: new Map(),
     selected: [],
     query: "",
+    kind: "",
     activeIndex: -1,
     countryMode: "current",
     partyMode: "current"
@@ -674,9 +675,12 @@ document.addEventListener("DOMContentLoaded", () => {
     return { score: stats.score, shared: stats.shared };
   };
 
-  const nearestEntries = () => {
+  const ofKind = (entry) =>
+    !state.kind || entry.group === state.kind || (state.kind === "paises" && entry.group === "regimes");
+
+  // Perfis ainda não escolhidos, do mais próximo ao mais distante da seleção.
+  const rankedEntries = () => {
     const selected = state.selected;
-    if (!selected.length) return featuredEntries();
     const scored = [];
     state.entries.forEach((entry) => {
       if (isSelected(entry.key)) return;
@@ -694,8 +698,14 @@ document.addEventListener("DOMContentLoaded", () => {
       .sort((first, second) =>
         second.score - first.score ||
         first.entry.name.localeCompare(second.entry.name, "pt-BR"))
-      .slice(0, 9)
       .map(({ entry }) => entry);
+  };
+
+  const suggestedEntries = () => {
+    const pool = state.selected.length
+      ? rankedEntries()
+      : [...new Set([...featuredEntries(), ...(state.kind ? state.entries : [])])];
+    return pool.filter(ofKind).slice(0, 9);
   };
 
   const featuredEntries = () => {
@@ -716,9 +726,9 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const findMatches = (query) => {
-    const available = state.entries.filter((entry) => !isSelected(entry.key));
+    const available = state.entries.filter((entry) => ofKind(entry) && !isSelected(entry.key));
     const normalized = normalize(query);
-    if (!normalized) return nearestEntries().filter((entry) => !isSelected(entry.key)).slice(0, 9);
+    if (!normalized) return suggestedEntries();
     const tokens = normalized.split(/\s+/).filter(Boolean);
     return available
       .map((entry) => {
@@ -780,13 +790,24 @@ document.addEventListener("DOMContentLoaded", () => {
         loading: "lazy",
         decoding: "async"
       });
-      if (item.imageNote) image.title = item.imageNote;
       image.addEventListener("error", () => image.replaceWith(fallback), { once: true });
       holder.append(image);
     } else {
       holder.append(fallback);
     }
     return holder;
+  };
+
+  // Ícone do perfil nas réguas dos 12 eixos.
+  const axisAvatar = (entry) => {
+    const { path, variant } = imageInfoFor(entry);
+    return globalThis.AxisRow.avatar({
+      src: path,
+      initials: ["paises", "regimes", "partidos"].includes(entry.group)
+        ? entry.item.sigla || initials(entry.name)
+        : initials(entry.name),
+      kind: variant.replace("is-", "")
+    });
   };
 
   const profileCard = (entry, index) => {
@@ -817,15 +838,6 @@ document.addEventListener("DOMContentLoaded", () => {
       "div",
       { class: "compare-profile-foot" },
       el(
-        "span",
-        { class: "compare-profile-slot" },
-        el("i", {
-          class: `compare-dot is-series-${index}`,
-          style: { "--dot": `var(--compare-${SERIES[index]})` }
-        }),
-        `Perfil ${index + 1}`
-      ),
-      el(
         "a",
         { class: "compare-profile-link", href: catalogUrlFor(entry) },
         el("span", { text: "Ver ficha" }),
@@ -838,29 +850,26 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const renderSelected = () => {
-    elements.selected.replaceChildren(...state.selected.map((entry, index) => profileCard(entry, index)));
-  };
-
-  const renderStats = () => {
-    elements.stats.replaceChildren(
-      el("span", {}, el("strong", { text: String(state.entries.length) }), " perfis"),
-      el("span", {}, el("strong", { text: String(groups.length) }), " coleções"),
-      el("span", {}, el("strong", { text: String(data.axes.length) }), " eixos")
-    );
+    const slots = state.selected.map((entry, index) => profileCard(entry, index));
+    for (let index = slots.length; index < MAX_PROFILES; index += 1) {
+      const slot = el(
+        "button",
+        { class: "compare-slot", type: "button" },
+        el("span", { class: "compare-slot-number", "aria-hidden": "true", text: String(index + 1) }),
+        el("span", { text: index === 2 ? "Terceiro perfil, se quiser" : `Escolher o ${index ? "segundo" : "primeiro"} perfil` })
+      );
+      slot.addEventListener("click", () => elements.input.focus());
+      slots.push(slot);
+    }
+    elements.selected.replaceChildren(...slots);
   };
 
   const renderLegend = () => {
     elements.legend.replaceChildren();
-    state.selected.forEach((entry, index) => {
-      elements.legend.append(
-        el(
-          "span",
-          { class: `is-series-${index}` },
-          el("i", { style: { "--dot": `var(--compare-${SERIES[index]})` }, "aria-hidden": "true" }),
-          entry.name
-        )
-      );
-    });
+    elements.legend.append(...globalThis.AxisRow.legend(state.selected.map((entry) => ({
+      name: entry.name,
+      avatar: () => axisAvatar(entry)
+    }))));
   };
 
   const renderPairs = () => {
@@ -879,22 +888,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const card = el("article", { class: "compare-pair" });
       card.style.setProperty("--pair-a", `var(--compare-${SERIES[first]})`);
       card.style.setProperty("--pair-b", `var(--compare-${SERIES[second]})`);
-      const pairSide = (entry, index) => el(
+      const pairSide = (entry) => el(
         "span",
         { class: "compare-pair-side" },
-        el("i", {
-          class: `is-series-${index}`,
-          style: { "--dot": `var(--compare-${SERIES[index]})` },
-          "aria-hidden": "true"
-        }),
+        axisAvatar(entry),
         el("span", { class: "compare-pair-name", text: entry.name })
       );
       const names = el(
         "div",
         { class: "compare-pair-names" },
-        pairSide(state.selected[first], first),
+        pairSide(state.selected[first]),
         icon("fa-arrows-left-right"),
-        pairSide(state.selected[second], second)
+        pairSide(state.selected[second])
       );
       const score = el("strong", {
         class: "compare-pair-score",
@@ -911,11 +916,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
-  const valueChip = (entry, value, index) => {
+  const valueChip = (entry, value) => {
     const chip = el("span", { class: `compare-value${value == null ? " is-unknown" : ""}` });
-    chip.style.setProperty("--marker", `var(--compare-${SERIES[index]})`);
     chip.append(
-      el("i", { "aria-hidden": "true" }),
+      axisAvatar(entry),
       el(
         "span",
         {},
@@ -937,19 +941,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const opposite = stats.filter((stat) => stat.opposite);
     const names = state.selected.map((entry) => entry.name);
 
-    elements.summary.textContent = agreement && divergence
-      ? `Comparando ${names.join(", ")}. A maior convergência aparece em ${agreement.axis.name}; a maior distância, em ${divergence.axis.name}.`
-      : `Comparando ${names.join(", ")}. Não há eixos suficientes em comum para resumir a distância.`;
+    elements.summary.textContent = `${names.join(" e ").replace(/ e (?=.* e )/, ", ")} nos 12 eixos.`;
 
-    const createCard = ({ kicker, heading, text, values, className, href }) => {
+    const createCard = ({ kicker, symbol, heading, text, values, className, href }) => {
       const card = el("article", { class: `compare-readout-card${className ? ` ${className}` : ""}` });
       const title = el("h4");
        if (href) title.append(axisInfoButton({ id: href.split("#eixo-")[1], name: heading }, heading, "compare-readout-axis-trigger"));
       else title.textContent = heading;
-      card.append(el("span", { class: "compare-kicker", text: kicker }), title, el("p", { text }));
+      card.append(el("span", { class: "compare-kicker" }, icon(symbol), kicker), title, el("p", { text }));
       if (values?.length) {
         const list = el("div", { class: "compare-readout-values" });
-        values.forEach(({ entry, value, index }) => list.append(valueChip(entry, value, index)));
+        values.forEach(({ entry, value }) => list.append(valueChip(entry, value)));
         card.append(list);
       }
       return card;
@@ -959,8 +961,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (agreement) {
       readoutCards.push(createCard({
         kicker: "Onde mais concordam",
+        symbol: "fa-check",
+        className: "is-agreement",
         heading: agreement.axis.name,
-        text: `A amplitude entre as posições é de ${formatPoints(agreement.spread)} neste eixo.`,
+        text: `Diferença de ${formatPoints(agreement.spread)} neste eixo.`,
         values: agreement.points.map((point) => ({ ...point, entry: point.entry })),
          href: `/teste-politico#eixo-${agreement.axis.id}`
       }));
@@ -968,14 +972,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (divergence) {
       readoutCards.push(createCard({
         kicker: "Onde mais divergem",
+        symbol: "fa-xmark",
+        className: "is-divergence",
         heading: divergence.axis.name,
-        text: `A amplitude entre as posições é de ${formatPoints(divergence.spread)} neste eixo.`,
+        text: `Diferença de ${formatPoints(divergence.spread)} neste eixo.`,
         values: divergence.points.map((point) => ({ ...point, entry: point.entry })),
          href: `/teste-politico#eixo-${divergence.axis.id}`
       }));
     }
     readoutCards.push(createCard({
       kicker: "Lados opostos",
+      symbol: "fa-arrows-left-right",
       heading: opposite.length
         ? `${opposite.length} ${opposite.length === 1 ? "eixo" : "eixos"} em polos contrários`
         : "Nenhum eixo em polos contrários",
@@ -990,63 +997,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderAxes = (stats) => {
     elements.axes.replaceChildren();
     stats.forEach((stat) => {
-      const row = el("article", { class: `compare-axis${stat.opposite ? " is-opposite" : ""}` });
-      row.dataset.axis = stat.axis.id;
-      row.style.setProperty("--axis-color", "var(--primary)");
-      row.style.setProperty("--axis-a-color", stat.axis.aColor || "var(--primary)");
-      row.style.setProperty("--axis-b-color", stat.axis.bColor || "var(--compare-b)");
-      const note = stat.spread == null
-        ? "Comparação parcial"
-      : `${formatPoints(stat.spread)} de amplitude${stat.opposite ? ", em lados opostos" : ""}`;
-      const head = el(
-        "div",
-        { class: "compare-axis-head" },
-        el("span", { class: "compare-axis-name" },
-          el("strong", {}, axisInfoButton(stat.axis, stat.axis.name, "compare-axis-name-trigger")),
-          axisInfoButton(stat.axis, "?", "compare-axis-help")
-        ),
-        el("span", { class: "compare-axis-note", text: note })
-      );
-
-      const track = el("div", {
-        class: "compare-track",
-        role: "img",
-        "aria-label": [
-          stat.axis.name,
-          ...stat.points.map((point) =>
-            point.value == null ? `${point.entry.name}: sem posição definida` : `${point.entry.name}: ${formatPercent(point.value)}`
-          )
-        ].join(", ")
-      });
-      stat.points.forEach((point) => {
-        if (point.value == null) return;
-        const marker = el("span", {
-          class: `compare-marker is-series-${point.index}`,
-          title: `${point.entry.name}: ${formatPercent(point.value)}`
-        });
-        marker.style.setProperty("--axis-color", `var(--compare-${SERIES[point.index]})`);
-        marker.style.setProperty("left", `${100 - point.value}%`);
-        marker.setAttribute("aria-hidden", "true");
-        track.append(marker);
-      });
-      track.append(el("span", { class: "compare-track-center", "aria-hidden": "true" }));
-
-      const poles = el(
-        "div",
-        { class: "compare-poles" },
-        ...["a", "b"].map((pole) => {
-          const node = el("span", {});
-          if (axisIcons?.create) node.append(axisIcons.create(stat.axis.id, pole, 14));
-          node.append(document.createTextNode(stat.axis[pole]));
-          return node;
-        })
-      );
-
-      const values = el("div", { class: "compare-values" });
-      stat.points.forEach((point) => values.append(valueChip(point.entry, point.value, point.index)));
-
-      row.append(head, track, poles, values);
-      elements.axes.append(row);
+      elements.axes.append(globalThis.AxisRow.create({
+        axis: stat.axis,
+        tag: "div",
+        points: stat.points.map((point) => ({
+          name: point.entry.name,
+          value: point.value,
+          avatar: () => axisAvatar(point.entry)
+        })),
+        note: stat.spread == null
+          ? "Comparação parcial"
+          : `${formatPoints(stat.spread)} de amplitude${stat.opposite ? ", em lados opostos" : ""}`,
+        help: {
+          label: `Ver explicação do eixo ${stat.axis.name}`,
+          attrs: { "data-axis-info": stat.axis.id }
+        }
+      }));
     });
   };
 
@@ -1065,7 +1031,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "span",
         { class: "compare-ring-label" },
         el("strong", { text: formatPercent(score) }),
-        el("small", { text: "match" })
+        el("small", { text: "afinidade" })
       )
     );
     return ring;
@@ -1116,47 +1082,12 @@ document.addEventListener("DOMContentLoaded", () => {
         loading: "lazy",
         decoding: "async"
       });
-      if (item.imageNote) imageElement.title = item.imageNote;
       imageElement.addEventListener("error", () => visual.remove(), { once: true });
       visual.append(imageElement);
 
-      const isLogo = Boolean(item.logoPath);
-      const credit = isLogo ? item.logoSourceName : item.imageCredit;
-      const creditUrl = isLogo ? item.logoSourceUrl : item.imageSourceUrl;
-      if (credit) {
-        const caption = el("figcaption", {}, `Imagem: ${credit}`);
-        if (creditUrl) {
-          caption.append(
-            document.createTextNode(" · "),
-            el("a", {
-              href: creditUrl,
-              target: "_blank",
-              rel: "noopener noreferrer",
-              text: "origem"
-            })
-          );
-        }
-        visual.append(caption);
-      }
       card.append(visual);
     } else if (isUnverifiedImage(item)) {
-      const note = el(
-        "p",
-        { class: "compare-image-note" },
-        "Imagem não exibida: licença não verificada."
-      );
-      if (item.imageSourceUrl) {
-        note.append(
-          document.createTextNode(" "),
-          el("a", {
-            href: item.imageSourceUrl,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            text: "Ver origem"
-          })
-        );
-      }
-      card.append(note);
+      card.append(el("p", { class: "compare-image-note" }, "Imagem não exibida: licença não verificada."));
     }
 
     const info = el(
@@ -1565,7 +1496,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const name = el("strong", {});
       if (axisIcons?.create) name.append(axisIcons.create(axis.id, key, 16));
       name.append(document.createTextNode(axis[key]));
-      return el("article", {}, name, axis[`${key}Desc`] ? el("p", { text: axis[`${key}Desc`] }) : null);
+      return el("article", { style: { "--tone": axis[`${key}Color`] } }, name, axis[`${key}Desc`] ? el("p", { text: axis[`${key}Desc`] }) : null);
     };
     const body = el(
       "div",
@@ -1575,23 +1506,12 @@ document.addEventListener("DOMContentLoaded", () => {
       axis.explanation?.topics ? block("Temas avaliados", el("p", {}, richText(axis.explanation.topics))) : null,
       axis.explanation?.operationalization
         ? block("Como as afirmações medem o eixo", el("p", {}, richText(axis.explanation.operationalization)))
-        : null,
-      el(
-        "div",
-        { class: "compare-axis-dialog-footer" },
-        el(
-          "a",
-          { class: "compare-axis-dialog-link", href: `/teste-politico#eixo-${encodeURIComponent(axis.id)}` },
-          "Ver no guia dos 12 eixos",
-          icon("fa-arrow-right")
-        )
-      )
+        : null
     );
     const heading = el(
       "div",
       { class: "compare-axis-dialog-heading" },
-      el("span", { class: "eyebrow", text: "Eixo político" }),
-      el("h2", { id: "compare-axis-dialog-title", text: axis.name }),
+      el("h2", { id: "compare-axis-dialog-title", text: `Sobre o eixo ${axis.name}` }),
       axis.pergunta ? el("p", { class: "compare-axis-dialog-subtitle", text: axis.pergunta }) : null
     );
     dialog.replaceChildren(el("div", { class: "compare-axis-dialog-shell" }, el("div", { class: "compare-axis-dialog-head" }, heading, close), body));
@@ -1678,8 +1598,13 @@ document.addEventListener("DOMContentLoaded", () => {
       optionButtons.push(option.querySelector("button"));
       elements.options.append(option);
     });
+    const opening = elements.options.hidden;
     elements.options.hidden = false;
     elements.input.setAttribute("aria-expanded", "true");
+    // Se a lista passa do fim da tela (ou do menu do celular), sobe a busca.
+    if (opening && elements.options.getBoundingClientRect().bottom > window.innerHeight - 80) {
+      elements.picker.scrollIntoView({ block: "start" });
+    }
   };
 
   const choose = (entry) => {
@@ -1691,10 +1616,23 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.status.textContent = `${entry.name} adicionado à comparação.`;
     render();
     if (state.selected.length >= MAX_PROFILES) {
-      elements.selected.querySelector(".compare-profile-remove:last-of-type")?.focus({ preventScroll: true });
+      elements.clear.focus({ preventScroll: true });
     } else {
       elements.input.focus({ preventScroll: true });
+      closeSuggestions();
     }
+  };
+
+  // Comparações prontas e sugestões: adiciona e leva direto ao resultado.
+  const compareNow = (entries) => {
+    state.selected.push(...entries);
+    closeSuggestions();
+    elements.status.textContent = `Comparando ${state.selected.map((entry) => entry.name).join(", ")}.`;
+    render();
+    elements.resultsTitle.focus({ preventScroll: true });
+    // No celular os cartões ocupam a tela toda: vai para o resultado.
+    const narrow = window.matchMedia("(max-width: 768px)").matches;
+    (narrow ? elements.results : elements.workbench).scrollIntoView({ block: "start" });
   };
 
   const removeEntry = (key) => {
@@ -1703,7 +1641,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const [removed] = state.selected.splice(index, 1);
     elements.status.textContent = `${removed.name} removido da comparação.`;
     render();
-    elements.input.focus({ preventScroll: true });
+    (state.selected.length ? elements.clear : elements.title).focus({ preventScroll: true });
   };
 
   const renderPicker = () => {
@@ -1711,25 +1649,53 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.picker.hidden = full;
     elements.limit.hidden = !full;
     elements.clear.hidden = state.selected.length === 0;
-    elements.hint.hidden = full;
-    if (state.selected.length === 0) {
-      elements.hint.textContent = "Comece por uma ideologia, personalidade, país, regime, partido ou valor.";
-    } else {
-      elements.hint.textContent = "Adicione outro perfil para comparar os 12 eixos.";
-    }
+  };
+
+  const STARTERS = [
+    ["Dois economistas", ["personalidades:keynes", "personalidades:hayek"]],
+    ["Dois países", ["paises:brasil", "paises:estados-unidos"]],
+    ["Dois partidos", ["partidos:pt", "partidos:pl"]],
+    ["Três ideologias", ["ideologias:social-democracia", "ideologias:liberalismo", "ideologias:conservadorismo"]]
+  ];
+
+  const starterButton = (entries, label) => {
+    const button = el(
+      "button",
+      { class: "compare-starter", type: "button" },
+      el("span", { class: "compare-starter-avatars" }, ...entries.map((entry) => avatarFor(entry))),
+      el(
+        "span",
+        { class: "compare-starter-text" },
+        el("small", { text: label }),
+        el("strong", { text: entries.map((entry) => entry.name).join(" e ").replace(/ e (?=.* e )/, ", ") })
+      )
+    );
+    button.addEventListener("click", () => compareNow(entries));
+    return button;
   };
 
   const renderEmpty = () => {
-    const empty = state.selected.length < 2;
-    elements.empty.hidden = !empty;
-    if (!empty) return;
+    elements.empty.hidden = state.selected.length >= 2;
+    if (elements.empty.hidden) return;
+    let title = "Ou comece por uma comparação pronta";
+    let buttons;
+    if (state.selected.length) {
+      const [chosen] = state.selected;
+      const ranked = rankedEntries().filter((entry) => entry.group === chosen.group);
+      title = `Sugestões para comparar com ${chosen.name}`;
+      buttons = [
+        ...ranked.slice(0, 2).map((entry) => starterButton([entry], "Dos mais próximos")),
+        ...ranked.slice(2).slice(-2).reverse().map((entry) => starterButton([entry], "Dos mais distantes"))
+      ];
+    } else {
+      buttons = STARTERS
+        .map(([label, keys]) => [keys.map((key) => state.byKey.get(key)), label])
+        .filter(([entries]) => entries.every(Boolean))
+        .map(([entries, label]) => starterButton(entries, label));
+    }
     elements.empty.replaceChildren(
-      icon("fa-code-compare"),
-      el("p", {
-        text: state.selected.length === 0
-          ? "Selecione dois ou três perfis do catálogo para comparar as posições nos 12 eixos."
-          : "Agora escolha mais um perfil no campo acima para liberar a comparação lado a lado."
-      })
+      el("h3", { text: title }),
+      el("div", { class: "compare-starters" }, ...buttons)
     );
   };
 
@@ -1873,14 +1839,47 @@ document.addEventListener("DOMContentLoaded", () => {
       renderSuggestions();
     });
     elements.input.addEventListener("focus", renderSuggestions);
+    elements.input.addEventListener("click", () => {
+      if (elements.options.hidden) renderSuggestions();
+    });
+    const kinds = [...elements.kinds.querySelectorAll("[data-kind]")];
+    kinds.forEach((button) => button.addEventListener("click", () => {
+      state.kind = button.dataset.kind;
+      kinds.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      renderSuggestions();
+    }));
+    const tabs = [...elements.sections.querySelectorAll("[role=tab]")];
+    const selectTab = (index, focus = false) => tabs.forEach((tab, position) => {
+      const active = position === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+      if (active && focus) tab.focus();
+    });
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectTab(index));
+      tab.addEventListener("keydown", (event) => {
+        const next = {
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          ArrowRight: (index + 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        selectTab(next, true);
+      });
+    });
+    selectTab(0);
     elements.clear.addEventListener("click", () => {
       if (!state.selected.length) return;
       state.selected = [];
       elements.input.value = "";
+      elements.kinds.querySelector("[data-kind='']").click();
       closeSuggestions();
       elements.status.textContent = "Seleção limpa.";
       render();
-      elements.input.focus({ preventScroll: true });
+      elements.title.focus({ preventScroll: true });
     });
     document.addEventListener("pointerdown", (event) => {
       if (!elements.picker.contains(event.target)) closeSuggestions();
@@ -1911,12 +1910,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const cacheElements = () => {
     elements = {
       workbench: document.getElementById("compare-workbench"),
-      stats: document.getElementById("compare-stats"),
       selected: document.getElementById("compare-selected"),
       picker: document.getElementById("compare-picker"),
       input: document.getElementById("compare-search"),
       options: document.getElementById("compare-options"),
-      hint: document.getElementById("compare-hint"),
+      kinds: document.getElementById("compare-kinds"),
+      title: document.getElementById("compare-selection-title"),
+      resultsTitle: document.getElementById("compare-results-title"),
+      sections: document.getElementById("compare-sections"),
       limit: document.getElementById("compare-limit"),
       status: document.getElementById("compare-status"),
       clear: document.getElementById("compare-clear"),
@@ -1961,7 +1962,6 @@ document.addEventListener("DOMContentLoaded", () => {
       groups = buildGroups();
       buildEntries();
       state.selected = parseUrl();
-      renderStats();
       bindEvents();
       render();
       elements.workbench.setAttribute("aria-busy", "false");

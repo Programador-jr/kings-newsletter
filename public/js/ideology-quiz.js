@@ -21,6 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const nextButton = document.getElementById("quiz-next");
   const autoAdvance = document.getElementById("quiz-auto-advance");
   const autoAdvanceLabel = document.getElementById("quiz-auto-advance-label");
+  const swapButton = document.getElementById("quiz-swap");
+  const leaveButton = document.getElementById("quiz-leave");
   const helpButton = document.getElementById("quiz-help-button");
   const helpDialog = document.getElementById("quiz-help-dialog");
   const helpContent = document.getElementById("quiz-help-content");
@@ -62,10 +64,12 @@ document.addEventListener("DOMContentLoaded", () => {
       axisIcon.className = "fas fa-compass";
       return;
     }
-    axisPillHost.replaceChildren(
-      axisIcons.create(axis.id, "a", 15),
-      axisIcons.create(axis.id, "b", 15)
-    );
+    axisPillHost.replaceChildren(...["a", "b"].map((pole) => {
+      const chip = document.createElement("span");
+      chip.style.background = axis[`${pole}Color`] || "var(--primary)";
+      chip.append(axisIcons.create(axis.id, pole, 15));
+      return chip;
+    }));
   };
 
   const showArchetypePillIcon = (name) => {
@@ -75,16 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // Cabeçalho editorial das seções do resultado, no mesmo padrão das demais páginas.
-  const createSectionHeading = ({ eyebrow, title, lead, id, level = 2, compact = false }) => {
+  const createSectionHeading = ({ title, lead, id, level = 2, compact = false }) => {
     const wrapper = document.createElement("div");
     wrapper.className = compact ? "results-subheading" : "section-heading";
     const text = document.createElement("div");
-    if (eyebrow && !compact) {
-      const label = document.createElement("span");
-      label.className = "eyebrow";
-      label.textContent = eyebrow;
-      text.append(label);
-    }
     const heading = document.createElement(level === 3 ? "h3" : "h2");
     if (id) heading.id = id;
     heading.textContent = title;
@@ -138,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
       v: 1,
       mode: selectedMode,
       answers: selectedQuestions.map((_, index) => answers[index] ?? null),
+      ids: selectedQuestions.map(({ id }) => id),
       current,
       stage,
       archetypeIndex,
@@ -172,9 +171,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const legacyToAtlas = (values) => catalog.axes.map((axis, index) =>
     axis.invert ? 100 - values[index] : values[index]);
 
-  const safeDecodeProfile = (param = "perfil") => {
+  const safeDecodeProfile = (param = "perfil", params = new URLSearchParams(window.location.search)) => {
     try {
-      const params = new URLSearchParams(window.location.search);
       const encoded = params.get(param);
       if (!encoded || !/^[A-Za-z0-9_-]{16,160}$/.test(encoded)) return null;
       const binary = atob(encoded.replace(/-/g, "+").replace(/_/g, "/"));
@@ -188,8 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  const referenceProfile = () => {
-    const params = new URLSearchParams(window.location.search);
+  const referenceProfile = (params = new URLSearchParams(window.location.search)) => {
     const keys = ["est", "rep", "pod", "imi", "dip", "int", "eco", "con", "com", "rel", "mor", "tec"];
     const values = keys.map((key) => Number(params.get(key)));
     if (keys.some((key) => !params.has(key)) || values.some((value) => !Number.isFinite(value) || value < 0 || value > 100)) return null;
@@ -201,6 +198,40 @@ document.addEventListener("DOMContentLoaded", () => {
     let binary = "";
     bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
     return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  };
+
+  // Link do resultado: quem abrir vê este perfil e pode compará-lo com o próprio.
+  const profileLink = (profile) => {
+    const url = new URL("/resultado-politico", window.location.origin);
+    url.searchParams.set("perfil", encodeProfile(profile));
+    url.searchParams.set("v", "2");
+    return url.toString();
+  };
+
+  // Lê o perfil de um link de resultado colado; null quando o texto não é um deles.
+  const profileFromLink = (text) => {
+    try {
+      const { searchParams } = new URL(String(text).trim(), window.location.origin);
+      return safeDecodeProfile("perfil", searchParams) || referenceProfile(searchParams);
+    } catch {
+      return null;
+    }
+  };
+
+  const bindCopyLink = (button, label, link) => {
+    const reset = () => { button.innerHTML = `<i class="fas fa-link" aria-hidden="true"></i> ${label}`; };
+    let timer = 0;
+    reset();
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+        button.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Link copiado';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(reset, 2600);
+      } catch {
+        window.prompt("Copie este link para compartilhar o resultado:", link);
+      }
+    });
   };
 
   const evenlySpaced = (items, count) => {
@@ -232,62 +263,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const resultsEmpty = document.getElementById("results-empty");
 
+  // Um eixo por vez: a pergunta em disputa e os dois lados, cada um com a sua cor.
   const renderAxisGuide = (axes) => {
-    const grid = document.getElementById("quiz-axis-guide-grid");
-    if (!grid || !Array.isArray(axes)) return;
-    grid.replaceChildren(...axes.map((axis, index) => {
-      const card = document.createElement("article");
-      card.className = "quiz-axis-card";
-      if (axis.id) card.id = `eixo-${axis.id}`;
-      const number = document.createElement("span");
-      number.className = "quiz-axis-number";
-      number.textContent = String(index + 1).padStart(2, "0");
-      const title = document.createElement("h3");
-      title.textContent = axis.name;
-      const poles = document.createElement("div");
-      poles.className = "quiz-axis-poles";
-      const low = document.createElement("span");
-      const lowIcon = axisIconNode(axis, "a");
-      if (lowIcon) low.append(lowIcon);
-      low.append(document.createTextNode(axis.a || axis.low));
-      const arrow = document.createElement("span");
-      arrow.textContent = "↔";
-      const high = document.createElement("span");
-      const highIcon = axisIconNode(axis, "b");
-      if (highIcon) high.append(highIcon);
-      high.append(document.createTextNode(axis.b || axis.high));
-      poles.append(low, arrow, high);
-      const description = document.createElement("p");
-      description.textContent = axis.aDesc || axis.description || "Compara duas formas de organizar a vida política.";
-
-      const methodology = axis.methodology || {};
-      const construct = document.createElement("div");
-      construct.className = "quiz-axis-method";
-      const constructLabel = document.createElement("strong");
-      constructLabel.textContent = "Constructo:";
-      const constructText = document.createElement("span");
-      constructText.textContent = methodology.construct || "Dimensão política específica do questionário.";
-      construct.append(constructLabel, constructText);
-
-      const limit = document.createElement("div");
-      limit.className = "quiz-axis-limit";
-      const limitLabel = document.createElement("strong");
-      limitLabel.textContent = "Não mede:";
-      const limitText = document.createElement("span");
-      limitText.textContent = methodology.notMeasured || "Outras dimensões do teste em conjunto.";
-      limit.append(limitLabel, limitText);
-
-      const risk = document.createElement("div");
-      risk.className = "quiz-axis-risk";
-      const riskLabel = document.createElement("strong");
-      riskLabel.textContent = "Risco:";
-      const riskText = document.createElement("span");
-      riskText.textContent = methodology.risk || "Interpretar o eixo como ciência definitiva seria inadequado.";
-      risk.append(riskLabel, riskText);
-
-      card.append(number, title, poles, description, construct, limit, risk);
-      return card;
-    }));
+    const host = document.getElementById("quiz-axis-explorer");
+    if (!host || !Array.isArray(axes)) return;
+    const side = (axis, key) => {
+      const box = document.createElement("div");
+      box.className = "quiz-axis-side";
+      box.style.setProperty("--pole", axis[`${key}Color`] || "var(--primary)");
+      const icon = axisIconNode(axis, key);
+      const name = document.createElement("h4");
+      name.textContent = axis[key];
+      const text = document.createElement("p");
+      text.textContent = axis[`${key}Desc`] || "";
+      if (icon) box.append(icon);
+      box.append(name, text);
+      return box;
+    };
+    const indexFromHash = () => axes.findIndex(({ id }) => window.location.hash === `#eixo-${id}`);
+    const { tabs, panel, select } = createTabs({
+      id: "eixos",
+      label: "Eixos",
+      start: Math.max(0, indexFromHash()),
+      modes: axes.map((axis) => ({ key: axis.id, label: axis.name, tabId: `eixo-${axis.id}` })),
+      onSelect: (key, target) => {
+        const axis = axes.find(({ id }) => id === key);
+        const question = document.createElement("h3");
+        question.textContent = axis.pergunta;
+        const sides = document.createElement("div");
+        sides.className = "quiz-axis-sides";
+        sides.append(side(axis, "a"), side(axis, "b"));
+        target.replaceChildren(question, sides);
+      }
+    });
+    window.addEventListener("hashchange", () => {
+      const index = indexFromHash();
+      if (index >= 0) select(index);
+    });
+    host.replaceChildren(tabs, panel);
   };
 
   const setError = () => {
@@ -309,7 +322,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderProgressSegments = (completed, total) => {
     if (!progressSegments) return;
-    const segmentCount = Math.min(total, 60);
+    // Um trecho por eixo.
+    const segmentCount = catalog.axes.length;
     const perSegment = total / segmentCount;
     progressSegments.replaceChildren(...Array.from({ length: segmentCount }, (_, index) => {
       const start = index * perSegment;
@@ -318,17 +332,33 @@ document.addEventListener("DOMContentLoaded", () => {
       if (completed >= end) {
         segment.className = "is-complete";
       } else if (completed >= start) {
-        if (perSegment > 1) {
-          segment.className = "is-partial";
-          const fill = document.createElement("i");
-          fill.style.width = `${Math.max(6, ((completed - start) / perSegment) * 100)}%`;
-          segment.append(fill);
-        } else {
-          segment.className = "is-current";
-        }
+        segment.className = "is-partial";
+        const fill = document.createElement("i");
+        fill.style.width = `${((completed - start) / perSegment) * 100}%`;
+        segment.append(fill);
       }
       return segment;
     }));
+  };
+
+  // Outras afirmações do mesmo eixo e do mesmo lado, para o cálculo seguir equilibrado.
+  const spareQuestions = () => {
+    const { axis, polarity } = selectedQuestions[current];
+    const used = new Set(selectedQuestions.map(({ id }) => id));
+    return catalog.questions.filter((question) =>
+      question.axis === axis && Math.sign(question.polarity) === Math.sign(polarity) && !used.has(question.id));
+  };
+
+  const swapQuestion = () => {
+    const spare = spareQuestions();
+    if (!spare.length) return;
+    const now = selectedQuestions[current];
+    const position = catalog.questions.findIndex(({ id }) => id === now.id);
+    // Segue a ordem do catálogo, para passar por todas antes de repetir.
+    const next = spare.find(({ id }) => catalog.questions.findIndex((question) => question.id === id) > position) || spare[0];
+    selectedQuestions[current] = { ...next, axisName: now.axisName };
+    answers[current] = undefined;
+    renderQuestion();
   };
 
   const renderQuestion = () => {
@@ -343,13 +373,14 @@ document.addEventListener("DOMContentLoaded", () => {
     axisLabel.textContent = question.axisName;
     showAxisPillPair(catalog.axes.find((axis) => axis.id === question.axis));
     questionText.textContent = question.text;
-    backButton.disabled = current === 0;
+    backButton.disabled = false;
     nextButton.innerHTML = current === selectedQuestions.length - 1
       ? 'Ver meu perfil <i class="fas fa-arrow-right" aria-hidden="true"></i>'
-      : 'Próxima <i class="fas fa-arrow-right" aria-hidden="true"></i>';
+      : 'Avançar <i class="fas fa-arrow-right" aria-hidden="true"></i>';
     nextButton.disabled = answers[current] === undefined;
     nextButton.hidden = false;
     if (autoAdvanceLabel) autoAdvanceLabel.hidden = false;
+    if (swapButton) swapButton.hidden = !spareQuestions().length;
     questionView?.classList.remove("is-archetype");
     questionCard?.classList.remove("is-archetype");
     answersField.classList.remove("quiz-archetype-options", "is-tiles");
@@ -361,7 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     answerChoices.forEach((choice, index) => {
       const label = document.createElement("label");
-      label.className = "quiz-answer-option";
+      label.className = `quiz-answer-option ${choice.tone || "neutral"}`;
       const input = document.createElement("input");
       input.type = "radio";
       input.name = `answer-${current}`;
@@ -375,14 +406,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (autoAdvance.checked) window.setTimeout(() => nextButton.click(), 180);
       });
       const visibleLabel = document.createElement("span");
-      visibleLabel.className = `quiz-answer-label ${choice.tone || "neutral"}`;
+      visibleLabel.className = "quiz-answer-label";
       const answerIcon = document.createElement("i");
       answerIcon.className = `fas ${choice.tone === "agree" ? "fa-check" : choice.tone === "disagree" ? "fa-xmark" : "fa-minus"}`;
       answerIcon.setAttribute("aria-hidden", "true");
       const answerText = document.createElement("b");
       answerText.textContent = choice.label;
       visibleLabel.append(answerIcon, answerText);
-      label.append(input, visibleLabel);
+      label.append(visibleLabel, input);
       answersField.append(label);
       if (index === 0 && answers[current] === undefined) input.tabIndex = 0;
     });
@@ -393,11 +424,22 @@ document.addEventListener("DOMContentLoaded", () => {
       [["Se você concorda", question.help.agree, question.help.agreeExample, "agree"], ["Se você discorda", question.help.disagree, question.help.disagreeExample, "disagree"], ["Vale lembrar", question.help.note, "", "note"]]
         .filter(([, text]) => text)
         .forEach(([title, text, example, tone]) => {
-          const block = document.createElement("article");
+          const block = document.createElement("div");
           block.className = `quiz-help-block ${tone}`;
-          const heading = document.createElement("h3");
-          heading.textContent = title;
           const paragraph = document.createElement("p");
+          if (tone === "note") {
+            const label = document.createElement("strong");
+            label.textContent = `${title}: `;
+            paragraph.append(label, document.createTextNode(text));
+            block.append(paragraph);
+            helpContent.append(block);
+            return;
+          }
+          const heading = document.createElement("h3");
+          const headingIcon = document.createElement("i");
+          headingIcon.className = `fas ${tone === "agree" ? "fa-check" : "fa-xmark"}`;
+          headingIcon.setAttribute("aria-hidden", "true");
+          heading.append(headingIcon, document.createTextNode(title));
           paragraph.textContent = text;
           block.append(heading, paragraph);
           if (example) {
@@ -456,6 +498,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (helpButton) helpButton.hidden = true;
     if (nextButton) nextButton.hidden = true;
     if (autoAdvanceLabel) autoAdvanceLabel.hidden = true;
+    if (swapButton) swapButton.hidden = true;
     backButton.disabled = false;
     clearAnswerOptions();
 
@@ -738,7 +781,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const openResultHelp = ({
-    kicker = "Detalhes do resultado",
+    kicker = "",
     title,
     subtitle = "",
     cover = null,
@@ -748,7 +791,10 @@ document.addEventListener("DOMContentLoaded", () => {
     note = ""
   }) => {
     if (!resultHelpDialog || !resultHelpTitle || !resultHelpContent) return;
-    if (resultHelpKicker) resultHelpKicker.textContent = kicker || "Detalhes do resultado";
+    if (resultHelpKicker) {
+      resultHelpKicker.textContent = kicker;
+      resultHelpKicker.hidden = !kicker;
+    }
     resultHelpTitle.textContent = title;
     if (resultHelpSubtitle) {
       resultHelpSubtitle.textContent = subtitle;
@@ -756,9 +802,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const nodes = [];
     if (cover) nodes.push(cover);
-    blocks.filter(Boolean).forEach(({ heading, text, icon = "fa-circle-info" }) => {
+    blocks.filter(Boolean).forEach(({ heading, text, icon = "fa-circle-info", symbol, tone, note: isNote }) => {
       const block = document.createElement("section");
-      block.className = "quiz-help-block";
+      block.className = `quiz-help-block${isNote ? " note" : ""}`;
+      if (tone) block.style.setProperty("--tone", tone);
       if (heading) {
         const headingNode = document.createElement("h3");
         const iconNode = document.createElement("i");
@@ -766,7 +813,7 @@ document.addEventListener("DOMContentLoaded", () => {
         iconNode.setAttribute("aria-hidden", "true");
         const labelNode = document.createElement("span");
         labelNode.textContent = heading;
-        headingNode.append(iconNode, labelNode);
+        headingNode.append(symbol || iconNode, labelNode);
         block.append(headingNode);
       }
       const paragraph = document.createElement("p");
@@ -821,9 +868,63 @@ document.addEventListener("DOMContentLoaded", () => {
     resultHelpDialog.addEventListener("close", unlockResultScroll);
   }
 
-  const rankedProfiles = (profile, group) => catalog.profiles[group]
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  const rankItems = (profile, items) => items
     .map((item) => ({ item, score: matchScore(profile, item.axes) }))
     .sort((first, second) => second.score - first.score);
+
+  const rankedProfiles = (profile, group) => rankItems(profile, catalog.profiles[group]);
+
+  // Abas em pílula, com navegação por setas. onSelect recebe a chave da aba e o painel.
+  const createTabs = ({ id, label, modes, onSelect, start = 0 }) => {
+    const tabs = document.createElement("div");
+    tabs.className = "quiz-areas-tabs";
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", label);
+    const panel = document.createElement("div");
+    panel.className = "quiz-areas-panel";
+    panel.id = `${id}-panel`;
+    panel.setAttribute("role", "tabpanel");
+    panel.tabIndex = 0;
+    const buttons = modes.map((mode) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "quiz-areas-tab";
+      button.id = mode.tabId || `${id}-tab-${mode.key}`;
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-controls", panel.id);
+      button.textContent = mode.label;
+      return button;
+    });
+    const select = (index, focus = false) => {
+      buttons.forEach((button, position) => {
+        const active = position === index;
+        button.setAttribute("aria-selected", String(active));
+        button.tabIndex = active ? 0 : -1;
+        if (active && focus) button.focus();
+      });
+      panel.setAttribute("aria-labelledby", buttons[index].id);
+      onSelect(modes[index].key, panel);
+    };
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => select(index));
+      button.addEventListener("keydown", (event) => {
+        const next = {
+          ArrowLeft: (index - 1 + buttons.length) % buttons.length,
+          ArrowRight: (index + 1) % buttons.length,
+          Home: 0,
+          End: buttons.length - 1
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(next, true);
+      });
+    });
+    tabs.append(...buttons);
+    select(start);
+    return { tabs, panel, select };
+  };
 
   const setupManualExplorer = () => {
     const host = document.getElementById("manual-explorer");
@@ -917,17 +1018,359 @@ document.addEventListener("DOMContentLoaded", () => {
     renderMatches();
   };
 
-  const createProfileHighlights = (profile) => {
+  // Endereço com um perfil fictício, para quem quer ver o resultado antes de fazer o teste.
+  const EXAMPLE_PATH = "/resultado-exemplo";
+  const EXAMPLE_VALUES = [62, 78, 45, 40, 42, 58, 42, 36, 38, 62, 56, 66];
+  const isExamplePage = () => window.location.pathname.replace(/\/$/, "") === EXAMPLE_PATH;
+
+  // A cor do resultado é a do marcador da bússola: página, arquétipo e cartão usam a mesma.
+  const applyResultColor = (compass) => {
+    root.style.setProperty("--result-color", compass.markerColor);
+  };
+
+  /*
+   * Arquétipos da King's Newsletter. Cada um é um ponto em três medidas tiradas
+   * dos 12 eixos (0–100): mercado, autoridade e tradição. O resultado recebe o
+   * arquétipo mais próximo; os textos descrevem os dois lados de cada um.
+   */
+  const ARCHETYPES = [
+    { id: "mediador", name: "O Mediador", point: [50, 50, 50],
+      text: "Desconfia de soluções únicas. Pesa argumentos dos dois lados e prefere acordos que durem a vitórias que se desfaçam na eleição seguinte.",
+      strength: "Enxerga o que há de razoável em posições opostas.", caution: "Pode adiar uma escolha quando ela precisa ser feita." },
+    { id: "reformador", name: "O Reformador", point: [30, 35, 25],
+      text: "Acredita em mudar a sociedade pelas instituições. Quer serviços públicos fortes, direitos ampliados e regras que valham para todos.",
+      strength: "Transforma causas em leis e políticas concretas.", caution: "Pode confiar demais na capacidade do Estado de resolver." },
+    { id: "construtor", name: "O Construtor", point: [25, 70, 48],
+      text: "Vê o Estado como motor do desenvolvimento. Pensa em obras, indústria e planejamento, e aceita comando forte para chegar lá.",
+      strength: "Pensa em longo prazo e em projeto de país.", caution: "Pode tratar limites ao poder como obstáculo." },
+    { id: "vanguardista", name: "O Vanguardista", point: [15, 75, 20],
+      text: "Quer transformação profunda e rápida, conduzida de forma organizada. Para ele, corrigir aos poucos mantém o problema de pé.",
+      strength: "Tem clareza de objetivo e senso de urgência.", caution: "Pode aceitar concentração de poder em nome da mudança." },
+    { id: "guardiao", name: "O Guardião", point: [32, 75, 80],
+      text: "Defende um Estado que protege: a ordem, os costumes e também quem trabalha. Comunidade e autoridade andam juntas na sua visão.",
+      strength: "Valoriza coesão e proteção coletiva.", caution: "Pode estranhar quem vive fora do padrão." },
+    { id: "comunitario", name: "O Comunitário", point: [32, 34, 72],
+      text: "Aposta na solidariedade que nasce perto: família, fé, bairro, cooperativa. Quer justiça social sem abrir mão das raízes.",
+      strength: "Une cuidado com o próximo e senso de pertencimento.", caution: "Pode subestimar conflitos dentro da própria comunidade." },
+    { id: "insubmisso", name: "O Insubmisso", point: [22, 12, 20],
+      text: "Desconfia de toda hierarquia, no governo ou na empresa. Prefere decisões tomadas por quem vive o problema, sem intermediários.",
+      strength: "Questiona o poder que os outros aceitam por hábito.", caution: "Pode ter dificuldade em propor o que funciona em grande escala." },
+    { id: "pioneiro", name: "O Pioneiro", point: [80, 25, 25],
+      text: "Quer liberdade para empreender e para viver do seu jeito. Acredita que inovação e escolha individual resolvem mais do que regra.",
+      strength: "Confia na iniciativa e aceita o novo.", caution: "Pode minimizar quem larga atrás na competição." },
+    { id: "herdeiro", name: "O Herdeiro", point: [75, 32, 75],
+      text: "Junta economia livre, governo limitado e apego ao que foi testado pelo tempo. Prefere conservar o que funciona a experimentar.",
+      strength: "Dá valor ao que levou gerações para ser construído.", caution: "Pode demorar a reconhecer quando algo deixou de funcionar." },
+    { id: "estrategista", name: "O Estrategista", point: [72, 70, 32],
+      text: "Pragmático, combina mercado com Estado firme e olhar moderno. O que importa é o resultado, com regras claras e execução.",
+      strength: "Foca em eficiência e em cumprir o que foi prometido.", caution: "Pode deixar a participação popular em segundo plano." },
+    { id: "sentinela", name: "O Sentinela", point: [75, 76, 78],
+      text: "Coloca ordem, propriedade e tradição na base de tudo. Quer autoridade presente na segurança e discreta na economia.",
+      strength: "É firme em princípios e em previsibilidade.", caution: "Pode ler mudança como ameaça." }
+  ];
+
+  const archetypeMeasures = (profile) => {
+    const value = (id) => {
+      const index = catalog.axes.findIndex((axis) => axis.id === id);
+      return Number.isFinite(profile[index]) ? profile[index] : 50;
+    };
+    return [
+      100 - (value("economia") * 0.6 + value("controle") * 0.4),
+      (value("poder") + (100 - value("representacao")) + (100 - value("estrutura")) * 0.5) / 2.5,
+      ((100 - value("moral")) * 0.5 + (100 - value("religiao")) * 0.3 + (100 - value("imigracao")) * 0.2)
+    ];
+  };
+
+  const rankedArchetypes = (profile) => {
+    const measures = archetypeMeasures(profile);
+    return ARCHETYPES.map((item) => {
+      const distance = Math.sqrt(item.point.reduce((sum, point, index) => sum + (point - measures[index]) ** 2, 0) / 3);
+      return { item, score: Math.max(0, 100 - distance) };
+    }).sort((first, second) => second.score - first.score);
+  };
+
+  // Os três polos mais marcados do perfil, em ordem de intensidade.
+  const strongestPoles = (profile, count) => catalog.axes
+    .map((axis, index) => ({ axis, value: profile[index], strength: Math.abs(profile[index] - 50) }))
+    .sort((first, second) => second.strength - first.strength)
+    .slice(0, count);
+
+  // Pinturas em domínio público, uma por arquétipo, recortadas em 4:5 (1080 × 1350).
+  const archetypeImage = (item, small = false) => `/assets/arquetipos/${item.id}${small ? "-480" : ""}.webp`;
+
+  const archetypePicture = (item, { small = false, lazy = true } = {}) => {
+    const image = document.createElement("img");
+    image.src = archetypeImage(item, small);
+    image.width = small ? 480 : 1080;
+    image.height = small ? 600 : 1350;
+    image.alt = "";
+    image.decoding = "async";
+    if (lazy) image.loading = "lazy";
+    return image;
+  };
+
+  // Post do arquétipo: a pintura inteira com o nome por cima.
+  const archetypePost = (entry) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiz-archetype-post";
+    const name = document.createElement("strong");
+    name.textContent = entry.item.name;
+    const score = document.createElement("span");
+    score.textContent = formatPercent(entry.score);
+    button.append(archetypePicture(entry.item, { small: true }), name, score);
+    button.addEventListener("click", () => openArchetype(entry));
+    return button;
+  };
+
+  const openArchetype = ({ item }) => {
+    const cover = document.createElement("div");
+    cover.className = "quiz-archetype-cover";
+    cover.append(archetypePicture(item, { lazy: false }));
+    openResultHelp({
+      kicker: "Arquétipo",
+      title: item.name,
+      cover,
+      blocks: [
+        { text: item.text },
+        { heading: "Força", text: item.strength, icon: "fa-circle-check" },
+        { heading: "Ponto de atenção", text: item.caution, icon: "fa-triangle-exclamation" }
+      ]
+    });
+  };
+
+  const createArchetypeSection = (profile) => {
+    const ranked = rankedArchetypes(profile);
+    const [top, ...others] = ranked;
+    const section = document.createElement("section");
+    section.className = "quiz-panel quiz-archetype";
+    section.id = "arquetipo";
+    section.setAttribute("aria-labelledby", "arquetipo-title");
+    const heading = createSectionHeading({
+      title: "Seu arquétipo",
+      lead: "O personagem que mais combina com o conjunto das suas posições.",
+      id: "arquetipo-title"
+    });
+
+    const hero = document.createElement("div");
+    hero.className = "quiz-archetype-hero";
+    const poster = document.createElement("div");
+    poster.className = "quiz-archetype-poster";
+    const name = document.createElement("h3");
+    name.textContent = top.item.name;
+    poster.append(archetypePicture(top.item), name);
+    const copy = document.createElement("div");
+    copy.className = "quiz-archetype-copy";
+    const score = document.createElement("p");
+    score.className = "quiz-archetype-score";
+    score.textContent = `${formatPercent(top.score)} de proximidade`;
+    const text = document.createElement("p");
+    text.textContent = top.item.text;
+    const traits = document.createElement("ul");
+    traits.className = "quiz-archetype-traits";
+    strongestPoles(profile, 3).filter(({ strength }) => strength >= 7.5).forEach(({ axis, value }) => {
+      const trait = document.createElement("li");
+      trait.textContent = value >= 50 ? axis.a : axis.b;
+      traits.append(trait);
+    });
+    copy.append(score, text);
+    if (traits.childElementCount) {
+      const traitsTitle = document.createElement("h4");
+      traitsTitle.textContent = "O que você mais valoriza";
+      copy.append(traitsTitle, traits);
+    }
+    hero.append(poster, copy);
+
+    const sides = document.createElement("dl");
+    sides.className = "quiz-archetype-sides";
+    [["Força", top.item.strength], ["Ponto de atenção", top.item.caution]].forEach(([label, value]) => {
+      const group = document.createElement("div");
+      const term = document.createElement("dt");
+      term.textContent = label;
+      const description = document.createElement("dd");
+      description.textContent = value;
+      group.append(term, description);
+      sides.append(group);
+    });
+
+    const alsoTitle = document.createElement("h3");
+    alsoTitle.className = "quiz-dimensions-title";
+    alsoTitle.textContent = "Você também tem um pouco de";
+    const also = document.createElement("div");
+    also.className = "quiz-archetype-posts";
+    others.slice(0, 4).forEach((entry) => also.append(archetypePost(entry)));
+
+    const all = document.createElement("button");
+    all.type = "button";
+    all.className = "quiz-catalog-link quiz-archetype-all";
+    all.textContent = `Ver os ${ranked.length} arquétipos`;
+    all.addEventListener("click", () => {
+      const list = document.createElement("div");
+      list.className = "quiz-archetype-posts";
+      ranked.forEach((entry) => list.append(archetypePost(entry)));
+      openResultHelp({
+        kicker: "Arquétipos",
+        title: "Todos os arquétipos",
+        blocks: [{ heading: "Como calculamos", text: "Os eixos viram três medidas: mercado, autoridade e tradição. O seu arquétipo é o que fica mais perto de você nas três. É uma leitura editorial da King's Newsletter, não um diagnóstico." }],
+        content: list
+      });
+    });
+    section.append(heading, hero, sides, alsoTitle, also, all);
+    return section;
+  };
+
+  const BOOK_LEVELS = { introdutorio: "Leitura introdutória", intermediario: "Leitura intermediária", avancado: "Leitura avançada" };
+
+  // Leituras tiradas da biblioteca de /livros: uma obra para cada eixo mais marcado.
+  const recommendedBooks = (profile, count = 4) => {
+    const books = globalThis.AtlasData?.livros || [];
+    const levels = Object.keys(BOOK_LEVELS);
+    const chosen = new Map();
+    strongestPoles(profile, catalog.axes.length).forEach(({ axis }) => {
+      if (chosen.size >= count) return;
+      const book = books
+        .filter((entry) => entry.eixos?.includes(axis.id) && !chosen.has(entry.id))
+        .sort((first, second) => levels.indexOf(first.dificuldade) - levels.indexOf(second.dificuldade))[0];
+      if (book) chosen.set(book.id, { book, axis });
+    });
+    return [...chosen.values()];
+  };
+
+  const bookCover = (book) => {
+    const cover = document.createElement("span");
+    cover.className = "quiz-reading-cover";
+    cover.setAttribute("aria-hidden", "true");
+    cover.style.setProperty("--book", globalThis.AtlasData?.coresLivros?.[book.area] || "#064e46");
+    const drawn = () => {
+      const title = document.createElement("span");
+      title.textContent = book.titulo.split(/[:(]/)[0].trim();
+      cover.replaceChildren(title);
+    };
+    if (book.capa?.arquivo) {
+      const image = document.createElement("img");
+      image.src = book.capa.arquivo;
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.addEventListener("error", drawn, { once: true });
+      cover.append(image);
+    } else drawn();
+    return cover;
+  };
+
+  const createBooksSection = (profile) => {
+    const picks = recommendedBooks(profile);
+    if (!picks.length) return null;
+    const section = document.createElement("section");
+    section.className = "quiz-panel quiz-reading";
+    section.id = "resultado-livros";
+    section.setAttribute("aria-labelledby", "resultado-livros-title");
+    const heading = createSectionHeading({
+      title: "Para ler",
+      lead: "Livros sobre os temas que mais marcam o seu perfil. Tratam do assunto, sem supor que você concorde com o autor.",
+      id: "resultado-livros-title"
+    });
+    const list = document.createElement("ul");
+    list.className = "quiz-reading-list";
+    picks.forEach(({ book, axis }) => {
+      const entry = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "quiz-reading-item";
+      const copy = document.createElement("span");
+      copy.className = "quiz-reading-copy";
+      const theme = document.createElement("small");
+      theme.textContent = axis.name;
+      const title = document.createElement("strong");
+      title.textContent = book.titulo;
+      const author = document.createElement("span");
+      author.textContent = `${book.autor} · ${book.ano}`;
+      copy.append(theme, title, author);
+      button.append(bookCover(book), copy);
+      button.addEventListener("click", () => openResultHelp({
+        kicker: "Para ler",
+        title: book.titulo,
+        subtitle: `${book.autor} · ${book.ano} · ${BOOK_LEVELS[book.dificuldade] || ""}`.replace(/ · $/, ""),
+        cover: bookCover(book),
+        blocks: [
+          { heading: "Sobre o livro", text: book.resumo },
+          { heading: "Por que ler", text: book.porque }
+        ],
+        link: { href: `/livros#${encodeURIComponent(book.id)}`, label: "Ver na página de livros" }
+      }));
+      entry.append(button);
+      list.append(entry);
+    });
+    const link = document.createElement("a");
+    link.className = "quiz-catalog-link";
+    link.href = "/livros";
+    link.textContent = `Ver os ${globalThis.AtlasData.livros.length} livros da biblioteca`;
+    section.append(heading, list, link);
+    return section;
+  };
+
+  const createMatchRing = (name, score) => {
+    const ring = document.createElement("div");
+    ring.className = "quiz-profile-ring";
+    ring.setAttribute("role", "img");
+    ring.setAttribute("aria-label", `Proximidade de ${formatPercent(score)} com ${name}`);
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 120 120");
+    svg.setAttribute("aria-hidden", "true");
+    const [track, value] = ["quiz-ring-track", "quiz-ring-value"].map((className) => {
+      const circle = document.createElementNS(SVG_NS, "circle");
+      Object.entries({ class: className, cx: 60, cy: 60, r: 56, pathLength: 100 })
+        .forEach(([attribute, setting]) => circle.setAttribute(attribute, setting));
+      return circle;
+    });
+    value.style.strokeDasharray = `${Math.max(0, Math.min(100, Number(score) || 0))} 100`;
+    svg.append(track, value);
+    const text = document.createElement("div");
+    const percentage = document.createElement("strong");
+    percentage.textContent = formatPercent(score);
+    const label = document.createElement("small");
+    label.textContent = "afinidade";
+    text.append(percentage, label);
+    ring.append(svg, text);
+    return ring;
+  };
+
+  // "+ Sobre": o texto se abre suavemente no próprio cartão, sem janela.
+  const createInlineAbout = (label, text, panelId) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiz-profile-about";
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", panelId);
+    const icon = document.createElement("span");
+    icon.className = "quiz-profile-about-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "+";
+    button.append(icon, document.createTextNode(label));
+    const panel = document.createElement("div");
+    panel.className = "quiz-inline-about";
+    panel.id = panelId;
+    const inner = document.createElement("div");
+    const paragraph = document.createElement("p");
+    appendRichText(paragraph, text);
+    inner.append(paragraph);
+    panel.append(inner);
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      panel.classList.toggle("is-open", open);
+    });
+    return { button, panel };
+  };
+
+  const createProfileHighlights = (profile, compass) => {
     const section = document.createElement("section");
     section.className = "quiz-profile-summary";
     section.setAttribute("aria-label", "Resumo do perfil");
 
     const closest = rankedProfiles(profile, "ideologies")[0];
-    const region = COMPASS_REGION_META[normalizeCompassRegion(closest.item.category)] || COMPASS_REGION_META.centro;
     const affinity = document.createElement("article");
     affinity.className = "quiz-profile-affinity";
-    affinity.style.setProperty("--affinity-color", region.base);
-    affinity.style.setProperty("--affinity-bg", region.bg);
 
     const head = document.createElement("div");
     head.className = "quiz-profile-head";
@@ -937,45 +1380,18 @@ document.addEventListener("DOMContentLoaded", () => {
     kicker.className = "quiz-profile-kicker";
     const eyebrow = document.createElement("span");
     eyebrow.className = "eyebrow";
-    eyebrow.textContent = "Maior proximidade nesta seleção";
+    eyebrow.textContent = "Sua ideologia mais próxima";
     kicker.append(eyebrow);
-    if (closest.item.category) {
-      const tag = document.createElement("span");
-      tag.className = "quiz-profile-tag";
-      tag.textContent = closest.item.category;
-      kicker.append(tag);
-    }
+    const tag = document.createElement("span");
+    tag.className = "quiz-profile-tag";
+    tag.textContent = compass.sentenceLabel;
+    kicker.append(tag);
     const name = document.createElement("h2");
     name.className = "quiz-profile-name";
     name.textContent = closest.item.name;
     identity.append(kicker, name);
 
-    const ring = document.createElement("div");
-    ring.className = "quiz-profile-ring";
-    ring.setAttribute("role", "img");
-    ring.setAttribute("aria-label", `Proximidade de ${formatPercent(closest.score)} com ${closest.item.name}`);
-    const ringSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    ringSvg.setAttribute("viewBox", "0 0 120 120");
-    ringSvg.setAttribute("aria-hidden", "true");
-    const ringTrack = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    ringTrack.setAttribute("class", "quiz-ring-track");
-    ["cx", "cy"].forEach((attribute) => ringTrack.setAttribute(attribute, "60"));
-    ringTrack.setAttribute("r", "56");
-    ringTrack.setAttribute("pathLength", "100");
-    const ringValue = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    ringValue.setAttribute("class", "quiz-ring-value");
-    ["cx", "cy"].forEach((attribute) => ringValue.setAttribute(attribute, "60"));
-    ringValue.setAttribute("r", "56");
-    ringValue.setAttribute("pathLength", "100");
-    ringValue.style.strokeDasharray = `${Math.max(0, Math.min(100, Number(closest.score) || 0))} 100`;
-    ringSvg.append(ringTrack, ringValue);
-    const ringText = document.createElement("div");
-    const percentage = document.createElement("strong");
-    percentage.textContent = formatPercent(closest.score);
-    const ringLabel = document.createElement("small");
-    ringLabel.textContent = "match";
-    ringText.append(percentage, ringLabel);
-    ring.append(ringSvg, ringText);
+    const ring = createMatchRing(closest.item.name, closest.score);
     head.append(identity, ring);
 
     const body = document.createElement("div");
@@ -997,166 +1413,28 @@ document.addEventListener("DOMContentLoaded", () => {
     body.append(quote);
 
     const summary = closest.item.summary || closest.item.description || "";
-    const totalIdeologies = catalog.profiles.ideologies.length;
-    const about = document.createElement("button");
-    about.type = "button";
-    about.className = "quiz-profile-about";
-    const aboutIcon = document.createElement("span");
-    aboutIcon.className = "quiz-profile-about-icon";
-    aboutIcon.setAttribute("aria-hidden", "true");
-    aboutIcon.textContent = "+";
-    about.append(aboutIcon, document.createTextNode(`Sobre ${closest.item.name}`));
-    about.addEventListener("click", () => {
-      openResultHelp({
-        title: `Sobre ${closest.item.name}`,
-        blocks: [
-          summary ? { heading: "Resumo", text: summary } : null,
-          {
-            heading: "Sua proximidade",
-            text: `Seu perfil tem ${formatPercent(closest.score)} de proximidade com ${closest.item.name}, a maior entre as ${totalIdeologies} ideologias comparadas.`
-          }
-        ],
-        link: {
-          href: catalogProfileUrl("ideologies", closest.item),
-          label: "Ver a ficha completa no catálogo"
-        }
-      });
-    });
-    body.append(about);
-
     affinity.append(head, body);
+    if (summary) {
+      const { button, panel } = createInlineAbout(`Sobre ${closest.item.name}`, summary, "perfil-sobre");
+      body.append(button);
+      affinity.append(panel);
+    }
     section.append(affinity);
     return section;
   };
 
-  const createDistinctionScale = (entry) => {
-    const { axis, value, median, pole, intensity } = entry;
-    const scale = document.createElement("div");
-    scale.className = "quiz-distinction-scale";
-    scale.setAttribute("role", "img");
-    scale.setAttribute("aria-label", `${axis.name}: você em ${formatPercent(intensity)} rumo a ${pole}; mediana das ideologias em ${formatPercent(100 - median)} rumo a ${axis.b}.`);
-
-    const medianPosition = Math.max(0, Math.min(100, 100 - median));
-    const userPosition = Math.max(0, Math.min(100, 100 - value));
-    const track = document.createElement("span");
-    track.className = "quiz-distinction-track";
-    const fill = document.createElement("span");
-    fill.className = "quiz-distinction-bar";
-    fill.style.left = `${Math.min(medianPosition, userPosition)}%`;
-    fill.style.width = `${Math.abs(medianPosition - userPosition)}%`;
-    const medianMark = document.createElement("span");
-    medianMark.className = "quiz-distinction-median";
-    medianMark.style.left = `${medianPosition}%`;
-    medianMark.setAttribute("aria-hidden", "true");
-    const userMark = document.createElement("span");
-    userMark.className = "quiz-distinction-you";
-    userMark.style.left = `${userPosition}%`;
-    userMark.setAttribute("aria-hidden", "true");
-    track.append(fill, medianMark, userMark);
-
-    const legend = document.createElement("div");
-    legend.className = "quiz-distinction-legend";
-    const medianLabel = document.createElement("span");
-    const medianDot = document.createElement("i");
-    medianDot.className = "is-median";
-    medianDot.setAttribute("aria-hidden", "true");
-    medianLabel.append(medianDot, document.createTextNode("Mediana das ideologias"));
-    const youLabel = document.createElement("span");
-    const youDot = document.createElement("i");
-    youDot.className = "is-you";
-    youDot.setAttribute("aria-hidden", "true");
-    youLabel.append(youDot, document.createTextNode("Você"));
-    legend.append(medianLabel, youLabel);
-
-    const poles = document.createElement("div");
-    poles.className = "quiz-distinction-poles";
-    const low = document.createElement("span");
-    const lowIcon = axisIconNode(axis, "a", 12, null);
-    if (lowIcon) low.append(lowIcon);
-    low.append(document.createTextNode(axis.a));
-    const high = document.createElement("span");
-    high.append(document.createTextNode(axis.b));
-    const highIcon = axisIconNode(axis, "b", 12, null);
-    if (highIcon) high.append(highIcon);
-    poles.append(low, high);
-
-    scale.append(track, legend, poles);
-    return scale;
-  };
-
-  const createDistinctionCard = (entry, kind, rank) => {
-    const card = document.createElement("article");
-    card.className = `quiz-distinction-card${kind === "unusual" ? " is-strong" : ""}`;
-    card.style.setProperty("--axis-color", entry.value >= 50 ? entry.axis.aColor : entry.axis.bColor);
-
-    const top = document.createElement("div");
-    top.className = "quiz-distinction-top";
-    const kicker = document.createElement("span");
-    kicker.className = "quiz-distinction-kicker";
-    kicker.textContent = kind === "unusual" ? "Sua posição mais incomum" : "Sua posição mais comum";
-    const pole = document.createElement("span");
-    pole.className = "quiz-distinction-pole";
-    pole.textContent = `${entry.pole} ${formatPercent(entry.intensity)}`;
-    top.append(kicker, pole);
-
-    const title = document.createElement("h3");
-    title.textContent = entry.axis.name;
-
-    const body = document.createElement("div");
-    body.className = "quiz-distinction-body";
-    const highlighted = document.createElement("p");
-    highlighted.className = "quiz-distinction-big";
-    const balanced = Math.abs(entry.value - 50) < 2.5;
-    const atMedian = Math.abs(entry.value - entry.median) <= 2.5;
-
-    if (kind === "unusual") {
-      if (balanced) {
-        const label = document.createElement("strong");
-        label.textContent = "No centro";
-        highlighted.append(label);
-      } else {
-        const number = document.createElement("strong");
-        number.textContent = entry.percentile >= 99.5 ? "100" : String(Math.round(entry.percentile));
-        const suffix = document.createElement("small");
-        suffix.textContent = "%";
-        highlighted.append(number, suffix);
-      }
-    } else {
-      const label = document.createElement("strong");
-      label.textContent = atMedian ? "Na mediana" : balanced ? "No centro" : "Perto da mediana";
-      highlighted.append(label);
+  // Texto que um eixo de destaque traz abaixo da régua.
+  const distinctionText = (entry, unusual) => {
+    const pole = entry.pole.toLowerCase();
+    if (!unusual) {
+      return Math.abs(entry.value - 50) < 2.5
+        ? "Você fica no centro, e o catálogo também. É onde seu perfil menos se distingue."
+        : `Aqui você está em terreno comum: sua posição é praticamente a mediana do catálogo.`;
     }
-
-    const caption = document.createElement("p");
-    caption.className = "quiz-distinction-cap";
-    if (kind === "unusual") {
-      if (balanced) {
-        caption.textContent = `Sua posição em ${entry.axis.name} é de meio-termo. Mesmo assim, ela está mais para ${entry.pole.toLowerCase()} do que ${Math.round(entry.percentile)}% das ideologias do catálogo.`;
-      } else if (entry.percentile >= 99.5) {
-        caption.textContent = `Nenhuma ideologia do catálogo puxa tanto para ${entry.pole.toLowerCase()} quanto você.`;
-      } else {
-        caption.textContent = `Você puxa mais para ${entry.pole.toLowerCase()} do que ${Math.round(entry.percentile)}% das ideologias do catálogo.`;
-      }
-    } else {
-      caption.textContent = balanced
-        ? `Você fica no centro em ${entry.axis.name}, e o catálogo também. É onde seu perfil menos se distingue.`
-        : `Sua posição em ${entry.axis.name} é praticamente a mediana do catálogo.`;
-    }
-
-    const note = document.createElement("p");
-    note.className = "quiz-distinction-note";
-    if (kind === "unusual") {
-      note.textContent = rank === 1
-        ? `De todos os 12 eixos, ${entry.axis.name} é onde você mais se afasta do conjunto. É o traço que mais te diferencia.`
-        : "";
-    } else {
-      note.textContent = `Aqui você está em terreno comum. Não puxa para ${entry.pole.toLowerCase()} nem para o polo oposto.`;
-    }
-    if (!note.textContent) note.remove();
-
-    body.append(highlighted, caption, note);
-    card.append(top, title, body, createDistinctionScale(entry));
-    return card;
+    const lead = entry.percentile >= 99.5
+      ? `Nenhuma ideologia do catálogo puxa tanto para ${pole} quanto você.`
+      : `Você puxa mais para ${pole} do que ${Math.round(entry.percentile)}% das ideologias do catálogo.`;
+    return `${lead} É o traço que mais te diferencia.`;
   };
 
   const createDistinction = (profile) => {
@@ -1170,22 +1448,25 @@ document.addEventListener("DOMContentLoaded", () => {
     section.setAttribute("aria-labelledby", "assinatura-title");
 
     const heading = createSectionHeading({
-      eyebrow: "Assinatura do perfil",
       title: "O que te distingue",
       lead: "Onde seu perfil mais se afasta — e onde ele mais se aproxima — do conjunto das ideologias do catálogo.",
       id: "assinatura-title"
     });
 
     const grid = document.createElement("div");
-    grid.className = "quiz-distinction-grid";
-    grid.append(
-      createDistinctionCard(unusual, "unusual", 1),
-      createDistinctionCard(common, "common", 2)
-    );
+    grid.className = "axis-rows";
+    grid.append(...[unusual, common].map((entry) => createAxisRow(entry.axis, [
+      { name: "Você", you: true, value: entry.value },
+      { name: "Mediana das ideologias", value: entry.median, avatar: () => globalThis.AxisRow.avatar({ icon: "fa-users" }) }
+    ], {
+      kicker: entry === unusual ? "Sua posição mais incomum" : "Sua posição mais comum",
+      note: `${formatPoints(Math.abs(entry.value - entry.median))} de diferença`,
+      text: distinctionText(entry, entry === unusual)
+    })));
 
     const method = document.createElement("p");
     method.className = "quiz-distinction-caption";
-    method.textContent = `Mediana e intervalo interquartil calculados sobre ${catalog.profiles.ideologies.length} ideologias. O percentil indica quantas delas estão menos próximas do polo destacado.`;
+    method.textContent = `Comparação com as ${catalog.profiles.ideologies.length} ideologias do catálogo.`;
 
     section.append(heading, grid, method);
     return section;
@@ -1207,7 +1488,6 @@ document.addEventListener("DOMContentLoaded", () => {
     section.setAttribute("aria-labelledby", "areas-title");
 
     const heading = createSectionHeading({
-      eyebrow: "Afinidades · personalidades",
       title: "Os mais próximos dos seus resultados",
       lead: "As oito personalidades de maior compatibilidade com o seu perfil.",
       id: "areas-title"
@@ -1215,19 +1495,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const title = heading.querySelector("h2");
     const lead = heading.querySelector("p");
 
-    const tabs = document.createElement("div");
-    tabs.className = "quiz-areas-tabs";
-    tabs.setAttribute("role", "tablist");
-    tabs.setAttribute("aria-label", "Modo de exibição das personalidades");
-
-    const panel = document.createElement("div");
-    panel.className = "quiz-areas-panel";
-    panel.id = "areas-panel";
-    panel.setAttribute("role", "tabpanel");
-    panel.tabIndex = 0;
     const list = document.createElement("ol");
     list.className = "quiz-rank";
-    panel.append(list);
 
     const renderRows = (entries) => {
       list.replaceChildren(...entries.map((entry, index) => {
@@ -1248,7 +1517,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (entry.item.imagePath && !isUnverifiedImage(entry.item)) {
           const image = document.createElement("img");
           image.src = resolveMediaPath(entry.item.imagePath);
-          image.alt = `Retrato de ${entry.item.name}`;
+          image.alt = "";
           image.loading = "lazy";
           image.decoding = "async";
           image.addEventListener("error", () => image.replaceWith(fallback), { once: true });
@@ -1276,63 +1545,43 @@ document.addEventListener("DOMContentLoaded", () => {
         score.className = "quiz-rank-score";
         score.textContent = formatPercent(entry.score);
 
-        row.append(number, avatar, info, score);
+        row.append(number, avatar, info, score, createAboutTrigger(entry.item, "figures"));
         return row;
       }));
     };
 
-    const modes = [
-      { key: "general", label: "Compatibilidade geral" },
-      { key: "area", label: "Área de atuação" }
-    ];
-    const buttons = modes.map((mode) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "quiz-areas-tab";
-      button.id = `areas-tab-${mode.key}`;
-      button.setAttribute("role", "tab");
-      button.setAttribute("aria-controls", "areas-panel");
-      button.textContent = mode.label;
-      return button;
-    });
-
-    const selectMode = (key, focus = false) => {
-      const activeIndex = modes.findIndex((mode) => mode.key === key);
-      buttons.forEach((button, index) => {
-        const active = index === activeIndex;
-        button.setAttribute("aria-selected", String(active));
-        button.tabIndex = active ? 0 : -1;
-        if (active && focus) button.focus();
-      });
-      panel.setAttribute("aria-labelledby", buttons[activeIndex].id);
-      if (key === "general") {
-        title.textContent = "Os mais próximos dos seus resultados";
-        lead.textContent = "As oito personalidades de maior compatibilidade com o seu perfil.";
-        renderRows(general);
-      } else {
-        title.textContent = "Os mais próximos por área de atuação";
-        lead.textContent = "A personalidade mais próxima em cada uma das oito áreas de atuação.";
-        renderRows(byAreaRanked);
+    const { tabs, panel } = createTabs({
+      id: "areas",
+      label: "Modo de exibição das personalidades",
+      modes: [
+        { key: "general", label: "Compatibilidade geral" },
+        { key: "area", label: "Área de atuação" }
+      ],
+      onSelect: (key) => {
+        if (key === "general") {
+          title.textContent = "Os mais próximos dos seus resultados";
+          lead.textContent = "As oito personalidades de maior compatibilidade com o seu perfil.";
+          renderRows(general);
+        } else {
+          title.textContent = "Os mais próximos por área de atuação";
+          lead.textContent = "A personalidade mais próxima em cada uma das oito áreas de atuação.";
+          renderRows(byAreaRanked);
+        }
       }
-    };
-
-    buttons.forEach((button, index) => {
-      button.addEventListener("click", () => selectMode(modes[index].key));
-      button.addEventListener("keydown", (event) => {
-        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-        event.preventDefault();
-        let next = buttons.length - 1;
-        if (event.key === "ArrowLeft") next = (index - 1 + buttons.length) % buttons.length;
-        else if (event.key === "ArrowRight") next = (index + 1) % buttons.length;
-        else if (event.key === "Home") next = 0;
-        selectMode(modes[next].key, true);
-      });
     });
 
-    tabs.append(...buttons);
+    panel.append(list);
     section.append(heading, tabs, panel);
-    selectMode("general");
     return section;
+  };
+
+  const VALUE_GROUP_ICONS = {
+    politicos: "fa-landmark",
+    externa: "fa-earth-americas",
+    economicos: "fa-coins",
+    imigracao: "fa-users",
+    sociedade: "fa-heart",
+    tecnologicos: "fa-microchip"
   };
 
   const createValuesSection = (profile) => {
@@ -1352,7 +1601,6 @@ document.addEventListener("DOMContentLoaded", () => {
     section.setAttribute("aria-labelledby", "valores-title");
 
     const heading = createSectionHeading({
-      eyebrow: "Valores",
       title: "Seus valores",
       lead: "Em cada família de valores, a posição que mais se aproxima das suas respostas.",
       id: "valores-title"
@@ -1363,6 +1611,10 @@ document.addEventListener("DOMContentLoaded", () => {
     picks.forEach(({ group, item, score }) => {
       const card = document.createElement("article");
       card.className = "quiz-value-card";
+      const icon = document.createElement("span");
+      icon.className = "quiz-value-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = `<i class="fas ${VALUE_GROUP_ICONS[group.id] || "fa-compass"}"></i>`;
       const groupLabel = document.createElement("span");
       groupLabel.className = "quiz-value-group";
       groupLabel.textContent = group.label;
@@ -1377,10 +1629,8 @@ document.addEventListener("DOMContentLoaded", () => {
         openResultHelp({
           title: `Sobre ${item.name}`,
           blocks: [
-            { heading: group.label, text: item.summary || item.description || "Este valor representa uma posição política dentro desta família." },
-            { heading: "Sua afinidade", text: `${formatPercent(score)} de afinidade com o seu perfil.` }
-          ],
-          link: { href: catalogProfileUrl("values", item), label: "Ver a ficha completa no catálogo" }
+            { heading: group.label, text: item.summary || item.description || "Este valor representa uma posição política dentro desta família." }
+          ]
         });
       });
       const foot = document.createElement("div");
@@ -1398,7 +1648,7 @@ document.addEventListener("DOMContentLoaded", () => {
       strong.textContent = formatPercent(score);
       scoreLabel.append(strong, document.createTextNode(" de afinidade"));
       foot.append(bar, scoreLabel);
-      card.append(groupLabel, name, aboutButton, foot);
+      card.append(icon, groupLabel, name, aboutButton, foot);
       grid.append(card);
     });
 
@@ -1410,84 +1660,61 @@ document.addEventListener("DOMContentLoaded", () => {
     return section;
   };
 
-  const createAxisRow = (axis, value) => {
-    const row = document.createElement("div");
-    row.className = "quiz-result-axis";
-    if (axis.id) row.dataset.axis = axis.id;
-    const balanced = Math.abs(value - 50) < 7.5;
-    const leansA = value >= 50;
-    const axisColor = balanced ? "#94a3b8" : (leansA ? axis.aColor : axis.bColor) || "var(--primary)";
-    row.style.setProperty("--axis-color", axisColor);
-    row.classList.add(balanced ? "is-balanced" : leansA ? "leans-a" : "leans-b");
+  const formatPoints = (value) => `${Number(value.toFixed(1)).toLocaleString("pt-BR")} pts`;
 
-    const heading = document.createElement("div");
-    heading.className = "quiz-result-axis-heading";
-    const name = document.createElement("strong");
-    name.textContent = axis.name;
-    const help = document.createElement("button");
-    help.type = "button";
-    help.className = "quiz-help-trigger quiz-axis-help";
-    help.setAttribute("aria-label", `Entender o eixo ${axis.name}`);
-    help.title = "Entender este eixo";
-    const helpIcon = document.createElement("span");
-    helpIcon.className = "quiz-help-icon";
-    helpIcon.setAttribute("aria-hidden", "true");
-    helpIcon.textContent = "?";
-    help.append(helpIcon);
-    help.addEventListener("click", () => {
-      openResultHelp({
-        title: `Eixo · ${axis.name}`,
-        blocks: [
-          axis.description ? { heading: "O que mede", text: axis.description } : null,
-          axis.explanation?.topics ? { heading: "Temas avaliados", text: axis.explanation.topics } : null,
-          axis.explanation?.operationalization
-            ? { heading: "Como as afirmações medem o eixo", text: axis.explanation.operationalization }
-            : null
-        ],
-        link: {
-          href: `/teste-politico${axis.id ? `#eixo-${encodeURIComponent(axis.id)}` : "#guia-eixos"}`,
-          label: "Ver no guia dos 12 eixos"
-        }
-      });
+  const openAxisHelp = (axis) => openResultHelp({
+    title: `Sobre o eixo ${axis.name}`,
+    blocks: [
+      axis.description ? { heading: "O que mede", text: axis.description } : null,
+      ...["a", "b"].map((pole) => axis[`${pole}Desc`] && {
+        heading: axis[pole],
+        text: axis[`${pole}Desc`],
+        tone: axis[`${pole}Color`],
+        symbol: axisIcons?.create(axis.id, pole, 18)
+      }),
+      axis.explanation?.topics ? { heading: "Temas avaliados", text: axis.explanation.topics } : null,
+      axis.explanation?.operationalization
+        ? { heading: "Como as afirmações medem o eixo", text: axis.explanation.operationalization, note: true }
+        : null
+    ]
+  });
+
+  // Régua única dos 12 eixos (ver /js/axis-row.js), com a ajuda de cada eixo.
+  const createAxisRow = (axis, points, options = {}) => globalThis.AxisRow.create({
+    axis,
+    points,
+    format: formatPercent,
+    help: { label: `Entender o eixo ${axis.name}`, onClick: () => openAxisHelp(axis) },
+    ...options
+  });
+
+  // Foto, bandeira ou símbolo do perfil comparado; sem imagem, as iniciais.
+  const axisAvatar = (item, group) => {
+    if (group === "friend") return globalThis.AxisRow.avatar({ icon: "fa-user-group" });
+    const path = isUnverifiedImage(item) ? "" : item.logoPath || item.imagePath;
+    const flag = group === "countries" || group === "regimes" || item.imageType === "flag";
+    return globalThis.AxisRow.avatar({
+      src: path ? resolveMediaPath(path) : "",
+      initials: (flag || group === "parties") && item.sigla ? item.sigla : cardInitials(item.name),
+      kind: item.logoPath ? "logo" : flag ? "flag" : ""
     });
-    const nameWrap = document.createElement("span");
-    nameWrap.className = "quiz-result-axis-name";
-    nameWrap.append(name, help);
-    const percent = document.createElement("span");
-    percent.className = "quiz-result-axis-percent";
-    percent.textContent = formatPercent(value);
-    heading.append(nameWrap, percent);
+  };
 
-    const scale = document.createElement("div");
-    scale.className = "quiz-result-scale";
-    scale.setAttribute("role", "img");
-    scale.setAttribute("aria-label", `${axis.name}: ${formatPercent(value)} entre ${axis.a} e ${axis.b}`);
-    const position = 100 - value;
-    const fill = document.createElement("span");
-    fill.className = "quiz-result-scale-fill";
-    fill.style.left = `${Math.min(50, position)}%`;
-    fill.style.width = `${Math.abs(50 - position)}%`;
-    const marker = document.createElement("span");
-    marker.className = "quiz-result-scale-marker";
-    marker.style.left = `${position}%`;
-    scale.append(fill, marker);
+  // Pontos de uma régua comparada: você e, em seguida, cada perfil com o próprio ícone.
+  const comparisonPoints = (profile, axisIndex, others) => [
+    { name: "Você", you: true, value: profile[axisIndex] },
+    ...others.map(({ item, group, name }) => ({
+      name: name || item.name,
+      value: item.axes[axisIndex],
+      avatar: () => axisAvatar(item, group)
+    }))
+  ];
 
-    const poles = document.createElement("div");
-    poles.className = "quiz-result-poles";
-    const a = document.createElement("span");
-    const aIcon = axisIconNode(axis, "a", 14, null);
-    if (aIcon) a.append(aIcon);
-    a.append(document.createTextNode(axis.a));
-    const b = document.createElement("span");
-    b.append(document.createTextNode(axis.b));
-    const bIcon = axisIconNode(axis, "b", 14, null);
-    if (bIcon) b.append(bIcon);
-    if (!balanced && leansA) a.classList.add("is-win");
-    if (!balanced && !leansA) b.classList.add("is-win");
-    poles.append(a, b);
-
-    row.append(heading, scale, poles);
-    return row;
+  const createAxisLegend = (points, className) => {
+    const legend = document.createElement("div");
+    legend.className = `axis-legend ${className}`;
+    legend.append(...globalThis.AxisRow.legend(points));
+    return legend;
   };
 
   const COMPASS_REGION_META = {
@@ -1658,6 +1885,19 @@ document.addEventListener("DOMContentLoaded", () => {
     return COMPASS_SPECTRUM_LABELS[positionKey];
   };
 
+  // Mesmos limites das colunas da bússola, para a leitura não contradizer a frase.
+  const compassEconomicLabel = (right) => {
+    const column = compassCell(right);
+    if (column <= 2) return "Esquerda";
+    if (column >= 6) return "Direita";
+    return right < 50 ? "Centro-esquerda" : right > 50 ? "Centro-direita" : "Centro";
+  };
+
+  // Cinco faixas da mesma régua 0–100 usada pelo marcador da bússola.
+  const compassScaleLabel = (value, labels) => labels[
+    value < 30 ? 0 : value < 45 ? 1 : value <= 55 ? 2 : value <= 70 ? 3 : 4
+  ];
+
   const compassSocialKey = (traditional) => {
     if (traditional < 20) return "veryProgressive";
     if (traditional < 40) return "progressive";
@@ -1719,6 +1959,8 @@ document.addEventListener("DOMContentLoaded", () => {
       positionKey,
       spectrumKey,
       sentenceLabel: compassPositionLabel(positionKey, regionKey),
+      economicLabel: compassEconomicLabel(right),
+      powerLabel: compassScaleLabel(authoritarian, ["Libertária", "Mais liberdade", "Equilibrada", "Mais autoridade", "Autoritária"]),
       sentenceColor: COMPASS_REGION_META[positionKey].base,
       socialKey,
       socialLabel: COMPASS_SOCIAL_LABELS[socialKey],
@@ -1738,7 +1980,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const calibration = compass.calibration;
     const heading = createSectionHeading({
-      eyebrow: calibration ? "Sua posição calibrada" : "Sua posição",
       title: "Bússola política",
       lead: calibration
         ? `Leitura calibrada pela ideologia de maior proximidade, ${calibration.name} (${formatPercent(calibration.score)}): economia no eixo esquerda–direita e poder no eixo autoritarismo–liberdade, com a camada de valores sociais.`
@@ -1841,7 +2082,26 @@ document.addEventListener("DOMContentLoaded", () => {
     socialMarker.append(compassCross());
     strip.append(socialMarker);
     bar.append(barLabels, strip);
-    read.append(sentence, bar);
+    const readings = document.createElement("ul");
+    readings.className = "quiz-compass-readings";
+    [
+      { icon: "fa-coins", label: "Economicamente", value: compass.economicLabel },
+      { icon: "fa-landmark", label: "Na relação com o poder", value: compass.powerLabel },
+      { icon: "fa-users", label: "Socialmente", value: compass.socialLabel.replace(/s$/, "").replace(/s /, " ") }
+    ].forEach(({ icon, label: readingLabel, value }) => {
+      const reading = document.createElement("li");
+      const readingIcon = document.createElement("span");
+      readingIcon.className = "quiz-value-icon";
+      readingIcon.setAttribute("aria-hidden", "true");
+      readingIcon.innerHTML = `<i class="fas ${icon}"></i>`;
+      const small = document.createElement("small");
+      small.textContent = readingLabel;
+      const strong = document.createElement("strong");
+      strong.textContent = value;
+      reading.append(readingIcon, small, strong);
+      readings.append(reading);
+    });
+    read.append(sentence, bar, readings);
 
     const method = document.createElement("div");
     method.className = "quiz-compass-method";
@@ -1867,8 +2127,7 @@ document.addEventListener("DOMContentLoaded", () => {
           { heading: "O eixo autoritário × libertário", icon: "fa-shield-halved", text: "Mede o grau de concentração do poder político e de intervenção do Estado sobre a vida dos indivíduos. Considera liberdades individuais, representação política e estrutura do Estado." },
           { heading: "O eixo esquerda × direita", icon: "fa-coins", text: "Mede a posição pela organização da economia: de propriedade coletiva e planejamento estatal, de um lado, a propriedade privada e livre mercado, do outro. Considera economia e controle." },
           { heading: "O eixo social", icon: "fa-heart", text: "Mede a orientação dos valores entre progressismo e tradicionalismo, refletindo a posição em questões de costumes, cultura e valores sociais." }
-        ],
-        link: { href: "/teste-politico#guia-eixos", label: "Ver o guia dos 12 eixos" }
+        ]
       });
     });
     method.append(methodButton);
@@ -1896,6 +2155,240 @@ document.addEventListener("DOMContentLoaded", () => {
     return section;
   };
 
+  // Foto, bandeira ou símbolo no topo da janela de detalhes.
+  const profileCover = (item, group) => {
+    const imagePath = item.logoPath || item.imagePath;
+    if (!imagePath || isUnverifiedImage(item)) return null;
+    const cover = document.createElement("div");
+    const flag = !item.logoPath && (item.imageType === "flag" || group === "countries" || group === "regimes");
+    cover.className = `quiz-profile-cover${flag ? " is-flag" : item.logoPath ? " is-logo" : ""}`;
+    const image = document.createElement("img");
+    image.src = resolveMediaPath(imagePath);
+    image.alt = "";
+    image.decoding = "async";
+    image.addEventListener("error", () => cover.remove(), { once: true });
+    cover.append(image);
+    return cover;
+  };
+
+  const aboutText = (item) => item.summary || item.description || item.longDescription || "O texto deste perfil ainda não está disponível.";
+
+  // A janela mostra só o texto sobre o perfil: a proximidade já está no cartão que a abre.
+  const openProfileDetails = (item, group) => openResultHelp({
+    title: `Sobre ${item.name}`,
+    cover: profileCover(item, group),
+    blocks: [{ text: aboutText(item) }]
+  });
+
+  // Botão invisível que cobre o cartão: qualquer toque abre a janela "Sobre".
+  const createAboutTrigger = (item, group) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "quiz-card-about";
+    button.setAttribute("aria-label", `Sobre ${item.name}`);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => openProfileDetails(item, group));
+    return button;
+  };
+
+  // Recortes dos 12 eixos usados em "Também próximos, por dimensão".
+  const MATCH_DIMENSIONS = [
+    { label: "Politicamente", axes: ["estrutura", "representacao", "poder", "diplomacia", "intervencao"] },
+    { label: "Socialmente", axes: ["imigracao", "religiao", "moral", "tecnologia"] },
+    { label: "Economicamente", axes: ["economia", "controle", "comercio"] }
+  ];
+
+  // Bandeira do país do partido, pequena, ao lado do símbolo.
+  const partyFlag = (item) => {
+    const { countries, regimes } = catalog.profiles;
+    const place = [...countries, ...regimes].find(({ id }) => id === item.paisId);
+    if (!place?.imagePath || isUnverifiedImage(place)) return null;
+    const flag = document.createElement("img");
+    flag.className = "quiz-party-flag";
+    flag.src = resolveMediaPath(place.imagePath);
+    flag.alt = `Bandeira: ${place.name}`;
+    flag.loading = "lazy";
+    flag.decoding = "async";
+    flag.addEventListener("error", () => flag.remove(), { once: true });
+    return flag;
+  };
+
+  // O mais próximo em cada recorte, sem repetir nomes já mostrados.
+  const dimensionMatches = (profile, items, shownIds) => {
+    const used = new Set(shownIds);
+    return MATCH_DIMENSIONS.map((dimension) => {
+      const indices = dimension.axes
+        .map((id) => catalog.axes.findIndex((axis) => axis.id === id))
+        .filter((index) => index >= 0);
+      const slice = (values) => indices.map((index) => values[index]);
+      const own = slice(profile);
+      const best = items
+        .filter((item) => !used.has(item.id))
+        .map((item) => ({ item, score: matchScore(own, slice(item.axes)) }))
+        .sort((first, second) => second.score - first.score)[0];
+      if (!best) return null;
+      used.add(best.item.id);
+      return { dimension, ...best };
+    }).filter(Boolean);
+  };
+
+  const createDimensionMatches = (profile, group, shownIds, items = catalog.profiles[group]) => {
+    const rows = dimensionMatches(profile, items, shownIds);
+    if (!rows.length) return null;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "quiz-dimensions";
+    const title = document.createElement("h3");
+    title.className = "quiz-dimensions-title";
+    title.textContent = "Também próximos, por dimensão";
+    const list = document.createElement("ul");
+    rows.forEach(({ dimension, item, score }) => {
+      const entry = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "quiz-dimension";
+      const cover = profileCover(item, group) || document.createElement("div");
+      if (!cover.childNodes.length) {
+        cover.className = "quiz-profile-cover is-empty";
+        cover.textContent = cardInitials(item.name);
+      }
+      const flag = group === "parties" && partyFlag(item);
+      if (flag) cover.append(flag);
+      const label = document.createElement("small");
+      label.textContent = dimension.label;
+      const name = document.createElement("strong");
+      name.textContent = item.name;
+      const value = document.createElement("b");
+      value.textContent = formatPercent(score);
+      button.append(cover, label, name, value);
+      button.addEventListener("click", () => openProfileDetails(item, group));
+      entry.append(button);
+      list.append(entry);
+    });
+    wrapper.append(title, list);
+    return wrapper;
+  };
+
+  const SPECTRUM_ORDER = [
+    ["ext-direita", "Extrema direita"],
+    ["direita", "Direita"],
+    ["libertario", "Libertário"],
+    ["centro", "Centro"],
+    ["anarquismo", "Anarquismo"],
+    ["esquerda", "Esquerda"],
+    ["esq-radical", "Esquerda radical"],
+    ["terceira", "Terceira posição"]
+  ];
+
+  // Roda com a ideologia mais próxima em cada um dos oito espectros do catálogo.
+  const createSpectrumSection = (profile) => {
+    const ranked = rankedProfiles(profile, "ideologies");
+    const entries = SPECTRUM_ORDER.map(([key, label]) => {
+      const best = ranked.find(({ item }) => normalizeCompassRegion(item.category) === key);
+      return best ? { key, label, ...best } : null;
+    }).filter(Boolean);
+    if (entries.length < 3) return null;
+
+    const section = document.createElement("section");
+    section.className = "quiz-panel quiz-spectrum";
+    section.id = "espectros";
+    section.setAttribute("aria-labelledby", "espectros-title");
+    const heading = createSectionHeading({
+      title: "Espectros políticos",
+      lead: "A ideologia mais próxima de você em cada um dos oito espectros. Toque em um deles para saber mais.",
+      id: "espectros-title"
+    });
+
+    const body = document.createElement("div");
+    body.className = "quiz-spectrum-body";
+    const chart = document.createElement("div");
+    chart.className = "quiz-spectrum-chart";
+    const svgNode = (name, attributes) => {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      Object.entries(attributes).forEach(([attribute, value]) => node.setAttribute(attribute, value));
+      return node;
+    };
+    const svg = svgNode("svg", { viewBox: "0 0 400 400", "aria-hidden": "true" });
+    const inner = 74;
+    const outer = 196;
+    const step = 360 / entries.length;
+    const point = (radius, angle) => {
+      const radians = (angle - 90) * Math.PI / 180;
+      return `${(200 + radius * Math.cos(radians)).toFixed(2)} ${(200 + radius * Math.sin(radians)).toFixed(2)}`;
+    };
+    // A folga entre as fatias tem a mesma largura em qualquer raio.
+    const wedge = (radius, index) => {
+      const gap = (at) => Math.asin(3.5 / at) * 180 / Math.PI;
+      const start = index * step;
+      const end = start + step;
+      return `M${point(inner, start + gap(inner))}L${point(radius, start + gap(radius))}A${radius} ${radius} 0 0 1 ${point(radius, end - gap(radius))}L${point(inner, end - gap(inner))}A${inner} ${inner} 0 0 0 ${point(inner, start + gap(inner))}Z`;
+    };
+
+    const center = document.createElement("div");
+    center.className = "quiz-spectrum-center";
+    const centerValue = document.createElement("strong");
+    const centerLabel = document.createElement("span");
+    center.append(centerValue, centerLabel);
+    const list = document.createElement("ul");
+    list.className = "quiz-spectrum-list";
+    const wedges = new Map();
+    const buttons = new Map();
+    const select = (key) => {
+      const active = entries.find((entry) => entry.key === key);
+      centerValue.textContent = formatPercent(active.score);
+      centerLabel.textContent = active.label;
+      center.style.setProperty("--spectrum", COMPASS_REGION_META[key].base);
+      wedges.forEach((node, id) => node.classList.toggle("is-active", id === key));
+      buttons.forEach((node, id) => node.classList.toggle("is-active", id === key));
+    };
+
+    entries.forEach((entry, index) => {
+      const group = svgNode("g", { class: "quiz-spectrum-wedge" });
+      group.style.setProperty("--spectrum", COMPASS_REGION_META[entry.key].base);
+      const score = Math.max(0, Math.min(100, entry.score));
+      group.append(
+        svgNode("path", { class: "is-track", d: wedge(outer, index) }),
+        svgNode("path", { class: "is-value", d: wedge(inner + (outer - inner) * score / 100, index) })
+      );
+      group.addEventListener("click", () => select(entry.key));
+      wedges.set(entry.key, group);
+      svg.append(group);
+    });
+    [...entries].sort((first, second) => second.score - first.score).forEach((entry) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "quiz-spectrum-row";
+      button.style.setProperty("--spectrum", COMPASS_REGION_META[entry.key].base);
+      const name = document.createElement("strong");
+      name.textContent = entry.label;
+      const ideology = document.createElement("small");
+      ideology.textContent = entry.item.name;
+      const value = document.createElement("b");
+      value.textContent = formatPercent(entry.score);
+      const bar = document.createElement("span");
+      bar.className = "quiz-spectrum-bar";
+      bar.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("i");
+      fill.style.width = `${entry.score}%`;
+      bar.append(fill);
+      button.append(name, ideology, value, bar);
+      button.setAttribute("aria-haspopup", "dialog");
+      button.addEventListener("click", () => {
+        select(entry.key);
+        openProfileDetails(entry.item, "ideologies");
+      });
+      buttons.set(entry.key, button);
+      item.append(button);
+      list.append(item);
+    });
+    chart.append(svg, center);
+    body.append(chart, list);
+    section.append(heading, body);
+    select([...entries].sort((first, second) => second.score - first.score)[0].key);
+    return section;
+  };
+
   const createMatchCard = (profile, item, index, group) => {
     const card = document.createElement("article");
     card.className = "quiz-match-card";
@@ -1904,12 +2397,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const name = document.createElement("h4");
     name.textContent = item.name;
     const score = document.createElement("span");
-    score.textContent = `${formatPercent(matchScore(profile, item.axes))} de proximidade`;
+    const scoreValue = document.createElement("b");
+    scoreValue.textContent = formatPercent(matchScore(profile, item.axes));
+    score.append(scoreValue, document.createTextNode(" de proximidade"));
     titleLine.append(name, score);
+    if (index === 0) {
+      const badge = document.createElement("span");
+      badge.className = "quiz-match-badge";
+      badge.textContent = "Mais compatível";
+      card.append(badge);
+    }
 
     const imagePath = item.logoPath || item.imagePath;
-    const unverified = isUnverifiedImage(item);
-    if (imagePath && !unverified) {
+    if (imagePath && !isUnverifiedImage(item)) {
       const isLogo = Boolean(item.logoPath);
       const isFlag = item.imageType === "flag" || group === "countries" || group === "regimes";
       const visual = document.createElement("figure");
@@ -1919,40 +2419,9 @@ document.addEventListener("DOMContentLoaded", () => {
       image.alt = isLogo ? `Símbolo de ${item.name}` : isFlag ? `Bandeira ou símbolo de ${item.name}` : `Retrato de ${item.name}`;
       image.loading = "lazy";
       image.decoding = "async";
-      if (item.imageNote) image.title = item.imageNote;
       image.addEventListener("error", () => visual.remove(), { once: true });
       visual.append(image);
-      const credit = isLogo ? item.logoSourceName : item.imageCredit;
-      const creditUrl = isLogo ? item.logoSourceUrl : item.imageSourceUrl;
-      if (credit) {
-        const caption = document.createElement("figcaption");
-        caption.append(document.createTextNode(`Imagem: ${credit}`));
-        if (creditUrl) {
-          caption.append(document.createTextNode(" · "));
-          const sourceLink = document.createElement("a");
-          sourceLink.href = creditUrl;
-          sourceLink.target = "_blank";
-          sourceLink.rel = "noopener noreferrer";
-          sourceLink.textContent = "origem";
-          caption.append(sourceLink);
-        }
-        visual.append(caption);
-      }
       card.append(visual);
-    } else if (unverified) {
-      const note = document.createElement("p");
-      note.className = "quiz-image-note";
-      note.append(document.createTextNode("Imagem não exibida: licença não verificada."));
-      if (item.imageSourceUrl) {
-        note.append(document.createTextNode(" "));
-        const sourceLink = document.createElement("a");
-        sourceLink.href = item.imageSourceUrl;
-        sourceLink.target = "_blank";
-        sourceLink.rel = "noopener noreferrer";
-        sourceLink.textContent = "Ver origem";
-        note.append(sourceLink);
-      }
-      card.append(note);
     }
 
     card.append(titleLine);
@@ -1964,7 +2433,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     const metaParts = [item.detail || item.areaLabel || item.role];
     if (item.period && !String(item.detail || "").includes(item.period)) metaParts.push(item.period);
-    if (group === "parties") metaParts.push(countryName(item.paisId));
     const metaText = metaParts.filter(Boolean).join(" · ");
     if (metaText) {
       const detail = document.createElement("span");
@@ -1972,106 +2440,7 @@ document.addEventListener("DOMContentLoaded", () => {
       detail.textContent = metaText;
       card.append(detail);
     }
-    const descriptionText = item.summary || item.description || item.longDescription || "";
-
-    const actions = document.createElement("div");
-    actions.className = "quiz-match-actions";
-    const aboutButton = document.createElement("button");
-    aboutButton.type = "button";
-    aboutButton.className = "quiz-help-trigger quiz-match-about";
-    aboutButton.setAttribute("aria-label", `Sobre ${item.name}`);
-    aboutButton.textContent = "Sobre";
-    aboutButton.addEventListener("click", () => {
-      openResultHelp({
-        title: `Sobre ${item.name}`,
-        blocks: [
-          descriptionText ? { heading: "Resumo", text: descriptionText } : null,
-          { heading: "Sua proximidade", text: `${formatPercent(matchScore(profile, item.axes))} de proximidade com o seu perfil.` }
-        ],
-        link: { href: catalogProfileUrl(group, item), label: "Ver a ficha completa no catálogo" }
-      });
-    });
-    const catalogLink = document.createElement("a");
-    catalogLink.className = "quiz-match-catalog-link";
-    catalogLink.href = catalogProfileUrl(group, item);
-    catalogLink.textContent = "Ficha no catálogo";
-    const compareButton = document.createElement("button");
-    compareButton.type = "button";
-    compareButton.className = "quiz-help-trigger quiz-match-compare";
-    compareButton.setAttribute("aria-label", `Comparar os 12 eixos com ${item.name}`);
-    const compareIcon = document.createElement("span");
-    compareIcon.className = "quiz-help-icon";
-    compareIcon.setAttribute("aria-hidden", "true");
-    compareIcon.textContent = "?";
-    compareButton.append(compareIcon, document.createTextNode("Comparar 12 eixos"));
-    compareButton.addEventListener("click", () => {
-      const comparisonList = document.createElement("div");
-      comparisonList.className = "quiz-axis-comparison-list";
-      const comparisonLegend = document.createElement("div");
-      comparisonLegend.className = "quiz-axis-comparison-legend";
-      const legendLabel = document.createElement("span");
-      legendLabel.textContent = "Marcadores";
-      const legendYou = document.createElement("span");
-      legendYou.className = "is-you";
-      legendYou.append(document.createElement("i"), document.createTextNode("Você"));
-      const legendProfile = document.createElement("span");
-      legendProfile.className = "is-profile";
-      legendProfile.append(document.createElement("i"), document.createTextNode(item.name));
-      comparisonLegend.append(legendLabel, legendYou, legendProfile);
-      comparisonList.append(comparisonLegend);
-      catalog.axes.forEach((axis, axisIndex) => {
-        const row = document.createElement("div");
-        row.className = "quiz-axis-comparison-row";
-        row.style.setProperty("--axis-a-color", axis.aColor || "var(--primary)");
-        row.style.setProperty("--axis-b-color", axis.bColor || "var(--compare-b)");
-        const heading = document.createElement("div");
-        heading.className = "quiz-axis-comparison-heading";
-        const label = document.createElement("strong");
-        label.textContent = axis.name;
-        const poles = document.createElement("span");
-        poles.className = "quiz-axis-comparison-poles";
-        poles.textContent = `${axis.a} × ${axis.b}`;
-        poles.setAttribute("aria-label", `Eixo entre ${axis.a} e ${axis.b}`);
-        heading.append(label, poles);
-        const values = document.createElement("div");
-        values.className = "quiz-axis-comparison-values";
-        const userValue = document.createElement("span");
-        userValue.className = "is-you";
-        userValue.textContent = `Você ${formatPercent(profile[axisIndex])}`;
-        const profileValue = document.createElement("span");
-        profileValue.className = "is-profile";
-        profileValue.textContent = `${item.name} ${formatPercent(item.axes[axisIndex])}`;
-        profileValue.setAttribute("aria-label", `${item.name}: ${formatPercent(item.axes[axisIndex])}`);
-        values.append(userValue, profileValue);
-        const scale = document.createElement("div");
-        scale.className = "quiz-axis-comparison-scale";
-        scale.setAttribute("role", "img");
-        scale.setAttribute("aria-label", `${axis.name}: seu perfil ${formatPercent(profile[axisIndex])}, ${item.name} ${formatPercent(item.axes[axisIndex])}`);
-        const userMark = document.createElement("span");
-        userMark.className = "quiz-user-mark";
-        userMark.style.left = `${100 - profile[axisIndex]}%`;
-        const profileMark = document.createElement("span");
-        profileMark.className = "quiz-profile-mark";
-        profileMark.style.left = `${100 - item.axes[axisIndex]}%`;
-        scale.append(userMark, profileMark);
-        row.append(heading, values, scale);
-        comparisonList.append(row);
-      });
-      openResultHelp({
-        title: `Comparar os 12 eixos`,
-        blocks: [{
-          heading: `Você × ${item.name}`,
-          text: `${formatPercent(matchScore(profile, item.axes))} de proximidade. A legenda identifica cada marcador em todas as barras.`
-        }],
-        content: comparisonList,
-        link: {
-          href: catalogProfileUrl(group, item),
-          label: `Ver ficha de ${item.name} no catálogo`
-        }
-      });
-    });
-    actions.append(aboutButton, catalogLink, compareButton);
-    card.append(actions);
+    card.append(createAboutTrigger(item, group));
     if (index === 0) card.classList.add("quiz-match-top");
     return card;
   };
@@ -2079,16 +2448,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const createMatchSection = (profile, key, options) => {
     const ranked = rankedProfiles(profile, key);
     const section = document.createElement("section");
-    section.className = options.compact ? "quiz-match-subgroup" : "quiz-match-group";
+    section.className = "quiz-match-group";
     section.id = `resultado-${options.sectionId}`;
     section.dataset.section = key;
     const heading = createSectionHeading({
-      eyebrow: options.eyebrow,
       title: options.title,
-      lead: options.lead ? options.lead(ranked.length) : undefined,
-      id: `resultado-${options.sectionId}-title`,
-      level: options.compact ? 3 : 2,
-      compact: options.compact
+      lead: options.lead(ranked.length),
+      id: `resultado-${options.sectionId}-title`
     });
     section.append(heading);
 
@@ -2097,7 +2463,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ranked.slice(0, 3).forEach(({ item }, index) => grid.append(createMatchCard(profile, item, index, key)));
     section.append(grid);
 
-    if (!options.compact && ranked.length > 3) {
+    if (ranked.length > 3) {
       const catalogLink = document.createElement("a");
       catalogLink.className = "quiz-catalog-link";
       catalogLink.href = catalogPageUrl(options.catalogKey);
@@ -2107,22 +2473,730 @@ document.addEventListener("DOMContentLoaded", () => {
     return section;
   };
 
+  // Países imaginários, um por jeito de organizar a sociedade. O ponto segue a ordem dos
+  // 12 eixos; as pinturas estão em domínio público, em tons de cinza, e recebem no CSS a
+  // cor do resultado.
+  const IDEAL_COUNTRIES = [
+    { id: "bem-estar", name: "República do Bem-Estar Social", point: [55, 85, 45, 68, 28, 60, 65, 60, 42, 72, 70, 60],
+      text: "Você imagina uma sociedade que funciona com saúde, educação e proteção para todos: democracia estável, direitos garantidos, mercado regulado e um Estado que cuida sem sufocar." },
+    { id: "liberal", name: "República das Liberdades", point: [78, 78, 22, 60, 32, 70, 20, 14, 20, 62, 55, 62],
+      text: "Você imagina um país em que cada pessoa decide o próprio caminho: leis iguais para todos, governo limitado, comércio aberto e liberdade para falar, criar e empreender." },
+    { id: "fronteira", name: "Terra Livre da Fronteira", point: [88, 55, 6, 55, 28, 88, 6, 5, 22, 60, 50, 55],
+      text: "Você imagina um lugar quase sem governo, em que tudo nasce de acordos voluntários: propriedade respeitada, impostos mínimos e ninguém mandando na vida do outro." },
+    { id: "operaria", name: "União dos Trabalhadores", point: [25, 22, 75, 60, 55, 40, 93, 93, 70, 88, 65, 70],
+      text: "Você imagina um país em que quem trabalha está no comando: fábricas e serviços públicos, economia planejada e um Estado forte para acabar com a divisão entre classes." },
+    { id: "comuna", name: "Federação das Comunas", point: [92, 88, 8, 80, 20, 70, 85, 58, 60, 80, 85, 45],
+      text: "Você imagina comunidades que se governam sozinhas: decisões em assembleia, terra e trabalho compartilhados e cooperação no lugar de chefes, no governo ou na empresa." },
+    { id: "tradicao", name: "República da Tradição", point: [50, 62, 68, 25, 60, 45, 35, 30, 52, 25, 15, 48],
+      text: "Você imagina um país que valoriza o que o tempo provou: família, costumes e instituições firmes, lei e ordem nas ruas e mudanças feitas com calma." },
+    { id: "fe", name: "Reino da Fé", point: [35, 28, 68, 22, 50, 45, 50, 50, 60, 6, 6, 30],
+      text: "Você imagina uma sociedade guiada por valores religiosos: autoridade respeitada, família no centro, senso de dever e uma moral comum que orienta também as leis." },
+    { id: "potencia", name: "Estado Nacional Soberano", point: [15, 12, 90, 10, 85, 20, 65, 65, 85, 40, 15, 62],
+      text: "Você imagina uma nação forte e unida acima de tudo: comando centralizado, defesa poderosa, fronteiras controladas e economia a serviço do interesse nacional." },
+    { id: "tecnica", name: "República da Inovação", point: [40, 48, 62, 55, 45, 50, 38, 42, 18, 82, 66, 95],
+      text: "Você imagina um país movido por ciência e tecnologia: decisões baseadas em dados, cidades inteligentes, abertura ao mundo e especialistas cuidando dos problemas difíceis." },
+    { id: "verde", name: "Federação da Natureza", point: [72, 82, 30, 75, 12, 68, 66, 62, 62, 75, 76, 12],
+      text: "Você imagina um país em paz com a natureza: florestas e rios protegidos, vida mais simples, produção local e limites claros para o que a tecnologia pode mudar." },
+    { id: "industria", name: "República do Desenvolvimento", point: [38, 62, 60, 50, 50, 42, 72, 70, 80, 55, 48, 70],
+      text: "Você imagina um país que cresce com projeto próprio: indústria nacional, grandes obras, emprego e um Estado que planeja e investe para diminuir a dependência de fora." },
+    { id: "comunidade", name: "República Comunitária", point: [65, 75, 50, 45, 35, 60, 52, 48, 50, 28, 28, 38],
+      text: "Você imagina um país feito de comunidades próximas: família, vizinhança e associações resolvendo juntas o que podem, com um Estado que apoia e uma economia com rosto humano." }
+  ];
+
+  const idealCountryFor = (profile) => IDEAL_COUNTRIES
+    .map((country) => ({ item: country, score: matchScore(profile, country.point) }))
+    .sort((first, second) => second.score - first.score)[0].item;
+
+  const createIdealCountrySection = (profile) => {
+    const item = idealCountryFor(profile);
+    const section = document.createElement("section");
+    section.className = "quiz-panel quiz-ideal";
+    section.id = "pais-ideal";
+    section.setAttribute("aria-labelledby", "pais-ideal-title");
+
+    const card = document.createElement("div");
+    card.className = "quiz-ideal-hero";
+    const picture = document.createElement("div");
+    picture.className = "quiz-ideal-picture";
+    const image = document.createElement("img");
+    image.src = `/assets/paises-ideais/${item.id}.webp`;
+    image.width = 960;
+    image.height = 960;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    picture.append(image);
+    const copy = document.createElement("div");
+    copy.className = "quiz-ideal-copy";
+    const name = document.createElement("h3");
+    name.textContent = item.name;
+    const text = document.createElement("p");
+    text.textContent = item.text;
+    copy.append(name, text, createImageButton({
+      label: "Baixar imagem",
+      className: "quiz-ideal-share",
+      fileName: "meu-pais-ideal.png",
+      scale: 1.5,
+      build: () => buildIdealCard(profile, item)
+    }));
+    card.append(picture, copy);
+    section.append(createSectionHeading({
+      title: "Seu país ideal",
+      lead: "Um país imaginário feito a partir das suas posições nos 12 eixos.",
+      id: "pais-ideal-title"
+    }), card);
+    return section;
+  };
+
+  // Os últimos da classificação, em etiquetas que abrem a janela "Sobre".
+  const createDistantList = (ranked, title, group) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "quiz-distant";
+    const heading = document.createElement("h3");
+    heading.className = "quiz-dimensions-title";
+    heading.textContent = title;
+    const list = document.createElement("ul");
+    list.append(...ranked.slice(-3).reverse().map(({ item }) => {
+      const entry = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.textContent = item.name;
+      button.addEventListener("click", () => openProfileDetails(item, group));
+      entry.append(button);
+      return entry;
+    }));
+    wrapper.append(heading, list);
+    return wrapper;
+  };
+
+  // O primeiro lugar da aba, com o texto que se abre no próprio cartão.
+  const createLeadCard = ({ item, score }, group, sectionId, { place = false, detail: fixedDetail } = {}) => {
+    const isPlace = place || group !== "figures";
+    const about = createInlineAbout(`Saber mais sobre ${item.name}`, aboutText(item), `${sectionId}-sobre`);
+    const card = document.createElement("div");
+    card.className = `quiz-lead ${isPlace ? "is-place" : "is-figure quiz-match-top"}`;
+    const cover = profileCover(item, group);
+    const copy = document.createElement("div");
+    copy.className = "quiz-lead-copy";
+    const name = document.createElement("h3");
+    name.textContent = item.name;
+    const detail = document.createElement("p");
+    detail.className = "quiz-lead-detail";
+    const period = item.period || item.periodo;
+    const role = item.detail || item.areaLabel || item.role;
+    const country = group === "parties" ? countryName(item.paisId) : "";
+    detail.textContent = fixedDetail || [role, group !== "countries" && !String(role || "").includes(period) && period, country].filter(Boolean).join(" · ");
+    if (cover) card.append(cover);
+    if (isPlace) {
+      const flag = group === "parties" && partyFlag(item);
+      if (flag) copy.append(flag);
+      copy.append(name, detail);
+      const foot = document.createElement("div");
+      foot.className = "quiz-lead-foot";
+      foot.append(about.button, about.panel);
+      card.append(copy, createMatchRing(item.name, score), foot);
+      return card;
+    }
+    const value = document.createElement("strong");
+    value.className = "quiz-lead-score";
+    value.textContent = formatPercent(score);
+    const label = document.createElement("span");
+    label.className = "quiz-lead-label";
+    label.textContent = "Mais compatível";
+    copy.append(value, label, name, detail, about.button, about.panel);
+    card.append(copy);
+    return card;
+  };
+
+  // Seção dividida em abas (atuais e históricos), cada uma com sua própria classificação.
+  const createTabbedMatchSection = (profile, { sectionId, title, lead, tabsLabel, distantTitle, catalogKey, total, modes }) => {
+    const section = document.createElement("section");
+    section.className = "quiz-match-group";
+    section.id = `resultado-${sectionId}`;
+    const heading = createSectionHeading({ title, lead, id: `resultado-${sectionId}-title` });
+    const { tabs, panel } = createTabs({
+      id: section.id,
+      label: tabsLabel,
+      modes,
+      onSelect: (key, target) => {
+        const { group, items } = modes.find((mode) => mode.key === key);
+        const ranked = rankItems(profile, items);
+        const dimensions = createDimensionMatches(profile, group, [ranked[0].item.id], items);
+        target.replaceChildren(...[
+          createLeadCard(ranked[0], group, section.id),
+          dimensions,
+          createDistantList(ranked, distantTitle, group)
+        ].filter(Boolean));
+      }
+    });
+    const catalogLink = document.createElement("a");
+    catalogLink.className = "quiz-catalog-link";
+    catalogLink.href = catalogPageUrl(catalogKey);
+    catalogLink.textContent = `Ver os ${total} no catálogo completo`;
+    section.append(heading, tabs, panel, catalogLink);
+    return section;
+  };
+
   const createCountriesSection = (profile) => {
-    const section = createMatchSection(profile, "countries", {
+    const { countries, regimes } = catalog.profiles;
+    return createTabbedMatchSection(profile, {
       sectionId: "paises",
       title: "Países mais próximos de você",
-      eyebrow: "Afinidades · países",
-      lead: (total) => `Os três países de maior proximidade entre os ${total} comparados.`,
-      catalogKey: "paises"
-    });
-    const regimes = createMatchSection(profile, "regimes", {
-      sectionId: "regimes",
-      title: "Regimes e modelos políticos",
-      lead: (total) => `Os três modelos de maior proximidade entre os ${total} comparados.`,
+      lead: `Seu perfil comparado com ${countries.length} países e regiões de hoje e ${regimes.length} regimes históricos.`,
+      tabsLabel: "Época dos países",
+      distantTitle: "Os mais distantes de você",
       catalogKey: "paises",
-      compact: true
+      total: countries.length + regimes.length,
+      modes: [
+        { key: "atuais", label: "Atuais", group: "countries", items: countries },
+        { key: "historicos", label: "Históricos", group: "regimes", items: regimes }
+      ]
     });
-    section.append(regimes);
+  };
+
+  // Vivo é quem tem o período em aberto: "1970–" ou "1967–presente".
+  const isLiving = (item) => /(?:[–-]|presente)\s*$/i.test(item.lifespan || item.periodo || "");
+
+  /*
+   * Eleições com candidatos que têm perfil no catálogo. Só entram disputas em
+   * que os principais nomes estão presentes. Resultado: [pessoa, partido].
+   */
+  const ELECTIONS = [
+    { id: "brasil", label: "Brasil", date: "4 de outubro de 2026", note: "Encerrada", people: [
+      ["lula", "pt", "PT"],
+      ["flavio-bolsonaro", "pl", "PL"],
+      ["augusto-cury", "avante", "Avante"],
+      ["renan-santos", "partido-missao", "Missão"],
+      ["ronaldo-caiado", "psd", "PSD"],
+      ["romeu-zema", "novo", "Novo"],
+      ["rui-costa-pimenta", "partido-da-causa-operaria", "PCO"]
+    ] },
+    { id: "hungria", label: "Hungria", date: "12 de abril de 2026", note: "Encerrada", people: [
+      ["peter-magyar", "", "Tisza"],
+      ["viktor-orban", "fidesz", "Fidesz"]
+    ] }
+  ];
+
+  // Seletor de país: botão com a bandeira e lista desenhada no padrão do site.
+  const createCountryPicker = (elections, onSelect) => {
+    const flagOf = ({ country }) => {
+      const flag = document.createElement("img");
+      flag.src = resolveMediaPath(country?.imagePath || "");
+      flag.alt = "";
+      return flag;
+    };
+    const iconOf = (name) => {
+      const icon = document.createElement("i");
+      icon.className = `fas ${name}`;
+      icon.setAttribute("aria-hidden", "true");
+      return icon;
+    };
+    const picker = document.createElement("div");
+    picker.className = "quiz-candidate-country";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "listbox");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", "candidato-paises");
+    const list = document.createElement("div");
+    list.id = "candidato-paises";
+    list.className = "quiz-candidate-countries";
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", "Eleição de qual país");
+    list.hidden = true;
+
+    const toggle = (open, refocus = false) => {
+      list.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (open) {
+        list.classList.remove("is-above");
+        const room = window.innerHeight - button.getBoundingClientRect().bottom;
+        list.classList.toggle("is-above", room < list.offsetHeight + 96);
+        list.querySelector('[aria-selected="true"]').focus({ preventScroll: true });
+      } else if (refocus) button.focus({ preventScroll: true });
+    };
+    const options = elections.map((election) => {
+      const option = document.createElement("button");
+      option.type = "button";
+      option.setAttribute("role", "option");
+      option.tabIndex = -1;
+      const copy = document.createElement("span");
+      const name = document.createElement("strong");
+      name.textContent = election.label;
+      const date = document.createElement("small");
+      date.textContent = election.date;
+      copy.append(name, date);
+      option.append(flagOf(election), copy, iconOf("fa-check"));
+      option.addEventListener("click", () => {
+        select(election);
+        toggle(false, true);
+        onSelect(election);
+      });
+      return option;
+    });
+    const select = (chosen) => {
+      options.forEach((option, index) => option.setAttribute("aria-selected", String(elections[index] === chosen)));
+      button.setAttribute("aria-label", `Eleição de qual país: ${chosen.label}`);
+      button.replaceChildren(flagOf(chosen), iconOf("fa-chevron-down"));
+    };
+    select(elections[0]);
+    list.append(...options);
+    button.addEventListener("click", () => toggle(list.hidden));
+    picker.addEventListener("keydown", (event) => {
+      if (list.hidden) {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        toggle(true);
+        return;
+      }
+      if (event.key === "Escape") {
+        toggle(false, true);
+        return;
+      }
+      const current = options.indexOf(document.activeElement);
+      const target = {
+        ArrowDown: Math.min(current + 1, options.length - 1),
+        ArrowUp: Math.max(current - 1, 0),
+        Home: 0,
+        End: options.length - 1
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      options[target].focus();
+    });
+    picker.addEventListener("focusout", (event) => {
+      if (!list.hidden && !picker.contains(event.relatedTarget)) toggle(false);
+    });
+    picker.append(button, list);
+    return picker;
+  };
+
+  const createCandidateSection = (profile) => {
+    const elections = ELECTIONS.map((election) => ({
+      ...election,
+      country: catalog.profiles.countries.find(({ id }) => id === election.id),
+      candidates: election.people
+        .map(([id]) => catalog.profiles.figures.find((item) => item.id === id))
+        .filter(Boolean),
+      party: (id) => {
+        const [, partyId, name] = election.people.find(([person]) => person === id);
+        return { name, item: catalog.profiles.parties.find((party) => party.id === partyId) };
+      }
+    })).filter(({ candidates }) => candidates.length > 1);
+    if (!elections.length) return null;
+
+    const section = document.createElement("section");
+    section.className = "quiz-panel quiz-candidate";
+    section.id = "candidato";
+    section.setAttribute("aria-labelledby", "candidato-title");
+    const when = document.createElement("p");
+    when.className = "quiz-candidate-when";
+    const result = document.createElement("div");
+    result.setAttribute("aria-live", "polite");
+    const actions = document.createElement("div");
+    actions.className = "quiz-candidate-actions";
+    const note = document.createElement("p");
+    note.className = "quiz-candidate-note";
+
+    let [election] = elections;
+    let best;
+    const render = () => {
+      [best] = rankItems(profile, election.candidates);
+      when.textContent = `${election.date} · ${election.note}`;
+      const party = election.party(best.item.id);
+      const card = createLeadCard(best, "figures", "candidato", {
+        place: true,
+        detail: `${best.item.role} · ${party.item?.name || party.name}`
+      });
+      const symbols = document.createElement("div");
+      symbols.className = "quiz-candidate-symbols";
+      [[election.country?.imagePath, `Bandeira: ${election.label}`, ""], [party.item?.logoPath || party.item?.imagePath, `Símbolo: ${party.name}`, "is-logo"]]
+        .forEach(([path, alt, className]) => {
+          if (!path) return;
+          const image = document.createElement("img");
+          image.src = resolveMediaPath(path);
+          image.alt = alt;
+          image.className = className;
+          image.addEventListener("error", () => image.remove(), { once: true });
+          symbols.append(image);
+        });
+      card.querySelector(".quiz-lead-copy").prepend(symbols);
+      result.replaceChildren(card);
+      note.textContent = `Comparado com os ${election.candidates.length} candidatos que têm perfil no catálogo. Não é recomendação de voto.`;
+    };
+    render();
+    const picker = createCountryPicker(elections, (chosen) => {
+      election = chosen;
+      render();
+    });
+    actions.append(createImageButton({
+      label: "Baixar imagem",
+      className: "quiz-candidate-share",
+      fileName: "meu-candidato-mais-proximo.png",
+      scale: 1.5,
+      build: () => buildCandidateCard(profile, best, election)
+    }), picker);
+    section.append(createSectionHeading({ title: "Candidato mais próximo de você", id: "candidato-title" }), when, result, actions, note);
+    return section;
+  };
+
+  // Prévia de um cartão com o próprio botão de baixar; a imagem só é montada perto da tela.
+  const createCardPreview = ({ name, note, size, fileName, build: draw }) => {
+    const wrapper = document.createElement("div");
+    wrapper.className = `quiz-full-option ${size}`;
+    const frame = document.createElement("div");
+    frame.className = "quiz-full-preview";
+    let card;
+    const build = () => {
+      card ||= draw().catch((error) => {
+        card = null;
+        throw error;
+      });
+      return card;
+    };
+    const preview = async () => {
+      try {
+        const image = document.createElement("img");
+        image.alt = `Prévia do ${name.toLowerCase()}`;
+        image.src = svgToUrl(await build());
+        image.addEventListener("load", () => URL.revokeObjectURL(image.src), { once: true });
+        frame.replaceChildren(image);
+      } catch (error) {
+        // Sem a prévia, o botão ainda tenta gerar a imagem.
+        console.error("Não foi possível mostrar a prévia.", error);
+        frame.remove();
+      }
+    };
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
+        observer.disconnect();
+        preview();
+      }, { rootMargin: "600px 0px" });
+      observer.observe(frame);
+    } else preview();
+    const title = document.createElement("h3");
+    title.textContent = name;
+    const text = document.createElement("p");
+    text.textContent = note;
+    wrapper.append(frame, title, text, createImageButton({
+      label: `Baixar ${name.toLowerCase()}`,
+      className: "quiz-candidate-share",
+      fileName,
+      build
+    }));
+    return wrapper;
+  };
+
+  const createFullResultSection = (profile) => {
+    const section = document.createElement("section");
+    section.className = "quiz-panel quiz-full";
+    section.id = "resultado-completo";
+    section.setAttribute("aria-labelledby", "resultado-completo-title");
+    const pair = document.createElement("div");
+    pair.className = "quiz-full-pair";
+    pair.append(
+      createCardPreview({
+        name: "Cartão simples",
+        note: "Em pé, para stories",
+        size: "is-simple",
+        fileName: "meu-perfil-politico.png",
+        build: () => buildSimpleCard(profile)
+      }),
+      createCardPreview({
+        name: "Cartão completo",
+        note: "Deitado, com todas as leituras",
+        size: "is-complete",
+        fileName: "meu-resultado-completo.png",
+        build: () => buildFullCard(profile)
+      })
+    );
+    section.append(createSectionHeading({
+      title: "Seu resultado em imagem",
+      lead: "Escolha o cartão para guardar ou publicar.",
+      id: "resultado-completo-title"
+    }), pair);
+    return section;
+  };
+
+  const createFiguresSection = (profile) => {
+    const { figures } = catalog.profiles;
+    return createTabbedMatchSection(profile, {
+      sectionId: "figuras",
+      title: "Personalidades mais próximas de você",
+      lead: `Seu perfil comparado com ${figures.length} personalidades, separadas entre históricas e atuais.`,
+      tabsLabel: "Época das personalidades",
+      distantTitle: "As mais distantes de você",
+      catalogKey: "personalidades",
+      total: figures.length,
+      modes: [
+        { key: "historicas", label: "Históricas", group: "figures", items: figures.filter((item) => !isLiving(item)) },
+        { key: "atuais", label: "Atuais", group: "figures", items: figures.filter(isLiving) }
+      ]
+    });
+  };
+
+  // Cada lado reúne países e regimes do catálogo; os ids definem também as bandeiras.
+  const createPartiesSection = (profile) => {
+    const { parties } = catalog.profiles;
+    const historical = parties.filter((item) => item.historico);
+    const current = parties.filter((item) => !item.historico);
+    return createTabbedMatchSection(profile, {
+      sectionId: "partidos",
+      title: "Partidos mais próximos de você",
+      lead: `Seu perfil comparado com ${current.length} partidos e movimentos de hoje e ${historical.length} históricos.`,
+      tabsLabel: "Época dos partidos",
+      distantTitle: "Os mais distantes de você",
+      catalogKey: "partidos",
+      total: parties.length,
+      modes: [
+        { key: "atuais", label: "Atuais", group: "parties", items: current },
+        { key: "historicos", label: "Históricos", group: "parties", items: historical }
+      ]
+    });
+  };
+
+  const CONFLICTS = [
+    { id: "ordem-mundial", name: "Ordem mundial",
+      a: { label: "Multipolar", color: "#b45309", ids: ["china", "russia", "ira"] },
+      b: { label: "Ocidente", color: "#0f6f8f", ids: ["estados-unidos", "uniao-europeia", "ucrania"] } },
+    { id: "segunda-guerra", name: "2ª Guerra Mundial",
+      a: { label: "Aliados", color: "#1d6fd1", ids: ["eua-new-deal", "reino-unido-vitoriano-imperio-britanico", "uniao-sovietica"] },
+      b: { label: "Eixo", color: "#7f1d1d", ids: ["alemanha-nazista", "italia-fascista", "imperio-do-japao"] } },
+    { id: "china-taiwan", name: "China × Taiwan",
+      a: { label: "China", color: "#c0261c", ids: ["china"] },
+      b: { label: "Taiwan", color: "#0f7a5a", ids: ["taiwan"] } },
+    { id: "primeira-guerra", name: "1ª Guerra Mundial",
+      a: { label: "Entente", color: "#2f6f4f", ids: ["reino-unido-vitoriano-imperio-britanico", "terceira-republica-francesa", "imperio-russo-czarista"] },
+      b: { label: "Centrais", color: "#6b4423", ids: ["imperio-alemao", "imperio-austro-hungaro", "imperio-otomano"] } },
+    { id: "guerra-fria", name: "Guerra Fria",
+      a: { label: "URSS", color: "#b91c1c", ids: ["uniao-sovietica"] },
+      b: { label: "EUA", color: "#1e4fa3", ids: ["eua-de-reagan"] } },
+    { id: "revolucao-francesa", name: "Revolução Francesa",
+      a: { label: "Revolucionários", color: "#c2410c", ids: ["primeira-republica-francesa"] },
+      b: { label: "Monarquistas", color: "#4338ca", ids: ["reino-da-franca"] } }
+  ];
+
+  // Bandeiras cujo símbolo fica no canto esquerdo: o recorte redondo parte dele.
+  const CANTON_FLAGS = new Set(["china", "taiwan", "uniao-sovietica", "estados-unidos", "eua-new-deal", "eua-de-reagan"]);
+
+  const createConflictsSection = (profile) => {
+    const places = new Map([...catalog.profiles.countries, ...catalog.profiles.regimes].map((item) => [item.id, item]));
+    const section = document.createElement("section");
+    section.className = "quiz-panel quiz-conflicts";
+    section.id = "conflitos";
+    section.setAttribute("aria-labelledby", "conflitos-title");
+    const grid = document.createElement("div");
+    grid.className = "axis-rows";
+    CONFLICTS.forEach((conflict) => {
+      const side = ({ label, color, ids }) => {
+        const members = ids.map((id) => places.get(id)).filter(Boolean);
+        return {
+          label,
+          color,
+          affinity: Math.max(...members.map((item) => matchScore(profile, item.axes))),
+          icon: () => {
+            const flags = document.createElement("span");
+            flags.className = "quiz-conflict-flags";
+            flags.append(...members.map((item) => {
+              const flag = globalThis.AxisRow.avatar({
+                src: item.imagePath ? resolveMediaPath(item.imagePath) : "",
+                initials: cardInitials(item.name),
+                kind: "flag"
+              });
+              if (CANTON_FLAGS.has(item.id)) flag.classList.add("is-canton");
+              return flag;
+            }));
+            return flags;
+          }
+        };
+      };
+      const [a, b] = [side(conflict.a), side(conflict.b)];
+      const value = Math.max(2, Math.min(98, Math.round(50 + a.affinity - b.affinity)));
+      grid.append(globalThis.AxisRow.create({
+        axis: {
+          id: conflict.id, name: conflict.name,
+          a: a.label, aColor: a.color, aIcon: a.icon,
+          b: b.label, bColor: b.color, bIcon: b.icon
+        },
+        points: [{ name: "Você", you: true, value }],
+        format: formatPercent
+      }));
+    });
+    section.append(createSectionHeading({
+      title: "Conflitos geopolíticos",
+      lead: "De que lado seu perfil fica mais perto. É uma estimativa: compara suas respostas com os países e regimes de cada lado.",
+      id: "conflitos-title"
+    }), grid);
+    return section;
+  };
+
+  let worldMapPromise = null;
+  const loadWorldMap = () => {
+    if (!worldMapPromise) {
+      worldMapPromise = fetch("/data/world-map.json").then((response) => {
+        if (!response.ok) throw new Error(`Mapa indisponível (${response.status})`);
+        return response.json();
+      });
+      worldMapPromise.catch(() => { worldMapPromise = null; });
+    }
+    return worldMapPromise;
+  };
+
+  const MAP_LEVELS = 5;
+
+  const renderWorldMap = (host, map, profile) => {
+    const scores = new Map(rankedProfiles(profile, "countries").map((entry) => [entry.item.id, entry]));
+    const listed = new Set(map.regions.flatMap(({ ids = [] }) => ids));
+    const listedScores = [...listed].map((id) => scores.get(id)?.score).filter(Number.isFinite);
+    const lowest = Math.min(...listedScores);
+    const span = Math.max(1, Math.max(...listedScores) - lowest);
+    const level = (score) => Math.max(1, Math.min(MAP_LEVELS, 1 + Math.floor((score - lowest) / span * MAP_LEVELS)));
+
+    const tabs = document.createElement("div");
+    tabs.className = "quiz-map-regions";
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "Região do mapa");
+    const summary = document.createElement("p");
+    summary.className = "quiz-map-summary";
+    summary.setAttribute("aria-live", "polite");
+
+    const stage = document.createElement("div");
+    stage.className = "quiz-map-stage";
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("aria-hidden", "true");
+    const tooltip = document.createElement("span");
+    tooltip.className = "quiz-map-tooltip";
+    tooltip.hidden = true;
+    const describe = ({ item, score }) => `${item.name}: ${formatPercent(score)}`;
+    map.countries.forEach(({ id, d }) => {
+      const path = document.createElementNS(SVG_NS, "path");
+      path.setAttribute("d", d);
+      const entry = scores.get(id);
+      if (entry) {
+        path.dataset.country = id;
+        path.dataset.level = level(entry.score);
+      }
+      svg.append(path);
+    });
+    stage.append(svg, tooltip);
+
+    const hideTooltip = () => {
+      tooltip.hidden = true;
+      svg.querySelector(".is-hover")?.classList.remove("is-hover");
+    };
+    stage.addEventListener("pointermove", (event) => {
+      const path = event.target.closest?.("[data-country]");
+      if (!path) return hideTooltip();
+      if (!path.classList.contains("is-hover")) {
+        hideTooltip();
+        path.classList.add("is-hover");
+        path.parentNode.append(path);
+      }
+      tooltip.textContent = describe(scores.get(path.dataset.country));
+      tooltip.hidden = false;
+      const bounds = stage.getBoundingClientRect();
+      const half = tooltip.offsetWidth / 2;
+      tooltip.style.left = `${Math.max(half, Math.min(bounds.width - half, event.clientX - bounds.left))}px`;
+      tooltip.style.top = `${event.clientY - bounds.top}px`;
+    });
+    stage.addEventListener("pointerleave", hideTooltip);
+    svg.addEventListener("click", (event) => {
+      const path = event.target.closest("[data-country]");
+      if (path) openProfileDetails(scores.get(path.dataset.country).item, "countries");
+    });
+
+    const legend = document.createElement("div");
+    legend.className = "quiz-map-legend";
+    legend.setAttribute("aria-hidden", "true");
+    const swatches = Array.from({ length: MAP_LEVELS }, (_, index) => {
+      const swatch = document.createElement("i");
+      swatch.dataset.level = index + 1;
+      return swatch;
+    });
+    legend.append("Menos", ...swatches, "Mais compatível");
+    const list = document.createElement("ol");
+    list.className = "quiz-map-list";
+
+    const buttons = map.regions.map((region) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "quiz-map-region";
+      button.textContent = region.label;
+      button.addEventListener("click", () => select(region));
+      return button;
+    });
+    const select = (region) => {
+      buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(map.regions[index] === region)));
+      hideTooltip();
+      svg.setAttribute("viewBox", region.box.join(" "));
+      svg.dataset.region = region.key;
+      const ranked = [...(region.ids || listed)].map((id) => scores.get(id)).filter(Boolean)
+        .sort((first, second) => second.score - first.score);
+      const winner = document.createElement("strong");
+      winner.textContent = ranked[0].item.name;
+      summary.replaceChildren(`${region.place}, o país mais próximo de você é `, winner, `, com ${formatPercent(ranked[0].score)} de compatibilidade.`);
+      list.replaceChildren(...ranked.slice(0, 5).map(({ item, score }, index) => {
+        const entry = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "quiz-map-row";
+        button.setAttribute("aria-haspopup", "dialog");
+        const position = document.createElement("span");
+        position.className = "quiz-map-position";
+        position.textContent = String(index + 1).padStart(2, "0");
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+        const value = document.createElement("b");
+        value.textContent = formatPercent(score);
+        const bar = document.createElement("span");
+        bar.className = "quiz-map-bar";
+        bar.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("i");
+        fill.style.width = `${score}%`;
+        bar.append(fill);
+        button.append(position, profileCover(item, "countries") || document.createElement("span"), name, value, bar);
+        button.addEventListener("click", () => openProfileDetails(item, "countries"));
+        entry.append(button);
+        return entry;
+      }));
+    };
+    tabs.append(...buttons);
+    select(map.regions[0]);
+    host.replaceChildren(tabs, summary, stage, legend, list);
+  };
+
+  const createMapSection = (profile) => {
+    const section = document.createElement("section");
+    section.className = "quiz-panel quiz-map";
+    section.id = "mapa";
+    section.setAttribute("aria-labelledby", "mapa-title");
+    const host = document.createElement("div");
+    host.className = "quiz-map-body";
+    section.append(createSectionHeading({
+      title: "Mapa de compatibilidade",
+      lead: "Quanto mais forte a cor, mais perto o país está do seu perfil. Toque em um país para saber mais.",
+      id: "mapa-title"
+    }), host);
+    const load = () => loadWorldMap()
+      .then((map) => renderWorldMap(host, map, profile))
+      .catch(() => {
+        const message = document.createElement("p");
+        message.className = "quiz-map-summary";
+        message.textContent = "O mapa não pôde ser carregado agora. Recarregue a página para tentar de novo.";
+        host.classList.add("is-error");
+        host.replaceChildren(message);
+      });
+    // Os contornos só são baixados quando a seção se aproxima da tela.
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
+        observer.disconnect();
+        load();
+      }, { rootMargin: "800px 0px" });
+      observer.observe(section);
+    } else load();
     return section;
   };
 
@@ -2134,16 +3208,59 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
     const limit = 2;
     const section = document.createElement("section");
-    section.className = "quiz-panel quiz-compare";
+    section.className = "quiz-compare";
     section.id = "comparar";
     section.setAttribute("aria-labelledby", "comparar-title");
 
-    const heading = createSectionHeading({
-      eyebrow: "Comparação",
-      title: "Lado a lado, nos 12 eixos",
-      lead: "Busque uma personalidade, um país ou uma ideologia e veja, eixo por eixo, onde vocês se aproximam ou se afastam.",
-      id: "comparar-title"
-    });
+    // Cartão de entrada: texto de um lado, formulário do outro.
+    const createBox = ({ id, title, text, marks, form }) => {
+      const box = document.createElement("div");
+      box.className = "quiz-panel quiz-compare-box";
+      const copy = document.createElement("div");
+      copy.className = "quiz-compare-copy";
+      const pair = document.createElement("div");
+      pair.className = "quiz-compare-marks";
+      pair.setAttribute("aria-hidden", "true");
+      pair.append(...marks);
+      const heading = document.createElement("h2");
+      heading.id = id;
+      heading.textContent = title;
+      const lead = document.createElement("p");
+      lead.textContent = text;
+      copy.append(pair, heading, lead);
+      box.append(copy, form);
+      return box;
+    };
+    const createField = ({ id, label, icon, type = "text", placeholder }) => {
+      const wrapper = document.createElement("div");
+      const caption = document.createElement("label");
+      caption.htmlFor = id;
+      caption.textContent = label;
+      const field = document.createElement("div");
+      field.className = "quiz-compare-field";
+      const symbol = document.createElement("i");
+      symbol.className = `fas ${icon}`;
+      symbol.setAttribute("aria-hidden", "true");
+      const control = document.createElement("input");
+      control.className = "quiz-compare-input";
+      control.id = id;
+      control.type = type;
+      control.placeholder = placeholder;
+      control.autocomplete = "off";
+      field.append(symbol, control);
+      wrapper.append(caption, field);
+      return { wrapper, field, control };
+    };
+    const createForm = (submitLabel) => {
+      const form = document.createElement("form");
+      form.className = "quiz-compare-form";
+      form.noValidate = true;
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.className = "quiz-compare-submit";
+      submit.innerHTML = `${submitLabel} <i class="fas fa-arrow-right" aria-hidden="true"></i>`;
+      return { form, submit };
+    };
 
     const normalize = (value) => String(value ?? "")
       .normalize("NFD")
@@ -2189,17 +3306,22 @@ document.addEventListener("DOMContentLoaded", () => {
         score: matchScore(profile, item.axes)
       })));
     // Resultado de outra pessoa, vindo de um link compartilhado (?comparar=).
-    const friendEntry = friendProfile ? {
-      key: "friend",
-      group: "friend",
-      type: "Resultado compartilhado",
-      catalogKey: null,
-      item: { id: "friend", name: "Resultado do link", axes: friendProfile },
-      name: "Resultado do link",
-      meta: "Perfil de quem enviou o link",
-      search: normalize("resultado link amigo compartilhado"),
-      score: matchScore(profile, friendProfile)
-    } : null;
+    const createFriendEntry = (values, givenName = "") => {
+      const total = entries.filter((entry) => entry.group === "friend").length;
+      const name = givenName || (total ? `Resultado do link ${total + 1}` : "Resultado do link");
+      return {
+        key: `friend:${encodeProfile(values)}`,
+        group: "friend",
+        type: "Resultado compartilhado",
+        catalogKey: null,
+        item: { id: "friend", name, axes: values },
+        name,
+        meta: "Perfil de quem enviou o link",
+        search: normalize("resultado link amigo compartilhado"),
+        score: matchScore(profile, values)
+      };
+    };
+    const friendEntry = friendProfile ? createFriendEntry(friendProfile) : null;
     if (friendEntry) entries.unshift(friendEntry);
     const topSuggestions = groups.flatMap(({ group }) => entries
       .filter((entry) => entry.group === group)
@@ -2209,7 +3331,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const selected = [];
     const selectedKeys = () => new Set(selected.map((entry) => entry.key));
     const seriesColor = (index) => index === 0 ? "var(--compare-a)" : "var(--compare-b)";
-    const formatPoints = (value) => `${Number(value.toFixed(1)).toLocaleString("pt-BR")} pts`;
     const youEntry = {
       key: "you",
       type: "Você",
@@ -2221,40 +3342,40 @@ document.addEventListener("DOMContentLoaded", () => {
     const profiles = document.createElement("div");
     profiles.className = "quiz-compare-profiles";
 
-    const picker = document.createElement("div");
-    picker.className = "quiz-compare-picker";
-    const searchShell = document.createElement("div");
+    // Personalidade, país ou ideologia do catálogo.
+    const search = createField({
+      id: "compare-search",
+      label: "Personalidade, país ou ideologia",
+      icon: "fa-magnifying-glass",
+      type: "search",
+      placeholder: "Ex.: Getúlio Vargas"
+    });
+    const input = search.control;
+    const searchShell = search.wrapper;
     searchShell.className = "quiz-compare-search";
-    const label = document.createElement("label");
-    label.className = "sr-only";
-    label.htmlFor = "compare-search";
-    label.textContent = "Buscar perfil para comparar";
-    const field = document.createElement("div");
-    field.className = "quiz-compare-field";
-    const searchIcon = document.createElement("i");
-    searchIcon.className = "fas fa-magnifying-glass";
-    searchIcon.setAttribute("aria-hidden", "true");
-    const input = document.createElement("input");
-    input.className = "quiz-compare-input";
-    input.id = "compare-search";
-    input.type = "search";
-    input.placeholder = "Busque personalidade, país ou ideologia";
-    input.autocomplete = "off";
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-expanded", "false");
     input.setAttribute("aria-controls", "compare-options");
     input.setAttribute("aria-autocomplete", "list");
-    field.append(searchIcon, input);
     const listbox = document.createElement("ul");
     listbox.className = "quiz-compare-options";
     listbox.id = "compare-options";
     listbox.setAttribute("role", "listbox");
     listbox.setAttribute("aria-label", "Perfis para comparar");
     listbox.hidden = true;
-    searchShell.append(label, field, listbox);
-    const hint = document.createElement("p");
-    hint.className = "quiz-compare-hint";
-    hint.textContent = "Você pode comparar com até dois perfis do catálogo.";
+    search.field.append(listbox);
+    const { form: searchForm, submit: searchSubmit } = createForm("Visualizar");
+    searchForm.append(searchShell, searchSubmit);
+    let pending = null;
+    const setPending = (entry) => {
+      pending = entry;
+      searchSubmit.disabled = !entry;
+    };
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (pending) choose(pending);
+    });
+
     const limitNote = document.createElement("p");
     limitNote.className = "quiz-compare-limit";
     limitNote.hidden = true;
@@ -2263,25 +3384,74 @@ document.addEventListener("DOMContentLoaded", () => {
     status.className = "sr-only";
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
-    picker.append(searchShell, hint, limitNote, status);
 
-    const empty = document.createElement("div");
-    empty.className = "quiz-compare-empty";
-    const emptyIcon = document.createElement("i");
-    emptyIcon.className = "fas fa-code-compare";
-    emptyIcon.setAttribute("aria-hidden", "true");
-    const emptyText = document.createElement("p");
-    emptyText.textContent = "Escolha um perfil para ver a comparação lado a lado, os pontos de contato e as diferenças.";
-    empty.append(emptyIcon, emptyText);
+    // Outra pessoa: cola-se o link do resultado dela.
+    const friendName = createField({ id: "compare-name", label: "Nome", icon: "fa-user", placeholder: "Ex.: João" });
+    friendName.control.maxLength = 40;
+    const friendLink = createField({ id: "compare-link", label: "Link do resultado", icon: "fa-link", type: "url", placeholder: "Cole o link aqui" });
+    const linkInput = friendLink.control;
+    linkInput.setAttribute("aria-describedby", "compare-link-error");
+    const linkError = document.createElement("p");
+    linkError.className = "quiz-compare-link-error";
+    linkError.id = "compare-link-error";
+    linkError.setAttribute("role", "alert");
+    linkError.hidden = true;
+    const { form: linkForm, submit: linkSubmit } = createForm("Comparar");
+    const showLinkError = (message) => {
+      linkError.textContent = message;
+      linkError.hidden = !message;
+      linkInput.setAttribute("aria-invalid", String(Boolean(message)));
+    };
+    if (navigator.clipboard?.readText) {
+      const paste = document.createElement("button");
+      paste.type = "button";
+      paste.className = "quiz-compare-paste";
+      paste.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Colar';
+      paste.addEventListener("click", async () => {
+        try {
+          linkInput.value = (await navigator.clipboard.readText()).trim();
+          showLinkError("");
+        } catch {
+          showLinkError("O navegador não deixou ler a área de transferência. Cole o link no campo.");
+        }
+        linkInput.focus();
+      });
+      friendLink.field.classList.add("has-paste");
+      friendLink.field.append(paste);
+    }
+    linkForm.append(friendName.wrapper, friendLink.wrapper, linkError, linkSubmit);
+    linkInput.addEventListener("input", () => showLinkError(""));
+    linkForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const values = profileFromLink(linkInput.value);
+      const encoded = values && encodeProfile(values);
+      const known = entries.find((entry) => entry.key === `friend:${encoded}`);
+      const givenName = friendName.control.value.trim();
+      let message = "";
+      if (!linkInput.value.trim()) message = "Cole o link do resultado da outra pessoa.";
+      else if (!values) message = "Este link não é de um resultado do teste. Copie o endereço completo da página de resultado.";
+      else if (encoded === encodeProfile(profile)) message = "Este é o link deste mesmo resultado. Cole o de outra pessoa.";
+      else if (known && selectedKeys().has(known.key)) message = "Este resultado já está na comparação.";
+      showLinkError(message);
+      if (message) {
+        linkInput.focus();
+        return;
+      }
+      if (known) entries.splice(entries.indexOf(known), 1);
+      const entry = createFriendEntry(values, givenName);
+      entries.unshift(entry);
+      friendName.control.value = "";
+      linkInput.value = "";
+      choose(entry);
+    });
 
     const result = document.createElement("div");
     result.className = "quiz-compare-result";
-    result.hidden = true;
 
     const avatarFor = (entry, small = false) => {
       const holder = document.createElement("span");
       holder.className = `quiz-compare-avatar${small ? " is-small" : ""}`;
-      if (entry.key === "friend") {
+      if (entry.group === "friend") {
         const friendIcon = document.createElement("i");
         friendIcon.className = "fas fa-user-group";
         friendIcon.setAttribute("aria-hidden", "true");
@@ -2314,7 +3484,6 @@ document.addEventListener("DOMContentLoaded", () => {
         image.loading = "lazy";
         image.decoding = "async";
         if (isCountry) holder.classList.add("is-flag");
-        if (item.imageNote) image.title = item.imageNote;
         image.addEventListener("error", () => image.replaceWith(fallback), { once: true });
         holder.append(image);
       } else {
@@ -2405,12 +3574,12 @@ document.addEventListener("DOMContentLoaded", () => {
       selected.push(entry);
       status.textContent = `${entry.name} adicionado à comparação.`;
       input.value = "";
+      setPending(null);
       closeSuggestions();
       render();
-      if (selected.length >= limit) {
-        const removes = profiles.querySelectorAll(".quiz-compare-remove");
-        removes[removes.length - 1]?.focus();
-      }
+      boardTitle.focus({ preventScroll: true });
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      board.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
     };
 
     const removeEntry = (key) => {
@@ -2419,7 +3588,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const [removed] = selected.splice(index, 1);
       status.textContent = `${removed.name} removido da comparação.`;
       render();
-      input.focus();
+      // O foco não pode abrir a lista de sugestões por cima do que restou.
+      (selected.length ? boardTitle : input).focus({ preventScroll: selected.length > 0 });
+      closeSuggestions();
     };
 
     const findEntries = (query) => {
@@ -2473,7 +3644,12 @@ document.addEventListener("DOMContentLoaded", () => {
       type.textContent = entry.type;
       button.append(text, type);
       button.addEventListener("mousedown", (event) => event.preventDefault());
-      button.addEventListener("click", () => choose(entry));
+      button.addEventListener("click", () => {
+        input.value = entry.name;
+        setPending(entry);
+        closeSuggestions();
+        searchSubmit.focus();
+      });
       item.append(button);
       return item;
     };
@@ -2573,59 +3749,13 @@ document.addEventListener("DOMContentLoaded", () => {
       return best;
     };
 
-    const createComparisonAxis = (stat) => {
-      const row = document.createElement("div");
-      row.className = "quiz-compare-axis";
-      const head = document.createElement("div");
-      head.className = "quiz-compare-axis-head";
-      const name = document.createElement("strong");
-      name.textContent = stat.axis.name;
-      const distance = document.createElement("span");
-      distance.textContent = selected.length === 1
-        ? `${formatPoints(stat.average)} de diferença`
-        : `${formatPoints(stat.average)} em média`;
-      head.append(name, distance);
+    const comparedProfiles = () => selected.map(({ item, group, name }) => ({ item, group, name }));
 
-      const track = document.createElement("div");
-      track.className = "quiz-compare-track";
-      track.setAttribute("role", "img");
-      track.setAttribute("aria-label", [
-        stat.axis.name,
-        `você ${formatPercent(profile[stat.index])}`,
-        ...selected.map((entry) => `${entry.name} ${formatPercent(entry.item.axes[stat.index])}`)
-      ].join(", "));
-      selected.forEach((entry, index) => {
-        const marker = document.createElement("span");
-        marker.className = "quiz-compare-marker";
-        marker.style.setProperty("--marker", seriesColor(index));
-        marker.style.left = `${100 - entry.item.axes[stat.index]}%`;
-        marker.setAttribute("aria-hidden", "true");
-        track.append(marker);
-      });
-      const youMarker = document.createElement("span");
-      youMarker.className = "quiz-compare-marker is-you";
-      youMarker.style.left = `${100 - profile[stat.index]}%`;
-      youMarker.setAttribute("aria-hidden", "true");
-      track.append(youMarker);
-
-      const poles = document.createElement("div");
-      poles.className = "quiz-compare-poles";
-      const left = document.createElement("span");
-      left.textContent = stat.axis.a;
-      const right = document.createElement("span");
-      right.textContent = stat.axis.b;
-      poles.append(left, right);
-
-      const values = document.createElement("div");
-      values.className = "quiz-compare-values";
-      values.append(createValueChip("Você", profile[stat.index], "var(--primary)"));
-      selected.forEach((entry, index) => {
-        values.append(createValueChip(entry.name, entry.item.axes[stat.index], seriesColor(index)));
-      });
-
-      row.append(head, track, poles, values);
-      return row;
-    };
+    const createComparisonAxis = (stat) => createAxisRow(
+      stat.axis,
+      comparisonPoints(profile, stat.index, comparedProfiles()),
+      { note: `${formatPoints(stat.average)} ${selected.length === 1 ? "de diferença" : "em média"}` }
+    );
 
     const renderResult = () => {
       const stats = catalog.axes.map((axis, index) => {
@@ -2698,24 +3828,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const axesTitle = document.createElement("h3");
       axesTitle.className = "quiz-compare-subtitle";
       axesTitle.textContent = "Os 12 eixos";
-      const legend = document.createElement("div");
-      legend.className = "quiz-compare-legend";
-      const youLegend = document.createElement("span");
-      const youDot = document.createElement("i");
-      youDot.className = "is-you";
-      youLegend.append(youDot, document.createTextNode("Você"));
-      legend.append(youLegend);
-      selected.forEach((entry, index) => {
-        const legendItem = document.createElement("span");
-        const dot = document.createElement("i");
-        dot.style.setProperty("--dot", seriesColor(index));
-        legendItem.append(dot, document.createTextNode(entry.name));
-        legend.append(legendItem);
-      });
+      const legend = createAxisLegend(comparisonPoints(profile, 0, comparedProfiles()), "quiz-compare-legend");
       axesHeader.append(axesTitle, legend);
 
       const axes = document.createElement("div");
-      axes.className = "quiz-compare-axes";
+      axes.className = "axis-rows";
       axes.append(...stats.map(createComparisonAxis));
       const method = document.createElement("p");
       method.className = "quiz-compare-method";
@@ -2730,17 +3847,18 @@ document.addEventListener("DOMContentLoaded", () => {
         ...selected.map((entry, index) => createProfileCard(entry, index, true))
       );
       const full = selected.length >= limit;
-      searchShell.hidden = full;
-      hint.hidden = full;
+      [input, ...linkForm.elements].forEach((control) => { control.disabled = full; });
       limitNote.hidden = !full;
-      empty.hidden = selected.length > 0;
-      result.hidden = selected.length === 0;
+      board.hidden = selected.length === 0;
       if (selected.length) renderResult();
       else result.replaceChildren();
       if (full) closeSuggestions();
     };
 
-    input.addEventListener("input", renderSuggestions);
+    input.addEventListener("input", () => {
+      setPending(null);
+      renderSuggestions();
+    });
     input.addEventListener("focus", renderSuggestions);
     input.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
@@ -2772,7 +3890,41 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!searchShell.contains(event.target)) closeSuggestions();
     });
 
-    section.append(heading, profiles, picker, empty, result);
+    const dots = ["is-you", "is-other"].map((name) => {
+      const dot = document.createElement("span");
+      dot.className = `quiz-compare-dot ${name}`;
+      return dot;
+    });
+    const faces = entries
+      .filter((entry) => entry.group === "figures" && entry.item.imagePath && !isUnverifiedImage(entry.item))
+      .sort((first, second) => second.score - first.score)
+      .slice(0, 2)
+      .map((entry) => avatarFor(entry));
+    const board = document.createElement("div");
+    board.className = "quiz-panel quiz-compare-board";
+    const boardTitle = document.createElement("h2");
+    boardTitle.tabIndex = -1;
+    boardTitle.textContent = "Lado a lado, nos 12 eixos";
+    board.append(boardTitle, limitNote, profiles, result);
+    section.append(
+      createBox({
+        id: "comparar-title",
+        title: "Compare com outra pessoa",
+        text: "Cole o link do resultado de outra pessoa e veja, eixo por eixo, onde vocês se aproximam ou se afastam.",
+        marks: dots,
+        form: linkForm
+      }),
+      createBox({
+        id: "comparar-catalogo-title",
+        title: "Análise comparativa",
+        text: "Escolha uma personalidade, um país ou uma ideologia e veja, eixo por eixo, onde você se aproxima ou se afasta.",
+        marks: faces,
+        form: searchForm
+      }),
+      board,
+      status
+    );
+    setPending(null);
     if (friendEntry) selected.push(friendEntry);
     render();
     return section;
@@ -2908,173 +4060,166 @@ document.addEventListener("DOMContentLoaded", () => {
     return `#${channels.join("")}`;
   };
 
-  const createAnalysisSection = (profile, closestIdeology) => {
-    const closest = closestIdeology || rankedProfiles(profile, "ideologies")[0];
-    const axisEntries = profile.map((value, index) => ({
-      index,
-      ...axisDistribution(index, value)
-    }));
-    const axisById = new Map(catalog.axes.map((axis, index) => [axis.id, { axis, index }]));
-    const lower = (text) => String(text || "").toLocaleLowerCase("pt-BR");
-    const axisEntry = (id) => {
-      const record = axisById.get(id);
-      if (!record) return null;
-      return {
-        index: record.index,
-        ...axisDistribution(record.index, profile[record.index])
-      };
+  // Períodos da linha do tempo, com os marcos políticos de cada um.
+  const HISTORY_ERAS = [
+    { until: 476, name: "Antiguidade", range: "até 476", text: "As primeiras cidades, leis e formas de governo.", events: [["509 a.C.", "República Romana"], ["508 a.C.", "Democracia ateniense"], ["27 a.C.", "Império Romano"], ["476", "Queda de Roma no Ocidente"]] },
+    { until: 1453, name: "Idade Média", range: "476 a 1453", text: "Feudalismo, reinos, impérios e o poder das religiões.", events: [["622", "Hégira e expansão do islã"], ["800", "Coroação de Carlos Magno"], ["1215", "Magna Carta"], ["1453", "Queda de Constantinopla"]] },
+    { until: 1789, name: "Idade Moderna", range: "1453 a 1789", text: "Renascimento, navegações, absolutismo e Iluminismo.", events: [["1492", "Colombo chega à América"], ["1517", "Reforma Protestante"], ["1648", "Paz de Vestfália"], ["1776", "Independência dos Estados Unidos"]] },
+    { until: 1914, name: "Era das revoluções", range: "1789 a 1914", text: "Revoluções, indústria e o nascimento das ideologias modernas.", events: [["1789", "Revolução Francesa"], ["1822", "Independência do Brasil"], ["1848", "Manifesto Comunista"], ["1888", "Abolição da escravidão no Brasil"]] },
+    { until: 1945, name: "Guerras mundiais", range: "1914 a 1945", text: "O colapso dos impérios, a revolução e os regimes totalitários.", events: [["1914", "Primeira Guerra Mundial"], ["1917", "Revolução Russa"], ["1929", "Quebra da Bolsa de Nova York"], ["1945", "Fim da Segunda Guerra"]] },
+    { until: 1991, name: "Guerra Fria", range: "1945 a 1991", text: "Capitalismo e socialismo disputam o mundo.", events: [["1948", "Declaração dos Direitos Humanos"], ["1964", "Golpe militar no Brasil"], ["1988", "Constituição brasileira"], ["1989", "Queda do Muro de Berlim"]] },
+    { until: Infinity, name: "Mundo contemporâneo", range: "1991 até hoje", text: "Globalização, internet e novas polarizações.", events: [["1991", "Fim da União Soviética"], ["2001", "Atentados de 11 de Setembro"], ["2008", "Crise financeira global"], ["2020", "Pandemia de covid-19"]] }
+  ];
+
+  // Ano em que a pessoa estava em atividade (por volta dos 45 anos), a partir de
+  // períodos como "1818–1883", "106–43 a.C.", "63 a.C.–14 d.C." ou "1977–".
+  const activeYear = (item) => {
+    const parts = String(item.lifespan || item.periodo || "").split(/[–—-]/);
+    const beforeChrist = (part) => /a\.\s?C/i.test(part || "");
+    const year = (part, negative) => {
+      const digits = /\d+/.exec(part || "");
+      return digits ? Number(digits[0]) * (negative ? -1 : 1) : null;
     };
-    const moduleNode = ({ index, id, title, lead, body }) => {
-      const module = document.createElement("section");
-      module.className = "quiz-analysis-module";
-      module.setAttribute("aria-labelledby", id);
-      const head = document.createElement("header");
-      head.className = "quiz-analysis-head";
-      const number = document.createElement("span");
-      number.className = "quiz-analysis-index";
-      number.textContent = index;
-      const text = document.createElement("div");
-      const heading = document.createElement("h3");
-      heading.id = id;
-      heading.textContent = title;
-      const description = document.createElement("p");
-      description.textContent = lead;
-      text.append(heading, description);
-      head.append(number, text);
-      module.append(head, body);
-      return module;
-    };
-    const openAnalysisProfile = (item, score, group, label) => {
-      const summary = item.summary || item.description || item.longDescription || "";
-      openResultHelp({
-        title: `Sobre ${item.name}`,
-        blocks: [
-          summary ? { heading: "Resumo", text: summary } : null,
-          {
-            heading: "Sua proximidade",
-            text: `${item.name} aparece entre ${label} mais compatíveis com o seu perfil, com ${formatPercent(score)} de proximidade.`
-          }
-        ],
-        link: {
-          href: catalogProfileUrl(group, item),
-          label: "Ver a ficha completa no catálogo"
-        }
+    const birth = year(parts[0], beforeChrist(parts[0]) || (beforeChrist(parts[1]) && !/d\.\s?C/i.test(parts[0])));
+    const death = year(parts[1], beforeChrist(parts[1]));
+    if (birth === null) return death;
+    return Math.min(birth + 45, death ?? new Date().getFullYear());
+  };
+
+  // Linha do tempo histórica: cada período traz os marcos e a personalidade mais próxima.
+  const createTimeline = (profile) => {
+    const closestByEra = new Map();
+    rankedProfiles(profile, "figures").forEach((entry) => {
+      const year = activeYear(entry.item);
+      if (year === null) return;
+      const era = HISTORY_ERAS.find(({ until }) => year < until);
+      if (!closestByEra.has(era)) closestByEra.set(era, entry);
+    });
+    const best = Math.max(...[...closestByEra.values()].map(({ score }) => score));
+    const timeline = document.createElement("ol");
+    timeline.className = "quiz-timeline";
+    HISTORY_ERAS.forEach((era) => {
+      const row = document.createElement("li");
+      const range = document.createElement("span");
+      range.className = "quiz-timeline-range";
+      range.textContent = era.range;
+      const name = document.createElement("h4");
+      name.textContent = era.name;
+      const text = document.createElement("p");
+      text.textContent = era.text;
+      const events = document.createElement("ul");
+      events.className = "quiz-timeline-events";
+      era.events.forEach(([year, label]) => {
+        const event = document.createElement("li");
+        const time = document.createElement("b");
+        time.textContent = year;
+        event.append(time, document.createTextNode(label));
+        events.append(event);
       });
-    };
-
-    const axesGrid = document.createElement("div");
-    axesGrid.className = "quiz-analysis-axes";
-    axisEntries.forEach((entry) => {
-      const card = document.createElement("article");
-      card.className = "quiz-analysis-axis";
-      card.style.setProperty("--axis-color", entry.value >= 50 ? entry.axis.aColor : entry.axis.bColor);
-      const head = document.createElement("div");
-      head.className = "quiz-analysis-axis-head";
-      const name = document.createElement("span");
-      name.className = "quiz-analysis-axis-name";
-      const icon = axisIconNode(entry.axis, entry.value >= 50 ? "a" : "b", 14, null);
-      if (icon) name.append(icon);
-      name.append(document.createTextNode(entry.axis.name));
-      const score = document.createElement("strong");
-      score.className = "quiz-analysis-axis-score";
-      score.append(document.createTextNode(formatPercent(entry.intensity)));
-      const pole = document.createElement("small");
-      pole.textContent = ` ${entry.pole}`;
-      score.append(pole);
-      head.append(name, score);
-      const description = document.createElement("p");
-      description.textContent = entry.value >= 50 ? entry.axis.aDesc : entry.axis.bDesc;
-      const foot = document.createElement("small");
-      const percentile = Math.max(1, Math.round(entry.percentile));
-      foot.textContent = Math.abs(entry.value - 50) < 2.5
-        ? "No centro do eixo, sem puxar para nenhum polo."
-        : entry.percentile >= 99.5
-          ? `Nenhuma ideologia puxa tanto para ${lower(entry.pole)}.`
-          : `Mais para ${lower(entry.pole)} do que ${percentile}% das ideologias.`;
-      card.append(head, description, foot);
-      axesGrid.append(card);
+      row.append(range, name, text, events);
+      const closest = closestByEra.get(era);
+      if (closest) {
+        const { item, score } = closest;
+        if (score === best) row.classList.add("is-closest");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "quiz-dimension quiz-timeline-figure";
+        button.setAttribute("aria-haspopup", "dialog");
+        const cover = profileCover(item, "figures") || document.createElement("div");
+        if (!cover.childNodes.length) {
+          cover.className = "quiz-profile-cover is-empty";
+          cover.textContent = cardInitials(item.name);
+        }
+        const label = document.createElement("small");
+        label.textContent = score === best ? "O mais próximo de você em toda a história" : "Mais próximo de você";
+        const person = document.createElement("strong");
+        person.textContent = item.name;
+        const value = document.createElement("b");
+        value.textContent = formatPercent(score);
+        button.append(cover, label, person, value);
+        button.addEventListener("click", () => openProfileDetails(item, "figures"));
+        row.append(button);
+      }
+      timeline.append(row);
     });
+    return timeline;
+  };
 
-    const analysisAxisModule = moduleNode({
-      index: "01",
-      id: "analise-eixos-title",
-      title: "Análise completa, eixo a eixo",
-      lead: "Doze leituras curtas sobre o que cada eixo diz do seu perfil e como ele se compara às ideologias do catálogo.",
-      body: axesGrid
-    });
+  // Quem pode ocupar cada cadeira: escolha editorial, pela atuação de cada pessoa.
+  const CABINET = [
+    { role: "Líder político", area: "Estadistas" },
+    { role: "Vice-líder político", area: "Estadistas" },
+    { role: "Economia", area: "Economia" },
+    { role: "Justiça", ids: "montesquieu rui-barbosa james-madison br-ambedkar locke rawls cicero lysander-spooner sergio-moro alexandre-de-moraes john-adams schmitt nicolas-de-condorcet michael-sandel hobbes nozick platao confucio tomas-de-aquino martin-luther-king-jr mahatma-gandhi burke tiberio-graco alexander-hamilton juan-bautista-alberdi joseph-de-maistre ferdinand-lassalle karl-liebknecht sergio-mattarella justiniano-i" },
+    { role: "Defesa", ids: "mannerheim belisario jozef-pilsudski dwight-eisenhower charles-de-gaulle winston-churchill george-washington giuseppe-garibaldi trotsky che-guevara nestor-makhno durruti simon-bolivar napoleao-bonaparte jan-iii-sobieski gustavo-ii-adolfo saladino alexandre-o-grande ernesto-geisel castelo-branco park-chung-hee gamal-abdel-nasser thomas-sankara zapata jose-gervasio-artigas michael-collins ernst-junger harry-truman golda-meir subcomandante-marcos volodymyr-zelensky oda-nobunaga genghis-khan" },
+    { role: "Relações Exteriores", ids: "kissinger barao-do-rio-branco eleanor-roosevelt marco-rubio benjamin-franklin thomas-jefferson conde-de-cavour bismarck woodrow-wilson jawaharlal-nehru mikhail-gorbachev jose-bonifacio konrad-adenauer olof-palme james-monroe juan-manuel-santos nelson-mandela anders-fogh-rasmussen donald-tusk dalai-lama chanakya tito mark-rutte sun-yat-sen jimmy-carter amilcar-cabral victor-gao bertha-lutz" },
+    { role: "Educação e Cultura", ids: "paulo-freire darcy-ribeiro malala-yousafzai djamila-ribeiro machado-de-assis sergio-buarque tolstoy gk-chesterton jrr-tolkien scruton russell-kirk jordan-peterson aristoteles platao confucio bertrand-russell voltaire immanuel-kant wollstonecraft arendt orwell carlos-drummond-de-andrade giovanni-gentile olavo-de-carvalho tomas-de-aquino gustavo-barroso oscar-niemeyer gramsci thoreau dostoievski bookchin michelangelo-buonarroti agostinho-de-hipona william-godwin mill ayn-rand hegel" },
+    { role: "Trabalho e Direitos Sociais", ids: "getulio-vargas keir-hardie lula beveridge rosa-parks jeremy-corbyn rudolf-rocker papa-leao-xiii bernie-sanders robert-owen emmeline-pankhurst eduard-bernstein einar-gerhardsen per-albin-hansson tage-erlander sorel henry-ford andrew-carnegie benjamin-tucker james-connolly guilherme-boulos leonel-brizola leonardo-boff peter-maurin adriano-olivetti kazuo-inamori juan-peron franklin-roosevelt bezerra-de-menezes desmond-tutu marielle-franco barao-de-maua luis-carlos-prestes ramiro-ledesma-ramos proudhon" },
+    { role: "Ciência e Tecnologia", ids: "einstein alan-turing nikola-tesla santos-dumont galileu-galilei isaac-newton robert-oppenheimer thomas-edison linus-torvalds charles-darwin leonardo-da-vinci elon-musk bill-gates sam-altman jensen-huang ray-kurzweil hal-finney satoshi-nakamoto vitalik-buterin phil-zimmermann howard-scott peter-thiel pythagoras rene-descartes srnicek james-lovelock hg-wells james-cook leon-kass" }
+  ];
 
-    const diffEntries = profile.map((value, index) => {
-      const target = closest?.item.axes?.[index];
-      if (!Number.isFinite(target)) return null;
-      return { axis: catalog.axes[index], value, target, diff: value - target, abs: Math.abs(value - target) };
-    }).filter(Boolean).sort((first, second) => second.abs - first.abs).slice(0, 3);
-    const diffGrid = document.createElement("div");
-    diffGrid.className = "quiz-analysis-diffs";
-    diffEntries.forEach((entry) => {
-      const card = document.createElement("article");
-      card.className = "quiz-analysis-diff";
-      const userPole = entry.value >= 50 ? entry.axis.a : entry.axis.b;
-      const targetPole = entry.target >= 50 ? entry.axis.a : entry.axis.b;
-      const userIntensity = entry.value >= 50 ? entry.value : 100 - entry.value;
-      const targetIntensity = entry.target >= 50 ? entry.target : 100 - entry.target;
-      const diffPole = entry.diff > 0 ? entry.axis.a : entry.axis.b;
-      card.style.setProperty("--diff-color", entry.diff > 0 ? entry.axis.aColor : entry.axis.bColor);
-      const head = document.createElement("div");
-      head.className = "quiz-analysis-diff-head";
+  // Uma pessoa por cadeira: a mais próxima do perfil entre as que servem ao cargo.
+  const createCabinet = (profile) => {
+    const ranked = rankedProfiles(profile, "figures");
+    const used = new Set();
+    const stage = document.createElement("div");
+    stage.className = "quiz-cabinet";
+    const table = document.createElement("div");
+    table.className = "quiz-cabinet-table";
+    table.setAttribute("aria-hidden", "true");
+    const seats = document.createElement("ul");
+    CABINET.forEach(({ role, area, ids }, index) => {
+      const allowed = ids && new Set(ids.split(" "));
+      const pick = ranked.find(({ item }) => !used.has(item.id) && (allowed ? allowed.has(item.id) : item.areaLabel === area));
+      if (!pick) return;
+      used.add(pick.item.id);
+      const degrees = -90 + (index * 360) / CABINET.length;
+      const place = (node) => {
+        node.style.setProperty("--x", Math.cos((degrees * Math.PI) / 180).toFixed(4));
+        node.style.setProperty("--y", Math.sin((degrees * Math.PI) / 180).toFixed(4));
+        node.style.setProperty("--turn", `${degrees + 90}deg`);
+      };
+      const portrait = () => {
+        const cover = profileCover(pick.item, "figures") || document.createElement("div");
+        if (!cover.childNodes.length) cover.textContent = cardInitials(pick.item.name);
+        cover.className = "quiz-cabinet-portrait";
+        return cover;
+      };
+      const chair = document.createElement("span");
+      chair.className = "quiz-cabinet-chair";
+      place(chair);
+      const guest = portrait();
+      guest.classList.add("is-guest");
+      place(guest);
+      table.append(chair, guest);
+
+      const seat = document.createElement("li");
+      seat.className = index === 0 ? "is-top" : Math.cos((degrees * Math.PI) / 180) < 0 ? "is-left" : "is-right";
+      place(seat);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.addEventListener("click", () => openProfileDetails(pick.item, "figures"));
+      const text = document.createElement("span");
       const name = document.createElement("strong");
-      name.textContent = entry.axis.name;
-      const delta = document.createElement("span");
-      delta.className = "quiz-analysis-diff-delta";
-      delta.textContent = `${entry.diff > 0 ? "+" : "−"}${formatPercent(entry.abs)}`;
-      head.append(name, delta);
-      const track = document.createElement("div");
-      track.className = "quiz-analysis-diff-track";
-      const you = document.createElement("span");
-      you.className = "quiz-analysis-diff-marker is-you";
-      you.style.left = `${Math.max(0, Math.min(100, 100 - entry.value))}%`;
-      you.setAttribute("aria-hidden", "true");
-      const target = document.createElement("span");
-      target.className = "quiz-analysis-diff-marker is-target";
-      target.style.left = `${Math.max(0, Math.min(100, 100 - entry.target))}%`;
-      target.setAttribute("aria-hidden", "true");
-      track.append(you, target);
-      const poles = document.createElement("div");
-      poles.className = "quiz-analysis-diff-poles";
-      const low = document.createElement("span");
-      low.textContent = entry.axis.a;
-      const high = document.createElement("span");
-      high.textContent = entry.axis.b;
-      poles.append(low, high);
-      const legend = document.createElement("div");
-      legend.className = "quiz-analysis-diff-legend";
-      const youLabel = document.createElement("span");
-      const youDot = document.createElement("i");
-      youDot.className = "is-you";
-      youLabel.append(youDot, document.createTextNode("Você"));
-      const targetLabel = document.createElement("span");
-      const targetDot = document.createElement("i");
-      targetDot.className = "is-target";
-      targetLabel.append(targetDot, document.createTextNode(closest?.item.name || "Catálogo"));
-      legend.append(youLabel, targetLabel);
-      const sentence = document.createElement("p");
-      sentence.textContent = entry.abs < 0.05
-        ? `Você e ${closest?.item.name || "a referência"} estão no mesmo ponto em ${entry.axis.name}.`
-        : `Você está ${formatPercent(entry.abs)} mais para ${lower(diffPole)} do que ${closest?.item.name || "a referência"}.`;
-      const values = document.createElement("small");
-      values.textContent = `Você: ${formatPercent(userIntensity)} ${userPole} · ${closest?.item.name || "Referência"}: ${formatPercent(targetIntensity)} ${targetPole}`;
-      card.append(head, track, poles, legend, sentence, values);
-      diffGrid.append(card);
+      name.textContent = pick.item.name;
+      const job = document.createElement("small");
+      job.textContent = role;
+      text.append(name, job);
+      button.append(portrait(), text);
+      seat.append(button);
+      seats.append(seat);
     });
-    const diffModule = moduleNode({
-      index: "02",
-      id: "analise-discordancias-title",
-      title: "Onde você mais discorda",
-      lead: closest
-        ? `As três maiores distâncias entre o seu perfil e ${closest.item.name}, a ideologia mais próxima.`
-        : "As três maiores distâncias em relação ao centro do catálogo.",
-      body: diffGrid
-    });
+    stage.append(table, seats);
+    return stage;
+  };
 
+  const createGovernmentSection = (profile) => {
+    const axisEntry = (id) => {
+      const index = catalog.axes.findIndex((axis) => axis.id === id);
+      return index < 0 ? null : axisDistribution(index, profile[index]);
+    };
+    const lower = (text) => String(text || "").toLocaleLowerCase("pt-BR");
     const governmentEntries = {
       structure: axisEntry("estrutura"),
       representation: axisEntry("representacao"),
@@ -3096,124 +4241,135 @@ document.addEventListener("DOMContentLoaded", () => {
     const economyWord = word(governmentEntries.economy, { Público: "com forte presença pública", Privado: "de mercado" }, "mista");
     const controlWord = word(governmentEntries.control, { Planejamento: "planejada", "Livre mercado": "liberal" }, "regulada");
     const moralWord = word(governmentEntries.moral, { Progressista: "valores progressistas", Tradicionalista: "valores tradicionalistas" }, "valores em disputa");
-    const religionWord = word(governmentEntries.religion, { Irreligioso: "laicidade", Religioso: "presença religiosa" }, "laicidade");
+    const religionWord = word(governmentEntries.religion, { Laico: "laicidade", Religioso: "presença religiosa" }, "laicidade");
     const commerceWord = word(governmentEntries.commerce, { Protecionismo: "protecionismo", Globalismo: "globalismo" }, "comércio aberto");
     const diplomacyWord = word(governmentEntries.diplomacy, { Militarista: "militarismo", Pacifista: "pacifismo" }, "diplomacia");
     const interventionWord = word(governmentEntries.intervention, { "Não intervencionista": "não intervenção", Nacionalista: "nacionalismo" }, "soberania");
     const immigrationWord = word(governmentEntries.immigration, { Multiculturalismo: "multiculturalismo", Assimilação: "assimilação" }, "integração");
     const technologyWord = word(governmentEntries.technology, { Tecnologia: "inovação tecnológica", Biologia: "limites naturais" }, "tecnologia");
-    const govSummary = document.createElement("div");
-    govSummary.className = "quiz-analysis-gov-summary";
-    const govLead = document.createElement("p");
-    govLead.className = "quiz-analysis-gov-lead";
-    govLead.textContent = `Um Estado ${structureWord}, ${representationWord}, que prioriza ${powerWord} e uma economia ${economyWord} e ${controlWord}.`;
-    const govSociety = document.createElement("p");
-    govSociety.textContent = `Na sociedade, pende para ${moralWord} e ${religionWord}; na imigração, para ${immigrationWord}.`;
-    const govWorld = document.createElement("p");
-    govWorld.textContent = `No comércio, para ${commerceWord}; no mundo, para ${diplomacyWord} e ${interventionWord}; na tecnologia, para ${technologyWord}.`;
-    const govNote = document.createElement("p");
-    govNote.className = "quiz-analysis-gov-note";
-    govNote.textContent = "Síntese editorial dos seus 12 eixos; não é um programa de governo.";
-    govSummary.append(govLead, govSociety, govWorld, govNote);
-    const govList = document.createElement("dl");
-    govList.className = "quiz-analysis-gov-list";
+    const sentence = (text) => `${text.charAt(0).toLocaleUpperCase("pt-BR")}${text.slice(1)}`;
+    const govList = document.createElement("ul");
+    govList.className = "quiz-government";
     [
-      ["Estrutura", governmentEntries.structure],
-      ["Representação", governmentEntries.representation],
-      ["Poder", governmentEntries.power],
-      ["Economia", governmentEntries.economy],
-      ["Controle", governmentEntries.control],
-      ["Comércio", governmentEntries.commerce],
-      ["Imigração", governmentEntries.immigration],
-      ["Sociedade", governmentEntries.moral],
-      ["Mundo", governmentEntries.diplomacy],
-      ["Tecnologia", governmentEntries.technology]
-    ].forEach(([label, entry]) => {
-      if (!entry) return;
-      const row = document.createElement("div");
-      row.className = "quiz-analysis-gov-row";
-      const term = document.createElement("dt");
-      term.textContent = label;
-      const value = document.createElement("dd");
-      const pole = document.createElement("strong");
-      pole.textContent = entry.pole;
-      const intensity = document.createElement("span");
-      intensity.textContent = formatPercent(entry.intensity);
-      value.append(pole, intensity);
-      row.append(term, value);
-      govList.append(row);
+      ["fa-landmark", "Estado", `${structureWord} e ${representationWord}`, `Prioriza ${powerWord}.`],
+      ["fa-coins", "Economia", `${economyWord} e ${controlWord}`, `No comércio, pende para o ${commerceWord}.`],
+      ["fa-heart", "Sociedade", moralWord, `Com ${religionWord}; na imigração, ${immigrationWord}.`],
+      ["fa-earth-americas", "Mundo", `${diplomacyWord} e ${interventionWord}`, `Valoriza ${technologyWord}.`]
+    ].forEach(([iconName, label, title, text]) => {
+      const tile = document.createElement("li");
+      const icon = document.createElement("span");
+      icon.className = "quiz-value-icon";
+      icon.setAttribute("aria-hidden", "true");
+      icon.innerHTML = `<i class="fas ${iconName}"></i>`;
+      const area = document.createElement("small");
+      area.textContent = label;
+      const name = document.createElement("strong");
+      name.textContent = sentence(title);
+      const detail = document.createElement("p");
+      detail.textContent = text;
+      tile.append(icon, area, name, detail);
+      govList.append(tile);
     });
-    const govBody = document.createElement("div");
-    govBody.className = "quiz-analysis-government";
-    govBody.append(govSummary, govList);
-    const governmentModule = moduleNode({
-      index: "03",
-      id: "analise-governo-title",
+    const govNote = document.createElement("p");
+    govNote.className = "quiz-values-caption";
+    govNote.textContent = "Síntese editorial dos seus 12 eixos; não é um programa de governo.";
+    const section = document.createElement("section");
+    section.className = "quiz-panel quiz-government-panel";
+    section.id = "governo-ideal";
+    section.setAttribute("aria-labelledby", "governo-ideal-title");
+    section.append(createSectionHeading({
       title: "Seu governo ideal",
-      lead: "Uma síntese editorial do Estado, da economia e da sociedade que os seus eixos sugerem.",
-      body: govBody
+      lead: "Para cada cargo, a personalidade mais próxima de você entre as que atuaram na área.",
+      id: "governo-ideal-title"
+    }), createCabinet(profile), govList, govNote);
+    return section;
+  };
+
+  const createAnalysisSection = (profile, closestIdeology) => {
+    const closest = closestIdeology || rankedProfiles(profile, "ideologies")[0];
+    const axisEntries = profile.map((value, index) => ({
+      index,
+      ...axisDistribution(index, value)
+    }));
+    const lower = (text) => String(text || "").toLocaleLowerCase("pt-BR");
+    const moduleNode = ({ index, id, title, lead, body }) => {
+      const module = document.createElement("section");
+      module.className = "quiz-analysis-module";
+      module.setAttribute("aria-labelledby", id);
+      const head = document.createElement("header");
+      head.className = "quiz-analysis-head";
+      const number = document.createElement("span");
+      number.className = "quiz-analysis-index";
+      number.textContent = index;
+      const text = document.createElement("div");
+      const heading = document.createElement("h3");
+      heading.id = id;
+      heading.textContent = title;
+      const description = document.createElement("p");
+      description.textContent = lead;
+      text.append(heading, description);
+      head.append(number, text);
+      module.append(head, body);
+      return module;
+    };
+    const axesGrid = document.createElement("div");
+    axesGrid.className = "axis-rows";
+    axisEntries.forEach((entry) => {
+      const balanced = Math.abs(entry.value - 50) < 2.5;
+      const comparison = balanced
+        ? "Você está no centro do eixo, sem puxar para nenhum polo."
+        : entry.percentile >= 99.5
+          ? `Nenhuma ideologia puxa tanto para ${lower(entry.pole)}.`
+          : `Você está mais para ${lower(entry.pole)} do que ${Math.max(1, Math.round(entry.percentile))}% das ideologias.`;
+      axesGrid.append(createAxisRow(entry.axis, [{ name: "Você", you: true, value: entry.value }], {
+        text: [balanced ? "" : entry.value >= 50 ? entry.axis.aDesc : entry.axis.bDesc, comparison].filter(Boolean).join(" ")
+      }));
     });
 
-    const timelineEntries = [];
-    for (const entry of rankedProfiles(profile, "figures")) {
-      const yearMatch = String(entry.item.lifespan || entry.item.periodo || "").match(/\b(1\d{3}|20\d{2})\b/);
-      if (!yearMatch) continue;
-      timelineEntries.push({ ...entry, year: Number(yearMatch[1]) });
-      if (timelineEntries.length === 6) break;
-    }
-    timelineEntries.sort((first, second) => first.year - second.year);
-    const timeline = document.createElement("ol");
-    timeline.className = "quiz-analysis-timeline";
-    timelineEntries.forEach(({ item, score, year }) => {
-      const row = document.createElement("li");
-      const time = document.createElement("time");
-      time.dateTime = String(year);
-      time.textContent = String(year);
-      const link = document.createElement("a");
-      link.className = "quiz-analysis-timeline-card";
-      link.href = catalogProfileUrl("figures", item);
-      link.setAttribute("aria-haspopup", "dialog");
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        openAnalysisProfile(item, score, "figures", "as trajetórias");
-      });
-      const avatar = document.createElement("span");
-      avatar.className = "quiz-analysis-timeline-avatar";
-      const fallback = document.createElement("span");
-      fallback.textContent = cardInitials(item.name);
-      fallback.setAttribute("aria-hidden", "true");
-      if (item.imagePath && !isUnverifiedImage(item)) {
-        const image = document.createElement("img");
-        image.src = resolveMediaPath(item.imagePath);
-        image.alt = `Retrato de ${item.name}`;
-        image.loading = "lazy";
-        image.decoding = "async";
-        image.addEventListener("error", () => image.replaceWith(fallback), { once: true });
-        avatar.append(image);
-      } else {
-        avatar.append(fallback);
-      }
-      const info = document.createElement("span");
-      info.className = "quiz-analysis-timeline-info";
-      const name = document.createElement("strong");
-      name.textContent = item.name;
-      const meta = document.createElement("small");
-      meta.textContent = [item.role || item.areaLabel, item.lifespan || item.periodo].filter(Boolean).join(" · ");
-      const summary = document.createElement("span");
-      summary.className = "quiz-analysis-timeline-summary";
-      summary.textContent = item.summary || item.description || "";
-      const scoreLabel = document.createElement("b");
-      scoreLabel.textContent = `${formatPercent(score)} de proximidade`;
-      info.append(name, meta, summary, scoreLabel);
-      link.append(avatar, info);
-      row.append(time, link);
-      timeline.append(row);
+    const analysisAxisModule = moduleNode({
+      index: "01",
+      id: "analise-eixos-title",
+      title: "Análise completa, eixo a eixo",
+      lead: "Doze leituras curtas sobre o que cada eixo diz do seu perfil e como ele se compara às ideologias do catálogo.",
+      body: axesGrid
     });
+
+    const diffEntries = profile.map((value, index) => {
+      const target = closest?.item.axes?.[index];
+      if (!Number.isFinite(target)) return null;
+      return { axis: catalog.axes[index], index, value, target, diff: value - target, abs: Math.abs(value - target) };
+    }).filter(Boolean).sort((first, second) => second.abs - first.abs).slice(0, 3);
+    const diffGrid = document.createElement("div");
+    diffGrid.className = "axis-rows";
+    diffEntries.forEach((entry) => {
+      const diffPole = entry.diff > 0 ? entry.axis.a : entry.axis.b;
+      diffGrid.append(createAxisRow(
+        entry.axis,
+        comparisonPoints(profile, entry.index, [{ item: closest.item, group: "ideologies" }]),
+        {
+          note: `${formatPoints(entry.abs)} de diferença`,
+          text: entry.abs < 0.05
+            ? `Você e ${closest.item.name} estão no mesmo ponto.`
+            : `Você está mais para ${lower(diffPole)} do que ${closest.item.name}.`
+        }
+      ));
+    });
+    const diffModule = moduleNode({
+      index: "02",
+      id: "analise-discordancias-title",
+      title: "Onde você mais discorda",
+      lead: closest
+        ? `As três maiores distâncias entre o seu perfil e ${closest.item.name}, a ideologia mais próxima.`
+        : "As três maiores distâncias em relação ao centro do catálogo.",
+      body: diffGrid
+    });
+
+    const timeline = createTimeline(profile);
     const timelineModule = moduleNode({
-      index: "04",
+      index: "03",
       id: "analise-timeline-title",
       title: "Sua linha do tempo ideológica",
-      lead: "As seis trajetórias mais próximas do seu perfil, em ordem cronológica.",
+      lead: "Da Antiguidade aos dias de hoje: os marcos de cada período e quem mais se parece com você em cada um.",
       body: timeline
     });
 
@@ -3232,7 +4388,7 @@ document.addEventListener("DOMContentLoaded", () => {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", (event) => {
         event.preventDefault();
-        openAnalysisProfile(item, score, group, "os lugares");
+        openProfileDetails(item, group);
       });
       const rank = document.createElement("span");
       rank.className = "quiz-analysis-place-rank";
@@ -3279,7 +4435,7 @@ document.addEventListener("DOMContentLoaded", () => {
       placeList.append(row);
     });
     const placesModule = moduleNode({
-      index: "05",
+      index: "04",
       id: "analise-lugares-title",
       title: "10 países ou regiões para viver",
       lead: "Os dez países e modelos históricos mais compatíveis com o seu resultado.",
@@ -3291,9 +4447,8 @@ document.addEventListener("DOMContentLoaded", () => {
     section.id = "analise-completa";
     section.setAttribute("aria-labelledby", "analise-completa-title");
     const heading = createSectionHeading({
-      eyebrow: "Relatório",
       title: "Análise completa",
-      lead: "Os 12 eixos em detalhe, as discordâncias com a ideologia mais próxima, a síntese de governo, a linha do tempo das afinidades e os dez lugares mais compatíveis.",
+      lead: "Os 12 eixos em detalhe, as discordâncias com a ideologia mais próxima, a linha do tempo histórica e os dez lugares mais compatíveis.",
       id: "analise-completa-title"
     });
     const report = document.createElement("div");
@@ -3301,7 +4456,6 @@ document.addEventListener("DOMContentLoaded", () => {
     report.append(
       analysisAxisModule,
       diffModule,
-      governmentModule,
       timelineModule,
       placesModule
     );
@@ -3383,12 +4537,56 @@ document.addEventListener("DOMContentLoaded", () => {
     gold: "#F4C61B"
   };
 
+  // O centro mantém o cinza original; as outras regiões tingem o fundo com a cor da bússola.
+  const cardPalette = (compass) => {
+    if (!compass || compass.positionKey === "centro") return CARD_DARK;
+    const base = compassHexToRgb(compass.markerColor);
+    const shade = (target, amount) => compassRgb(compassMix(base, target, amount));
+    const black = [0, 0, 0];
+    const white = [255, 255, 255];
+    return {
+      ...CARD_DARK,
+      bg: shade(black, 0.12),
+      bgDeep: shade(black, 0.3),
+      circle: shade(white, 0.09),
+      panel: shade(black, 0.42),
+      panelStroke: shade(white, 0.12),
+      muted: shade(white, 0.8),
+      track: shade(white, 0.24)
+    };
+  };
+
   // O cartão mostra percentuais inteiros, como num placar.
   const cardPercent = (value) => `${Math.round(Number(value) || 0)}%`;
 
+  // Marca da King's Newsletter; devolve onde o texto começa.
+  const cardBrand = (parent, C) => {
+    // Coroa oficial (livro e pena) da js/brand-crown.js; a coroa de cinco pontas
+    // antiga só aparece se o arquivo da marca não carregar.
+    const brandCrown = globalThis.KingsCrown;
+    let brandTextX = 116;
+    if (brandCrown?.crown && brandCrown.book && brandCrown.quill) {
+      // A coroa ocupa x 137–863 e y 250–751 no desenho original (escala 0,085).
+      const crown = cardNode("g", { transform: "translate(52.4 54.8) scale(0.085)" });
+      [brandCrown.crown, brandCrown.book, brandCrown.quill].forEach((d) => {
+        crown.append(cardNode("path", { d, fill: C.gold, "fill-rule": "evenodd" }));
+      });
+      parent.append(crown);
+      brandTextX = 142;
+    } else {
+      const crown = cardNode("g", { transform: "translate(64 78) scale(1.75)" });
+      crown.append(cardNode("path", { d: "M2 17 L0 5 L7 9 L12 1 L17 9 L24 5 L22 17 Z", fill: C.gold }));
+      crown.append(cardNode("rect", { x: 1, y: 19, width: 22, height: 3, rx: 1.5, fill: C.gold, "fill-opacity": 0.75 }));
+      parent.append(crown);
+    }
+    cardText(parent, "KING'S", { x: brandTextX, y: 116, size: 46, weight: 700, family: CARD_SERIF, fill: C.text, letterSpacing: 0.5 });
+    cardText(parent, "NEWSLETTER", { x: brandTextX + 2, y: 140, size: 13, weight: 600, fill: C.muted, letterSpacing: 6 });
+    return brandTextX;
+  };
+
   const buildProfileCard = (data) => {
     const { ideology, topFigure, otherFigures, countries, axes, images, iconSprite } = data;
-    const C = CARD_DARK;
+    const C = cardPalette(data.compass);
     const width = 1080;
     const height = 1920;
     const pad = 64;
@@ -3420,31 +4618,12 @@ document.addEventListener("DOMContentLoaded", () => {
     cardCircle(svg, { cx: 1105, cy: -25, r: 425, fill: C.circle });
 
     // Cabeçalho: marca, fio e "MEU RESULTADO".
-    // Coroa oficial (livro e pena) da js/brand-crown.js; a coroa de cinco pontas
-    // antiga só aparece se o arquivo da marca não carregar.
-    const brandCrown = globalThis.KingsCrown;
-    let brandTextX = 116;
-    if (brandCrown?.crown && brandCrown.book && brandCrown.quill) {
-      // A coroa ocupa x 137–863 e y 250–751 no desenho original (escala 0,085).
-      const crown = cardNode("g", { transform: "translate(52.4 54.8) scale(0.085)" });
-      [brandCrown.crown, brandCrown.book, brandCrown.quill].forEach((d) => {
-        crown.append(cardNode("path", { d, fill: C.gold, "fill-rule": "evenodd" }));
-      });
-      svg.append(crown);
-      brandTextX = 142;
-    } else {
-      const crown = cardNode("g", { transform: "translate(64 78) scale(1.75)" });
-      crown.append(cardNode("path", { d: "M2 17 L0 5 L7 9 L12 1 L17 9 L24 5 L22 17 Z", fill: C.gold }));
-      crown.append(cardNode("rect", { x: 1, y: 19, width: 22, height: 3, rx: 1.5, fill: C.gold, "fill-opacity": 0.75 }));
-      svg.append(crown);
-    }
-    cardText(svg, "KING'S", { x: brandTextX, y: 116, size: 46, weight: 700, family: CARD_SERIF, fill: C.text, letterSpacing: 0.5 });
-    cardText(svg, "NEWSLETTER", { x: brandTextX + 2, y: 140, size: 13, weight: 600, fill: C.muted, letterSpacing: 6 });
+    const brandTextX = cardBrand(svg, C);
     cardLine(svg, brandTextX + 214, 108, 680, 108, { stroke: C.text, strokeOpacity: 0.28, strokeWidth: 2 });
     cardText(svg, "MEU RESULTADO", { x: width - pad, y: 118, size: 28, weight: 700, fill: C.muted, letterSpacing: 6, anchor: "end" });
 
     // Categoria e nome da ideologia.
-    const category = String(ideology.item.category || ideology.item.categoria || "Perfil político").toUpperCase();
+    const category = String(data.compass?.sentenceLabel || ideology.item.category || "Perfil político").toUpperCase();
     cardText(svg, category, { x: pad, y: 234, size: 32, weight: 700, fill: C.muted, letterSpacing: 8 });
     let h1Size = 76;
     let h1Lines = cardWrap(ideology.item.name, contentWidth, cardSansMeasure(h1Size, 700), 2);
@@ -3537,7 +4716,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const baseColor = cardParseHex(rawColor) === null ? "#6B7F78" : rawColor;
       const tileColor = tied ? C.neutral : baseColor;
       const iconColor = tied ? C.panel : "#FFFFFF";
-      const valueColor = tied ? C.text : cardBlend(baseColor, "#FFFFFF", 0.14);
+      const valueColor = tied ? C.text : cardBlend(baseColor, "#FFFFFF", C === CARD_DARK ? 0.14 : 0.4);
       const tileY = cy - tileSize / 2;
       cardRect(svg, { x: tileX, y: tileY, width: tileSize, height: tileSize, rx: 11, fill: tileColor });
       const iconSide = side === "a" ? "l" : "r";
@@ -3556,12 +4735,9 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         cardText(svg, poleName.slice(0, 1).toUpperCase(), { x: tileX + tileSize / 2, y: cy + 8, size: 22, weight: 700, fill: iconColor, anchor: "middle" });
       }
-      let labelSize = 30;
-      if (cardMeasure(poleName, cardSansMeasure(labelSize, 500)) > labelMax) labelSize = 26;
-      const label = cardTruncate(poleName, labelMax, cardSansMeasure(labelSize, 500));
-      cardText(svg, label, { x: labelX, y: cy + labelSize * 0.36, size: labelSize, weight: 500, fill: C.text });
+      cardFitText(svg, poleName, labelMax, { x: labelX, y: cy + 10, size: 30, weight: 500, fill: C.text });
       cardRect(svg, { x: barX, y: cy - 3.5, width: barWidth, height: 7, rx: 3.5, fill: C.track });
-      cardRect(svg, { x: barX, y: cy - 3.5, width: Math.max(4, (barWidth * poleValue) / 100), height: 7, rx: 3.5, fill: tied ? C.neutral : baseColor });
+      cardRect(svg, { x: barX, y: cy - 3.5, width: Math.max(4, (barWidth * poleValue) / 100), height: 7, rx: 3.5, fill: tied ? C.neutral : valueColor });
       cardText(svg, cardPercent(poleValue), { x: valueRight, y: cy + 11, size: 31, weight: 700, fill: valueColor, anchor: "end" });
     });
 
@@ -3640,37 +4816,15 @@ document.addEventListener("DOMContentLoaded", () => {
     return svg;
   };
 
-  const downloadCard = async (profile) => {
-    const ideology = rankedProfiles(profile, "ideologies")[0];
-    const figures = rankedProfiles(profile, "figures");
-    const countries = rankedProfiles(profile, "countries");
-    const topFigure = figures[0] || { item: { name: "Seu perfil", role: "Teste político de 12 eixos" }, score: 0 };
-    const otherFigures = figures.slice(1, 4);
-    const topCountries = countries.slice(0, 3);
-    const imageRequests = [
-      cardImageFor(topFigure.item),
-      ...otherFigures.map((entry) => cardImageFor(entry.item)),
-      ...topCountries.map((entry) => cardImageFor(entry.item))
-    ];
-    const [portrait, ...remainingImages] = await Promise.all(imageRequests);
-    const figureImages = remainingImages.slice(0, otherFigures.length);
-    const countryImages = remainingImages.slice(otherFigures.length, otherFigures.length + topCountries.length);
-    const compass = computeCompass(ideology.item.axes, ideology.item.category);
-    compass.calibration = { name: ideology.item.name, score: ideology.score };
-    const svg = buildProfileCard({
-      ideology,
-      topFigure,
-      otherFigures,
-      countries: topCountries,
-      axes: catalog.axes.map((axis, index) => ({ axis, value: profile[index] })),
-      images: { portrait, figures: figureImages, countries: countryImages },
-      iconSprite: document.getElementById("axis-icon-sprite"),
-      compass
-    });
-    const width = Number(svg.getAttribute("width")) || 1080;
-    const height = Number(svg.getAttribute("height")) || 1920;
-    const svgBlob = new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml;charset=utf-8" });
-    const svgUrl = URL.createObjectURL(svgBlob);
+  const svgToUrl = (svg) => URL.createObjectURL(
+    new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml;charset=utf-8" })
+  );
+
+  // Desenha o SVG em um PNG e baixa o arquivo.
+  const downloadSvg = async (svg, fileName, scale = 2) => {
+    const width = Number(svg.getAttribute("width"));
+    const height = Number(svg.getAttribute("height"));
+    const svgUrl = svgToUrl(svg);
     try {
       const image = new Image();
       image.decoding = "sync";
@@ -3679,7 +4833,6 @@ document.addEventListener("DOMContentLoaded", () => {
         image.onerror = () => reject(new Error("Não foi possível desenhar o cartão."));
         image.src = svgUrl;
       });
-      const scale = 2;
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(width * scale);
       canvas.height = Math.round(height * scale);
@@ -3693,7 +4846,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const pngUrl = URL.createObjectURL(pngBlob);
       const link = document.createElement("a");
       link.href = pngUrl;
-      link.download = "meu-perfil-politico.png";
+      link.download = fileName;
       document.body.append(link);
       link.click();
       link.remove();
@@ -3703,29 +4856,403 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // Botão que gera e baixa uma imagem, com os estados de espera e de erro.
+  const createImageButton = ({ label, className, fileName, scale, build }) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    const text = document.createElement("span");
+    text.setAttribute("aria-live", "polite");
+    text.textContent = label;
+    const icon = document.createElement("i");
+    icon.className = "fas fa-download";
+    icon.setAttribute("aria-hidden", "true");
+    button.append(icon, text);
+    button.addEventListener("click", async () => {
+      if (button.getAttribute("aria-busy") === "true") return;
+      button.setAttribute("aria-busy", "true");
+      text.textContent = "Preparando imagem…";
+      try {
+        await downloadSvg(await build(), fileName, scale);
+        text.textContent = label;
+      } catch (error) {
+        console.error("Não foi possível gerar a imagem.", error);
+        text.textContent = "Tentar novamente";
+      }
+      button.removeAttribute("aria-busy");
+    });
+    return button;
+  };
+
+  const buildSimpleCard = (profile) => {
+    const ideology = rankedProfiles(profile, "ideologies")[0];
+    const figures = rankedProfiles(profile, "figures");
+    const countries = rankedProfiles(profile, "countries");
+    const topFigure = figures[0] || { item: { name: "Seu perfil", role: "Teste político de 12 eixos" }, score: 0 };
+    const otherFigures = figures.slice(1, 4);
+    const topCountries = countries.slice(0, 3);
+    const imageRequests = [
+      cardImageFor(topFigure.item),
+      ...otherFigures.map((entry) => cardImageFor(entry.item)),
+      ...topCountries.map((entry) => cardImageFor(entry.item))
+    ];
+    return Promise.all(imageRequests).then(([portrait, ...remainingImages]) => {
+      const figureImages = remainingImages.slice(0, otherFigures.length);
+      const countryImages = remainingImages.slice(otherFigures.length, otherFigures.length + topCountries.length);
+      const compass = computeCompass(ideology.item.axes, ideology.item.category);
+      compass.calibration = { name: ideology.item.name, score: ideology.score };
+      return buildProfileCard({
+        ideology,
+        topFigure,
+        otherFigures,
+        countries: topCountries,
+        axes: catalog.axes.map((axis, index) => ({ axis, value: profile[index] })),
+        images: { portrait, figures: figureImages, countries: countryImages },
+        iconSprite: document.getElementById("axis-icon-sprite"),
+        compass
+      });
+    });
+  };
+
+  // Imagem própria do site, recortada e tingida com a cor do resultado.
+  const cardTintedImage = async (path, color, width, height) => {
+    const data = await cardImageData(path);
+    if (!data) return null;
+    const image = new Image();
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = reject;
+      image.src = data;
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    context.fillStyle = color;
+    context.fillRect(0, 0, width, height);
+    context.globalCompositeOperation = "luminosity";
+    const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+    const drawWidth = image.naturalWidth * scale;
+    const drawHeight = image.naturalHeight * scale;
+    context.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) * 0.3, drawWidth, drawHeight);
+    return canvas.toDataURL("image/jpeg", 0.9);
+  };
+
+  const cardFade = (defs, id, color, from = "40%") => {
+    const fade = cardNode("linearGradient", { id, x1: 0, y1: 0, x2: 0, y2: 1 });
+    fade.append(
+      cardNode("stop", { offset: from, "stop-color": color, "stop-opacity": 0 }),
+      cardNode("stop", { offset: "100%", "stop-color": color, "stop-opacity": 1 })
+    );
+    defs.append(fade);
+  };
+
+  const cardCanvas = (width, height, label) => {
+    const svg = cardNode("svg", { xmlns: "http://www.w3.org/2000/svg", "xmlns:xlink": "http://www.w3.org/1999/xlink", width, height, viewBox: `0 0 ${width} ${height}` });
+    const title = cardNode("title");
+    title.textContent = label;
+    const defs = cardNode("defs");
+    svg.append(title, defs);
+    return { svg, defs };
+  };
+
+  const resultCompass = (profile) => {
+    const ideology = rankedProfiles(profile, "ideologies")[0];
+    return { ideology, compass: computeCompass(ideology.item.axes, ideology.item.category) };
+  };
+
+  // País ideal em formato de post (4:5).
+  const buildIdealCard = async (profile, item) => {
+    const { compass } = resultCompass(profile);
+    const C = cardPalette(compass);
+    const color = compass.markerColor;
+    const { svg, defs } = cardCanvas(1080, 1350, `Meu país ideal: ${item.name}`);
+    const picture = await cardTintedImage(`/assets/paises-ideais/${item.id}.webp`, color, 1080, 860);
+    cardRect(svg, { x: 0, y: 0, width: 1080, height: 1350, fill: color });
+    if (picture) {
+      cardClipRect(defs, "ideal-picture", 0, 0, 1080, 860);
+      cardImage(svg, picture, { x: 0, y: 0, width: 1080, height: 860, clipId: "ideal-picture" });
+    }
+    cardFade(defs, "ideal-fade", color, "55%");
+    cardRect(svg, { x: 0, y: 0, width: 1080, height: 861, fill: "url(#ideal-fade)" });
+    const deep = cardBlend(color, "#000000", 0.55);
+    cardFade(defs, "ideal-base", deep, "0%");
+    cardRect(svg, { x: 0, y: 860, width: 1080, height: 490, fill: "url(#ideal-base)", fillOpacity: 0.7 });
+    cardText(svg, "MEU PAÍS IDEAL", { x: 72, y: 822, size: 26, weight: 700, fill: "#FFFFFF", letterSpacing: 6 });
+    let size = 72;
+    let lines = cardWrap(item.name, 936, cardSansMeasure(size, 700), 2);
+    if (lines.length > 1) {
+      size = 62;
+      lines = cardWrap(item.name, 936, cardSansMeasure(size, 700), 2);
+    }
+    lines.forEach((line, index) => cardText(svg, line, { x: 72, y: 904 + index * (size + 6), size, weight: 700, fill: "#FFFFFF", letterSpacing: -1 }));
+    const textY = 904 + (lines.length - 1) * (size + 6) + 66;
+    cardWrap(item.text, 936, cardSansMeasure(31, 400), 5)
+      .forEach((line, index) => cardText(svg, line, { x: 72, y: textY + index * 45, size: 31, fill: "#FFFFFF", opacity: 0.94 }));
+    cardFooter(svg, C, { x: 72, y: 1290, width: 936 });
+    return svg;
+  };
+
+  const cardFooter = (svg, C, { x, y, width }) => {
+    const brand = cardNode("g", { transform: `translate(${x - 38} ${y - 83}) scale(.6)` });
+    cardBrand(brand, { ...C, text: "#FFFFFF" });
+    svg.append(brand);
+    cardText(svg, "KINGSNEWSLETTER.COM", { x: x + width, y: y - 14, size: 22, weight: 700, fill: "#FFFFFF", letterSpacing: 3, anchor: "end" });
+  };
+
+  // Candidato mais próximo em formato de post (4:5).
+  const buildCandidateCard = async (profile, { item, score }, election) => {
+    const { compass } = resultCompass(profile);
+    const C = cardPalette(compass);
+    const { svg, defs } = cardCanvas(1080, 1350, `Candidato mais próximo de mim: ${item.name}`);
+    const party = election.party(item.id);
+    const [portrait, flag, logo] = await Promise.all([
+      cardImageFor(item),
+      cardImageFor(election.country),
+      party.item ? cardImageData(party.item.logoPath || party.item.imagePath) : null
+    ]);
+    cardRect(svg, { x: 0, y: 0, width: 1080, height: 1350, fill: C.bgDeep });
+    cardClipRect(defs, "candidate-portrait", 0, 0, 1080, 870);
+    if (portrait) cardImage(svg, portrait, { x: 0, y: 0, width: 1080, height: 870, clipId: "candidate-portrait" });
+    else cardText(svg, cardInitials(item.name), { x: 540, y: 520, size: 260, weight: 700, fill: C.text, opacity: 0.12, anchor: "middle" });
+    cardFade(defs, "candidate-fade", C.bgDeep, "45%");
+    cardRect(svg, { x: 0, y: 0, width: 1080, height: 871, fill: "url(#candidate-fade)" });
+    const badge = (image, x, id, contain) => {
+      if (!image) return false;
+      cardClipRect(defs, id, x, 838, contain ? 62 : 90, 62, 12);
+      cardRect(svg, { x, y: 838, width: contain ? 62 : 90, height: 62, rx: 12, fill: "#FFFFFF" });
+      const node = cardImage(svg, image, { x: contain ? x + 6 : x, y: contain ? 844 : 838, width: contain ? 50 : 90, height: contain ? 50 : 62, clipId: id, align: "xMidYMid" });
+      if (contain) node.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      return true;
+    };
+    const hasFlag = badge(flag, 72, "candidate-flag", false);
+    badge(logo, hasFlag ? 178 : 72, "candidate-logo", true);
+    cardText(svg, "CANDIDATO MAIS PRÓXIMO DE MIM", { x: 72, y: 962, size: 25, weight: 700, fill: C.muted, letterSpacing: 5 });
+    let size = 74;
+    if (cardMeasure(item.name, cardSansMeasure(size, 700)) > 640) size = 56;
+    const lines = cardWrap(item.name, 640, cardSansMeasure(size, 700), 2);
+    lines.forEach((line, index) => cardText(svg, line, { x: 72, y: 1040 + index * (size + 4), size, weight: 700, fill: C.text, letterSpacing: -1 }));
+    const detailY = 1040 + (lines.length - 1) * (size + 4) + 50;
+    cardWrap(`${item.role} · ${party.name}`, 640, cardSansMeasure(28, 400), 2)
+      .forEach((line, index) => cardText(svg, line, { x: 72, y: detailY + index * 38, size: 28, fill: C.muted }));
+    cardText(svg, cardPercent(score), { x: 1008, y: 1062, size: 112, weight: 700, fill: C.text, letterSpacing: -4, anchor: "end" });
+    cardText(svg, "de proximidade", { x: 1008, y: 1104, size: 27, fill: C.muted, anchor: "end" });
+    cardLine(svg, 72, 1222, 1008, 1222, { stroke: C.text, strokeOpacity: 0.22, strokeWidth: 2 });
+    cardFooter(svg, C, { x: 72, y: 1306, width: 936 });
+    return svg;
+  };
+
+  // Texto em uma linha: diminui até caber antes de cortar.
+  const cardFitText = (parent, text, maxWidth, { size, weight, ...options }) => {
+    let fitted = size;
+    while (fitted > size * 0.72 && cardMeasure(text, cardSansMeasure(fitted, weight)) > maxWidth) fitted -= 1;
+    return cardText(parent, cardTruncate(text, maxWidth, cardSansMeasure(fitted, weight)), { ...options, size: fitted, weight });
+  };
+
+  // Endereço do teste em QR Code (https://kingsnewsletter.com/teste-politico), já calculado.
+  const QR_SIZE = 29;
+  const QR_PATH = "M0 0h7v1h-7zM8 0h6v1h-6zM16 0h1v1h-1zM19 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h5v1h-5zM16 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h3v1h-3zM13 2h1v1h-1zM15 2h1v1h-1zM19 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h7v1h-7zM17 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h4v1h-4zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h3v1h-3zM13 5h1v1h-1zM16 5h4v1h-4zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h4v1h-4zM17 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM11 8h2v1h-2zM14 8h1v1h-1zM17 8h4v1h-4zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h2v1h-2zM1 9h4v1h-4zM7 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h3v1h-3zM22 9h3v1h-3zM28 9h1v1h-1zM0 10h2v1h-2zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h3v1h-3zM16 10h1v1h-1zM20 10h1v1h-1zM24 10h1v1h-1zM26 10h2v1h-2zM1 11h5v1h-5zM8 11h6v1h-6zM18 11h4v1h-4zM23 11h1v1h-1zM28 11h1v1h-1zM1 12h2v1h-2zM4 12h3v1h-3zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h2v1h-2zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h2v1h-2zM0 13h6v1h-6zM12 13h4v1h-4zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h3v1h-3zM0 14h1v1h-1zM2 14h2v1h-2zM6 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM17 14h5v1h-5zM24 14h1v1h-1zM26 14h3v1h-3zM0 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h3v1h-3zM20 15h4v1h-4zM27 15h1v1h-1zM3 16h2v1h-2zM6 16h2v1h-2zM9 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM20 16h2v1h-2zM23 16h3v1h-3zM27 16h1v1h-1zM2 17h1v1h-1zM4 17h2v1h-2zM7 17h1v1h-1zM10 17h4v1h-4zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h3v1h-3zM0 18h1v1h-1zM4 18h3v1h-3zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM23 18h2v1h-2zM26 18h1v1h-1zM4 19h2v1h-2zM9 19h1v1h-1zM11 19h2v1h-2zM16 19h3v1h-3zM21 19h1v1h-1zM23 19h2v1h-2zM26 19h1v1h-1zM1 20h2v1h-2zM4 20h1v1h-1zM6 20h3v1h-3zM11 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM20 20h7v1h-7zM8 21h1v1h-1zM13 21h1v1h-1zM16 21h3v1h-3zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h4v1h-4zM16 22h1v1h-1zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h4v1h-4zM13 23h4v1h-4zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM12 24h1v1h-1zM15 24h3v1h-3zM20 24h5v1h-5zM26 24h3v1h-3zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM12 25h8v1h-8zM21 25h1v1h-1zM23 25h3v1h-3zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h2v1h-2zM13 26h2v1h-2zM18 26h2v1h-2zM21 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h3v1h-3zM14 27h3v1h-3zM18 27h3v1h-3zM23 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM10 28h2v1h-2zM18 28h7v1h-7zM27 28h1v1h-1z";
+
+  // Resultado inteiro em uma imagem deitada (4:3).
+  const buildFullCard = async (profile) => {
+    const width = 1800;
+    const height = 1350;
+    const { ideology, compass } = resultCompass(profile);
+    const C = cardPalette(compass);
+    const color = compass.markerColor;
+    const { figures, countries, regimes } = catalog.profiles;
+    const topFigure = rankItems(profile, figures)[0];
+    const otherFigures = dimensionMatches(profile, figures, [topFigure.item.id]);
+    const place = (items) => {
+      const ranked = rankItems(profile, items);
+      return { top: ranked[0], others: dimensionMatches(profile, items, [ranked[0].item.id]), ranked };
+    };
+    const current = place(countries);
+    const past = place(regimes);
+    const types = rankedArchetypes(profile);
+    const ideal = idealCountryFor(profile);
+    const tiles = [
+      { label: "Arquétipo", name: types[0].item.name, path: archetypeImage(types[0].item) },
+      { label: "País ideal", name: ideal.name, path: `/assets/paises-ideais/${ideal.id}.webp` },
+      { label: "Aliado", name: types[1].item.name, path: archetypeImage(types[1].item) },
+      { label: "Adversário", name: types[types.length - 1].item.name, path: archetypeImage(types[types.length - 1].item) }
+    ];
+    const smallPlaces = [...current.others, ...past.others];
+    const [portrait, figureImages, topPlaces, placeImages, tileImages] = await Promise.all([
+      cardImageFor(topFigure.item),
+      Promise.all(otherFigures.map(({ item }) => cardImageFor(item))),
+      Promise.all([current.top, past.top].map(({ item }) => cardImageFor(item))),
+      Promise.all(smallPlaces.map(({ item }) => cardImageFor(item))),
+      Promise.all(tiles.map(({ path }) => cardTintedImage(path, color, 476, 1040)))
+    ]);
+
+    const { svg, defs } = cardCanvas(width, height, `Meu resultado completo: ${ideology.item.name}`);
+    const background = cardNode("linearGradient", { id: "full-bg", x1: 0, y1: 0, x2: 0, y2: 1 });
+    background.append(cardNode("stop", { offset: "0%", "stop-color": C.bg }), cardNode("stop", { offset: "100%", "stop-color": C.bgDeep }));
+    defs.append(background);
+    cardRect(svg, { x: 0, y: 0, width, height, fill: "url(#full-bg)" });
+
+    const caption = (text, x, y) => cardText(svg, text, { x, y, size: 21, weight: 700, fill: C.muted });
+    const panel = (x, y, w, h) => cardRect(svg, { x, y, width: w, height: h, rx: 24, fill: C.panel, stroke: C.panelStroke });
+    const picture = (href, id, x, y, w, h, rx, align) => {
+      cardClipRect(defs, id, x, y, w, h, rx);
+      if (href) cardImage(svg, href, { x, y, width: w, height: h, clipId: id, align });
+      else cardRect(svg, { x, y, width: w, height: h, rx, fill: C.track });
+    };
+
+    const brand = cardNode("g", { transform: "translate(-8 -46)" });
+    cardBrand(brand, C);
+    svg.append(brand);
+    cardLine(svg, 380, 62, 1500, 62, { stroke: C.text, strokeOpacity: 0.24, strokeWidth: 2 });
+    cardText(svg, "Meu resultado", { x: 1744, y: 72, size: 32, weight: 700, fill: C.text, anchor: "end" });
+
+    /* Coluna 1: ideologia, personalidade, eixos e bússola */
+    const left = 56;
+    const top = 136;
+    cardText(svg, compass.sentenceLabel || "Perfil político", { x: left, y: top + 22, size: 26, weight: 700, fill: C.muted });
+    let titleSize = 58;
+    if (cardMeasure(ideology.item.name, cardSansMeasure(titleSize, 700)) > 636) titleSize = 44;
+    const titleLines = cardWrap(ideology.item.name, 636, cardSansMeasure(titleSize, 700), 2);
+    const titleY = titleLines.length > 1 ? top + 72 : top + 90;
+    titleLines.forEach((line, index) => cardText(svg, line, { x: left, y: titleY + index * 47, size: titleSize, weight: 700, fill: C.text, letterSpacing: -1 }));
+
+    const mainY = 282;
+    const mainHeight = 578;
+    cardRect(svg, { x: left, y: mainY, width: 250, height: mainHeight, rx: 24, fill: C.panel });
+    picture(portrait, "full-portrait", left, mainY, 250, mainHeight, 24, "xMidYMin");
+    cardFade(defs, "full-portrait-fade", C.panel, "38%");
+    cardRect(svg, { x: left, y: mainY, width: 250, height: mainHeight, rx: 24, fill: "url(#full-portrait-fade)" });
+    const roleLines = cardWrap(topFigure.item.role || topFigure.item.areaLabel || "", 206, cardSansMeasure(19, 400), 2);
+    const figureLines = cardWrap(topFigure.item.name, 206, cardSansMeasure(28, 700), 2);
+    const roleY = mainY + mainHeight - 24 - (roleLines.length - 1) * 25;
+    const figureY = roleY - 32 - (figureLines.length - 1) * 32;
+    cardText(svg, cardPercent(topFigure.score), { x: left + 22, y: figureY - 64, size: 60, weight: 700, fill: C.text, letterSpacing: -2 });
+    cardText(svg, "Mais compatível", { x: left + 22, y: figureY - 36, size: 19, weight: 700, fill: C.muted });
+    figureLines.forEach((line, index) => cardText(svg, line, { x: left + 22, y: figureY + index * 32, size: 28, weight: 700, fill: C.text }));
+    roleLines.forEach((line, index) => cardText(svg, line, { x: left + 22, y: roleY + index * 25, size: 19, fill: C.muted }));
+
+    const axesX = left + 270;
+    panel(axesX, mainY, 370, mainHeight);
+    caption("Seus 12 eixos", axesX + 22, mainY + 38);
+    const sprite = document.getElementById("axis-icon-sprite");
+    catalog.axes.forEach((axis, index) => {
+      const value = profile[index];
+      const side = value >= 50 ? "a" : "b";
+      const share = Math.max(value, 100 - value);
+      const cy = mainY + 74 + index * 43;
+      const raw = axis[`${side}Color`];
+      const tone = cardParseHex(raw) === null ? "#6B7F78" : raw;
+      cardRect(svg, { x: axesX + 20, y: cy - 16, width: 32, height: 32, rx: 8, fill: tone });
+      const iconId = `#pi-${axis.id}-${side === "a" ? "l" : "r"}`;
+      const source = sprite?.querySelector(iconId);
+      if (source) {
+        const clone = source.cloneNode(true);
+        clone.id = `full-axis-${axis.id}`;
+        defs.append(clone);
+        const use = cardNode("use", { href: `#${clone.id}`, x: axesX + 27, y: cy - 9, width: 18, height: 18, fill: "#FFFFFF", color: "#FFFFFF" });
+        use.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", `#${clone.id}`);
+        svg.append(use);
+      }
+      cardFitText(svg, axis[side], 160, { x: axesX + 64, y: cy + 7, size: 20, weight: 500, fill: C.text });
+      const light = cardBlend(tone, "#FFFFFF", 0.45);
+      cardRect(svg, { x: axesX + 230, y: cy - 3, width: 58, height: 6, rx: 3, fill: C.track });
+      cardRect(svg, { x: axesX + 230, y: cy - 3, width: Math.max(4, 58 * share / 100), height: 6, rx: 3, fill: light });
+      cardText(svg, cardPercent(share), { x: axesX + 350, y: cy + 7, size: 20, weight: 700, fill: C.text, anchor: "end" });
+    });
+
+    const lowY = 882;
+    const lowHeight = 330;
+    panel(left, lowY, 380, lowHeight);
+    caption("Personalidades", left + 22, lowY + 40);
+    otherFigures.forEach(({ dimension, item, score }, index) => {
+      const cy = lowY + 100 + index * 86;
+      picture(figureImages[index], `full-figure-${index}`, left + 22, cy - 32, 64, 64, 32, "xMidYMin");
+      cardText(svg, dimension.label, { x: left + 102, y: cy - 10, size: 17, weight: 600, fill: C.muted });
+      cardFitText(svg, item.name, 196, { x: left + 102, y: cy + 17, size: 22, weight: 700, fill: C.text });
+      cardText(svg, cardPercent(score), { x: left + 358, y: cy + 8, size: 22, weight: 700, fill: C.text, anchor: "end" });
+    });
+
+    const compassX = left + 400;
+    panel(compassX, lowY, 240, lowHeight);
+    caption("Bússola", compassX + 22, lowY + 40);
+    const box = { x: compassX + 26, y: lowY + 84, size: 188 };
+    [["#C94F4F", 0, 0], ["#3F6FB5", 1, 0], ["#4C9A6A", 0, 1], ["#C9A53A", 1, 1]].forEach(([fill, column, row]) => {
+      cardRect(svg, { x: box.x + column * 95, y: box.y + row * 95, width: 93, height: 93, rx: 8, fill, fillOpacity: 0.62 });
+    });
+    const pointX = box.x + (box.size * compass.right) / 100;
+    const pointY = box.y + (box.size * (100 - compass.authoritarian)) / 100;
+    cardCircle(svg, { cx: pointX, cy: pointY, r: 12, fill: color, stroke: "#FFFFFF", strokeWidth: 4 });
+    cardText(svg, "Autoridade", { x: box.x + 94, y: box.y - 9, size: 15, weight: 600, fill: C.muted, anchor: "middle" });
+    cardText(svg, "Liberdade", { x: box.x + 94, y: box.y + 210, size: 15, weight: 600, fill: C.muted, anchor: "middle" });
+    cardText(svg, "Esquerda", { x: box.x, y: box.y + 232, size: 15, weight: 600, fill: C.muted });
+    cardText(svg, "Direita", { x: box.x + 188, y: box.y + 232, size: 15, weight: 600, fill: C.muted, anchor: "end" });
+
+    /* Coluna 2: as quatro imagens */
+    cardFade(defs, "full-tile-fade", C.bgDeep, "45%");
+    tiles.forEach((tile, index) => {
+      const x = 720 + (index % 2) * 258;
+      const y = top + Math.floor(index / 2) * 546;
+      picture(tileImages[index], `full-tile-${index}`, x, y, 242, 530, 24, "xMidYMid");
+      cardRect(svg, { x, y, width: 242, height: 530, rx: 24, fill: "url(#full-tile-fade)" });
+      const lines = cardWrap(tile.name, 202, cardSansMeasure(28, 700), 3);
+      const nameY = y + 502 - (lines.length - 1) * 33;
+      cardText(svg, tile.label, { x: x + 20, y: nameY - 38, size: 20, weight: 700, fill: C.muted });
+      lines.forEach((line, lineIndex) => cardText(svg, line, { x: x + 20, y: nameY + lineIndex * 33, size: 28, weight: 700, fill: C.text }));
+    });
+
+    /* Coluna 3: países */
+    const right = 1244;
+    [[current.top, "Atual"], [past.top, "Histórico"]].forEach(([entry, tag], index) => {
+      const x = right + index * 258;
+      panel(x, top, 242, 306);
+      picture(topPlaces[index], `full-place-${index}`, x + 16, top + 16, 210, 138, 12, "xMidYMid");
+      cardText(svg, tag, { x: x + 18, y: top + 188, size: 19, weight: 700, fill: C.muted });
+      cardText(svg, cardPercent(entry.score), { x: x + 224, y: top + 194, size: 34, weight: 700, fill: C.text, anchor: "end" });
+      cardWrap(entry.item.name, 206, cardSansMeasure(24, 700), 3)
+        .forEach((line, lineIndex) => cardText(svg, line, { x: x + 18, y: top + 230 + lineIndex * 28, size: 24, weight: 700, fill: C.text }));
+    });
+    [["Países atuais", current.others, 0], ["Países históricos", past.others, current.others.length]].forEach(([label, entries, offset], index) => {
+      const y = top + 322 + index * 270;
+      panel(right, y, 500, 254);
+      caption(label, right + 22, y + 38);
+      entries.forEach(({ dimension, item, score }, row) => {
+        const cy = y + 82 + row * 62;
+        picture(placeImages[offset + row], `full-small-${offset + row}`, right + 22, cy - 22, 66, 44, 6, "xMidYMid");
+        cardText(svg, dimension.label, { x: right + 104, y: cy - 6, size: 16, weight: 600, fill: C.muted });
+        cardFitText(svg, item.name, 296, { x: right + 104, y: cy + 18, size: 21, weight: 700, fill: C.text });
+        cardText(svg, cardPercent(score), { x: right + 478, y: cy + 8, size: 22, weight: 700, fill: C.text, anchor: "end" });
+      });
+    });
+    const farY = top + 862;
+    panel(right, farY, 500, 214);
+    caption("Os mais distantes de você", right + 22, farY + 40);
+    current.ranked.slice(-3).reverse().forEach(({ item, score }, index) => {
+      const y = farY + 82 + index * 44;
+      cardFitText(svg, item.name, 370, { x: right + 22, y, size: 22, weight: 600, fill: C.text });
+      cardText(svg, cardPercent(score), { x: right + 478, y, size: 22, weight: 700, fill: C.muted, anchor: "end" });
+    });
+
+    /* Rodapé */
+    cardLine(svg, left, 1236, 1744, 1236, { stroke: C.text, strokeOpacity: 0.22, strokeWidth: 2 });
+    cardText(svg, "Descubra seu perfil", { x: left, y: 1288, size: 32, weight: 700, fill: C.text });
+    cardText(svg, "Estimativa educativa de afinidade. Não é diagnóstico nem recomendação de voto.", { x: left, y: 1318, size: 18, fill: C.muted });
+    cardText(svg, "kingsnewsletter.com/teste-politico", { x: 1634, y: 1302, size: 26, weight: 700, fill: C.text, anchor: "end" });
+    const qrSide = 90;
+    cardRect(svg, { x: 1744 - qrSide, y: 1249, width: qrSide, height: qrSide, rx: 8, fill: "#FFFFFF" });
+    const code = cardNode("g", { transform: `translate(${1744 - qrSide + 9} 1258) scale(${(qrSide - 18) / QR_SIZE})`, "shape-rendering": "crispEdges" });
+    code.append(cardNode("path", { d: QR_PATH, fill: "#101010" }));
+    svg.append(code);
+    return svg;
+  };
+
   const setupResultsToc = () => {
     const toc = document.getElementById("results-toc");
     if (!toc) return;
     toc.hidden = false;
     if (toc.dataset.ready) return;
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "results-toc-toggle";
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-controls", "results-toc-links");
-    const toggleLabel = document.createElement("span");
-    toggleLabel.className = "results-toc-current";
-    const toggleIcon = document.createElement("i");
-    toggleIcon.className = "fas fa-chevron-down";
-    toggleIcon.setAttribute("aria-hidden", "true");
-    toggle.append(toggleLabel, toggleIcon);
-    toc.append(toggle);
-    const linkGroup = document.createElement("div");
-    linkGroup.className = "results-toc-links";
-    linkGroup.id = "results-toc-links";
-    [...toc.querySelectorAll('a[href^="#"]')].forEach((link) => linkGroup.append(link));
-    toc.append(linkGroup);
-    const links = [...linkGroup.querySelectorAll('a[href^="#"]')];
+    const track = toc.querySelector(".results-toc-links");
+    const motion = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+    const links = [...track.querySelectorAll('a[href^="#"]')];
     const targets = links.map((link) => ({
       link,
       target: document.getElementById(link.getAttribute("href").slice(1))
@@ -3736,51 +5263,96 @@ document.addEventListener("DOMContentLoaded", () => {
       targets.forEach(({ link, target }) => {
         const active = target.id === id;
         link.classList.toggle("is-active", active);
-        if (active) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
+        if (active === link.hasAttribute("aria-current")) return;
+        if (!active) {
+          link.removeAttribute("aria-current");
+          return;
+        }
+        link.setAttribute("aria-current", "true");
+        // Traz o item marcado para o meio da faixa.
+        track.scrollTo({ left: link.offsetLeft - (track.clientWidth - link.offsetWidth) / 2, behavior: motion() });
       });
-      const active = targets.find(({ target }) => target.id === id);
-      if (active) toggleLabel.textContent = active.link.textContent.replace(/\s+/g, " ").trim();
     };
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      toc.classList.toggle("is-open", !expanded);
+    const arrows = [["Seções anteriores", -1], ["Próximas seções", 1]].map(([label, direction]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "results-toc-arrow";
+      button.setAttribute("aria-label", label);
+      const icon = document.createElement("i");
+      icon.className = "fas fa-chevron-down";
+      icon.setAttribute("aria-hidden", "true");
+      button.append(icon);
+      button.addEventListener("click", () => track.scrollBy({ left: direction * track.clientWidth * 0.7, behavior: motion() }));
+      return button;
     });
-    linkGroup.addEventListener("click", (event) => {
+    toc.prepend(arrows[0]);
+    toc.append(arrows[1]);
+    // As setas só aparecem quando há seções escondidas daquele lado.
+    const updateArrows = () => {
+      const rest = track.scrollWidth - track.clientWidth;
+      arrows[0].classList.toggle("is-idle", track.scrollLeft < 2);
+      arrows[1].classList.toggle("is-idle", track.scrollLeft > rest - 2);
+    };
+    track.addEventListener("scroll", updateArrows, { passive: true });
+    window.addEventListener("resize", updateArrows);
+    updateArrows();
+    toc.addEventListener("click", (event) => {
       const link = event.target.closest("a");
       if (link) {
-        toggle.setAttribute("aria-expanded", "false");
-        toc.classList.remove("is-open");
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         const target = targets.find(({ link: targetLink }) => targetLink === link)?.target;
         if (!target) return;
         event.preventDefault();
         window.history.pushState(null, "", link.hash);
         target.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          behavior: motion(),
           block: "start"
         });
       }
     });
-    activate(targets[0].target.id);
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting);
-        if (visible.length) activate(visible[0].target.id);
-      }, { rootMargin: "-30% 0px -60% 0px" });
-      targets.forEach(({ target }) => observer.observe(target));
-    }
+    // Marca o último item do índice já alcançado, mesmo entre seções que não estão nele.
+    let frame = 0;
+    const follow = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4;
+      const reached = targets.filter(({ target }) => target.getBoundingClientRect().top <= line);
+      activate((reached[reached.length - 1] || targets[0]).target.id);
+    };
+    window.addEventListener("scroll", () => {
+      frame ||= window.requestAnimationFrame(follow);
+    }, { passive: true });
+    follow();
     toc.dataset.ready = "true";
   };
 
+  const createExampleCta = () => {
+    const cta = document.createElement("section");
+    cta.className = "quiz-panel quiz-example-cta";
+    cta.setAttribute("aria-labelledby", "exemplo-cta-title");
+    cta.innerHTML = `<h2 id="exemplo-cta-title">Agora, o seu resultado</h2>
+      <p>Este perfil foi inventado para mostrar o formato. Responda às 36 perguntas da versão curta e receba o seu em cerca de 5 minutos.</p>
+      <a class="quiz-button quiz-primary" href="/teste-politico#quiz-politico"><i class="fas fa-list-check" aria-hidden="true"></i> Fazer o teste</a>`;
+    return cta;
+  };
+
+  // Troca os textos do topo da página para deixar claro que o perfil não é de ninguém.
+  const setupExamplePage = () => {
+    document.title = "Exemplo de resultado do teste político | King's Newsletter";
+    const heading = document.querySelector(".results-hero h1");
+    if (heading) heading.innerHTML = "Exemplo de <em>resultado</em>.";
+    const lead = document.querySelector(".results-hero-lead");
+    if (lead) lead.textContent = "É assim que o seu resultado vai aparecer. O perfil abaixo é fictício: não é de uma pessoa real nem uma sugestão de resposta.";
+    const start = document.querySelector(".results-hero-actions .quiz-primary");
+    if (start) start.innerHTML = '<i class="fas fa-list-check" aria-hidden="true"></i> Fazer o teste';
+  };
+
   const showResults = (profile, shared = false, imported = false, friendProfile = null) => {
-    if (window.location.pathname !== "/resultado-politico") {
+    const example = isExamplePage();
+    if (window.location.pathname !== "/resultado-politico" && !example) {
       const resultUrl = new URL("/resultado-politico", window.location.origin);
       resultUrl.searchParams.set("perfil", encodeProfile(profile));
       resultUrl.searchParams.set("v", "2");
-      if (imported) resultUrl.searchParams.set("origem", "12axes");
+      if (imported) resultUrl.searchParams.set("origem", "importado");
       // Veio de um resultado compartilhado sem ter o próprio: compara ao terminar.
       const pendingCompare = storeGet(COMPARE_KEY);
       if (!imported && typeof pendingCompare === "string" && /^[A-Za-z0-9_-]{16,160}$/.test(pendingCompare)) {
@@ -3802,11 +5374,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const eyebrow = document.getElementById("results-eyebrow");
     if (eyebrow) {
-      eyebrow.textContent = imported
-        ? "Perfil convertido · 12 Axes"
-        : shared
-          ? "Perfil compartilhado · 12 dimensões"
-          : "Seu resultado · 12 dimensões";
+      eyebrow.textContent = example
+        ? "Exemplo · perfil fictício"
+        : imported
+          ? "Perfil convertido · 12 dimensões"
+          : shared
+            ? "Perfil compartilhado · 12 dimensões"
+            : "Seu resultado · 12 dimensões";
     }
 
     const axesSection = document.createElement("section");
@@ -3814,14 +5388,13 @@ document.addEventListener("DOMContentLoaded", () => {
     axesSection.id = "eixos-resultado";
     axesSection.setAttribute("aria-labelledby", "eixos-resultado-title");
     const axesHeading = createSectionHeading({
-      eyebrow: "Perfil por dimensão",
       title: "Seus 12 eixos",
       lead: "Cada barra marca sua posição entre dois polos. O centro representa equilíbrio entre eles.",
       id: "eixos-resultado-title"
     });
     const axesGrid = document.createElement("div");
-    axesGrid.className = "quiz-results-axes";
-    catalog.axes.forEach((axis, index) => axesGrid.append(createAxisRow(axis, profile[index])));
+    axesGrid.className = "axis-rows";
+    catalog.axes.forEach((axis, index) => axesGrid.append(createAxisRow(axis, [{ name: "Você", you: true, value: profile[index] }])));
     axesSection.append(axesHeading, axesGrid);
 
     const closestIdeology = rankedProfiles(profile, "ideologies")[0];
@@ -3829,68 +5402,53 @@ document.addEventListener("DOMContentLoaded", () => {
     if (closestIdeology) {
       compass.calibration = { name: closestIdeology.item.name, score: closestIdeology.score };
     }
+    applyResultColor(compass);
     const sections = [
-      createProfileHighlights(profile),
+      // Seu perfil
+      createProfileHighlights(profile, compass),
       axesSection,
+      createCompassSection(compass),
+      createSpectrumSection(profile),
       createDistinction(profile),
-      createCountriesSection(profile),
-      createMatchSection(profile, "figures", {
-        sectionId: "figuras",
-        title: "Personalidades mais próximas de você",
-        eyebrow: "Afinidades · personalidades",
-        lead: (total) => `As três personalidades de maior proximidade entre as ${total} comparadas.`,
-        catalogKey: "personalidades"
-      }),
-      createAreasSection(profile),
-      createMatchSection(profile, "parties", {
-        sectionId: "partidos",
-        title: "Partidos mais próximos de você",
-        eyebrow: "Afinidades · partidos",
-        lead: (total) => `Os três partidos de maior proximidade entre os ${total} comparados.`,
-        catalogKey: "partidos"
-      }),
+      createArchetypeSection(profile),
       createValuesSection(profile),
+      // Com quem você combina
       createMatchSection(profile, "ideologies", {
         sectionId: "ideologias",
         title: "Ideologias mais próximas de você",
-        eyebrow: "Afinidades · ideologias",
         lead: (total) => `As três ideologias de maior proximidade entre as ${total} comparadas.`,
         catalogKey: "ideologias"
       }),
-      createCompassSection(compass),
+      createFiguresSection(profile),
+      createAreasSection(profile),
+      createCountriesSection(profile),
+      createMapSection(profile),
+      createConflictsSection(profile),
+      createPartiesSection(profile),
+      createCandidateSection(profile),
+      // Seu mundo ideal
+      createIdealCountrySection(profile),
+      createGovernmentSection(profile),
+      // Aprofundar e compartilhar
+      createBooksSection(profile),
+      createAnalysisSection(profile, closestIdeology),
       createComparisonSection(profile, friendProfile),
-      createAnalysisSection(profile, closestIdeology)
+      createFullResultSection(profile)
     ].filter(Boolean);
     resultsView.append(...sections);
 
+    if (example) {
+      resultsView.append(createExampleCta());
+      setupResultsToc();
+      return;
+    }
+
     const actions = document.createElement("div");
     actions.className = "quiz-result-actions";
-    // Link do resultado: quem abrir vê este perfil e pode compará-lo com o próprio.
-    const resultLink = () => {
-      const url = new URL("/resultado-politico", window.location.origin);
-      url.searchParams.set("perfil", encodeProfile(profile));
-      url.searchParams.set("v", "2");
-      return url.toString();
-    };
     const share = document.createElement("button");
     share.type = "button";
     share.className = "quiz-button quiz-primary";
-    const shareLabel = shared ? "Copiar link deste resultado" : "Copiar link do meu resultado";
-    share.innerHTML = `<i class="fas fa-link" aria-hidden="true"></i> ${shareLabel}`;
-    let shareTimer = 0;
-    share.addEventListener("click", async () => {
-      const link = resultLink();
-      try {
-        await navigator.clipboard.writeText(link);
-        share.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Link copiado';
-        window.clearTimeout(shareTimer);
-        shareTimer = window.setTimeout(() => {
-          share.innerHTML = `<i class="fas fa-link" aria-hidden="true"></i> ${shareLabel}`;
-        }, 2600);
-      } catch {
-        window.prompt("Copie este link para compartilhar o resultado:", link);
-      }
-    });
+    bindCopyLink(share, shared ? "Copiar link deste resultado" : "Copiar link do meu resultado", profileLink(profile));
     actions.append(share);
 
     const ownSaved = storeGet(RESULT_KEY);
@@ -3912,30 +5470,6 @@ document.addEventListener("DOMContentLoaded", () => {
       // Quem ainda não fez o teste compara automaticamente ao terminar.
       storeSet(COMPARE_KEY, encodeProfile(profile));
     }
-    const download = document.createElement("button");
-    download.type = "button";
-    download.className = "quiz-button quiz-secondary";
-    download.textContent = "Baixar cartão";
-    download.addEventListener("click", async () => {
-      if (download.disabled) return;
-      const original = download.textContent;
-      download.disabled = true;
-      download.textContent = "Preparando cartão…";
-      try {
-        await downloadCard(profile);
-      } catch (error) {
-        console.error("Não foi possível gerar o cartão.", error);
-        download.textContent = "Tentar novamente";
-        download.disabled = false;
-        window.setTimeout(() => {
-          download.textContent = original;
-        }, 2400);
-        return;
-      }
-      download.textContent = original;
-      download.disabled = false;
-    });
-    actions.append(download);
     const restart = document.createElement("button");
     restart.type = "button";
     restart.className = "quiz-button quiz-secondary";
@@ -3957,7 +5491,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!questionCard) return;
     document.body.classList.add("quiz-fullscreen-active");
     selectedMode = saved.mode;
-    selectedQuestions = questionSet(saved.mode);
+    const byId = new Map(catalog.questions.map((question) => [question.id, question]));
+    // As perguntas trocadas voltam junto com as respostas.
+    selectedQuestions = questionSet(saved.mode).map((question, index) => {
+      const kept = byId.get(saved.ids?.[index]);
+      return kept?.axis === question.axis ? { ...kept, axisName: question.axisName } : question;
+    });
     answers = saved.answers.map((value) => value === null ? undefined : value);
     current = Math.min(Math.max(0, Number(saved.current) || 0), selectedQuestions.length - 1);
     archetypeAnswers = saved.archetypeAnswers && typeof saved.archetypeAnswers === "object" ? { ...saved.archetypeAnswers } : {};
@@ -3977,6 +5516,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // O endereço /teste-politico#continuar (página inicial) retoma direto.
   const setupResume = () => {
     const saved = readProgress();
+    intro?.querySelector(".quiz-resume")?.remove();
     if (!saved || !intro) return;
     if (window.location.hash === "#continuar") {
       window.history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -4022,13 +5562,11 @@ document.addEventListener("DOMContentLoaded", () => {
     restartSaved.addEventListener("click", () => {
       clearProgress();
       card.remove();
-      intro.querySelector('.quiz-lengths input[name="quiz-length"]')?.focus();
+      intro.querySelector(".quiz-length input:checked")?.focus();
     });
     buttons.append(resume, restartSaved);
     card.append(text, bar, buttons);
-    const lengths = intro.querySelector(".quiz-lengths");
-    if (lengths) lengths.before(card);
-    else intro.prepend(card);
+    intro.prepend(card);
   };
 
   const startQuiz = (mode) => {
@@ -4062,22 +5600,42 @@ document.addEventListener("DOMContentLoaded", () => {
   // teste nesse intervalo começa assim que as perguntas estiverem carregadas.
   let resolveCatalogReady;
   const catalogReady = new Promise((resolve) => { resolveCatalogReady = resolve; });
-  const quizLengths = document.querySelector(".quiz-lengths");
+  const beginButton = document.getElementById("quiz-begin");
+  const lengthDetail = document.getElementById("quiz-length-detail");
+  const lengthInputs = [...document.querySelectorAll(".quiz-length input")];
+  const chosenLength = () => lengthInputs.find((input) => input.checked);
+  // O navegador pode devolver outra opção marcada ao recarregar a página.
+  const describeLength = () => {
+    if (lengthDetail && chosenLength()) lengthDetail.textContent = chosenLength().dataset.detail;
+  };
+  lengthInputs.forEach((input) => input.addEventListener("change", describeLength));
+  describeLength();
 
-  document.querySelectorAll(".quiz-lengths label").forEach((label) => {
-    label.addEventListener("click", () => {
-      const mode = label.querySelector('input[name="quiz-length"]')?.value || "short";
-      if (catalog) {
-        window.setTimeout(() => startQuiz(mode), 0);
-        return;
-      }
-      quizLengths?.setAttribute("aria-busy", "true");
-      catalogReady.then(() => {
-        quizLengths?.removeAttribute("aria-busy");
-        startQuiz(mode);
-      });
+  beginButton?.addEventListener("click", () => {
+    const mode = chosenLength().value;
+    if (catalog) {
+      startQuiz(mode);
+      return;
+    }
+    beginButton.setAttribute("aria-busy", "true");
+    catalogReady.then(() => {
+      beginButton.removeAttribute("aria-busy");
+      startQuiz(mode);
     });
   });
+
+  // Volta à escolha da versão. As respostas já estão salvas neste navegador e o
+  // cartão "Continue de onde parou" retoma o teste.
+  const leaveQuiz = () => {
+    window.clearTimeout(archetypeTimer);
+    archetypeTimer = 0;
+    document.body.classList.remove("quiz-fullscreen-active");
+    questionView.hidden = true;
+    intro.hidden = false;
+    setupResume();
+    window.scrollTo({ top: 0 });
+    (intro.querySelector(".quiz-resume button") || beginButton)?.focus({ preventScroll: true });
+  };
 
   backButton.addEventListener("click", () => {
     window.clearTimeout(archetypeTimer);
@@ -4093,8 +5651,16 @@ document.addEventListener("DOMContentLoaded", () => {
       renderQuestion();
       return;
     }
-    if (current > 0) { current -= 1; renderQuestion(); }
+    if (current > 0) {
+      current -= 1;
+      renderQuestion();
+      return;
+    }
+    leaveQuiz();
   });
+
+  swapButton?.addEventListener("click", swapQuestion);
+  leaveButton?.addEventListener("click", leaveQuiz);
 
   nextButton.addEventListener("click", () => {
     if (stage === "archetype") {
@@ -4137,6 +5703,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
       setupManualExplorer();
+      if (isExamplePage()) {
+        setupExamplePage();
+        showResults(EXAMPLE_VALUES);
+        return;
+      }
       const sharedProfile = safeDecodeProfile();
       if (sharedProfile) {
         // O próprio resultado (salvo neste navegador) não conta como compartilhado.

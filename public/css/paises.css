@@ -27,10 +27,6 @@
   padding: 0.55rem;
 }
 
-.dedicated-countries-page .catalog-country-spectrum {
-  margin: 0 2.9rem 1.25rem;
-}
-
 .dedicated-countries-page .catalog-country-card {
   display: flex;
   min-width: 0;
@@ -98,69 +94,6 @@
   .dedicated-countries-page .catalog-generic-view .atlas-controls {
     margin-right: 1.25rem;
     margin-left: 1.25rem;
-  }
-}
-
-/* Historical range follows the same contained editorial treatment as the personalities spectrum. */
-
-.dedicated-countries-page .catalog-country-spectrum {
-  display: grid;
-  gap: 0.6rem;
-  margin-top: 0.8rem;
-}
-
-.dedicated-countries-page .catalog-country-spectrum .atlas-book-spectrum-label {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.dedicated-countries-page .catalog-country-spectrum .atlas-book-spectrum-bar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.45rem;
-}
-
-.dedicated-countries-page .catalog-country-spectrum .atlas-book-spectrum-segment b {
-  color: var(--text-main);
-  font-size: 0.75rem;
-  font-weight: 650;
-}
-
-.dedicated-countries-page .catalog-country-spectrum .atlas-book-spectrum-segment em {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-
-@media (max-width: 1000px) {
-  .dedicated-countries-page .catalog-country-spectrum .atlas-book-spectrum-bar {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 768px) {
-  .dedicated-countries-page .catalog-country-spectrum {
-    margin-right: 1.25rem;
-    margin-left: 1.25rem;
-  }
-
-  .dedicated-countries-page .catalog-country-spectrum .atlas-book-spectrum-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .dedicated-countries-page .catalog-country-spectrum .atlas-book-spectrum-bar {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dedicated-countries-page .catalog-country-spectrum .atlas-book-spectrum-segment {
-    transition: none;
   }
 }
 

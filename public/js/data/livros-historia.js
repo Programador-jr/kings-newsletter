@@ -9,6 +9,9 @@
  * Usado pela página /livros (globalThis.AtlasData.livros) e pelo gerador das
  * páginas de história (scripts/build-historia.js, via require).
  *
+ * `eixos` lista os eixos do teste político de que a obra trata (o assunto, nunca
+ * um lado). É por ele que a página de resultado escolhe as leituras sugeridas.
+ *
  * `capa` aponta para a imagem da capa guardada no próprio site
  * (/assets/livros/capas/), baixada do Wikimedia Commons e conferida uma a uma,
  * com o crédito e a licença exigidos pelo Commons. Obras sem capa livre ficam
@@ -95,6 +98,7 @@
       resumo: "Darcy Ribeiro descreve a formação do povo brasileiro a partir do encontro, violento e desigual, de indígenas, africanos e europeus, e das matrizes regionais que daí surgiram.",
       porque: "Obra apaixonada e de grande alcance, escrita por um antropólogo que também foi homem público. Vale como interpretação, a ser lida ao lado de pesquisas mais recentes sobre povos indígenas e escravidão.",
       temas: ["formação do povo", "mestiçagem", "regiões"],
+      eixos: ["imigracao"],
       historias: ["colonial"],
       link: ol("O Povo Brasileiro Darcy Ribeiro")
     },
@@ -108,6 +112,7 @@
       resumo: "Furtado explica a economia brasileira por ciclos e estruturas, do açúcar ao café e à industrialização, mostrando como a dependência externa moldou o subdesenvolvimento.",
       porque: "Clássico do pensamento econômico latino-americano e base do debate desenvolvimentista. Ajuda a entender por que o crescimento brasileiro conviveu com concentração de renda.",
       temas: ["economia", "desenvolvimento", "café"],
+      eixos: ["economia", "controle"],
       historias: ["colonial", "segundo-reinado", "vargas", "republica-1946", "expansao-da-mineracao-1690s"],
       link: ol("Formação Econômica do Brasil Celso Furtado")
     },
@@ -123,6 +128,7 @@
       resumo: "Análise da colônia como empresa voltada a fornecer produtos ao mercado europeu, cujo \"sentido da colonização\" explicaria a estrutura econômica e social do país.",
       porque: "Inaugurou a leitura marxista da história colonial e segue indispensável para discutir a herança da economia exportadora. Leia com as críticas que destacaram o mercado interno e a diversidade colonial.",
       temas: ["sentido da colonização", "economia colonial", "latifúndio"],
+      eixos: ["comercio"],
       historias: ["colonial", "inicio-da-colonizacao-sistematica-1530", "capitanias-hereditarias-1534"],
       link: ol("Formação do Brasil Contemporâneo Caio Prado Júnior")
     },
@@ -136,6 +142,7 @@
       resumo: "Estudo da sociedade patriarcal do engenho nordestino, centrado na vida doméstica e nas relações entre senhores, pessoas escravizadas e indígenas.",
       porque: "Obra decisiva para a valorização da contribuição africana, mas também fonte da ideia de uma escravidão \"branda\" e da democracia racial, hoje amplamente criticadas. Leia como documento e como interpretação.",
       temas: ["patriarcalismo", "engenho", "democracia racial"],
+      eixos: ["moral"],
       historias: ["colonial"],
       link: ol("Casa-Grande & Senzala Gilberto Freyre")
     },
@@ -149,6 +156,7 @@
       resumo: "Alencastro mostra que o Brasil colonial se formou fora do Brasil: no Atlântico Sul, em uma economia integrada a Angola pelo tráfico de africanos escravizados.",
       porque: "Mudou a escala de análise da história colonial ao ligar as duas margens do Atlântico. Indispensável para compreender a centralidade do tráfico na formação do país.",
       temas: ["Atlântico Sul", "tráfico", "Angola"],
+      eixos: ["comercio"],
       historias: ["colonial", "lei-eusebio-de-queiros-1850"],
       link: ol("O Trato dos Viventes Alencastro")
     },
@@ -188,6 +196,7 @@
       resumo: "Coletânea que reúne antropólogos, historiadores e arqueólogos para reconstituir a história dos povos indígenas antes e depois da conquista.",
       porque: "Trata os indígenas como sujeitos da história, e não como pano de fundo da colonização. Referência para o encontro de 1500 e para os séculos seguintes.",
       temas: ["povos indígenas", "conquista", "etno-história"],
+      eixos: ["imigracao"],
       historias: ["colonial", "chegada-da-expedicao-de-cabral-1500"],
       link: ol("História dos Índios no Brasil Manuela Carneiro da Cunha")
     },
@@ -260,6 +269,7 @@
       resumo: "Reportagem histórica sobre a fuga da corte portuguesa para o Rio de Janeiro e as transformações que ela provocou na cidade e na colônia.",
       porque: "Leitura acessível e bem documentada para quem começa. Complete com obras acadêmicas sobre a corte e as instituições joaninas.",
       temas: ["corte portuguesa", "Rio de Janeiro", "divulgação"],
+      eixos: ["comercio"],
       historias: ["joanino", "chegada-da-corte-portuguesa-1808", "abertura-dos-portos-1808"],
       link: ol("1808 Laurentino Gomes")
     },
@@ -312,6 +322,7 @@
       resumo: "Evaldo Cabral de Mello mostra que havia projetos alternativos ao do Rio de Janeiro: o federalismo pernambucano de 1817 e da Confederação do Equador.",
       porque: "Questiona a ideia de uma Independência inevitavelmente centralizada e dá voz às províncias derrotadas.",
       temas: ["federalismo", "Pernambuco", "Independência"],
+      eixos: ["estrutura"],
       historias: ["revolucao-pernambucana-1817", "confederacao-do-equador-1824", "primeiro-reinado", "joanino"],
       link: ol("A Outra Independência Evaldo Cabral de Mello")
     },
@@ -386,6 +397,7 @@
       resumo: "Análise de como o grupo conservador fluminense, os saquaremas, construiu a ordem imperial e o Estado centralizado a partir do fim das Regências.",
       porque: "Obra-chave para entender a vitória do projeto centralizador e sua ligação com a defesa da escravidão.",
       temas: ["conservadores", "centralização", "ordem imperial"],
+      eixos: ["estrutura"],
       historias: ["regencias", "golpe-da-maioridade-1840", "segundo-reinado"],
       link: ol("O Tempo Saquarema Ilmar Rohloff de Mattos")
     },
@@ -399,6 +411,7 @@
       resumo: "Reconstituição do levante de africanos muçulmanos em Salvador, em 1835, de sua organização, de seus participantes e da repressão que se seguiu.",
       porque: "Referência sobre resistência escrava urbana e sobre o medo senhorial que marcou a política das Regências.",
       temas: ["malês", "resistência escrava", "Bahia"],
+      eixos: ["religiao"],
       historias: ["regencias", "inicio-da-cabanagem-e-farroupilha-1835"],
       link: ol("Rebelião escrava no Brasil João José Reis")
     },
@@ -479,6 +492,7 @@
       resumo: "História diplomática e militar da guerra de 1864 a 1870, baseada em arquivos dos países envolvidos, que revê interpretações simplificadoras do conflito.",
       porque: "A obra de referência sobre a guerra. Desmonta tanto a versão patriótica quanto a tese de que o conflito teria sido simplesmente obra do imperialismo britânico.",
       temas: ["Guerra do Paraguai", "diplomacia", "Exército"],
+      eixos: ["diplomacia", "intervencao"],
       historias: ["inicio-da-guerra-do-paraguai-1864", "segundo-reinado", "dom-pedro-ii-abolicao-e-queda-do-imperio"],
       link: ol("Maldita Guerra Francisco Doratioto")
     },
@@ -557,6 +571,7 @@
       resumo: "Estudo da transição do trabalho escravo para o trabalho livre nas áreas cafeeiras de São Paulo, com ênfase nas condições materiais e nas resistências.",
       porque: "Clássico sobre o fim da escravidão no centro mais dinâmico da economia imperial e sobre a chegada dos imigrantes.",
       temas: ["café", "trabalho livre", "imigração"],
+      eixos: ["imigracao"],
       historias: ["segundo-reinado", "lei-aurea-1888"],
       link: ol("Da Senzala à Colônia Emília Viotti da Costa")
     },
@@ -624,6 +639,7 @@
       resumo: "Análise do coronelismo como compromisso entre o poder público fortalecido e o poder privado decadente dos chefes locais, sustentado pelo controle do voto rural.",
       porque: "Obra fundadora da ciência política brasileira. Indispensável para entender a política dos governadores e a herança do clientelismo.",
       temas: ["coronelismo", "voto", "municípios"],
+      eixos: ["estrutura", "representacao"],
       historias: ["primeira-republica", "constituicao-republicana-1891"],
       link: ol("Coronelismo Enxada e Voto Victor Nunes Leal")
     },
@@ -642,6 +658,7 @@
       resumo: "Relato e ensaio sobre a Guerra de Canudos, dividido em \"A Terra\", \"O Homem\" e \"A Luta\", que denuncia o massacre cometido pelas forças republicanas.",
       porque: "Monumento literário e documento histórico. Leia atento às teorias raciais da época, que o próprio relato da guerra acaba por contradizer.",
       temas: ["Canudos", "sertão", "literatura"],
+      eixos: ["religiao"],
       historias: ["guerra-de-canudos-1896-1897", "primeira-republica"],
       link: ol("Os Sertões Euclides da Cunha")
     },
@@ -655,6 +672,7 @@
       resumo: "Livro curto sobre a revolta de 1904 no Rio, que liga a vacinação obrigatória às demolições, remoções e ao autoritarismo da reforma urbana.",
       porque: "Explica uma revolta frequentemente reduzida a \"ignorância\" e mostra o choque entre modernização e população pobre.",
       temas: ["Revolta da Vacina", "reforma urbana", "saúde pública"],
+      eixos: ["tecnologia"],
       historias: ["revolta-da-vacina-1904", "primeira-republica"],
       link: ol("A Revolta da Vacina Nicolau Sevcenko")
     },
@@ -668,6 +686,7 @@
       resumo: "Estudo da \"mocidade militar\" formada na Escola Militar da Praia Vermelha, seu positivismo e sua participação no golpe de 15 de novembro.",
       porque: "Mostra por que jovens oficiais aderiram à República e como o Exército passou a se ver como ator político.",
       temas: ["Exército", "positivismo", "15 de novembro"],
+      eixos: ["diplomacia"],
       historias: ["proclamacao-da-republica-1889", "dom-pedro-ii-abolicao-e-queda-do-imperio", "primeira-republica"],
       link: ol("Os militares e a República Celso Castro")
     },
@@ -681,6 +700,7 @@
       resumo: "Análise da Guerra do Contestado (1912-1916), no Sul do país, ligando a religiosidade popular à expropriação de terras e à ferrovia.",
       porque: "Referência sobre um conflito pouco conhecido, que guarda paralelos com Canudos.",
       temas: ["Contestado", "terra", "messianismo"],
+      eixos: ["religiao"],
       historias: ["primeira-republica", "guerra-de-canudos-1896-1897"],
       link: ol("Messianismo e conflito social Vinhas de Queiroz")
     },
@@ -722,6 +742,7 @@
       resumo: "Biografia em três volumes (2012-2014) que acompanha Vargas da juventude em São Borja ao suicídio em 1954.",
       porque: "A mais completa biografia de Vargas, de leitura fluente. Permite acompanhar a Revolução de 1930, o Estado Novo e o retorno ao poder em detalhe.",
       temas: ["Getúlio Vargas", "biografia", "Estado Novo"],
+      eixos: ["intervencao", "controle"],
       historias: ["vargas", "revolucao-de-1930", "estado-novo-1937", "republica-1946"],
       link: ol("Getúlio Lira Neto")
     },
@@ -748,6 +769,7 @@
       resumo: "Estudo de como o Estado varguista construiu um pacto com os trabalhadores, combinando direitos sociais, sindicalismo oficial e propaganda.",
       porque: "Revê a ideia de que os trabalhadores foram apenas manipulados e mostra a relação de troca que sustentou o trabalhismo.",
       temas: ["trabalhismo", "sindicatos", "direitos sociais"],
+      eixos: ["controle"],
       historias: ["consolidacao-das-leis-do-trabalho-1943", "vargas", "estado-novo-1937"],
       link: ol("A invenção do trabalhismo Angela de Castro Gomes")
     },
@@ -761,6 +783,7 @@
       resumo: "Ensaios sobre as ideias, os intelectuais e a propaganda que deram sustentação ao regime de 1937.",
       porque: "Ajuda a entender como o autoritarismo do Estado Novo foi pensado e justificado por seus ideólogos.",
       temas: ["Estado Novo", "intelectuais", "propaganda"],
+      eixos: ["intervencao"],
       historias: ["estado-novo-1937", "vargas"],
       link: ol("Estado Novo ideologia e poder")
     },
@@ -787,6 +810,7 @@
       resumo: "Relato do escritor sobre sua prisão em 1936, sem acusação formal, na repressão que se seguiu ao levante comunista de 1935.",
       porque: "Testemunho literário da escalada autoritária que levou ao Estado Novo.",
       temas: ["repressão", "testemunho", "literatura"],
+      eixos: ["poder"],
       historias: ["estado-novo-1937", "vargas"],
       link: ol("Memórias do Cárcere Graciliano Ramos")
     },
@@ -828,6 +852,7 @@
       resumo: "Análise de como JK combinou crescimento econômico acelerado, Plano de Metas e estabilidade política com apoio de PSD, PTB e Forças Armadas.",
       porque: "Explica por que o governo JK foi o único do período a terminar o mandato sem ruptura.",
       temas: ["Plano de Metas", "JK", "estabilidade política"],
+      eixos: ["controle"],
       historias: ["inicio-do-governo-juscelino-kubitschek-1956", "inauguracao-de-brasilia-1960", "republica-1946"],
       link: ol("O governo Kubitschek Benevides")
     },
@@ -908,6 +933,7 @@
       resumo: "Resultado de um projeto clandestino que copiou processos da Justiça Militar e documentou, com as palavras dos próprios processos, a tortura praticada pelo regime.",
       porque: "Documento histórico fundamental sobre as violações de direitos humanos, produzido ainda durante a transição.",
       temas: ["tortura", "direitos humanos", "Justiça Militar"],
+      eixos: ["poder"],
       historias: ["regime-militar", "ai-5-1968", "lei-da-anistia-1979"],
       link: ol("Brasil Nunca Mais")
     },
@@ -921,6 +947,7 @@
       resumo: "Reportagem sobre o ano de 1968 no Brasil: movimento estudantil, cultura, Passeata dos Cem Mil e o caminho até o AI-5.",
       porque: "Leitura envolvente para entender o clima político e cultural que antecedeu o endurecimento do regime.",
       temas: ["1968", "movimento estudantil", "AI-5"],
+      eixos: ["moral"],
       historias: ["ai-5-1968", "regime-militar"],
       link: ol("1968 o ano que não terminou Zuenir Ventura")
     },
@@ -986,6 +1013,7 @@
       resumo: "Relatório oficial que apurou graves violações de direitos humanos entre 1946 e 1988, com ênfase no regime militar, e identificou vítimas e responsáveis.",
       porque: "Documento de Estado, disponível gratuitamente, essencial para conhecer mortes, desaparecimentos e a estrutura da repressão.",
       temas: ["direitos humanos", "desaparecidos", "memória"],
+      eixos: ["poder"],
       historias: ["regime-militar", "lei-da-anistia-1979", "ai-5-1968"],
       link: "http://cnv.memoriasreveladas.gov.br/"
     },
@@ -1001,6 +1029,7 @@
       resumo: "Percurso dos direitos civis, políticos e sociais no Brasil, mostrando que aqui os direitos sociais vieram antes dos políticos e civis.",
       porque: "Leitura essencial para entender a Constituição de 1988 e os limites da cidadania brasileira.",
       temas: ["cidadania", "direitos", "democracia"],
+      eixos: ["representacao"],
       historias: ["nova-republica", "constituicao-federal-1988", "primeira-republica"],
       link: ol("Cidadania no Brasil o longo caminho")
     },
@@ -1014,6 +1043,7 @@
       resumo: "Reportagem sobre a concepção e a implantação do Plano Real, com os bastidores da equipe econômica e da URV.",
       porque: "Explica de forma acessível como a hiperinflação foi vencida e por que planos anteriores fracassaram.",
       temas: ["Plano Real", "inflação", "URV"],
+      eixos: ["economia"],
       historias: ["plano-real-1994", "nova-republica"],
       link: ol("A real história do Real Maria Clara do Prado")
     },
@@ -1040,6 +1070,7 @@
       resumo: "Com dados de votações, os autores mostram que, após 1988, presidentes conseguem governar com partidos disciplinados graças aos poderes de agenda.",
       porque: "Contraria a ideia de um sistema ingovernável e é referência para entender o presidencialismo brasileiro.",
       temas: ["Congresso", "presidencialismo", "partidos"],
+      eixos: ["representacao"],
       historias: ["nova-republica", "constituicao-federal-1988"],
       link: ol("Executivo e Legislativo na nova ordem constitucional")
     },
@@ -1107,6 +1138,7 @@
       resumo: "Faoro interpreta a história brasileira, de Portugal a Vargas, como domínio de um estamento burocrático que se apropria do Estado.",
       porque: "Clássico sobre patrimonialismo, muito citado no debate público. A tese é contestada por quem vê no Estado brasileiro outras lógicas; leia com espírito crítico.",
       temas: ["patrimonialismo", "estamento", "Estado"],
+      eixos: ["economia", "poder"],
       historias: ["colonial", "segundo-reinado", "vargas"],
       link: ol("Os Donos do Poder Raymundo Faoro")
     },
@@ -1120,6 +1152,7 @@
       resumo: "Os autores comparam casos históricos para mostrar que democracias hoje costumam ruir por dentro, por governantes eleitos que corroem regras e instituições.",
       porque: "Ferramenta útil para pensar crises institucionais recentes, inclusive no Brasil, sem perder a perspectiva comparada.",
       temas: ["democracia", "autoritarismo", "instituições"],
+      eixos: ["representacao"],
       historias: ["ataques-de-8-de-janeiro-2023", "condenacao-de-bolsonaro-pelo-stf-2025", "ruptura-institucional-1964"],
       link: ol("How Democracies Die Levitsky Ziblatt")
     },
@@ -1138,6 +1171,7 @@
       resumo: "Tratado sobre como conquistar e conservar o poder que separa a análise política da moral religiosa e examina a força, a fortuna e a virtù.",
       porque: "Fundador do realismo político moderno. Leia com atenção ao contexto das cidades italianas e a seus escritos republicanos.",
       temas: ["poder", "realismo político", "Estado"],
+      eixos: ["poder"],
       historias: [],
       link: ol("O Príncipe Maquiavel")
     },
@@ -1151,6 +1185,7 @@
       resumo: "Artigos escritos em defesa da Constituição dos Estados Unidos sobre federalismo, separação de poderes, freios e contrapesos e o perigo das facções.",
       porque: "Referência para o desenho de repúblicas federativas e presidencialistas, modelo que inspirou a Constituição brasileira de 1891.",
       temas: ["federalismo", "separação de poderes", "constituição"],
+      eixos: ["estrutura"],
       historias: ["constituicao-republicana-1891", "primeira-republica"],
       link: ol("The Federalist Papers")
     },
@@ -1169,6 +1204,7 @@
       resumo: "Análise da sociedade e das instituições norte-americanas (dois volumes, 1835 e 1840) que discute igualdade de condições, associações e a tirania da maioria.",
       porque: "Clássico sobre as condições sociais que sustentam ou ameaçam a democracia.",
       temas: ["democracia", "igualdade", "associações"],
+      eixos: ["representacao"],
       historias: [],
       link: ol("Democracy in America Tocqueville")
     },
@@ -1182,6 +1218,7 @@
       resumo: "Duas conferências em que Weber define o Estado pelo monopólio da violência legítima e discute ética da convicção e ética da responsabilidade.",
       porque: "Textos curtos e fundamentais para pensar legitimidade, burocracia e a responsabilidade de quem governa.",
       temas: ["Estado", "legitimidade", "ética política"],
+      eixos: ["poder"],
       historias: [],
       link: ol("Politics as a Vocation Weber")
     },
@@ -1195,6 +1232,7 @@
       resumo: "Dahl define as democracias reais como poliarquias, combinando contestação pública e direito de participação, e analisa as condições para sua emergência.",
       porque: "Referência da ciência política para medir e comparar regimes, útil para pensar as transições brasileiras.",
       temas: ["democracia", "participação", "contestação"],
+      eixos: ["representacao"],
       historias: ["transicao-para-o-governo-civil-1985"],
       link: ol("Polyarchy Robert Dahl")
     },
@@ -1208,6 +1246,7 @@
       resumo: "Comparação de 36 democracias que contrapõe o modelo majoritário ao consensual e mede seus efeitos sobre o desempenho dos governos.",
       porque: "Ajuda a situar o sistema brasileiro — multipartidário, federativo e proporcional — no mapa das democracias.",
       temas: ["instituições", "sistemas eleitorais", "democracia comparada"],
+      eixos: ["representacao", "estrutura"],
       historias: ["constituicao-federal-1988"],
       link: ol("Patterns of Democracy Lijphart")
     },
@@ -1221,6 +1260,7 @@
       resumo: "Arendt investiga o antissemitismo, o imperialismo e os regimes totalitários nazista e stalinista, com destaque para o papel do terror e da ideologia.",
       porque: "Leitura de fundo para entender o contexto ideológico dos anos 1930, que também marcou o Brasil do Estado Novo e do integralismo.",
       temas: ["totalitarismo", "ideologia", "terror"],
+      eixos: ["poder", "representacao"],
       historias: ["estado-novo-1937"],
       link: ol("The Origins of Totalitarianism Arendt")
     },
@@ -1234,6 +1274,7 @@
       resumo: "Os autores defendem que instituições políticas e econômicas inclusivas, e não geografia ou cultura, explicam a prosperidade das nações.",
       porque: "Ponto de partida para discutir como a herança colonial e escravista afetou as instituições latino-americanas.",
       temas: ["instituições", "desenvolvimento", "economia política"],
+      eixos: ["economia", "comercio"],
       historias: ["colonial"],
       link: ol("Why Nations Fail Acemoglu Robinson")
     }

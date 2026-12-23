@@ -570,3 +570,49 @@ html body main .lab-segmented.is-compact button {
     font-size: .95rem;
   }
 }
+
+/* Cartões de explicação, no estilo dos blocos do teste político */
+
+main :is(.callout, .accent-note) {
+  margin-top: .8rem;
+  padding: 1rem 1.3rem 1.1rem;
+  border-radius: 1.1rem;
+  color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main .callout {
+  border: 0;
+  background: color-mix(in srgb, var(--primary) 24%, var(--bg-container));
+}
+
+main .accent-note {
+  border-left-width: 5px;
+  background: var(--card-bg);
+}
+
+main .accent-note > strong:first-child:has(+ :is(p, ul, ol)) {
+  font: 700 .95rem/1.3 var(--font-body);
+}
+
+main .accent-note ul {
+  font-size: 1rem;
+}
+
+/* Três classes iguais: components.css define o raio de todo "*-card" com essa força. */
+html body main .method-card.method-card.method-card {
+  border-left-width: 5px;
+  border-radius: 1.1rem;
+  background: var(--card-bg);
+}
+
+main .method-card h2 {
+  font: 700 1rem/1.3 var(--font-body);
+}
+
+main .method-card p {
+  color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.5;
+}

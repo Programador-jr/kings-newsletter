@@ -24,24 +24,6 @@
   line-height: 1.75;
 }
 
-.atlas-hero-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem 2rem;
-  margin-top: 1.5rem;
-}
-
-.atlas-hero-stats > * {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .35rem;
-  padding: .45rem .7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--card-bg);
-  font-size: .8rem;
-}
-
 /* Os controles de catálogo têm uma única definição na seção global abaixo. */
 
 .atlas-filters,
@@ -1002,76 +984,74 @@
   color: var(--on-primary);
 }
 
-/* ==========================================================================
-   DISTRIBUIÇÃO POR ÁREA (Book Spectrum) — componente reutilizável do Atlas
-   Classes: .atlas-book-spectrum, .atlas-book-spectrum-label,
-            .atlas-book-spectrum-bar, .atlas-book-spectrum-segment
-   Uso: sem prefixo de página, funciona em qualquer página .atlas-page
-   ========================================================================== */
-
-.atlas-book-spectrum {
-  margin-top: 1.25rem;
-}
-
-.atlas-book-spectrum-label {
-  display: block;
-  margin-bottom: .6rem;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-
-.atlas-book-spectrum-bar {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .5rem;
-}
-
-.atlas-book-spectrum-segment {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem;
-  padding: .55rem .65rem;
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--c);
-  border-radius: 7px;
-  background: var(--card-bg);
-  color: var(--text-main);
-  font-size: 0.75rem;
-}
-
-.atlas-book-spectrum-segment b {
-  overflow: hidden;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.atlas-book-spectrum-segment em {
-  flex: none;
-  color: var(--text-muted);
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 768px) {
-  .atlas-book-spectrum-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 420px) {
-  .atlas-book-spectrum-bar {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* Seções das páginas de catálogo e atlas */
 
 .editorial-page .atlas-section {
   margin-bottom: 3rem;
+}
+
+/* Painel de filtros: um grupo por linha, título à esquerda e opções alinhadas. */
+
+.atlas-controls .atlas-filter-accordion[open] .atlas-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0;
+  padding: .35rem 1.1rem .75rem;
+}
+
+.atlas-controls .atlas-filter-accordion .atlas-filter-group {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: .35rem 1rem;
+  align-items: start;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.atlas-controls .atlas-filter-accordion .atlas-filter-label {
+  padding-top: .5rem;
+  color: var(--text-main);
+  font-size: .82rem;
+  line-height: 1.3;
+}
+
+.atlas-controls .atlas-filter-accordion .atlas-chips-row {
+  gap: .4rem;
+  margin: 0;
+}
+
+.atlas-controls .atlas-filter-accordion .atlas-filters-count {
+  grid-column: 1;
+  margin: .75rem 0 0;
+}
+
+.atlas-controls .atlas-filter-accordion .atlas-filters > .atlas-clear {
+  grid-column: 2;
+  order: 1;
+  margin: .75rem 0 0;
+}
+
+@media (max-width: 640px) {
+  .atlas-controls .atlas-filter-accordion .atlas-filter-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atlas-controls .atlas-filter-accordion .atlas-filter-label {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .atlas-controls .atlas-filter-accordion[open] .atlas-filters {
+    right: auto;
+    left: 0;
+    width: calc(100vw - 2.5rem);
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
 }

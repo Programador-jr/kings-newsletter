@@ -55,7 +55,11 @@
     const container = document.getElementById('spend-composition');
     const spheres = body.entes.filter(ente => ente.codigo >= 1 && ente.codigo <= 3);
     const sum = spheres.reduce((total, ente) => total + ente.valor, 0);
-    if (!sum) return;
+    // Sem as três esferas, os percentuais ficariam errados: a barra não aparece.
+    if (!sum || spheres.length < 3) {
+      container.hidden = true;
+      return;
+    }
 
     const bar = container.querySelector('.spend-composition-bar');
     const legend = container.querySelector('.spend-composition-legend');

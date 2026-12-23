@@ -68,23 +68,22 @@ test('escopos, chips e busca', async ({ page }) => {
   await page.goto('/catalogo-politico');
   await expect(page.locator('.catalog-idea-card')).toHaveCount(393);
 
-  await page.locator('#catalog-scope .catalog-scope-button', { hasText: 'Valores' }).click();
+  await page.locator('#catalog-filter-accordion > summary').click();
+  await page.locator('#catalog-scope .atlas-chip', { hasText: 'Valores' }).click();
   await expect(page.locator('.catalog-idea-card')).toHaveCount(110);
   await expect(page.locator('.catalog-group')).toHaveCount(6);
   await expect(page).toHaveURL(/catalogo=valores$/);
-  await expect(page.locator('#catalog-method-note')).toBeVisible();
 
-  await page.locator('#catalog-scope .catalog-scope-button', { hasText: 'Ideologias' }).click();
+  await page.locator('#catalog-scope .atlas-chip', { hasText: 'Ideologias' }).click();
   await expect(page.locator('.catalog-idea-card')).toHaveCount(283);
   await expect(page.locator('.catalog-group')).toHaveCount(8);
   await expect(page).toHaveURL(/catalogo=ideologias$/);
 
-  await page.locator('#catalog-scope .catalog-scope-button', { hasText: 'Tudo' }).click();
+  await page.locator('#catalog-scope .atlas-chip', { hasText: 'Tudo' }).click();
   await expect(page.locator('.catalog-idea-card')).toHaveCount(393);
   await expect(page).toHaveURL(/catalogo-politico$/);
 
-  await page.locator('#catalog-filter-accordion > summary').click();
-  const chip = page.locator('#catalog-filter-accordion .catalog-chip').first();
+  const chip = page.locator('#catalog-families .atlas-chip[data-key]:not([data-key$=":"])').first();
   await chip.click();
   await expect(page.locator('.catalog-idea-card')).toHaveCount(30);
   await expect(page.locator('.catalog-group')).toHaveCount(1);
@@ -100,6 +99,51 @@ test('escopos, chips e busca', async ({ page }) => {
 
   await page.keyboard.press('/');
   await expect(page.locator('#catalog-search')).toBeFocused();
+});
+
+test('ideologias e valores também são ordenados de A a Z', async ({ page }) => {
+  await page.goto('/catalogo-politico');
+  await page.locator('#catalog-generic-sort-trigger').click();
+  await page.locator('#catalog-generic-sort-menu .atlas-sort-option[data-value="az"]').click();
+  await expect(page.locator('.catalog-group')).toHaveCount(2);
+  const names = await page.locator('.catalog-group').first().locator('.catalog-idea-card h3').allTextContents();
+  expect(names.length).toBe(283);
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'pt-BR')));
+});
+
+test('ordenar e buscar funcionam mesmo antes de os dados do catálogo chegarem', async ({ page }) => {
+  let release;
+  const gate = new Promise((resolve) => { release = resolve; });
+  await page.route('**/data/catalog/**', async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.goto('/catalogo-politico', { waitUntil: 'domcontentloaded' });
+  await page.locator('#catalog-generic-sort-trigger').click();
+  await page.locator('#catalog-generic-sort-menu .atlas-sort-option[data-value="za"]').click();
+  await expect(page.locator('#catalog-generic-sort-value')).toHaveText('Nome (Z–A)');
+  await page.locator('#catalog-search').fill('liberal');
+  await page.locator('#catalog-filter-accordion > summary').click();
+  release();
+  await expect(page.locator('.catalog-idea-card h3').first()).toBeVisible();
+  await expect(page.locator('#catalog-filter-accordion')).toHaveAttribute('open', '');
+  const names = await page.locator('.catalog-group').first().locator('.catalog-idea-card h3').allTextContents();
+  expect(names.length).toBeGreaterThan(1);
+  expect(names.length).toBeLessThan(283);
+  expect(names).toEqual([...names].sort((a, b) => b.localeCompare(a, 'pt-BR')));
+});
+
+test('o painel de filtros cabe na tela, com um grupo por linha', async ({ page }) => {
+  for (const width of [390, 795, 1366]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/personalidades');
+    await page.locator('#catalog-generic-filters').locator('xpath=ancestor-or-self::details[1]').locator('summary').first().click();
+    const layout = await page.locator('.atlas-filters').first().evaluate((panel) => ({
+      overflow: panel.scrollWidth - panel.clientWidth,
+      lefts: new Set([...panel.querySelectorAll('.atlas-filter-group')].map((group) => Math.round(group.getBoundingClientRect().left))).size
+    }));
+    expect(layout).toEqual({ overflow: 0, lefts: 1 });
+  }
 });
 
 test('filtros do catálogo seguem o padrão de livros', async ({ page }) => {
@@ -216,7 +260,7 @@ test('busca e filtros permanecem fixos durante a rolagem', async ({ page }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
     for (const catalog of [
-      { url: '/catalogo-politico', selector: '.catalog-ideology-view .catalog-controls' },
+      { url: '/catalogo-politico', selector: '.catalog-ideology-view .atlas-controls-shell' },
       { url: '/personalidades', selector: '.catalog-generic-view .atlas-controls-shell' },
     ]) {
       await page.goto(catalog.url);
@@ -237,8 +281,8 @@ test('fichas de ideologia e valor', async ({ page }) => {
   await page.locator('.catalog-idea-card a[href="#social-democracia"]').click();
   await expect(page.locator('#catalog-dialog')).toBeVisible();
   await expect(page.locator('#catalog-dialog-title')).toHaveText('Social-democracia');
-  await expect(page.locator('.atlas-axis-row')).toHaveCount(12);
-  await expect(page.locator('.atlas-axis-row.is-unknown')).toHaveCount(0);
+  await expect(page.locator('.axis-row')).toHaveCount(12);
+  await expect(page.locator('.axis-row.is-unknown')).toHaveCount(0);
   await page.locator('.catalog-profile-tabs button').filter({ hasText: 'Países' }).click();
   await expect(page.locator('.catalog-profile-tab-panel[data-panel="paises"]')).toContainText('Brasil');
   await page.keyboard.press('Escape');
@@ -248,8 +292,8 @@ test('fichas de ideologia e valor', async ({ page }) => {
   await page.goto('/catalogo-politico?catalogo=valores');
   await page.locator('.catalog-idea-card a[href="#valor-autocracia"]').click();
   await expect(page.locator('#catalog-dialog-title')).toHaveText('Autocracia');
-  await expect(page.locator('.atlas-axis-row')).toHaveCount(12);
-  const unknown = await page.locator('.atlas-axis-row.is-unknown').count();
+  await expect(page.locator('.axis-row')).toHaveCount(12);
+  const unknown = await page.locator('.axis-row.is-unknown').count();
   expect(unknown).toBe(9);
 });
 
@@ -288,25 +332,23 @@ test('abas genéricas', async ({ page }) => {
   await expect(page.locator('#catalog-generic-grid .catalog-card')).toHaveCount(36);
 });
 
-test('países e regimes têm distribuição, cards de bandeira e ficha própria', async ({ page }) => {
+test('países e regimes têm cards de bandeira e ficha própria', async ({ page }) => {
   await page.goto('/paises');
-  await expect(page.locator('#catalog-country-spectrum')).toBeVisible();
-  await expect(page.locator('#catalog-stats')).toContainText('países atuais');
+  await expect(page.locator('#catalog-country-spectrum, #catalog-stats')).toHaveCount(0);
   await expect(page.locator('#catalog-generic-grid .catalog-country-card')).toHaveCount(36);
 
   await page.locator('#catalog-generic-search').fill('Afeg');
   await expect(page.locator('#catalog-generic-grid .catalog-country-card').first()).toBeVisible();
   await page.locator('#catalog-generic-grid .catalog-country-card').first().click();
   await expect(page.locator('.catalog-profile-shell')).toBeVisible();
-  await expect(page.locator('.catalog-profile-axis-list .atlas-axis-row')).toHaveCount(12);
+  await expect(page.locator('.catalog-profile-axis-list .axis-row')).toHaveCount(12);
   await page.locator('.catalog-profile-tabs button').filter({ hasText: 'Ideologias' }).click();
   await expect(page.locator('.catalog-profile-tab-panel[data-panel="ideologias"] .catalog-related-card').first()).toBeVisible();
 });
 
-test('personalidades têm distribuição, retratos e ficha própria', async ({ page }) => {
+test('personalidades têm retratos e ficha própria', async ({ page }) => {
   await page.goto('/personalidades');
-  await expect(page.locator('#catalog-personality-spectrum')).toBeVisible();
-  await expect(page.locator('#catalog-stats')).toContainText('667');
+  await expect(page.locator('#catalog-personality-spectrum, #catalog-stats')).toHaveCount(0);
   await expect(page.locator('#catalog-generic-grid .catalog-personality-card')).toHaveCount(36);
 
   await page.locator('#catalog-generic-search').fill('Angela Davis');
@@ -317,15 +359,14 @@ test('personalidades têm distribuição, retratos e ficha própria', async ({ p
   await expect(page.locator('#catalog-generic-grid .catalog-personality-card').first()).toBeVisible();
   await page.locator('#catalog-generic-grid .catalog-personality-card').first().click();
   await expect(page.locator('.catalog-profile-shell')).toBeVisible();
-  await expect(page.locator('.catalog-profile-axis-list .atlas-axis-row')).toHaveCount(12);
+  await expect(page.locator('.catalog-profile-axis-list .axis-row')).toHaveCount(12);
   await page.locator('.catalog-profile-tabs button').filter({ hasText: 'Ideologias' }).click();
   await expect(page.locator('.catalog-profile-tab-panel[data-panel="ideologias"] .catalog-related-card').first()).toBeVisible();
 });
 
-test('partidos têm distribuição, logos e ficha própria', async ({ page }) => {
+test('partidos têm logos e ficha própria', async ({ page }) => {
   await page.goto('/partidos');
-  await expect(page.locator('#catalog-party-spectrum')).toBeVisible();
-  await expect(page.locator('#catalog-stats')).toContainText('211');
+  await expect(page.locator('#catalog-party-spectrum, #catalog-stats')).toHaveCount(0);
   await expect(page.locator('#catalog-generic-grid .catalog-party-card')).toHaveCount(36);
 
   await page.locator('#catalog-generic-search').fill('die-linke');
@@ -334,7 +375,7 @@ test('partidos têm distribuição, logos e ficha própria', async ({ page }) =>
   await page.locator('#catalog-generic-grid .catalog-party-card').first().click();
   await expect(page.locator('.catalog-profile-shell')).toBeVisible();
   await expect(page.locator('#catalog-dialog-title')).toHaveText('A Esquerda');
-  await expect(page.locator('.catalog-profile-axis-list .atlas-axis-row')).toHaveCount(12);
+  await expect(page.locator('.catalog-profile-axis-list .axis-row')).toHaveCount(12);
   await page.locator('.catalog-profile-tabs button').filter({ hasText: 'Ideologias' }).click();
   await expect(page.locator('.catalog-profile-tab-panel[data-panel="ideologias"] .catalog-related-card').first()).toBeVisible();
 });

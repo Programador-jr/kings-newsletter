@@ -1,4 +1,6 @@
 const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const path = require('node:path');
 const { beforeEach, test } = require('node:test');
 
 const handler = require('../lib/api-handlers/public-data/gastometro');
@@ -94,6 +96,48 @@ test('returns the national overview with spheres and pension share', async t => 
   assert.equal(response.body.previdencia.participacao, 0.25);
   assert.match(response.headers['Cache-Control'], /s-maxage=300/);
   assert.equal(fetchMock.mock.callCount(), 1);
+});
+
+function spendingWithout(...codes) {
+  const { data } = SPENDING.result;
+  return { result: { data: { ...data, entities: data.entities.filter(entity => !codes.includes(entity.cod_ente)) } } };
+}
+
+const entityResponse = (code, extra = {}) => trpcResponse({ result: { data: { cod_ente: code, label: code === 2 ? 'Estados' : 'Municípios', year: 2026, as_of: asOf, base_value: code * 100, rate_per_second: 1, ...extra } } });
+
+test('fills in spheres missing from the overview with their own counters', async t => {
+  const inputs = [];
+  t.mock.method(globalThis, 'fetch', routeTrpc({
+    'counters.spending': trpcResponse(spendingWithout(2, 3)),
+    'counters.entity': input => {
+      inputs.push(input.cod_ente);
+      return entityResponse(input.cod_ente);
+    }
+  }));
+  const response = createResponse();
+
+  await handler({ query: {} }, response);
+
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(inputs, [2, 3]);
+  assert.deepEqual(response.body.entes.map(ente => ente.id), ['geral', 'uniao', 'estados', 'municipios']);
+  const states = response.body.entes[2];
+  assert.equal(states.nome, 'Estados');
+  assert.ok(states.valor >= 210 && states.valor < 215, String(states.valor));
+});
+
+test('keeps the overview when a missing sphere cannot be recovered', async t => {
+  t.mock.method(globalThis, 'fetch', routeTrpc({
+    'counters.spending': trpcResponse(spendingWithout(2, 3)),
+    // Um contador de outro ano não pode ser somado ao total deste.
+    'counters.entity': input => input.cod_ente === 2 ? entityResponse(2, { year: 2025 }) : trpcResponse({ error: { message: 'db down', data: { httpStatus: 500 } } }, 500)
+  }));
+  const response = createResponse();
+
+  await handler({ query: {} }, response);
+
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(response.body.entes.map(ente => ente.id), ['geral', 'uniao']);
 });
 
 test('reuses the in-memory cache between requests', async t => {
@@ -199,4 +243,17 @@ test('rejects invalid parameters before calling the source', async t => {
     assert.equal(response.statusCode, 400, JSON.stringify(query));
   }
   assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test('shows yearly salary totals that match the number of office holders', () => {
+  const html = readFileSync(path.join(__dirname, '../public/gastometro.html'), 'utf8').replaceAll('&nbsp;', ' ');
+  const rows = [...html.matchAll(/<tr data-ocupantes="(\d+)">.*?<td>R\$ ([\d.,]+)<\/td><td><strong>R\$ ([\d.,]+) (mil|milhões)<\/strong>/g)];
+  const number = text => Number(text.replaceAll('.', '').replace(',', '.'));
+
+  assert.equal(rows.length, 6);
+  for (const [, holders, monthly, yearly, unit] of rows) {
+    const scale = unit === 'mil' ? 1e3 : 1e6;
+    const expected = number(monthly) * 12 * Number(holders);
+    assert.ok(Math.abs(expected - number(yearly) * scale) <= scale / 2, `${holders}: ${expected}`);
+  }
 });

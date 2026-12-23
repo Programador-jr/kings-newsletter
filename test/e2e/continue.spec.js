@@ -13,7 +13,8 @@ const answerQuestions = async (page, count) => {
 
 test('o teste político continua de onde parou depois de recarregar', async ({ page }) => {
   await page.goto('/teste-politico');
-  await page.locator('.quiz-lengths label').first().click();
+  await page.locator('.quiz-length').first().click();
+  await page.getByRole('button', { name: 'Começar o teste' }).click();
   await expect(page.locator('#quiz-question-view')).toBeVisible();
   await answerQuestions(page, 4);
 
@@ -34,7 +35,8 @@ test('o teste político continua de onde parou depois de recarregar', async ({ p
 
 test('começar do zero apaga o progresso salvo', async ({ page }) => {
   await page.goto('/teste-politico');
-  await page.locator('.quiz-lengths label').first().click();
+  await page.locator('.quiz-length').first().click();
+  await page.getByRole('button', { name: 'Começar o teste' }).click();
   await answerQuestions(page, 2);
   await page.reload();
   await page.locator('.quiz-resume').getByRole('button', { name: 'Começar do zero' }).click();
