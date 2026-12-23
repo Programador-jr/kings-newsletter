@@ -553,3 +553,13 @@ html body main .spend-quiz-options button[data-result="wrong"] {
     animation: none;
   }
 }
+
+main .spend-compare-verdict {
+  max-width: none;
+  padding: 1rem 1.3rem 1.1rem;
+  border: 0;
+  border-radius: 1.1rem;
+  background: color-mix(in srgb, var(--primary) 24%, var(--bg-container));
+  font-size: 1rem;
+  line-height: 1.5;
+}

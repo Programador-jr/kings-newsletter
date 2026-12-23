@@ -504,3 +504,34 @@
   border-radius: 4px;
   background: var(--primary);
 }
+
+/* Notas em cartões, no estilo dos blocos do teste político */
+
+main .tax-meter-notes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+}
+
+main .tax-meter-notes li {
+  padding: 1rem 1.3rem 1.1rem;
+  border: 1px solid var(--border);
+  border-left-width: 5px;
+  border-radius: 1.1rem;
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main .tax-meter-notes li > strong:first-child {
+  display: block;
+  margin-bottom: .5rem;
+  font-size: .95rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 900px) {
+  main .tax-meter-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
