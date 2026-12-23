@@ -43,6 +43,7 @@
   <link rel="stylesheet" href="/css/catalog-ficha.css">
   <link rel="stylesheet" href="/css/catalogos.css">
   <link rel="stylesheet" href="/css/personalidades.css">
+  <link rel="stylesheet" href="/css/axis-row.css">
   <script src="/js/vercel-observability.js" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -81,12 +82,9 @@
           <a class="atlas-button atlas-button-ghost" href="/comparar"><i class="fas fa-code-compare" aria-hidden="true"></i> Comparar perfis</a>
           <a class="atlas-button atlas-button-ghost" href="/ideologias"><i class="fas fa-scale-balanced" aria-hidden="true"></i> Guia de ideologias</a>
         </div>
-        <div class="catalog-stats atlas-hero-stats" id="catalog-stats" aria-label="Resumo do catálogo"></div>
-
       </section>
 
       <div class="catalog-generic-view" id="catalog-generic-view">
-        <div class="catalog-spectrum-panel catalog-personality-spectrum" id="catalog-personality-spectrum" hidden></div>
         <div class="atlas-controls-shell">
           <section class="atlas-controls" aria-label="Pesquisa, filtros e ordenação">
             <details class="atlas-filter-accordion" id="catalog-generic-filter-accordion">
@@ -124,7 +122,7 @@
         <section class="atlas-section catalog-section" id="catalogo" aria-labelledby="catalog-generic-grid-title">
           <div class="section-heading">
             <div><span class="eyebrow">Catálogo completo</span><h2 id="catalog-generic-grid-title">Explore as fichas</h2></div>
-            <p class="atlas-section-note" id="catalog-generic-count" role="status" aria-live="polite"></p>
+            <p class="sr-only" id="catalog-generic-count" role="status" aria-live="polite"></p>
           </div>
           <div class="atlas-grid" id="catalog-generic-grid" aria-label="Perfis do catálogo"></div>
           <div class="catalog-more-row">
@@ -145,6 +143,7 @@
   <script src="/js/sidebar.js"></script>
   <script src="/js/footer.js"></script>
   <script src="/js/axis-icons.js"></script>
+  <script src="/js/axis-row.js"></script>
   <script src="/js/media-url.js"></script>
   <script src="/js/catalog-data.js"></script>
   <script src="/js/political-catalogs.js"></script>

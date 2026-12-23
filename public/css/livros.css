@@ -2,22 +2,6 @@
   margin-top: 1.25rem;
 }
 
-.books-page .atlas-hero-stats > span {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .35rem;
-  padding: .45rem .7rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--card-bg);
-  font-size: .8rem;
-}
-
-.books-page .atlas-hero-stats strong {
-  color: var(--primary);
-  font-size: 1rem;
-}
-
 .books-page .atlas-legend {
   width: calc(100% - 6rem);
   max-width: 1155px;

@@ -39,6 +39,8 @@
   <link rel="stylesheet" href="/css/quiz.css">
   <link rel="stylesheet" href="/css/results-12axes.css">
   <link rel="stylesheet" href="/css/catalog-ficha.css">
+  <link rel="stylesheet" href="/css/results-paineis.css">
+  <link rel="stylesheet" href="/css/axis-row.css">
   <script src="/js/vercel-observability.js" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -74,28 +76,29 @@
     </section>
 
     <nav class="results-toc" id="results-toc" aria-label="Nesta página" hidden>
-      <p>Nesta página</p>
-      <a href="#eixos-resultado"><span>01</span> 12 eixos</a>
-      <a href="#assinatura"><span>02</span> Distinção</a>
-      <a href="#resultado-paises"><span>03</span> Países</a>
-      <a href="#resultado-figuras"><span>04</span> Personalidades</a>
-      <a href="#areas"><span>05</span> Áreas</a>
-      <a href="#resultado-partidos"><span>06</span> Partidos</a>
-      <a href="#valores"><span>07</span> Valores</a>
-      <a href="#resultado-ideologias"><span>08</span> Ideologias</a>
-      <a href="#bussola"><span>09</span> Bússola</a>
-      <a href="#comparar"><span>10</span> Comparar</a>
-      <a href="#analise-completa"><span>11</span> Análise completa</a>
-    </nav>
-
-    <section class="method-card results-method" aria-labelledby="results-method-title">
-      <div class="method-icon"><i class="fas fa-compass-drafting" aria-hidden="true"></i></div>
-      <div>
-        <span class="eyebrow">Como ler este resultado</span>
-        <h2 id="results-method-title">Percentuais são posições relativas, não rótulos.</h2>
-        <p>Os percentuais indicam posições entre os polos de cada eixo. A proximidade combina distância por eixo, direção, intensidade e divergências isoladas; as perguntas de arquétipo entram como sinais adicionais. Os vetores do atlas são leituras editoriais, e os demais perfis foram convertidos da base 12 Axes para a mesma régua.</p>
+      <div class="results-toc-links">
+        <a href="#eixos-resultado">12 eixos</a>
+        <a href="#bussola">Bússola</a>
+        <a href="#espectros">Espectros</a>
+        <a href="#assinatura">Distinção</a>
+        <a href="#arquetipo">Arquétipo</a>
+        <a href="#valores">Valores</a>
+        <a href="#resultado-ideologias">Ideologias</a>
+        <a href="#resultado-figuras">Personalidades</a>
+        <a href="#areas">Áreas</a>
+        <a href="#resultado-paises">Países</a>
+        <a href="#mapa">Mapa</a>
+        <a href="#conflitos">Conflitos</a>
+        <a href="#resultado-partidos">Partidos</a>
+        <a href="#candidato">Candidato</a>
+        <a href="#pais-ideal">País ideal</a>
+        <a href="#governo-ideal">Governo ideal</a>
+        <a href="#resultado-livros">Livros</a>
+        <a href="#analise-completa">Análise</a>
+        <a href="#comparar">Comparar</a>
+        <a href="#resultado-completo">Imagens</a>
       </div>
-    </section>
+    </nav>
 
     <div class="results-empty" id="results-empty" role="status" hidden>
       <p>Nenhum perfil foi informado neste endereço. Faça o questionário para gerar seu retrato em 12 dimensões.</p>
@@ -104,7 +107,6 @@
 
     <div class="ideology-quiz results-quiz" id="ideology-quiz">
       <div class="quiz-intro" hidden>
-        <p class="quiz-catalog-counts">12 eixos · 240 afirmações</p>
         <button class="quiz-button quiz-primary" id="quiz-start" type="button" tabindex="-1">Começar questionário</button>
       </div>
       <div class="quiz-question-view" hidden>
@@ -113,7 +115,6 @@
         <h3 id="quiz-question" tabindex="-1"></h3>
         <fieldset class="quiz-answers" id="quiz-answers"><legend class="visually-hidden">Selecione seu grau de concordância</legend></fieldset>
         <div class="quiz-navigation"><button class="quiz-button quiz-secondary" id="quiz-back" type="button">Voltar</button><button class="quiz-button quiz-primary" id="quiz-next" type="button">Próxima</button></div>
-        <input type="radio" name="quiz-length" value="short" checked hidden>
       </div>
       <div class="quiz-results" id="quiz-results" hidden aria-live="polite"></div>
       <div class="quiz-error" id="quiz-error" hidden role="alert"><h3>Não foi possível carregar os dados deste resultado.</h3><p>Recarregue a página ou refaça o questionário.</p></div>
@@ -121,16 +122,25 @@
         <div class="quiz-help-dialog-shell">
           <div class="quiz-help-dialog-header">
             <div class="quiz-help-dialog-heading">
-              <span class="eyebrow" id="result-help-dialog-kicker">Detalhes do resultado</span>
+              <span class="eyebrow" id="result-help-dialog-kicker" hidden></span>
               <h2 id="result-help-dialog-title">Detalhes do resultado</h2>
               <p class="quiz-help-dialog-subtitle" id="result-help-dialog-subtitle" hidden></p>
             </div>
-            <button id="result-help-close" type="button" aria-label="Fechar detalhes">×</button>
+            <button id="result-help-close" type="button" aria-label="Fechar detalhes"><i class="fas fa-xmark" aria-hidden="true"></i></button>
           </div>
           <div id="result-help-content"></div>
         </div>
       </dialog>
     </div>
+
+    <section class="method-card results-method" aria-labelledby="results-method-title">
+      <div class="method-icon"><i class="fas fa-compass-drafting" aria-hidden="true"></i></div>
+      <div>
+        <span class="eyebrow">Como ler este resultado</span>
+        <h2 id="results-method-title">Percentuais são posições relativas, não rótulos.</h2>
+        <p>Os percentuais indicam posições entre os polos de cada eixo. A proximidade combina distância por eixo, direção, intensidade e divergências isoladas; as perguntas de arquétipo entram como sinais adicionais. As posições dos perfis do catálogo são leituras editoriais aproximadas.</p>
+      </div>
+    </section>
   </main>
   <div id="footer"></div>
 </div>
@@ -139,9 +149,11 @@
 <script src="/js/sidebar.js"></script>
 <script src="/js/footer.js"></script>
 <script src="/js/axis-icons.js"></script>
+<script src="/js/axis-row.js"></script>
 <script src="/js/media-url.js"></script>
 <script src="/js/catalog-data.js"></script>
 <script src="/js/political-catalogs.js"></script>
+<script src="/js/data/livros-historia.js"></script>
 <script src="/js/ideology-quiz.js"></script>
 </body>
 </html>

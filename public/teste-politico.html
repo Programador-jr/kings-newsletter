@@ -64,92 +64,62 @@
     <div class="site-sidebar-backdrop" id="site-sidebar-backdrop" aria-hidden="true"></div>
 
   <main id="main" tabindex="-1">
-    <section class="page-hero quiz-hero">
-      <span class="eyebrow">Ferramenta educativa · política</span>
+    <div class="quiz-start">
+    <section class="quiz-hero">
       <h1>Teste político: descubra sua ideologia em 12 eixos.</h1>
-      <p>Responda a afirmações sobre economia, instituições, sociedade e outros temas. No fim, cinco perguntas de arquétipo ajudam a ajustar o retrato e uma pergunta opcional aborda religião. Veja como suas respostas se distribuem e conheça perfis históricos e correntes que compartilham alguns traços — sem transformar um resultado em rótulo ou recomendação de voto.</p>
-      <div class="quiz-hero-meta" aria-label="Números do questionário">
-        <span><strong>12</strong> eixos</span>
-        <span><strong>240</strong> afirmações</span>
-        <span><strong>36</strong> a <strong>240</strong> perguntas</span>
-        <span><strong>6</strong> etapas de arquétipo</span>
-      </div>
-      <div class="quiz-hero-links">
-        <a class="quiz-button quiz-secondary" href="/catalogo-politico"><i class="fas fa-table-cells-large" aria-hidden="true"></i> Explorar o catálogo</a>
-      </div>
+      <p>Responda o quanto você concorda com cada frase. No fim, você vê sua ideologia, seu arquétipo e quem pensa como você.</p>
     </section>
 
     <section class="page-section quiz-section quiz-standalone" id="ideology-quiz" aria-labelledby="quiz-title">
       <span id="quiz-politico" class="quiz-anchor" aria-hidden="true"></span>
-      <div class="section-heading">
-        <div><span class="eyebrow">Questionário anônimo</span><h2 id="quiz-title">Seu perfil político</h2></div>
-        <p class="quiz-section-note">As respostas ficam no seu navegador. Só o perfil agregado vai no link, se você decidir compartilhá-lo.</p>
-      </div>
       <div class="quiz-intro">
-          <p class="quiz-catalog-counts">12 eixos · 240 afirmações · 283 ideologias · 667 personalidades · 308 países e regimes · 211 partidos</p>
-          <p>Não há respostas certas. Escolha a opção que melhor representa sua opinião hoje; você poderá voltar e alterar respostas antes de concluir. No fim, cinco perguntas de arquétipo acrescentam sinais sobre sociedade, poder, economia, mundo e tecnologia; uma sexta pergunta, opcional, aborda religião. Suas respostas não são enviadas a um servidor: ficam guardadas só neste navegador, para você continuar de onde parou se sair ou recarregar a página.</p>
-          <p><a class="quiz-back-link" href="/resultado-politico?est=55&amp;rep=57&amp;pod=41.8&amp;imi=28.7&amp;dip=61.3&amp;int=70&amp;eco=60&amp;con=71&amp;com=47&amp;rel=90&amp;mor=38.8&amp;tec=31.3">Ver um exemplo de resultado completo <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
-          <fieldset class="quiz-lengths">
-            <legend>Escolha a duração</legend>
-            <label>
-              <input type="radio" name="quiz-length" value="short" checked>
-              <span class="quiz-choice-card">
-                <span class="quiz-choice-kicker">Curta</span>
-                <span class="quiz-choice-count"><strong>36</strong><span>perguntas</span></span>
-                <span class="quiz-choice-description">Resultado rápido, ideal para uma primeira leitura do seu perfil</span>
-                <span class="quiz-choice-meta"><span><i class="fas fa-clock" aria-hidden="true"></i> Aprox. 5 min</span><span>Profundidade <i class="quiz-depth-bars" aria-hidden="true"><b></b><b></b><b></b></i></span></span>
-                <span class="quiz-choice-action">Começar versão curta <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-              </span>
-            </label>
-            <label>
-              <input type="radio" name="quiz-length" value="standard">
-              <span class="quiz-choice-card">
-                <span class="quiz-choice-kicker">Completa</span>
-                <span class="quiz-choice-recommended">Recomendada</span>
-                <span class="quiz-choice-count"><strong>60</strong><span>perguntas</span></span>
-                <span class="quiz-choice-description">Mais preciso para aproximar seu resultado dos perfis ideológicos</span>
-                <span class="quiz-choice-meta"><span><i class="fas fa-clock" aria-hidden="true"></i> Aprox. 9 min</span><span>Profundidade <i class="quiz-depth-bars" aria-hidden="true"><b></b><b></b><b></b></i></span></span>
-                <span class="quiz-choice-action">Começar versão completa <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-              </span>
-            </label>
-            <label>
-              <input type="radio" name="quiz-length" value="deep">
-              <span class="quiz-choice-card">
-                <span class="quiz-choice-kicker">Extrema</span>
-                <span class="quiz-choice-count"><strong>240</strong><span>perguntas</span></span>
-                <span class="quiz-choice-description">Uma versão mais longa para explorar com mais detalhe as suas posições</span>
-                <span class="quiz-choice-meta"><span><i class="fas fa-clock" aria-hidden="true"></i> Aprox. 30 min</span><span>Profundidade <i class="quiz-depth-bars" aria-hidden="true"><b></b><b></b><b></b></i></span></span>
-                <span class="quiz-choice-action">Começar versão extrema <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-              </span>
-            </label>
-          </fieldset>
-          <p class="quiz-landing-note"><span>• Todas as versões usam os mesmos 12 eixos</span><span>• 6 perguntas de arquétipo</span><span>• Anônimo, sem cadastro</span><span>• Resultado imediato</span></p>
-          <p class="quiz-method-note"><strong>Como interpretar:</strong> cada dimensão é calculada separadamente. O questionário foi concebido como instrumento educativo e exploratório, não como diagnóstico clínico, teste científico validado ou recomendação de voto. A compatibilidade considera distância por eixo, direção, intensidade e divergências isoladas. As cinco perguntas de arquétipo entram como uma resposta adicional em cada eixo que tocam; a pergunta sobre religião é opcional e não altera o cálculo. Em outras palavras, o resultado é uma estimativa algorítmica de afinidade com perfis e ideologias, e não uma verdade política definitiva.</p>
+        <h2 id="quiz-title">Quanto tempo você tem?</h2>
+        <div class="quiz-lengths" role="radiogroup" aria-labelledby="quiz-title">
+          <label class="quiz-length"><input type="radio" name="quiz-length" value="short" data-detail="36 perguntas, para uma primeira leitura."><strong>5 min</strong><span>Curta</span></label>
+          <label class="quiz-length"><input type="radio" name="quiz-length" value="standard" data-detail="60 perguntas, a versão recomendada." checked><strong>9 min</strong><span>Completa</span></label>
+          <label class="quiz-length"><input type="radio" name="quiz-length" value="deep" data-detail="240 perguntas, para o retrato mais detalhado."><strong>30 min</strong><span>Extrema</span></label>
+        </div>
+        <p class="quiz-length-detail" id="quiz-length-detail" aria-live="polite">60 perguntas, a versão recomendada.</p>
+        <div class="quiz-intro-actions">
+          <button class="quiz-begin" id="quiz-begin" type="button">Começar o teste</button>
+          <a class="quiz-example-link" href="/resultado-exemplo">Ver um exemplo</a>
+        </div>
+        <p class="quiz-intro-note">Sem cadastro. Suas respostas ficam só neste navegador.</p>
       </div>
         <div class="quiz-question-view" id="quiz-question-view" hidden>
           <div class="quiz-progress">
-            <div class="quiz-progress-head"><span id="quiz-progress-label" aria-live="polite"></span><span id="quiz-progress-percent">0% concluído</span></div>
+            <div class="quiz-progress-head"><span id="quiz-progress-label" aria-live="polite"></span><span id="quiz-progress-percent">0% concluído</span><button class="quiz-leave" id="quiz-leave" type="button"><i class="fas fa-xmark" aria-hidden="true"></i> Continuar depois</button></div>
             <div class="quiz-progress-segments" id="quiz-progress-segments" aria-hidden="true"></div>
-            <progress id="quiz-progress" max="12" value="1" aria-label="Progresso do questionário"></progress>
+            <progress class="visually-hidden" id="quiz-progress" max="12" value="1" aria-label="Progresso do questionário"></progress>
           </div>
           <div class="quiz-question-card" id="quiz-question-card">
-            <div class="quiz-question-heading"><div class="quiz-question-axis"><span class="quiz-axis-pill-icon"><i class="fas fa-compass" id="quiz-axis-icon" aria-hidden="true"></i></span><span class="eyebrow" id="quiz-axis-label"></span><button class="quiz-question-help-button" id="quiz-help-button" type="button" aria-label="Sobre esta pergunta">?</button></div><span class="quiz-question-number" id="quiz-question-number" aria-hidden="true">01</span></div>
+            <span class="quiz-question-number" id="quiz-question-number" aria-hidden="true">01</span>
+            <div class="quiz-question-tags">
+              <span class="quiz-question-tag"><span class="quiz-axis-pill-icon"><i class="fas fa-compass" id="quiz-axis-icon" aria-hidden="true"></i></span><span id="quiz-axis-label"></span></span>
+              <button class="quiz-question-tag quiz-question-help-button" id="quiz-help-button" type="button"><span class="quiz-question-help-mark" aria-hidden="true">?</span>Entenda</button>
+            </div>
             <h3 id="quiz-question" tabindex="-1"></h3>
             <fieldset class="quiz-answers" id="quiz-answers"><legend class="visually-hidden" id="quiz-answers-legend">Selecione seu grau de concordância</legend></fieldset>
           </div>
-          <div class="quiz-navigation"><button class="quiz-button quiz-secondary" id="quiz-back" type="button"><i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar</button><label class="quiz-auto-advance" id="quiz-auto-advance-label"><input id="quiz-auto-advance" type="checkbox" checked><span class="quiz-switch" aria-hidden="true"></span><span>Avançar ao responder</span></label><button class="quiz-button quiz-primary" id="quiz-next" type="button">Avançar <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+          <div class="quiz-navigation">
+            <button class="quiz-nav-button" id="quiz-back" type="button"><i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar</button>
+            <label class="quiz-auto-advance" id="quiz-auto-advance-label"><input id="quiz-auto-advance" type="checkbox" checked><span class="quiz-switch" aria-hidden="true"></span><span>Avançar ao responder</span></label>
+            <button class="quiz-nav-button" id="quiz-swap" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h11M10 2l3 3-3 3M14 11H3M6 8l-3 3 3 3"/></svg> Trocar</button>
+            <button class="quiz-nav-button is-main" id="quiz-next" type="button">Avançar <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
         </div>
         <div style="display: none;" class="quiz-results" id="quiz-results" hidden aria-live="polite"></div>
         <div style="display: none;" class="quiz-error" id="quiz-error" hidden role="alert"><h3>Não foi possível carregar o questionário.</h3><p>Confira sua conexão e recarregue esta página.</p></div>
       <dialog class="quiz-help-dialog" id="quiz-help-dialog" aria-labelledby="quiz-help-dialog-title"><div class="quiz-help-dialog-shell"><div class="quiz-help-dialog-header"><h2 id="quiz-help-dialog-title">Sobre esta pergunta</h2><button id="quiz-help-close" type="button" aria-label="Fechar explicação">×</button></div><div id="quiz-help-content"></div></div></dialog>
     </section>
 
+    </div>
+
     <section class="quiz-axis-guide" id="guia-eixos" aria-labelledby="axis-guide-title">
-      <div class="quiz-axis-guide-header">
-        <div><span class="eyebrow">12 eixos</span><h2 id="axis-guide-title">O que significa cada eixo?</h2></div>
-        <p>O teste ideológico 12 Axes analisa federalismo, representação política, democracia, religiões, imigração, comércio internacional, religião na política, política econômica, moral e tecnologia em dimensões separadas.</p>
-      </div>
-      <div class="quiz-axis-guide-grid" id="quiz-axis-guide-grid" aria-live="polite"></div>
+      <h2 id="axis-guide-title">Os 12 eixos</h2>
+      <p class="quiz-axis-guide-lead">Cada eixo opõe duas ideias. Escolha um para ver o que cada lado defende.</p>
+      <div class="quiz-axis-explorer" id="quiz-axis-explorer"></div>
+      <p class="quiz-axis-guide-note">O resultado é uma estimativa educativa de afinidade com ideias e perfis. Não é diagnóstico nem recomendação de voto.</p>
     </section>
   </main>
   <div id="footer"></div>

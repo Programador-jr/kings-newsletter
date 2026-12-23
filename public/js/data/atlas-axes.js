@@ -96,7 +96,7 @@
     {
       id: "religiao",
       rotulo: "Religião",
-      a: "Irreligioso",
+      a: "Laico",
       b: "Religioso",
       pergunta: "Qual deve ser o peso da religião na vida coletiva?",
       aDesc: "Defende laicidade forte e mantém crenças religiosas fora das decisões públicas.",

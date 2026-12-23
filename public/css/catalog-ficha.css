@@ -427,15 +427,6 @@
   color: var(--related-color, var(--primary));
 }
 
-.catalog-profile-axis-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .55rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
 .catalog-profile-distinction-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -490,31 +481,6 @@
   min-height: 42px;
   padding: 0 1.1rem;
   border-radius: 8px;
-}
-
-.catalog-dialog .catalog-dialog-credit {
-  display: grid;
-  gap: .3rem;
-}
-
-.catalog-dialog .catalog-dialog-credit p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: .78rem;
-  line-height: 1.65;
-}
-
-.catalog-dialog .catalog-dialog-credit a {
-  border-bottom: 1px solid color-mix(in srgb, var(--primary) 40%, transparent);
-  color: var(--primary);
-  font-weight: 600;
-  text-decoration: none;
-  transition: border-color 160ms ease, color 160ms ease;
-}
-
-.catalog-dialog .catalog-dialog-credit a:hover {
-  border-color: var(--primary);
-  color: var(--primary-hover);
 }
 
 .catalog-profile-cta h2 {
@@ -578,7 +544,7 @@
   display: none;
 }
 
-:is( .catalog-search, .catalog-filter-accordion > summary, .atlas-scope-btn, .catalog-chip, .catalog-axis-pole, .catalog-active-clear, .catalog-profile-tabs button, .catalog-profile-back ):focus-visible {
+:is(.catalog-axis-pole, .catalog-profile-tabs button, .catalog-profile-back):focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
@@ -608,7 +574,6 @@
 @media (max-width: 520px) {
   .catalog-axis-grid,
   .catalog-ideas-grid,
-  .catalog-profile-axis-list,
   .catalog-profile-distinction-grid {
     grid-template-columns: 1fr;
   }
@@ -721,7 +686,7 @@
   text-align: left;
 }
 
-.catalog-dialog :is( .atlas-dialog-section h3, .atlas-axis-row-head, .catalog-profile-tab-panel h2, .catalog-profile-distinction h2 ) {
+.catalog-dialog :is(.atlas-dialog-section h3, .catalog-profile-tab-panel h2, .catalog-profile-distinction h2) {
   display: flex;
   align-items: center;
   gap: .55rem;
@@ -771,54 +736,6 @@
   color: var(--primary);
 }
 
-.catalog-dialog .atlas-axis-row-head {
-  justify-content: space-between;
-  gap: .75rem;
-}
-
-.catalog-dialog .atlas-axis-name {
-  display: inline-flex;
-  min-width: 0;
-  align-items: center;
-  gap: .5rem;
-  color: var(--text-main);
-  font-weight: 700;
-}
-
-.catalog-dialog .atlas-axis-name .axis-icon,
-.catalog-dialog .atlas-axis-pole-label .axis-icon {
-  flex: 0 0 auto;
-  color: var(--axis-pole-color, var(--primary));
-}
-
-.catalog-dialog .atlas-axis-poles-row {
-  display: flex;
-  justify-content: space-between;
-  gap: .75rem;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-
-.catalog-dialog .atlas-axis-pole-label {
-  display: inline-flex;
-  min-width: 0;
-  align-items: center;
-  gap: .35rem;
-}
-
-.catalog-dialog .atlas-axis-row.is-unknown .atlas-axis-track {
-  opacity: .35;
-}
-
-.catalog-dialog .atlas-axis-row.is-unknown .atlas-axis-name {
-  color: var(--text-muted);
-}
-
-.catalog-dialog .atlas-axis-marker {
-  left: var(--position, 50%);
-  background: var(--marker, var(--text-main));
-}
-
 .catalog-dialog :is(a, button):focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
@@ -829,27 +746,10 @@
   .catalog-dialog .atlas-dialog-body {
     padding: 1rem;
   }
-
-  .catalog-dialog .atlas-axis-list,
-  .catalog-dialog .catalog-profile-axis-list {
-    grid-template-columns: 1fr;
-  }
 }
 
 .catalog-dialog .text-muted {
   color: var(--text-muted);
-}
-
-.catalog-dialog .atlas-axis-name > .axis-icon {
-  color: var(--marker, var(--primary));
-}
-
-.catalog-dialog .atlas-axis-poles-row > .atlas-axis-pole-label:first-child .axis-icon {
-  color: var(--ca, var(--text-muted));
-}
-
-.catalog-dialog .atlas-axis-poles-row > .atlas-axis-pole-label:last-child .axis-icon {
-  color: var(--cb, var(--text-muted));
 }
 
 /* Mantém os painéis de aba escondidos dentro da ficha. */

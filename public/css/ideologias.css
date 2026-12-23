@@ -21,11 +21,6 @@
   margin-left: 0.15rem;
 }
 
-.atlas-hero-stats strong {
-  color: var(--primary);
-  font-size: 1rem;
-}
-
 .fascim-link:hover {
   color: var(--primary-hover);
 }

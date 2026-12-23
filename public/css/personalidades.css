@@ -99,15 +99,8 @@
   }
 }
 
-@media (max-width: 520px) {
-  .dedicated-personalities-page .catalog-personality-spectrum .atlas-book-spectrum-bar {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .dedicated-personalities-page .catalog-personality-portrait,
-  .dedicated-personalities-page .catalog-personality-spectrum .atlas-book-spectrum-segment {
+  .dedicated-personalities-page .catalog-personality-portrait{
     transition: none;
   }
 }

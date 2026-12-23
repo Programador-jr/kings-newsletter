@@ -111,14 +111,14 @@
   font-style: normal;
   font-weight: 900;
   font-display: block;
-  src: url("/fonts/fa-solid-900.12d1148ff4.woff2") format("woff2"); }
+  src: url("/fonts/fa-solid-900.618d751f8a.woff2") format("woff2"); }
 
 @font-face {
   font-family: "Font Awesome 6 Free";
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url("/fonts/fa-regular-400.2bf720952e.woff2") format("woff2"); }
+  src: url("/fonts/fa-regular-400.fb78cd2e21.woff2") format("woff2"); }
 
 .fas,
 .fa-solid {
@@ -662,6 +662,9 @@ readers do not read off random characters that represent icons */
 .fa-circle-dot::before {
   content: "\f192"; }
 
+.fa-tree::before {
+  content: "\f1bb"; }
+
 .fa-users::before {
   content: "\f0c0"; }
 
@@ -701,6 +704,15 @@ readers do not read off random characters that represent icons */
 .fa-crown::before {
   content: "\f521"; }
 
+.fa-user-group::before {
+  content: "\f500"; }
+
+.fa-chess-knight::before {
+  content: "\f441"; }
+
+.fa-fire::before {
+  content: "\f06d"; }
+
 .fa-city::before {
   content: "\f64f"; }
 
@@ -712,6 +724,12 @@ readers do not read off random characters that represent icons */
 
 .fa-rotate-left::before {
   content: "\f2ea"; }
+
+.fa-handshake::before {
+  content: "\f2b5"; }
+
+.fa-circle-check::before {
+  content: "\f058"; }
 
 .fa-compass-drafting::before {
   content: "\f568"; }
@@ -875,6 +893,9 @@ readers do not read off random characters that represent icons */
 .fa-gauge-high::before {
   content: "\f625"; }
 
+.fa-chess-rook::before {
+  content: "\f447"; }
+
 .fa-dharmachakra::before {
   content: "\f655"; }
 
@@ -883,6 +904,9 @@ readers do not read off random characters that represent icons */
 
 .fa-link::before {
   content: "\f0c1"; }
+
+.fa-play::before {
+  content: "\f04b"; }
 
 .fa-magnifying-glass::before {
   content: "\f002"; }
@@ -932,6 +956,9 @@ readers do not read off random characters that represent icons */
 .fa-arrow-trend-up::before {
   content: "\e098"; }
 
+.fa-hammer::before {
+  content: "\f6e3"; }
+
 .fa-clock-rotate-left::before {
   content: "\f1da"; }
 
@@ -961,6 +988,9 @@ readers do not read off random characters that represent icons */
 
 .fa-book-open::before {
   content: "\f518"; }
+
+.fa-triangle-exclamation::before {
+  content: "\f071"; }
 
 .fa-database::before {
   content: "\f1c0"; }

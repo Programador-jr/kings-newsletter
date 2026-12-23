@@ -6,18 +6,14 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('/livros mostra a biblioteca de história e política', async ({ page }) => {
-  const { livros, areas } = require('../../public/js/data/livros-historia');
-  require('../../public/js/data/historia-indice');
+  const { livros } = require('../../public/js/data/livros-historia');
   await page.goto('/livros');
 
   await expect(page.locator('#atlas-tabs')).toHaveCount(0);
   await expect(page.locator('#atlas-featured-grid .atlas-card')).toHaveCount(3);
   await expect(page.locator('#atlas-grid .atlas-card')).toHaveCount(livros.length);
   await expect(page.locator('#atlas-grid .atlas-book-card-image, #atlas-grid .atlas-book-card-fallback').first()).toBeVisible();
-  await expect(page.locator('[data-atlas-stat="total"]')).toHaveText(String(livros.length));
-  await expect(page.locator('[data-atlas-stat="historias"]')).toHaveText(String(Object.keys(globalThis.HistoriaIndice).length));
-  await expect(page.locator('[data-atlas-stat="areas"]')).toHaveText(String(areas.length));
-  await expect(page.locator('.atlas-book-spectrum-segment')).toHaveCount(areas.length);
+  await expect(page.locator('[data-atlas-stat], .atlas-book-spectrum-segment')).toHaveCount(0);
 
   // Livros com capa conferida mostram a imagem guardada no site; os demais, a capa desenhada.
   const withCover = livros.filter(livro => livro.capa);

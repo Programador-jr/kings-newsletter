@@ -5962,3 +5962,39 @@ html body details.editorial-story[open] > summary {
   font-family: "IBM Plex Mono", monospace;
   font-variant-numeric: tabular-nums;
 }
+
+/* Pop-ups do painel sobem da base da tela, como no resto do site (ver components.css). */
+
+html body .modal-backdrop {
+  place-items: end center;
+  padding: 0;
+  background: rgb(0 0 0 / 30%) !important;
+  backdrop-filter: blur(7px) !important;
+}
+
+html body :is(.confirm-modal, .update-editor-dialog) {
+  max-height: 90dvh;
+  overflow-y: auto;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  border-bottom: 0;
+  border-radius: 1.75rem 1.75rem 0 0 !important;
+  animation: admin-sheet-in 300ms cubic-bezier(.22, 1, .36, 1);
+}
+
+html body .confirm-modal {
+  width: min(560px, 100%);
+}
+
+html body .update-editor-dialog {
+  width: min(960px, 100%);
+}
+
+@keyframes admin-sheet-in {
+  from { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body :is(.confirm-modal, .update-editor-dialog) {
+    animation: none;
+  }
+}

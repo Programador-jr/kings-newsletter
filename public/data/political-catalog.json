@@ -258,9 +258,9 @@
       "legacyId": "religion",
       "rotulo": "Religião",
       "name": "Religião",
-      "a": "Irreligioso",
+      "a": "Laico",
       "b": "Religioso",
-      "low": "Irreligioso",
+      "low": "Laico",
       "high": "Religioso",
       "pergunta": "Qual deve ser o peso da religião na vida coletiva?",
       "aDesc": "Defende laicidade forte e mantém crenças religiosas fora das decisões públicas.",
@@ -268,7 +268,7 @@
       "description": "Compara laicidade, secularismo, ateísmo, separação entre religião e Estado e crítica a privilégios religiosos com influência pública da fé, estado confessional, teocracia e valores religiosos.",
       "explanation": {
         "topics": "",
-        "operationalization": "neutralidade religiosa das leis, impostos para igrejas, retirada de símbolos e feriados religiosos do Estado, primazia da ciência, crítica à doutrinação infantil e possibilidade de uma ética sem Deus compõem o polo irreligioso. Fé como fonte de sentido e moral, transmissão religiosa na família, símbolos e identidade religiosa oficiais, leis inspiradas pela maioria religiosa e primazia da lei divina compõem o polo religioso. Não se confunde automaticamente com Moral: uma pessoa pode ser religiosa e progressista, ou secular e tradicionalista."
+        "operationalization": "neutralidade religiosa das leis, impostos para igrejas, retirada de símbolos e feriados religiosos do Estado, primazia da ciência, crítica à doutrinação infantil e possibilidade de uma ética sem Deus compõem o polo laico. Fé como fonte de sentido e moral, transmissão religiosa na família, símbolos e identidade religiosa oficiais, leis inspiradas pela maioria religiosa e primazia da lei divina compõem o polo religioso. Não se confunde automaticamente com Moral: uma pessoa pode ser religiosa e progressista, ou secular e tradicionalista."
       },
       "aColor": "#C65E0E",
       "bColor": "#3B50B5",
@@ -89525,8 +89525,8 @@
       },
       {
         "id": "tradicionalismo-irreligioso",
-        "nome": "Tradicionalismo irreligioso",
-        "name": "Tradicionalismo irreligioso",
+        "nome": "Tradicionalismo sem religião",
+        "name": "Tradicionalismo sem religião",
         "tipo": "valor",
         "group": "Sociedade",
         "groupId": "sociedade",
@@ -89678,8 +89678,8 @@
       },
       {
         "id": "conservadorismo-irreligioso",
-        "nome": "Conservadorismo irreligioso",
-        "name": "Conservadorismo irreligioso",
+        "nome": "Conservadorismo sem religião",
+        "name": "Conservadorismo sem religião",
         "tipo": "valor",
         "group": "Sociedade",
         "groupId": "sociedade",
@@ -89882,8 +89882,8 @@
       },
       {
         "id": "moderado-irreligioso",
-        "nome": "Moderado irreligioso",
-        "name": "Moderado irreligioso",
+        "nome": "Moderado sem religião",
+        "name": "Moderado sem religião",
         "tipo": "valor",
         "group": "Sociedade",
         "groupId": "sociedade",
@@ -90086,8 +90086,8 @@
       },
       {
         "id": "progressismo-irreligioso",
-        "nome": "Progressismo irreligioso",
-        "name": "Progressismo irreligioso",
+        "nome": "Progressismo sem religião",
+        "name": "Progressismo sem religião",
         "tipo": "valor",
         "group": "Sociedade",
         "groupId": "sociedade",
@@ -90188,8 +90188,8 @@
       },
       {
         "id": "progressismo-moderado-irreligioso",
-        "nome": "Progressismo moderado irreligioso",
-        "name": "Progressismo moderado irreligioso",
+        "nome": "Progressismo moderado sem religião",
+        "name": "Progressismo moderado sem religião",
         "tipo": "valor",
         "group": "Sociedade",
         "groupId": "sociedade",
