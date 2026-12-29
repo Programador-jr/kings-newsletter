@@ -39,6 +39,11 @@ async function storyTop(page, number) {
   return page.locator(`#noticia-${number}`).evaluate(element => Math.round(element.getBoundingClientRect().top));
 }
 
+// A restauração aceita até 1 px de diferença (frações de pixel no layout), como em reading-position.js.
+async function expectStoryBackAt(page, number, top) {
+  await expect.poll(async () => Math.abs(await storyTop(page, number) - top)).toBeLessThanOrEqual(1);
+}
+
 test.use({ viewport: { width: 390, height: 844 } });
 
 test('opening and closing the share panel keeps the reader in place', async ({ page }) => {
@@ -66,7 +71,7 @@ test('reloading the page returns to the story the reader was on', async ({ page 
 
   await page.reload();
   await expect(page.locator('#noticia-9')).toBeVisible();
-  await expect.poll(() => storyTop(page, 9)).toBe(top);
+  await expectStoryBackAt(page, 9, top);
 });
 
 test('after sharing, reopening the page in a new tab returns to the same story', async ({ context, page }) => {
@@ -81,7 +86,7 @@ test('after sharing, reopening the page in a new tab returns to the same story',
   await mockNewsApi(reopened);
   await reopened.goto('/edicoes');
   await expect(reopened.locator('#noticia-5')).toBeVisible();
-  await expect.poll(() => storyTop(reopened, 5)).toBe(top);
+  await expectStoryBackAt(reopened, 5, top);
 
   // A marca de compartilhamento vale uma vez: a visita seguinte começa no topo.
   await reopened.close();

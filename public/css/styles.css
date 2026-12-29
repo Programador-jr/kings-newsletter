@@ -3102,7 +3102,14 @@ main[tabindex="-1"]:focus {
   }
 }
 
-/* Tema e paleta ficam na barra superior em todas as telas. */
+/* No celular, tema e cores ficam no Explorar da navbar inferior;
+   nas telas maiores, continuam na barra superior. */
+@media (max-width: 768px) {
+  .site-header .header-mobile-preferences .sidebar-theme-toggle,
+  .site-header .header-mobile-preferences .site-palette-picker {
+    display: none;
+  }
+}
 
 /* Em telas estreitas o logotipo encolhe para caber ao lado de tema e paleta,
    que mantêm o tamanho (antes eles avançavam sobre o logotipo). */
@@ -3631,6 +3638,106 @@ html.site-launcher-active body {
   outline-offset: 2px;
 }
 
+/* Aparência (só no celular): tema claro/escuro e cor de destaque. */
+.site-launcher-appearance {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.site-launcher-appearance .site-launcher-label {
+  margin-bottom: 0;
+}
+
+.site-launcher-themes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+}
+
+.site-launcher-theme {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-launcher-theme[aria-pressed="true"] {
+  background: var(--text-main);
+  color: var(--bg-body);
+}
+
+.site-launcher-palettes {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0 0.25rem;
+}
+
+.site-launcher-palette {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 4px solid var(--bg-body);
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 1px var(--border);
+  color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-launcher-palette[data-palette-choice="gray"] {
+  color: #1d1a10;
+}
+
+.site-launcher-palette i {
+  visibility: hidden;
+}
+
+.site-launcher-palette[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--text-main);
+}
+
+.site-launcher-palette[aria-pressed="true"] i {
+  visibility: visible;
+}
+
+.site-launcher-theme:focus-visible,
+.site-launcher-palette:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.site-launcher.is-searching .site-launcher-appearance {
+  display: none;
+}
+
 /* Rodapé: links institucionais e ações rápidas em pílulas. */
 .site-launcher-footer {
   display: grid;
@@ -3684,12 +3791,6 @@ html.site-launcher-active body {
 
 [data-theme="dark"] .site-launcher-chip {
   border-color: rgb(255 255 255 / 22%);
-}
-
-.site-launcher-chip--icon {
-  width: 3rem;
-  justify-content: center;
-  padding: 0;
 }
 
 .site-launcher-chip:hover {
@@ -4330,7 +4431,7 @@ button.site-launcher-tile {
 
   .site-launcher-close,
   .site-launcher-feature,
-  .site-launcher-theme {
+  .site-launcher-appearance {
     display: none !important;
   }
 
