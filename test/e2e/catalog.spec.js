@@ -404,8 +404,10 @@ test('mobile e tema escuro', async ({ page }) => {
   await filterButton.click();
   await expect(page.locator('#catalog-filter-accordion .atlas-filters')).toBeHidden();
 
-  // No celular, o tema fica direto na barra superior.
-  await page.locator('.header-nav-actions #theme-toggle').click();
+  // No celular, o tema fica no Explorar da navbar inferior.
+  await page.locator('#site-bottom-more').click();
+  await page.locator('#site-launcher [data-theme-choice="dark"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.locator('#site-bottom-more').click();
   await expect(page.locator('.catalog-idea-card').first()).toBeVisible();
 });

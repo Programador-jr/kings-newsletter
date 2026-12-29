@@ -141,8 +141,9 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
 
   await expect(bottomNav).toBeVisible();
   await expect(page.locator('#sidebar-toggle')).toBeHidden();
-  await expect(page.locator('.header-nav-actions #theme-toggle')).toBeVisible();
-  await expect(page.locator('.header-nav-actions #site-palette-toggle')).toBeVisible();
+  // No celular, tema e cores saem do cabeçalho e ficam no Explorar.
+  await expect(page.locator('.header-nav-actions #theme-toggle')).toBeHidden();
+  await expect(page.locator('.header-nav-actions #site-palette-toggle')).toBeHidden();
 
   // Destinos fixos: início, perspectiva, impostômetro e história, com o + no meio.
   await expect(bottomNav.locator('[data-bottom-route]')).toHaveCount(4);
@@ -191,9 +192,12 @@ test('bottom navbar replaces the hamburger on phones', async ({ page }) => {
   await expect(more.locator('i')).toHaveClass(/fa-scale-balanced/);
   await expect(more).toHaveAttribute('aria-label', /Ideologias/);
 
-  await page.locator('#site-palette-toggle').click();
-  await page.locator('[data-palette-choice="blue"]').click();
+  await more.click();
+  await launcher.getByRole('button', { name: 'Ocean Blue' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-palette', 'blue');
+  await launcher.getByRole('button', { name: 'Escuro' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(launcher.getByRole('button', { name: 'Escuro' })).toHaveAttribute('aria-pressed', 'true');
 
   await page.goto('/impostometro', { waitUntil: 'domcontentloaded' });
   await expect(bottomNav.locator('a[href="/impostometro"]')).toHaveAttribute('aria-current', 'page');

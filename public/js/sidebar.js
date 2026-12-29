@@ -11,6 +11,9 @@ const setTheme = theme => {
     themeToggle.setAttribute("aria-pressed", String(isDark));
   }
   if (themeIcon) themeIcon.className = isDark ? "fas fa-sun" : "fas fa-moon";
+  document.querySelectorAll("[data-theme-choice]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.themeChoice === normalizedTheme));
+  });
 };
 
 const allowedPalettes = new Set(["green", "blue", "purple", "red", "orange", "gray"]);
@@ -680,7 +683,13 @@ const initializeNavigation = () => {
     const installChip = window.KNInstall?.canInstall()
       ? '<button type="button" class="site-launcher-chip site-launcher-install"><i class="fas fa-download" aria-hidden="true"></i><span>Instalar app</span></button>'
       : "";
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    // Aparência: no celular, tema e cores ficam aqui, e não no cabeçalho.
+    const themeChoices = [["light", "fa-sun", "Claro"], ["dark", "fa-moon", "Escuro"]];
+    const appearanceHtml = `<section class="site-launcher-appearance" aria-labelledby="site-launcher-appearance-label">
+          <h2 class="site-launcher-label" id="site-launcher-appearance-label">Aparência</h2>
+          <div class="site-launcher-themes" role="group" aria-label="Tema">${themeChoices.map(([theme, icon, label]) => `<button type="button" class="site-launcher-theme" data-theme-choice="${theme}" aria-pressed="false"><i class="fas ${icon}" aria-hidden="true"></i><span>${label}</span></button>`).join("")}</div>
+          <div class="site-launcher-palettes" role="group" aria-label="Cor de destaque">${Object.entries(paletteDetails).map(([palette, { name, color }]) => `<button type="button" class="site-launcher-palette" data-palette-choice="${palette}" style="--swatch:${color}" aria-label="${escapeHtml(name)}" title="${escapeHtml(name)}" aria-pressed="false"><i class="fas fa-check" aria-hidden="true"></i></button>`).join("")}</div>
+        </section>`;
     launcher.innerHTML = `
       <div class="site-launcher-inner">
         <div class="site-launcher-head">
@@ -698,6 +707,7 @@ const initializeNavigation = () => {
           </div>
           <div class="site-launcher-wide">${wideHtml}</div>
         </div>
+        ${appearanceHtml}
         <div class="site-launcher-feature is-loading" aria-live="polite"><span class="site-launcher-feature-skeleton" aria-hidden="true"></span></div>
         <div class="site-launcher-columns">${groupsHtml}</div>
         ${familyHtml}
@@ -710,7 +720,6 @@ const initializeNavigation = () => {
             <a class="site-launcher-chip" href="/#subscription-title"><i class="fas fa-envelope" aria-hidden="true"></i><span>Receber por e-mail</span></a>
             <button type="button" class="site-launcher-chip site-launcher-share"><i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i><span>Compartilhar</span></button>
             ${installChip}
-            <button type="button" class="site-launcher-chip site-launcher-chip--icon site-launcher-theme" aria-label="${isDark ? "Ativar tema claro" : "Ativar tema escuro"}"><i class="fas ${isDark ? "fa-sun" : "fa-moon"}" aria-hidden="true"></i></button>
           </div>
         </footer>
       </div>`;
@@ -728,14 +737,16 @@ const initializeNavigation = () => {
       }
       window.open(`https://wa.me/?text=${encodeURIComponent(`${data.text} ${data.url}`)}`, "_blank", "noopener");
     });
-    launcher.querySelector(".site-launcher-theme")?.addEventListener("click", event => {
-      const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      localStorage.setItem("theme", theme);
-      setTheme(theme);
-      const button = event.currentTarget;
-      button.querySelector("i").className = `fas ${theme === "dark" ? "fa-sun" : "fa-moon"}`;
-      button.setAttribute("aria-label", theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
-    });
+    setTheme(document.documentElement.getAttribute("data-theme"));
+    setPalette(document.documentElement.getAttribute("data-palette"));
+    launcher.querySelectorAll("[data-theme-choice]").forEach(button => button.addEventListener("click", () => {
+      localStorage.setItem("theme", button.dataset.themeChoice);
+      setTheme(button.dataset.themeChoice);
+    }));
+    launcher.querySelectorAll("[data-palette-choice]").forEach(button => button.addEventListener("click", () => {
+      localStorage.setItem("site-palette", button.dataset.paletteChoice);
+      setPalette(button.dataset.paletteChoice);
+    }));
     // A busca filtra os atalhos pelo nome e pela descrição e, abaixo deles,
     // faz a pesquisa profunda em todo o site (páginas, catálogo e notícias).
     const searchInput = launcher.querySelector("#site-launcher-search");
