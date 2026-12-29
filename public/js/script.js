@@ -353,7 +353,8 @@ window.loadArchiveEdition = function(date) {
   }
 
   if (!isEditionsPage) {
-    window.location.href = `/edicoes?date=${encodeURIComponent(date)}`;
+    // Mesmo formato do canonical e do sitemap (barras sem %2F).
+    window.location.href = `/edicoes?date=${encodeURIComponent(date).replace(/%2F/gi, '/')}`;
     return;
   }
 
