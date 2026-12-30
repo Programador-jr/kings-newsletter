@@ -3738,6 +3738,121 @@ html.site-launcher-active body {
   display: none;
 }
 
+/* No celular, o Explorar e a navbar vestem a cor escolhida: a troca aparece na
+   hora, sem fechar o painel. A tinta mistura a cor com o texto para manter o
+   contraste mesmo nas cores claras, como a Mission Gold. */
+@media (max-width: 768px) {
+  .site-launcher,
+  .site-bottom-nav {
+    --accent-ink: color-mix(in srgb, var(--primary) 72%, var(--text-main));
+    --accent-on: var(--on-primary);
+  }
+
+  :root[data-palette="gray"] .site-launcher,
+  :root[data-palette="gray"] .site-bottom-nav {
+    --accent-ink: color-mix(in srgb, var(--primary) 38%, var(--text-main));
+    --accent-on: #1d1a10;
+  }
+
+  .site-launcher:not([hidden]) {
+    background: color-mix(in srgb, var(--primary) 9%, var(--bg-container));
+    transition: opacity 280ms ease, background-color 260ms ease;
+  }
+
+  [data-theme="dark"] .site-launcher:not([hidden]) {
+    background: color-mix(in srgb, var(--primary) 9%, var(--bg-body));
+  }
+
+  .site-launcher .site-launcher-tile .site-launcher-icon {
+    background: color-mix(in srgb, var(--primary) 18%, var(--bg-container));
+    color: var(--accent-ink);
+    transition: background-color 260ms ease, color 260ms ease, transform 180ms ease;
+  }
+
+  .site-launcher .site-launcher-tile--wide .site-launcher-icon,
+  .site-launcher .site-launcher-tile[aria-current="page"] .site-launcher-icon,
+  .site-launcher-theme[aria-pressed="true"],
+  .site-bottom-more-circle,
+  .site-bottom-nav .site-bottom-more:hover .site-bottom-more-circle {
+    background: var(--primary);
+    color: var(--accent-on);
+  }
+
+  .site-launcher .site-launcher-label,
+  .site-launcher-arrow,
+  .site-bottom-nav a[aria-current="page"] {
+    color: var(--accent-ink);
+  }
+
+  [data-theme="dark"] .site-launcher-arrow {
+    color: inherit;
+  }
+
+  .site-bottom-nav a[aria-current="page"] i {
+    background: color-mix(in srgb, var(--primary) 20%, var(--bg-container-bottom-navbar));
+  }
+
+  /* O branco sobre o Amber puro fica abaixo de 4,5:1 no tema claro. */
+  :root:not([data-theme="dark"])[data-palette="orange"] .site-launcher-theme[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--primary) 92%, #000000);
+  }
+
+  .site-launcher-theme,
+  .site-bottom-more-circle {
+    transition: background-color 260ms ease, color 260ms ease, transform 200ms ease;
+  }
+
+  .site-launcher-palette {
+    border-color: color-mix(in srgb, var(--primary) 9%, var(--bg-container));
+  }
+
+  [data-theme="dark"] .site-launcher-palette {
+    border-color: color-mix(in srgb, var(--primary) 9%, var(--bg-body));
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .site-launcher:not([hidden]),
+  .site-launcher .site-launcher-tile .site-launcher-icon,
+  .site-launcher-theme,
+  .site-bottom-more-circle {
+    transition: none;
+  }
+}
+
+.site-launcher-palette-name {
+  float: right;
+  font-weight: 700;
+}
+
+/* Troca de tema ou cor: a versão nova cresce em círculo a partir do toque.
+   As transições próprias dos elementos param, para não disputarem com a revelação,
+   e os toques passam pela animação, que pode ser interrompida. */
+html.appearance-changing *,
+html.appearance-changing *::before,
+html.appearance-changing *::after {
+  transition: none !important;
+}
+
+html.appearance-changing::view-transition {
+  pointer-events: none;
+}
+
+html.appearance-changing::view-transition-old(root),
+html.appearance-changing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.appearance-changing::view-transition-new(root) {
+  animation: appearance-reveal 900ms cubic-bezier(0.4, 0.1, 0.6, 0.9) both;
+}
+
+@keyframes appearance-reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(var(--reveal-radius) at var(--reveal-x) var(--reveal-y)); }
+}
+
 /* Rodapé: links institucionais e ações rápidas em pílulas. */
 .site-launcher-footer {
   display: grid;

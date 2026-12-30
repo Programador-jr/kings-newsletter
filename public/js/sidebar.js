@@ -35,7 +35,44 @@ const setPalette = palette => {
   const currentName = document.getElementById("site-palette-current-name");
   const currentSwatch = document.getElementById("site-palette-current-swatch");
   if (currentName) currentName.textContent = details.name;
+  document.querySelectorAll(".site-launcher-palette-name").forEach(name => {
+    name.textContent = details.name;
+  });
   if (currentSwatch) currentSwatch.style.setProperty("--swatch", details.color);
+};
+
+// Troca de tema ou cor: a aparência nova se abre em círculo a partir do ponto tocado.
+// Um novo toque interrompe a animação em curso; sem suporte do navegador ou com
+// movimento reduzido, a troca é direta.
+let appearanceTransition = null;
+const changeAppearance = (event, apply) => {
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof document.startViewTransition !== "function" || reduceMotion) {
+    apply();
+    return;
+  }
+  // Pelo teclado, o clique não traz coordenadas: usa o centro do botão.
+  const rect = event.currentTarget.getBoundingClientRect();
+  const fromPointer = event.detail > 0;
+  const x = fromPointer ? event.clientX : rect.left + rect.width / 2;
+  const y = fromPointer ? event.clientY : rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+  root.style.setProperty("--reveal-x", `${x}px`);
+  root.style.setProperty("--reveal-y", `${y}px`);
+  root.style.setProperty("--reveal-radius", `${Math.ceil(radius)}px`);
+  root.classList.add("appearance-changing");
+  const transition = document.startViewTransition(apply);
+  appearanceTransition = transition;
+  // Uma troca interrompida rejeita "ready"; não é erro.
+  transition.ready.catch(() => {});
+  const cleanUp = () => {
+    if (appearanceTransition !== transition) return;
+    appearanceTransition = null;
+    root.classList.remove("appearance-changing");
+    ["--reveal-x", "--reveal-y", "--reveal-radius"].forEach(property => root.style.removeProperty(property));
+  };
+  transition.finished.then(cleanUp, cleanUp);
 };
 
 setTheme(localStorage.getItem("theme"));
@@ -413,11 +450,13 @@ const initializeNavigation = () => {
     setPalettePickerExpanded(paletteToggle.getAttribute("aria-expanded") !== "true");
   });
   document.querySelectorAll("[data-palette-choice]").forEach(button => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", event => {
       const palette = button.dataset.paletteChoice;
       if (!allowedPalettes.has(palette)) return;
       localStorage.setItem("site-palette", palette);
-      setPalette(palette);
+      if (document.documentElement.getAttribute("data-palette") !== palette) {
+        changeAppearance(event, () => setPalette(palette));
+      }
       setPalettePickerExpanded(false);
     });
   });
@@ -434,9 +473,9 @@ const initializeNavigation = () => {
   });
   themeToggle?.addEventListener("click", event => {
     event.stopImmediatePropagation();
-    const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    const theme = localStorage.getItem("theme") === "dark" ? "light" : "dark";
     localStorage.setItem("theme", theme);
-    setTheme(theme);
+    changeAppearance(event, () => setTheme(theme));
   });
   const sidebar = document.getElementById("site-sidebar");
   const backdrop = document.getElementById("site-sidebar-backdrop");
@@ -686,7 +725,7 @@ const initializeNavigation = () => {
     // Aparência: no celular, tema e cores ficam aqui, e não no cabeçalho.
     const themeChoices = [["light", "fa-sun", "Claro"], ["dark", "fa-moon", "Escuro"]];
     const appearanceHtml = `<section class="site-launcher-appearance" aria-labelledby="site-launcher-appearance-label">
-          <h2 class="site-launcher-label" id="site-launcher-appearance-label">Aparência</h2>
+          <h2 class="site-launcher-label" id="site-launcher-appearance-label">Aparência <span class="site-launcher-palette-name" aria-live="polite"></span></h2>
           <div class="site-launcher-themes" role="group" aria-label="Tema">${themeChoices.map(([theme, icon, label]) => `<button type="button" class="site-launcher-theme" data-theme-choice="${theme}" aria-pressed="false"><i class="fas ${icon}" aria-hidden="true"></i><span>${label}</span></button>`).join("")}</div>
           <div class="site-launcher-palettes" role="group" aria-label="Cor de destaque">${Object.entries(paletteDetails).map(([palette, { name, color }]) => `<button type="button" class="site-launcher-palette" data-palette-choice="${palette}" style="--swatch:${color}" aria-label="${escapeHtml(name)}" title="${escapeHtml(name)}" aria-pressed="false"><i class="fas fa-check" aria-hidden="true"></i></button>`).join("")}</div>
         </section>`;
@@ -739,13 +778,17 @@ const initializeNavigation = () => {
     });
     setTheme(document.documentElement.getAttribute("data-theme"));
     setPalette(document.documentElement.getAttribute("data-palette"));
-    launcher.querySelectorAll("[data-theme-choice]").forEach(button => button.addEventListener("click", () => {
-      localStorage.setItem("theme", button.dataset.themeChoice);
-      setTheme(button.dataset.themeChoice);
+    launcher.querySelectorAll("[data-theme-choice]").forEach(button => button.addEventListener("click", event => {
+      const theme = button.dataset.themeChoice;
+      if (localStorage.getItem("theme") === theme || button.getAttribute("aria-pressed") === "true" && !appearanceTransition) return;
+      localStorage.setItem("theme", theme);
+      changeAppearance(event, () => setTheme(theme));
     }));
-    launcher.querySelectorAll("[data-palette-choice]").forEach(button => button.addEventListener("click", () => {
-      localStorage.setItem("site-palette", button.dataset.paletteChoice);
-      setPalette(button.dataset.paletteChoice);
+    launcher.querySelectorAll("[data-palette-choice]").forEach(button => button.addEventListener("click", event => {
+      const palette = button.dataset.paletteChoice;
+      if (localStorage.getItem("site-palette") === palette || button.getAttribute("aria-pressed") === "true" && !appearanceTransition) return;
+      localStorage.setItem("site-palette", palette);
+      changeAppearance(event, () => setPalette(palette));
     }));
     // A busca filtra os atalhos pelo nome e pela descrição e, abaixo deles,
     // faz a pesquisa profunda em todo o site (páginas, catálogo e notícias).
