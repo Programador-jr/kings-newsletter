@@ -241,6 +241,36 @@ test('theme choice is available in the desktop header and persists across pages'
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
+test('theme and color changes can be interrupted and respect reduced motion', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const html = page.locator('html');
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await page.emulateMedia({ reducedMotion });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/historia');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.locator('#site-bottom-more').click();
+    const launcher = page.locator('#site-launcher');
+    await expect(launcher).toHaveClass(/is-open/);
+    // Toques em sequência, sem esperar a animação: vale o último de cada controle.
+    await launcher.evaluate(async panel => {
+      const press = selector => panel.querySelector(selector).click();
+      const wait = () => new Promise(resolve => setTimeout(resolve, 80));
+      press('[data-palette-choice="blue"]'); await wait();
+      press('[data-palette-choice="red"]'); await wait();
+      press('[data-theme-choice="dark"]'); press('[data-theme-choice="light"]'); await wait();
+      press('[data-theme-choice="dark"]');
+    });
+    await expect(html).toHaveAttribute('data-palette', 'red');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await expect(html).not.toHaveClass(/appearance-changing/);
+    expect(await page.evaluate(() => [localStorage.getItem('theme'), localStorage.getItem('site-palette')])).toEqual(['dark', 'red']);
+  }
+  expect(errors).toEqual([]);
+});
+
 test('back-to-top button is shared by every page', async ({ page }) => {
   for (const route of routes) {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
