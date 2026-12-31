@@ -156,7 +156,7 @@
   const storyCount = digest => (Number.isFinite(digest.storyCount) ? digest.storyCount : storiesOf(digest).length);
 
   const readingMinutes = digest => {
-    const words = [digest.preheader]
+    const words = [digest.preheader, digest.intro]
       .concat(storiesOf(digest).flatMap(story => [story.title, story.summary, story.context]))
       .concat(list(digest.watchNext))
       .filter(Boolean)
@@ -597,6 +597,12 @@
     const content = el('div', 'weekly-article');
     const chapters = chaptersOf(digest);
     let rank = 0;
+
+    if (digest.intro) {
+      const intro = el('div', 'weekly-intro');
+      textBlocks(digest.intro).forEach(node => intro.append(node));
+      content.append(intro);
+    }
 
     chapters.forEach((chapter, index) => {
       const block = el('section', 'weekly-chapter');

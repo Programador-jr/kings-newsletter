@@ -183,6 +183,24 @@ test('edition pages render SSR body content in raw HTML when ssr payload is prov
   assert.match(out, /<div id="weekly-edition" class="page-section weekly-edition"><article data-ssr="true"><h2>Notícia 1<\/h2>/);
 });
 
+test('daily digest intro sent by e-mail also reaches the public API and the raw HTML', () => {
+  const { toPublicDigest } = require('../api/daily-digests');
+  const digest = {
+    editionDate: '30/12/2026', headline: 'Manchete', preheader: 'Linha fina.',
+    intro: ' Sabe aquele parente que briga na ceia?\nHoje tem <Trump> & IA. ',
+    editorialNotes: 'nota interna',
+    stories: [{ title: 'Notícia 1', summary: 'Resumo.' }]
+  };
+  const publicDigest = toPublicDigest(digest, new Map());
+  assert.equal(publicDigest.intro, 'Sabe aquele parente que briga na ceia?\nHoje tem <Trump> & IA.');
+  assert.equal(publicDigest.editorialNotes, undefined);
+  assert.equal(toPublicDigest({ ...digest, intro: undefined }, new Map()).intro, '');
+
+  const html = editionPage.renderDailyBody(digest, digest.stories);
+  assert.match(html, /Linha fina\.<\/p><p>Sabe aquele parente que briga na ceia\?<\/p><p>Hoje tem &lt;Trump&gt; &amp; IA\.<\/p><section/);
+  assert.doesNotMatch(editionPage.renderDailyBody({ ...digest, intro: '' }, digest.stories), /parente/);
+});
+
 test('RSS feed renders valid XML, escapes entities, and is wired in Vercel, control router, and HTML autodiscovery', () => {
   const xml = renderRss([
     {
