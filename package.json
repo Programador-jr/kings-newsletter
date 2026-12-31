@@ -2,11 +2,11 @@
   "name": "King's Newsletter",
   "version": "2.0.0",
   "description": "Daily newsletter featuring relevant news on politics, the economy, investments, technology, Brazil, and the world.",
-  "main": "script.js",
+  "main": "server.js",
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js",
-    "test": "node --test test/admin-test-email.test.js test/admin-email-banner.test.js test/api.test.js test/news-edition.test.js test/weekly-editions.test.js test/admin-auth.test.js test/admin-metrics.test.js test/admin-updates.test.js test/config.test.js test/email.test.js test/lib.test.js test/notify.test.js test/r2.test.js test/rate-limiter.test.js test/read-response-limited.test.js test/public-cache.test.js test/impostometro.test.js test/gastometro.test.js test/vercel-config.test.js test/catalog-split.test.js test/media-proxy.test.js test/admin-editorial.test.js test/seo.test.js test/explainer-links.test.js test/share-image.test.js test/search-index.test.js test/search.test.js test/historia-pages.test.js test/gastos-parlamentares.test.js",
+    "test": "node --test test/admin-test-email.test.js test/admin-email-banner.test.js test/api.test.js test/news-edition.test.js test/weekly-editions.test.js test/admin-auth.test.js test/admin-metrics.test.js test/admin-updates.test.js test/config.test.js test/email.test.js test/lib.test.js test/notify.test.js test/r2.test.js test/rate-limiter.test.js test/read-response-limited.test.js test/public-cache.test.js test/impostometro.test.js test/gastometro.test.js test/vercel-config.test.js test/catalog-split.test.js test/media-proxy.test.js test/admin-editorial.test.js test/seo.test.js test/explainer-links.test.js test/share-image.test.js test/search-index.test.js test/search.test.js test/historia-pages.test.js test/gastos-parlamentares.test.js test/political-score.test.js test/worker-schedule.test.js",
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "catalog:split": "node scripts/split-political-catalog.js",
@@ -20,21 +20,20 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Programador-jr/daily-newsletter.git"
+    "url": "git+https://github.com/Programador-jr/kings-newsletter.git"
   },
   "keywords": [],
   "author": "Daniel Melo do Nascimento",
   "license": "MIT",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/Programador-jr/daily-newsletter/issues"
+    "url": "https://github.com/Programador-jr/kings-newsletter/issues"
   },
-  "homepage": "https://github.com/Programador-jr/daily-newsletter#readme",
+  "homepage": "https://github.com/Programador-jr/kings-newsletter#readme",
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
     "dotenv": "^17.2.2",
     "express": "^5.2.1",
-    "mongoose": "^9.13.4",
+    "mongoose": "^9.13.5",
     "nodemailer": "^10.1.4"
   },
   "devDependencies": {
@@ -49,9 +48,9 @@
     "subset-font": "^2.9.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=20.19.0"
   },
   "overrides": {
-    "minimatch": "^11.0.10"
+    "minimatch": "^11.0.31"
   }
 }

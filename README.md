@@ -11,15 +11,15 @@ Daily coverage of Brazil and the world, with concise summaries, curated sources,
 
 <br>
 
-[![Visit the website](https://img.shields.io/badge/Visit_the_website-dailynewsletter.vercel.app-0B766B?style=for-the-badge&logo=vercel&logoColor=white)](https://dailynewsletter.vercel.app)
+[![Visit the website](https://img.shields.io/badge/Visit_the_website-dailynewsletter.vercel.app-0B766B?style=for-the-badge&logo=vercel&logoColor=white)](https://kingsnewsletter.com)
 
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-5-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
-[![Tests](https://github.com/Programador-jr/daily-newsletter/actions/workflows/tests.yml/badge.svg)](https://github.com/Programador-jr/daily-newsletter/actions/workflows/tests.yml)
-[![GitHub stars](https://img.shields.io/github/stars/Programador-jr/daily-newsletter?style=flat-square)](https://github.com/Programador-jr/daily-newsletter/stargazers)
-[![GitHub issues](https://img.shields.io/github/issues/Programador-jr/daily-newsletter?style=flat-square)](https://github.com/Programador-jr/daily-newsletter/issues)
+[![Tests](https://github.com/Programador-jr/kings-newsletter/actions/workflows/tests.yml/badge.svg)](https://github.com/Programador-jr/kings-newsletter/actions/workflows/tests.yml)
+[![GitHub stars](https://img.shields.io/github/stars/Programador-jr/kings-newsletter?style=flat-square)](https://github.com/Programador-jr/kings-newsletter/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/Programador-jr/kings-newsletter?style=flat-square)](https://github.com/Programador-jr/kings-newsletter/issues)
 
 </div>
 
@@ -48,7 +48,7 @@ Daily coverage of Brazil and the world, with concise summaries, curated sources,
 
 King's Newsletter is a responsive news platform for following current events and exploring the history and context behind them. It brings daily editions, searchable archives, email subscriptions, and a Brazilian History section together in one place.
 
-**Explore:** [Live website](https://dailynewsletter.vercel.app) · [Source code](https://github.com/Programador-jr/daily-newsletter) · [Report an issue](https://github.com/Programador-jr/daily-newsletter/issues)
+**Explore:** [Live website](https://kingsnewsletter.com) · [Source code](https://github.com/Programador-jr/kings-newsletter) · [Report an issue](https://github.com/Programador-jr/kings-newsletter/issues)
 
 ## Features
 
@@ -66,7 +66,7 @@ King's Newsletter is a responsive news platform for following current events and
 | Area | Technologies |
 | --- | --- |
 | Frontend | HTML, CSS, vanilla JavaScript |
-| Server | Node.js 20+, Express 5 |
+| Server | Node.js 20.19+, Express 5 |
 | Data | MongoDB, Mongoose |
 | Email | Nodemailer |
 | Hosting | Vercel |
@@ -97,15 +97,15 @@ Current editions and archives are read from MongoDB. The JSON files in `data/` a
 
 ### Prerequisites
 
-- [Node.js 20 or newer](https://nodejs.org/)
+- [Node.js 20.19 or newer](https://nodejs.org/)
 - A MongoDB connection string for database-backed features
 - SMTP credentials for sending subscription and edition emails
 
 ### Installation
 
 ```bash
-git clone https://github.com/Programador-jr/daily-newsletter.git
-cd daily-newsletter
+git clone https://github.com/Programador-jr/kings-newsletter.git
+cd kings-newsletter
 npm install
 ```
 
@@ -271,7 +271,7 @@ The project is configured for [Vercel](https://vercel.com/) and uses MongoDB for
 
 ## Contributing
 
-Bug reports, ideas, and improvements are welcome. Please [open an issue](https://github.com/Programador-jr/daily-newsletter/issues) to discuss larger changes before submitting a pull request. Run `npm test` and `npm run lint` before submitting changes.
+Bug reports, ideas, and improvements are welcome. Please [open an issue](https://github.com/Programador-jr/kings-newsletter/issues) to discuss larger changes before submitting a pull request. Run `npm test` and `npm run lint` before submitting changes.
 
 ## License
 
