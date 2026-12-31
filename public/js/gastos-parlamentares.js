@@ -23,6 +23,7 @@ const annualSummary=document.getElementById('annual-summary');
 const annualRankings=document.getElementById('annual-rankings');
 const annualHighestList=document.getElementById('annual-highest-list');
 const annualLowestList=document.getElementById('annual-lowest-list');
+const annualNegativeNote=document.getElementById('annual-negative-note');
 const annualTableWrap=document.getElementById('annual-table-wrap');
 const annualTableBody=document.getElementById('annual-table-body');
 
@@ -437,6 +438,11 @@ function renderAnnualRows(rows){
 bindSortHeaders(tableWrap.querySelector('table'),expenseSort,{date:'desc',value:'desc'},()=>renderExpenses(expenseCache));
 bindSortHeaders(annualTableWrap.querySelector('table'),annualSort,{total:'desc'},()=>renderAnnualRows(annualRows));
 
+// As lideranças de partido e do governo usam a cota sem ser um deputado; vêm com UF "NA".
+function isLeadership(row){
+  return row.uf==='NA';
+}
+
 function renderAnnualRankings(rows){
   const ordered=rows.slice().sort((a,b)=>(Number(b.total)||0)-(Number(a.total)||0));
   const highest=ordered.slice(0,10);
@@ -446,10 +452,11 @@ function renderAnnualRankings(rows){
     '<li><span class="annual-ranking-name">'+escapeHtml(row.nome)+
     '<span class="annual-ranking-meta">'+escapeHtml((row.partido||'Sem partido')+'/'+(row.uf||'—'))+'</span></span>'+
     '<strong class="annual-ranking-value">'+money.format(Number(row.total)||0)+'</strong>'+
-    '<span class="annual-ranking-bar" aria-hidden="true"><span style="width:'+((Number(row.total)||0)/max*100).toFixed(2)+'%"></span></span></li>'
+    '<span class="annual-ranking-bar" aria-hidden="true"><span style="width:'+(Math.max(0,Number(row.total)||0)/max*100).toFixed(2)+'%"></span></span></li>'
   ).join('');
   annualHighestList.innerHTML=render(highest);
   annualLowestList.innerHTML=render(lowest);
+  annualNegativeNote.hidden=!lowest.some(row=>Number(row.total)<0);
   annualRankings.hidden=rows.length===0;
 }
 
@@ -493,17 +500,21 @@ async function loadAnnualData(){
     if(annualUf.value) params.set('uf',annualUf.value);
 
     const data=await getJson('/api/camara-ceap?'+params);
-    const rows=Array.isArray(data.deputados)?data.deputados:[];
+    const records=Array.isArray(data.deputados)?data.deputados:[];
+    const rows=records.filter(row=>!isLeadership(row));
+    const leaderships=records.filter(isLeadership);
     const total=Number(data.total)||0;
 
     const totals=rows.map(row=>Number(row.total)||0);
+    const deputiesTotal=totals.reduce((sum,value)=>sum+value,0);
+    const leadershipsNote=leaderships.length?' · inclui '+money.format(total-deputiesTotal)+' de '+leaderships.length+(leaderships.length===1?' liderança':' lideranças'):'';
     annualRows=rows;
     partyExpanded=false;
     annualSummary.hidden=false;
     annualSummary.innerHTML=statsHtml([
-      ['Total CEAP',compactMoney(total),money.format(total)+' · '+annualYear.value+(annualUf.value?' · '+annualUf.value:' · todas as UFs'),true],
+      ['Total CEAP',compactMoney(total),money.format(total)+' · '+annualYear.value+(annualUf.value?' · '+annualUf.value:' · todas as UFs')+leadershipsNote,true],
       ['Parlamentares',String(rows.length),'com registros no arquivo'],
-      ['Média por parlamentar',rows.length?money.format(total/rows.length):'—','total ÷ parlamentares'],
+      ['Média por parlamentar',rows.length?money.format(deputiesTotal/rows.length):'—','total dos deputados ÷ parlamentares'],
       ['Mediana',rows.length?money.format(median(totals)):'—','metade gastou menos que isso']
     ]);
 
