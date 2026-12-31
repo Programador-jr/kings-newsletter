@@ -24,6 +24,8 @@ const annualRankings=document.getElementById('annual-rankings');
 const annualHighestList=document.getElementById('annual-highest-list');
 const annualLowestList=document.getElementById('annual-lowest-list');
 const annualNegativeNote=document.getElementById('annual-negative-note');
+const expenseLegis=document.getElementById('expense-legis');
+const expenseLegisName=document.getElementById('expense-legis-name');
 const annualTableWrap=document.getElementById('annual-table-wrap');
 const annualTableBody=document.getElementById('annual-table-body');
 
@@ -204,6 +206,27 @@ function paintStatus(element,text,state='info'){
 function setStatus(text,state){paintStatus(statusEl,text,state);}
 function setAnnualStatus(text,state){paintStatus(annualStatus,text,state);}
 
+// Perfil do deputado no King's Legis, que usa o mesmo código da Câmara.
+function legisProfileUrl(id,section){
+  return /^\d+$/.test(String(id||''))?'/legis/politico/camara-'+id+(section?'#'+section:''):'';
+}
+
+function legisLink(name,id,section){
+  const url=legisProfileUrl(id,section);
+  return url
+    ?'<a class="legis-link" href="'+url+'" target="_blank" rel="noopener">'+escapeHtml(name)+'<span class="sr-only"> (perfil no King\'s Legis, abre em nova aba)</span></a>'
+    :escapeHtml(name);
+}
+
+function syncLegisHook(){
+  const deputy=deputies.find(item=>String(item.id)===deputySelect.value);
+  const url=deputy?legisProfileUrl(deputy.id):'';
+  expenseLegis.hidden=!url;
+  if(!url)return;
+  expenseLegis.href=url;
+  expenseLegisName.textContent='Conheça '+deputy.nome;
+}
+
 function loadDeputies(){
   if(!deputiesPromise)deputiesPromise=(async()=>{
     const firstParams=new URLSearchParams({itens:'100',pagina:'1',ordem:'ASC',ordenarPor:'nome'});
@@ -232,6 +255,7 @@ function fillDeputySelect(){
   const keep=visible.some(deputy=>String(deputy.id)===selected);
   deputySelect.value=keep?selected:'';
   deputySelect.disabled=!visible.length;
+  syncLegisHook();
   return keep||!selected;
 }
 
@@ -415,7 +439,7 @@ function renderAnnualRows(rows){
   if(annualTableTools)annualTableTools.hidden=!rows.length;
   rows=sortRows(visible,annualSort,ANNUAL_SORT);
   annualTableBody.innerHTML=rows.length?rows.map(row=>
-    '<tr><td data-label="Deputado">'+escapeHtml(row.nome)+'</td>'+
+    '<tr><td data-label="Deputado">'+legisLink(row.nome,row.id)+'</td>'+
     '<td data-label="Partido">'+escapeHtml(row.partido||'—')+'</td>'+
     '<td data-label="UF">'+escapeHtml(row.uf||'—')+'</td>'+
     '<td data-label="Total CEAP" class="is-numeric">'+money.format(Number(row.total)||0)+'</td></tr>'
@@ -449,7 +473,7 @@ function renderAnnualRankings(rows){
   const lowest=ordered.slice(-10).reverse();
   const max=Math.max(1,Number(ordered[0]?.total)||0);
   const render=items=>items.map(row=>
-    '<li><span class="annual-ranking-name">'+escapeHtml(row.nome)+
+    '<li><span class="annual-ranking-name">'+legisLink(row.nome,row.id)+
     '<span class="annual-ranking-meta">'+escapeHtml((row.partido||'Sem partido')+'/'+(row.uf||'—'))+'</span></span>'+
     '<strong class="annual-ranking-value">'+money.format(Number(row.total)||0)+'</strong>'+
     '<span class="annual-ranking-bar" aria-hidden="true"><span style="width:'+(Math.max(0,Number(row.total)||0)/max*100).toFixed(2)+'%"></span></span></li>'
@@ -534,6 +558,7 @@ async function loadAnnualData(){
 }
 
 deputySelect.addEventListener('change',()=>{
+  syncLegisHook();
   if(deputySelect.value)setStatus('Deputado selecionado. Escolha o ano e clique em Consultar.');
 });
 

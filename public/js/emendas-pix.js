@@ -1,3 +1,4 @@
+/* global legisLink, loadDeputies -- definidos em gastos-parlamentares.js, carregado antes */
 (() => {
   const yearSelect = document.getElementById('pix-year');
   const stateSelect = document.getElementById('pix-uf');
@@ -5,23 +6,21 @@
   const termInput = document.getElementById('pix-search-term');
   const searchButton = document.getElementById('pix-search');
   const status = document.getElementById('pix-status');
-  const summary = document.getElementById('pix-summary');
-  const count = document.getElementById('pix-count');
-  const total = document.getElementById('pix-total');
-  const tableWrap = document.getElementById('pix-table-wrap');
-  const resultsAccordion = document.getElementById('pix-results-accordion');
-  const tableBody = document.getElementById('pix-table-body');
+  const results = document.getElementById('pix-results');
+  const resultsSummary = document.getElementById('pix-results-summary');
+  const list = document.getElementById('pix-list');
   const pagination = document.getElementById('pix-pagination');
   const previousButton = document.getElementById('pix-previous');
   const nextButton = document.getElementById('pix-next');
   const pageLabel = document.getElementById('pix-page-label');
 
-  if (!yearSelect || !searchButton || !status || !tableBody) return;
+  if (!yearSelect || !searchButton || !status || !list) return;
 
   const currency = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL'
   });
+  const PAGE_SIZE = 10;
   let currentPage = 1;
   let latestRequest = 0;
   let availableParliamentarians = [];
@@ -57,64 +56,101 @@
     "'": '&#39;'
   })[character]);
 
-  const renderRows = rows => {
-    tableBody.innerHTML = rows.length
-      ? rows.map(row => `<tr>
-          <td data-label="Parlamentar">${escapeHtml(row.parlamentar)}</td>
-          <td data-label="Beneficiário">${escapeHtml(row.beneficiario)}${row.uf ? ` <span class="pix-uf">${escapeHtml(row.uf)}</span>` : ''}${row.cnpj ? `<small>CNPJ ${escapeHtml(row.cnpj)}</small>` : ''}</td>
-          <td data-label="Emenda">${escapeHtml(row.codigo || row.numero || '—')}</td>
-          <td data-label="Objeto e situação">${escapeHtml(row.objeto)}<span class="pix-situation">${escapeHtml(row.situacao)}</span></td>
-          <td data-label="Valor previsto" class="pix-value-cell is-numeric">${currency.format(Number(row.totalPrevisto) || 0)}<small>Custeio ${currency.format(Number(row.custeio) || 0)}</small><small>Investimento ${currency.format(Number(row.investimento) || 0)}</small></td>
-        </tr>`).join('')
-      : '<tr class="is-empty"><td colspan="5">Nenhum plano de ação encontrado com esses filtros.</td></tr>';
+  // A base publica quase tudo em maiúsculas e sem acento em "município".
+  const LOWERCASE_WORDS = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
+  const placeName = value => String(value || 'Beneficiário não informado').toLocaleLowerCase('pt-BR')
+    .split(/\s+/)
+    .map((word, index) => index && LOWERCASE_WORDS.has(word) ? word : word.charAt(0).toLocaleUpperCase('pt-BR') + word.slice(1))
+    .join(' ')
+    .replace(/^Municipio\b/, 'Município');
+
+  const situationLabel = value => {
+    const text = String(value || 'Situação não informada').trim();
+    return text === text.toLocaleUpperCase('pt-BR') ? text.charAt(0) + text.slice(1).toLocaleLowerCase('pt-BR') : text;
   };
 
-  const search = async (page = 1) => {
+  const formatCnpj = value => String(value || '').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5');
+
+  // O Transferegov só traz o nome do autor; o código da Câmara vem da lista de
+  // deputados. Senadores e nomes repetidos ficam sem link.
+  const normalizeName = value => String(value || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+  const deputyIds = async () => {
+    try {
+      const ids = new Map();
+      (await loadDeputies()).forEach(deputy => {
+        const key = normalizeName(deputy.nome);
+        ids.set(key, ids.has(key) ? null : deputy.id);
+      });
+      return ids;
+    } catch {
+      return new Map();
+    }
+  };
+
+  const splitText = row => [['Investimento', row.investimento], ['Custeio', row.custeio]]
+    .filter(([, value]) => Number(value) > 0)
+    .map(([label, value]) => Number(value) === Number(row.totalPrevisto) ? `Tudo em ${label.toLowerCase()}` : `${label}: ${currency.format(Number(value))}`)
+    .join(' · ');
+
+  const renderRows = (rows, ids) => {
+    list.innerHTML = rows.map(row => {
+      const blocked = /impedid|rejei/i.test(row.situacao || '');
+      const split = splitText(row);
+      return `<li class="pix-card">
+        <div class="pix-card-top"><strong class="pix-card-value">${currency.format(Number(row.totalPrevisto) || 0)}</strong>${split ? `<span class="pix-card-split">${escapeHtml(split)}</span>` : ''}</div>
+        <h4>${escapeHtml(placeName(row.beneficiario))}${row.uf ? ` <span>${escapeHtml(row.uf)}</span>` : ''}</h4>
+        <p class="pix-card-purpose">${escapeHtml(row.objeto || 'Finalidade não informada')}</p>
+        <p class="pix-card-author">Indicada por ${legisLink(row.parlamentar || 'autor não informado', ids.get(normalizeName(row.parlamentar)), 'emendas-pix')}</p>
+        <p class="pix-card-situation${blocked ? ' is-blocked' : ''}"><i class="fas ${blocked ? 'fa-circle-exclamation' : 'fa-circle-info'}" aria-hidden="true"></i><span><span class="sr-only">Situação: </span>${escapeHtml(situationLabel(row.situacao))}</span></p>
+        <p class="pix-card-codes">Emenda ${escapeHtml(row.numero || row.codigo || 'sem número')}${row.cnpj ? `<br>CNPJ ${escapeHtml(formatCnpj(row.cnpj))}` : ''}</p>
+      </li>`;
+    }).join('');
+  };
+
+  const search = async (page = 1, paging = false) => {
     const requestId = ++latestRequest;
     currentPage = page;
     searchButton.disabled = true;
     setStatus('Consultando a base pública do Transferegov…', 'loading');
     window.searchFeedback?.loading('pix', 'Buscando planos de ação no Transferegov.');
-    summary.hidden = true;
-    tableWrap.hidden = true;
-    pagination.hidden = true;
-    resultsAccordion.hidden = true;
+    // Na troca de página a lista fica no lugar até a próxima chegar, sem a tela pular.
+    if (!paging) results.hidden = true;
+    results.setAttribute('aria-busy', 'true');
+    previousButton.disabled = true;
+    nextButton.disabled = true;
 
     const params = new URLSearchParams({
       ano: yearSelect.value,
-      pagina: String(page)
+      pagina: String(page),
+      limite: String(PAGE_SIZE)
     });
     if (stateSelect?.value) params.set('uf', stateSelect.value);
     if (parliamentarianSelect?.value) params.set('parlamentar', parliamentarianSelect.value);
     if (termInput?.value.trim()) params.set('busca', termInput.value.trim());
 
     try {
-      const response = await fetch(`/api/transferegov-emendas?${params}`);
+      const [response, ids] = await Promise.all([fetch(`/api/transferegov-emendas?${params}`), deputyIds()]);
       const data = await response.json();
       if (!response.ok) throw new Error(data.erro || 'Falha ao consultar as emendas Pix.');
       if (requestId !== latestRequest) return;
 
-      updateParliamentarians(data.parlamentares);
-      renderRows(Array.isArray(data.dados) ? data.dados : []);
-      count.textContent = `${Number(data.total || 0).toLocaleString('pt-BR')} planos de ação encontrados`;
-      total.textContent = `Valor previsto no filtro: ${currency.format(Number(data.totalPrevisto) || 0)}`;
-      summary.hidden = false;
-      tableWrap.hidden = false;
-      resultsAccordion.open = true;
-      resultsAccordion.hidden = false;
-
+      const rows = Array.isArray(data.dados) ? data.dados : [];
+      const found = Number(data.total) || 0;
       const totalPages = Number(data.totalPaginas) || 0;
+      updateParliamentarians(data.parlamentares);
+      renderRows(rows, ids);
+      resultsSummary.innerHTML = `<strong>${found.toLocaleString('pt-BR')}</strong> ${found === 1 ? 'plano' : 'planos'} · <strong>${currency.format(Number(data.totalPrevisto) || 0)}</strong> previstos`;
+      const first = (data.pagina - 1) * data.limite + 1;
+      pageLabel.textContent = totalPages > 1
+        ? `Fim da página ${data.pagina} de ${totalPages.toLocaleString('pt-BR')} · itens ${first.toLocaleString('pt-BR')} a ${(first + rows.length - 1).toLocaleString('pt-BR')}`
+        : 'Fim dos resultados';
+      list.start = first;
       pagination.hidden = totalPages <= 1;
-      pageLabel.textContent = `Página ${data.pagina} de ${totalPages}`;
-      const resultsCount = resultsAccordion.querySelector('[data-results-count]');
-      if (resultsCount) {
-        const shown = Array.isArray(data.dados) ? data.dados.length : 0;
-        resultsCount.textContent = totalPages > 1
-          ? `${shown} nesta página · página ${data.pagina} de ${totalPages}`
-          : `${shown} ${shown === 1 ? 'plano' : 'planos'}`;
-      }
+      results.hidden = !rows.length;
       previousButton.disabled = data.pagina <= 1;
       nextButton.disabled = data.pagina >= totalPages;
+      if (paging) results.scrollIntoView({ block: 'start' });
+      if (paging) results.focus({ preventScroll: true });
       setStatus(data.total
         ? 'Resultados ordenados pelo maior valor previsto no plano.'
         : 'A consulta não encontrou registros para os filtros selecionados.', 'done');
@@ -124,24 +160,14 @@
       const message = error.message || 'Não foi possível consultar os dados agora.';
       setStatus(message, 'error');
       window.searchFeedback?.error('pix', message);
-      tableBody.replaceChildren();
+      results.hidden = true;
     } finally {
-      if (requestId === latestRequest) searchButton.disabled = false;
+      if (requestId === latestRequest) {
+        searchButton.disabled = false;
+        results.removeAttribute('aria-busy');
+      }
     }
   };
-
-  // O cabeçalho do painel mantém ícone e contagem; só o texto da ação muda.
-  const syncResultsAction = () => {
-    const action = resultsAccordion.querySelector('[data-results-action]');
-    const state = resultsAccordion.dataset.accordionState;
-    const open = state ? state === 'open' : resultsAccordion.open;
-    if (action) action.textContent = open ? 'Recolher' : 'Expandir';
-  };
-  resultsAccordion.addEventListener('toggle', () => {
-    if (resultsAccordion.open) resultsAccordion.dataset.accordionState = 'open';
-    syncResultsAction();
-  });
-  resultsAccordion.addEventListener('accordion:change', syncResultsAction);
 
   searchButton.addEventListener('click', () => search(1));
   stateSelect?.addEventListener('change', () => {
@@ -156,7 +182,7 @@
     if (event.key === 'Enter') search(1);
   });
   previousButton?.addEventListener('click', () => {
-    if (currentPage > 1) search(currentPage - 1);
+    if (currentPage > 1) search(currentPage - 1, true);
   });
-  nextButton?.addEventListener('click', () => search(currentPage + 1));
+  nextButton?.addEventListener('click', () => search(currentPage + 1, true));
 })();
