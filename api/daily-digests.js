@@ -80,6 +80,8 @@ const rankOf = story => (Number.isFinite(story.editorialRank) ? story.editorialR
 // Formato público: o texto como foi enviado, sem snapshots, notas editoriais nem dados de entrega.
 const toPublicDigest = (digest, issueByDate) => ({
   ...identity(digest, issueByDate),
+  // Abertura do e-mail: o texto que apresenta a edição antes das notícias.
+  intro: text(digest.intro),
   stories: list(digest.stories)
     .map((story, index) => ({ story, index }))
     .sort((a, b) => rankOf(a.story) - rankOf(b.story) || a.index - b.index)
@@ -142,3 +144,5 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Não foi possível carregar os resumos diários.' });
   }
 };
+
+module.exports.toPublicDigest = toPublicDigest;

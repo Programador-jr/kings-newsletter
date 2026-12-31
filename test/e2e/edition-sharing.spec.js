@@ -43,6 +43,32 @@ test('daily digest can be shared from its card and full edition', async ({ page 
   await expectShareDialog(page, '.weekly-story-actions .share-trigger', digest.stories[0].title, '#noticia-1');
 });
 
+test('daily digest opens with the same intro sent by e-mail', async ({ page }) => {
+  const digest = {
+    date: '2026-12-30', issueNumber: 90, title: 'Edição com abertura', preheader: 'Linha fina do dia.',
+    intro: 'Sabe aquele parente que briga com meio mundo na ceia e, mesmo assim, confirma presença no seu Réveillon?\nHoje tem <b>tarifa</b> e tecnologia.',
+    watchNext: [],
+    stories: [{ category: 'Mundo', title: 'Primeira notícia', summary: 'Resumo da notícia.' }]
+  };
+  let current = digest;
+  await page.route('**/api/daily-digests**', route => route.fulfill({
+    status: 200, contentType: 'application/json', body: JSON.stringify({ digest: current, digests: [current] })
+  }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/resumo-diario?data=2026-12-30');
+  const intro = page.locator('.weekly-article > .weekly-intro');
+  await expect(intro.locator('p')).toHaveText(['Sabe aquele parente que briga com meio mundo na ceia e, mesmo assim, confirma presença no seu Réveillon?', 'Hoje tem <b>tarifa</b> e tecnologia.']);
+  await expect(page.locator('.weekly-article > :first-child')).toHaveClass('weekly-intro');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
+
+  // Edições antigas, sem abertura, seguem direto para as notícias.
+  current = { ...digest, intro: '' };
+  await page.reload();
+  await expect(page.locator('.weekly-story')).toHaveCount(1);
+  await expect(intro).toHaveCount(0);
+});
+
 test('weekly edition can be shared from its card and full edition', async ({ page }) => {
   const edition = {
     slug: 'semana-de-teste',
