@@ -634,10 +634,6 @@ html body main .ceap-bar[aria-pressed="true"] {
   var(--card-bg);
 }
 
-.pix-explorer.ceap-search {
-  margin-top: 1.5rem;
-}
-
 .ceap-search-head {
   display: flex;
   align-items: flex-start;
@@ -1020,35 +1016,6 @@ html body main .ceap-search-button:disabled i {
   min-width: 560px;
 }
 
-.pix-table {
-  min-width: 640px;
-}
-
-/* Objeto recebe mais espaço; o código da emenda quebra só entre palavras. */
-.pix-table th:nth-child(4) {
-  width: 34%;
-}
-
-.pix-table th:nth-child(3) {
-  min-width: 7.5rem;
-}
-
-.pix-table td:nth-child(3) {
-  overflow-wrap: break-word;
-}
-
-.pix-uf {
-  display: inline-block;
-  margin-left: .2rem;
-  padding: 0 .35rem;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-  vertical-align: 1px;
-}
-
 .ceap-table thead th {
   position: sticky;
   top: 0;
@@ -1154,51 +1121,286 @@ html body main .ceap-table th button:focus-visible {
   outline-offset: 3px;
 }
 
-.pix-situation {
-  display: table;
-  margin-top: .45rem;
-  padding: .2rem .55rem;
-  border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
-  border-radius: 999px;
-  background: var(--tint);
+/* Emendas Pix: explicação compacta e resultados em lista, sem caixas aninhadas. */
+
+.pix-jump {
+  min-height: 44px;
+  margin-top: .9rem;
+  text-decoration: none;
+}
+
+.page-prose > .pix-search-lead {
+  margin-bottom: 1.25rem;
+}
+
+.pix-results {
+  margin-top: 2rem;
+  scroll-margin-top: calc(var(--site-header-height) + 1rem);
+}
+
+.pix-results:focus {
+  outline: none;
+}
+
+.pix-results[aria-busy="true"] .pix-list {
+  opacity: .5;
+}
+
+.pix-results-head {
+  padding-bottom: .9rem;
+  border-bottom: 2px solid var(--primary);
+}
+
+.pix-results-head h3 {
+  margin: 0 0 .25rem;
   color: var(--text-main);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.35;
 }
 
-/* Resumo da consulta Pix */
-
-.pix-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
-}
-
-.pix-summary[hidden] {
-  display: none;
-}
-
-.pix-summary-item {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  padding: .6rem .9rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--bg-container);
-  color: var(--text-main);
-  font-size: .84rem;
+.page-prose .pix-results-head p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .9rem;
   font-variant-numeric: tabular-nums;
 }
 
-.pix-summary-item i {
+.pix-results-head strong {
+  color: var(--text-main);
+}
+
+.pix-list {
+  display: grid;
+  gap: .8rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pix-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, auto);
+  gap: .3rem 2rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+}
+
+.pix-card > * {
+  grid-column: 1;
+}
+
+.pix-card > .pix-card-top,
+.pix-card > .pix-card-codes {
+  grid-column: 2;
+  text-align: right;
+}
+
+.pix-card > .pix-card-top {
+  grid-row: 1 / span 2;
+}
+
+.pix-card > .pix-card-codes {
+  grid-row: 3 / span 2;
+  align-self: end;
+}
+
+.pix-card-value {
+  display: block;
+  color: var(--text-main);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.pix-card-split,
+.page-prose .pix-card-codes {
+  color: var(--text-muted);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.pix-card h4 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1.05rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.pix-card h4 span {
+  color: var(--text-muted);
+  font-size: .85em;
+}
+
+.page-prose .pix-card p {
+  margin: 0;
+}
+
+.page-prose .pix-card-purpose,
+.page-prose .pix-card-author {
+  color: var(--text-muted);
+  font-size: .92rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.page-prose .pix-card .pix-card-situation {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  margin-top: .35rem;
+  color: var(--text-main);
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pix-card-situation i {
   color: var(--primary);
 }
 
-.pix-summary-item.is-total {
-  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+.pix-card-situation.is-blocked i {
+  color: color-mix(in srgb, var(--warm) 75%, var(--text-main));
+}
+
+.pix-results-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem;
+  padding: 1.1rem 0 .4rem;
+}
+
+.page-prose .pix-results-end p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pix-results-end .lab-ghost-button {
+  min-height: 44px;
+}
+
+@media (max-width: 700px) {
+  .pix-facts > article {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: .9rem;
+    align-items: center;
+    padding: 1rem;
+  }
+
+  .pix-facts > article > .lab-icon {
+    margin: 0;
+  }
+
+  .pix-facts > article > span:not(.lab-icon) {
+    display: none;
+  }
+
+  .pix-facts > article > h3 {
+    margin: 0;
+  }
+
+  .pix-facts > article > p {
+    grid-column: 1 / -1;
+    margin-top: .6rem;
+  }
+
+  .pix-card {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1.05rem 1rem;
+  }
+
+  .pix-card > .pix-card-top,
+  .pix-card > .pix-card-codes {
+    grid-row: auto;
+    grid-column: 1;
+    text-align: left;
+  }
+
+  .pix-card > .pix-card-top {
+    margin-bottom: .35rem;
+  }
+
+  .pix-results-end .ceap-pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .pix-results-end .ceap-pager[hidden] {
+    display: none;
+  }
+
+  .pix-results-end .lab-ghost-button {
+    justify-content: center;
+  }
+}
+
+/* Ligação com o perfil do deputado no King's Legis */
+
+html body main .legis-link {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  text-underline-offset: .2em;
+}
+
+html body main .legis-link:hover,
+html body main .legis-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.legis-hook {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+  border-radius: var(--radius-card);
   background: var(--tint);
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.legis-hook[hidden] {
+  display: none;
+}
+
+.legis-hook-copy {
+  display: grid;
+  flex: 1;
+  gap: .1rem;
+  min-width: 0;
+}
+
+.legis-hook-copy .eyebrow {
+  margin: 0;
+}
+
+.legis-hook-copy small {
+  color: var(--text-muted);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.legis-hook > .fa-arrow-right {
+  color: var(--primary);
+}
+
+.legis-hook:hover {
+  border-color: var(--primary);
+}
+
+.legis-hook:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 /* Paginação */
@@ -1296,8 +1498,7 @@ html body main .ceap-pager .lab-ghost-button:disabled {
     background: var(--bg-container);
   }
 
-  .ceap-table thead th:not([aria-sort]),
-  .pix-table thead {
+  .ceap-table thead th:not([aria-sort]) {
     display: none;
   }
 
@@ -1331,14 +1532,10 @@ html body main .ceap-pager .lab-ghost-button:disabled {
     border-bottom: 0;
   }
 
-  /* Etiquetas, CNPJ e situação ficam na coluna do valor, abaixo do texto. */
+  /* Complementos ficam na coluna do valor, abaixo do texto. */
   .ceap-table td > * {
     grid-column: 2;
     justify-self: start;
-  }
-
-  .ceap-table td > .pix-uf {
-    margin: 0;
   }
 
   .ceap-table td::before {
