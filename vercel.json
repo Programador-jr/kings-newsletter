@@ -292,6 +292,22 @@
       "destination": "/api/control?route=worker/heartbeat"
     },
     {
+      "source": "/api/camara-ceap",
+      "destination": "/api/public-data?source=camara-ceap"
+    },
+    {
+      "source": "/api/camara-deputados",
+      "destination": "/api/public-data?source=camara-deputados"
+    },
+    {
+      "source": "/api/camara-despesas",
+      "destination": "/api/public-data?source=camara-despesas"
+    },
+    {
+      "source": "/api/transferegov-emendas",
+      "destination": "/api/public-data?source=transferegov-emendas"
+    },
+    {
       "source": "/api/impostometro",
       "destination": "/api/public-data?source=impostometro"
     },
