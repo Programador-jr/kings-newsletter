@@ -99,13 +99,22 @@ app.get('/historia', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/historia.html'));
 });
 
-// Páginas dedicadas da linha do tempo, geradas por scripts/build-historia.js.
-app.get('/historia/:slug', (req, res, next) => {
+app.get('/personalidades-historicas', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public/personalidades-historicas.html'));
+});
+
+// O artigo sobre Dom Pedro II saiu da linha do tempo para as personalidades históricas.
+app.get('/historia/dom-pedro-ii-abolicao-e-queda-do-imperio', redirect301('/personalidades-historicas/dom-pedro-ii'));
+
+// Páginas da linha do tempo e das personalidades, geradas por scripts/build-historia.js.
+const generatedPage = folder => (req, res, next) => {
   if (!/^[a-z0-9-]+$/.test(req.params.slug)) return next();
-  const file = path.join(__dirname, 'public/historias', req.params.slug + '.html');
+  const file = path.join(__dirname, 'public', folder, req.params.slug + '.html');
   if (!fs.existsSync(file)) return next();
   res.sendFile(file);
-});
+};
+app.get('/historia/:slug', generatedPage('historias'));
+app.get('/personalidades-historicas/:slug', generatedPage('perfis-historicos'));
 
 app.get('/presidentes', (req, res) => {
   res.sendFile(path.join(__dirname, 'public/presidentes.html'));

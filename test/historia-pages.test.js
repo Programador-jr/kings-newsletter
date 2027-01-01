@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
-const { build, renderMarkdown, parseFrontmatter } = require('../scripts/build-historia');
+const { build, pageFile, pagePath, HISTORICAL_FIGURES, renderMarkdown, parseFrontmatter } = require('../scripts/build-historia');
 const HistoriaData = require('../public/js/data/historia-data');
 const { livros, areas } = require('../public/js/data/livros-historia');
 
@@ -17,9 +17,11 @@ test('generated history pages, index and sitemap are up to date', () => {
     assert.ok(fs.existsSync(file), `${path.relative(ROOT, file)} não foi gerado: rode npm run historia:build`);
     assert.equal(read(file), content, `${path.relative(ROOT, file)} está desatualizado: rode npm run historia:build`);
   }
-  const expected = new Set(pages.map((page) => page.slug + '.html'));
-  const orphans = fs.readdirSync(path.join(ROOT, 'public', 'historias')).filter((name) => !expected.has(name));
-  assert.deepEqual(orphans, [], 'páginas órfãs em public/historias');
+  for (const folder of ['historias', 'perfis-historicos']) {
+    const directory = path.join(ROOT, 'public', folder);
+    const orphans = fs.readdirSync(directory).filter((name) => !files.has(path.join(directory, name)));
+    assert.deepEqual(orphans, [], `páginas órfãs em public/${folder}`);
+  }
 });
 
 test('every timeline entry has its own page and a unique slug', () => {
@@ -34,17 +36,48 @@ test('every timeline entry has its own page and a unique slug', () => {
 });
 
 test('history pages carry SEO metadata and link only to existing history pages', () => {
-  const pageSlugs = new Set(pages.map((page) => page.slug));
+  const paths = new Set(pages.map(pagePath));
   for (const page of pages) {
-    const html = files.get(path.join(ROOT, 'public', 'historias', page.slug + '.html'));
-    assert.match(html, new RegExp(`<link rel="canonical" href="https://kingsnewsletter.com/historia/${page.slug}">`));
+    const html = files.get(pageFile(page));
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://kingsnewsletter.com${pagePath(page)}">`));
     assert.match(html, /<meta name="description" content="[^"]{50,}">/);
     assert.match(html, /"@type":"Article"/);
     assert.equal((html.match(/<h1>/g) || []).length, 1, `${page.slug}: deve ter um único h1`);
-    for (const [, target] of html.matchAll(/href="\/historia\/([^"#]+)"/g)) {
-      assert.ok(pageSlugs.has(target), `${page.slug} aponta para /historia/${target}, que não existe`);
+    for (const [, target] of html.matchAll(/href="(\/(?:historia|personalidades-historicas)\/[^"#]+)"/g)) {
+      assert.ok(paths.has(target), `${page.slug} aponta para ${target}, que não existe`);
     }
   }
+});
+
+// Sugestões de leitura: um acontecimento ou período nunca indica algo anterior a ele.
+test('reading suggestions only move forward in time', () => {
+  for (const [kind, list] of [['marco', HistoriaData.milestoneEntries], ['periodo', HistoriaData.chapters]]) {
+    const order = new Map(list.map((entry, index) => [entry.slug, index]));
+    const years = list.map((entry) => Number(String(entry.year).match(/\d{4}/)[0]));
+    assert.deepEqual(years, [...years].sort((a, b) => a - b), `${kind}: linha do tempo fora de ordem`);
+    for (const page of pages.filter((item) => item.kind === kind)) {
+      const html = files.get(pageFile(page));
+      const pager = html.match(/<nav class="story-pager"[\s\S]*?<\/nav>/)[0];
+      const related = kind === 'marco' ? html.match(/id="relacionadas"[\s\S]*?<\/section>/)?.[0] || '' : '';
+      const targets = [...(pager + related).matchAll(/href="\/historia\/([^"]+)"/g)].map(([, slug]) => slug);
+      const isLast = order.get(page.slug) === list.length - 1;
+      assert.equal(targets.length > 0, !isLast, `${page.slug}: sugestões inesperadas`);
+      targets.forEach((slug) => assert.ok(order.get(slug) > order.get(page.slug), `${page.slug} sugere ${slug}, que veio antes`));
+      if (isLast) assert.match(pager, /href="\/resumo-diario"/);
+    }
+  }
+});
+
+test('historical figures live outside the timeline and the old address redirects', () => {
+  const people = pages.filter((page) => page.kind === 'personalidade');
+  assert.ok(people.some((page) => page.slug === 'dom-pedro-ii'));
+  const hub = files.get(path.join(ROOT, 'public', 'personalidades-historicas.html'));
+  people.forEach((page) => assert.ok(hub.includes(`href="${pagePath(page)}"`), `${page.slug} fora da página de personalidades`));
+  HISTORICAL_FIGURES.flatMap((group) => group.ids).forEach((id) => assert.ok(hub.includes(`href="/personalidades#${id}"`)));
+  const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  assert.ok(vercel.redirects.some((rule) => rule.source === '/historia/dom-pedro-ii-abolicao-e-queda-do-imperio' &&
+    rule.destination === '/personalidades-historicas/dom-pedro-ii' && rule.permanent));
+  assert.ok(vercel.rewrites.some((rule) => rule.source === '/personalidades-historicas/:slug' && rule.destination === '/perfis-historicos/:slug.html'));
 });
 
 test('book library references valid areas and history pages', () => {

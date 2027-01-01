@@ -1,12 +1,14 @@
 ---
 titulo: Dom Pedro II, a abolição e a queda do Império: o Brasil derrubou o homem que acabou com a escravidão?
-titulo_curto: Dom Pedro II, a abolição e a queda do Império
+nome: Dom Pedro II
+papel: 2º imperador do Brasil
+vida: 1825–1891
+governante: D. Pedro II
 periodo: segundo-reinado
-anos: 1840–1891
 linha_fina: A abolição abalou a monarquia, mas não a derrubou sozinha. Militares, Igreja, republicanos, a sucessão de Isabel e um sistema que não acomodava o país que surgia ajudam a explicar o 15 de novembro.
 descricao: Por que a monarquia caiu um ano depois da Lei Áurea? Militares, Igreja, republicanos, fazendeiros e a sucessão de Isabel na queda de D. Pedro II.
 imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg?width=1280 | Pintura de Benedito Calixto que representa a Proclamação da República no Campo de Santana, Rio de Janeiro | Proclamação da República, de Benedito Calixto (1893). | Pinacoteca Municipal de São Paulo · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg)
-relacionados: lei-aurea-1888, proclamacao-da-republica-1889, inicio-da-guerra-do-paraguai-1864, lei-do-ventre-livre-1871, golpe-da-maioridade-1840
+relacionados: golpe-da-maioridade-1840, inicio-da-guerra-do-paraguai-1864, lei-do-ventre-livre-1871, lei-aurea-1888, proclamacao-da-republica-1889
 livros: d-pedro-ii-jose-murilo, as-barbas-do-imperador, da-monarquia-a-republica, flores-votos-e-balas, the-sacred-cause, o-ocaso-do-imperio, os-militares-e-a-republica, brasil-uma-biografia
 ---
 

@@ -1,0 +1,115 @@
+/* PERSONALIDADES HISTÓRICAS — página gerada por scripts/build-historia.js.
+   As páginas de cada perfil usam historia-artigo.css. */
+
+.person-profile-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.person-profile {
+  display: grid;
+  grid-template-columns: clamp(7rem, 22vw, 12rem) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--card-border));
+  border-radius: var(--radius-card);
+  background: var(--tint);
+  color: var(--text-main);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.person-profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.person-profile-body {
+  display: grid;
+  gap: 0.5rem;
+  align-content: center;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.person-profile .eyebrow {
+  margin: 0;
+}
+
+.person-profile strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  line-height: 1.15;
+}
+
+.person-profile-title {
+  max-width: 44rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.person-profile-cta {
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.person-era {
+  margin: 2rem 0 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.person-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1rem 0.85rem;
+}
+
+.person-card {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  padding: 0.6rem 0.6rem 0.85rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.person-card img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.45rem;
+  border-radius: 9px;
+  aspect-ratio: 3 / 4;
+  background: var(--tint);
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.person-card strong {
+  font-family: var(--font-display);
+  line-height: 1.25;
+}
+
+.person-card span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.person-card small {
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.person-profile:hover,
+.person-profile:focus-visible,
+.person-card:hover,
+.person-card:focus-visible {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-card-hover);
+}

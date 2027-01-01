@@ -29,6 +29,7 @@
   const STUDIES = {
     "/historia": "História",
     "/presidentes": "História",
+    "/personalidades-historicas": "História",
     "/politica": "Política",
     "/ideologias": "Política",
     "/livros": "Política",

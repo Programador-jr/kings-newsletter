@@ -23,6 +23,7 @@
 - [Cargos Públicos](https://kingsnewsletter.com/cargos-publicos): Quem faz o quê nos poderes e esferas de governo no Brasil.
 - [Políticas Públicas](https://kingsnewsletter.com/politicas-publicas): Ciclo de políticas públicas, do diagnóstico à avaliação.
 - [História do Brasil](https://kingsnewsletter.com/historia): Linha do tempo e contexto histórico do Brasil.
+- [Personalidades históricas](https://kingsnewsletter.com/personalidades-historicas): Perfis de pessoas que marcaram a História do Brasil.
 - [Presidentes do Brasil](https://kingsnewsletter.com/presidentes): Catálogo histórico de presidentes da República.
 - [Ideologias Políticas](https://kingsnewsletter.com/ideologias): Explicação estruturada das principais correntes ideológicas.
 - [Fascismo e Nazismo](https://kingsnewsletter.com/fascismo-nazismo): Análise histórica e comparativa de regimes totalitários do século XX.

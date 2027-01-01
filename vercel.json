@@ -362,6 +362,14 @@
       "destination": "/historia.html"
     },
     {
+      "source": "/personalidades-historicas",
+      "destination": "/personalidades-historicas.html"
+    },
+    {
+      "source": "/personalidades-historicas/:slug",
+      "destination": "/perfis-historicos/:slug.html"
+    },
+    {
       "source": "/historia/:slug",
       "destination": "/historias/:slug.html"
     },
@@ -479,6 +487,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/historia/dom-pedro-ii-abolicao-e-queda-do-imperio",
+      "destination": "/personalidades-historicas/dom-pedro-ii",
+      "permanent": true
+    },
     {
       "source": "/editions",
       "destination": "/edicoes",
