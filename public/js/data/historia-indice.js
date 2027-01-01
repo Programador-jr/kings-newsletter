@@ -535,6 +535,27 @@
       "tipo": "personalidade",
       "periodo": "segundo-reinado",
       "caminho": "/personalidades-historicas/dom-pedro-ii"
+    },
+    "getulio-vargas": {
+      "titulo": "Getúlio Vargas",
+      "ano": "1882–1954",
+      "tipo": "personalidade",
+      "periodo": "vargas",
+      "caminho": "/personalidades-historicas/getulio-vargas"
+    },
+    "santos-dumont": {
+      "titulo": "Santos Dumont",
+      "ano": "1873–1932",
+      "tipo": "personalidade",
+      "periodo": "primeira-republica",
+      "caminho": "/personalidades-historicas/santos-dumont"
+    },
+    "tiradentes": {
+      "titulo": "Tiradentes",
+      "ano": "1746–1792",
+      "tipo": "personalidade",
+      "periodo": "colonial",
+      "caminho": "/personalidades-historicas/tiradentes"
     }
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);

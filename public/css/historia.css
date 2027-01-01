@@ -848,6 +848,18 @@
   padding-left: .15rem;
 }
 
+.history-topic-content b {
+  color: var(--text-main);
+}
+
+.history-topic-links {
+  margin-top: 1rem;
+}
+
+.history-section-more {
+  margin: 1rem 0 0;
+}
+
 @media (max-width: 768px) {
   .history-topic-accordion summary {
     grid-template-columns: minmax(0, 1fr) 20px;

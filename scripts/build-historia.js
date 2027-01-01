@@ -237,7 +237,10 @@ function renderMarkdown(body) {
       continue;
     }
 
-    html.push('<p>' + inline(collectParagraph()) + '</p>');
+    const paragraph = collectParagraph();
+    // Linha que nenhum bloco reconhece (ex.: imagem com parênteses no endereço): sem isto o laço não anda.
+    if (!paragraph) throw new Error('markdown não reconhecido: ' + line.slice(0, 120));
+    html.push('<p>' + inline(paragraph) + '</p>');
   }
 
   return { html: html.join('\n'), toc };
@@ -393,7 +396,7 @@ function storyLink(slug, pagesBySlug, extraClass = '') {
 function leadersSection(page, pages) {
   if (page.kind !== 'periodo' || !page.period.leaders.length) return '';
   const profileLink = leader => {
-    const profile = pages.find(other => other.kind === 'personalidade' && other.leaderName === leader.name && other.period.id === page.period.id);
+    const profile = pages.find(other => other.kind === 'personalidade' && other.leaderName === leader.name);
     return profile
       ? '<a class="story-leader-profile" href="' + escapeHtml(pagePath(profile)) + '">Conheça a vida de ' + escapeHtml(profile.shortTitle) + ' <i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
       : '';
@@ -668,7 +671,9 @@ function renderPeopleHub(pages) {
       '<strong>' + escapeHtml(page.shortTitle) + '</strong><span class="person-profile-title">' + escapeHtml(page.title) + '</span>' +
       '<span class="person-profile-cta">' + readingMinutes(plainText(page.body)) + ' min de leitura <i class="fas fa-arrow-right" aria-hidden="true"></i></span></span></a>';
   }).join('');
-  const groups = HISTORICAL_FIGURES.map(({ era, ids }) =>
+  // Quem já tem perfil completo não repete na lista de fichas.
+  const profiled = new Set(profiles.map(page => page.slug));
+  const groups = HISTORICAL_FIGURES.map(({ era, ids }) => ({ era, ids: ids.filter(id => !profiled.has(id)) })).filter(group => group.ids.length).map(({ era, ids }) =>
     '<h3 class="person-era">' + escapeHtml(era) + '</h3><div class="person-grid">' + ids.map(id => {
       const figure = figures.get(id);
       if (!figure) throw new Error(`personalidade histórica sem ficha no catálogo: ${id}`);

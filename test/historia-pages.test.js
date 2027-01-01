@@ -73,7 +73,14 @@ test('historical figures live outside the timeline and the old address redirects
   assert.ok(people.some((page) => page.slug === 'dom-pedro-ii'));
   const hub = files.get(path.join(ROOT, 'public', 'personalidades-historicas.html'));
   people.forEach((page) => assert.ok(hub.includes(`href="${pagePath(page)}"`), `${page.slug} fora da página de personalidades`));
-  HISTORICAL_FIGURES.flatMap((group) => group.ids).forEach((id) => assert.ok(hub.includes(`href="/personalidades#${id}"`)));
+  const profiled = new Set(people.map((page) => page.slug));
+  HISTORICAL_FIGURES.flatMap((group) => group.ids).forEach((id) =>
+    assert.equal(hub.includes(`href="/personalidades#${id}"`), !profiled.has(id), `${id}: ou perfil completo, ou ficha`));
+  // Blocos da página de história: links apontam para páginas que existem.
+  const paths = new Set(pages.map(pagePath));
+  const historia = fs.readFileSync(path.join(ROOT, 'public', 'historia.html'), 'utf8');
+  for (const [, target] of historia.matchAll(/href="(\/(?:historia|personalidades-historicas)\/[^"#]+)/g)) assert.ok(paths.has(target), `historia.html aponta para ${target}`);
+  assert.doesNotMatch(historia, /ser[ãa]o (apresentados|analisados)/);
   const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
   assert.ok(vercel.redirects.some((rule) => rule.source === '/historia/dom-pedro-ii-abolicao-e-queda-do-imperio' &&
     rule.destination === '/personalidades-historicas/dom-pedro-ii' && rule.permanent));

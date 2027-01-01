@@ -66,8 +66,8 @@ test('historical figures have their own section, and the old address still works
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/personalidades-historicas');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  await expect(page.locator('.person-card[href="/personalidades#tiradentes"]')).toBeVisible();
-  await page.locator('.person-profile').first().click();
+  await expect(page.locator('.person-card[href="/personalidades#zumbi-dos-palmares"]')).toBeVisible();
+  await page.locator('.person-profile[href$="/dom-pedro-ii"]').click();
   await expect(page).toHaveURL(/\/personalidades-historicas\/dom-pedro-ii$/);
   await expect(page.locator('.story-breadcrumb a')).toHaveAttribute('href', '/personalidades-historicas');
 
@@ -90,6 +90,8 @@ test('economy and culture accordions expand and collapse by keyboard', async ({ 
   await page.goto('/historia');
 
   for (const selector of [
+    '#governos .history-topic-accordion',
+    '#guerras-conflitos .history-topic-accordion',
     '#economia-sociedade .history-topic-accordion',
     '#cultura .history-topic-accordion'
   ]) {

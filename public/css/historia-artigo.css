@@ -131,6 +131,8 @@
 .story-hero-frame {
   position: relative;
   display: grid;
+  /* Altura definida na linha: sem isto, um retrato em pé estoura o quadro e é cortado. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   overflow: hidden;
   height: clamp(15rem, 58vw, 30rem);
