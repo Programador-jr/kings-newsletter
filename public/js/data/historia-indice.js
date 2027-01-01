@@ -529,26 +529,12 @@
       "tipo": "marco",
       "periodo": "nova-republica"
     },
-    "dom-pedro-ii-abolicao-e-queda-do-imperio": {
-      "titulo": "Dom Pedro II, a abolição e a queda do Império",
-      "ano": "1840–1891",
-      "tipo": "artigo",
+    "dom-pedro-ii": {
+      "titulo": "Dom Pedro II",
+      "ano": "1825–1891",
+      "tipo": "personalidade",
       "periodo": "segundo-reinado",
-      "resumo": "A abolição abalou a monarquia, mas não a derrubou sozinha. Militares, Igreja, republicanos, a sucessão de Isabel e um sistema que não acomodava o país que surgia ajudam a explicar o 15 de novembro.",
-      "minutos": 19,
-      "secoes": [
-        "Quem foi Dom Pedro II, além do imperador",
-        "A escravidão: o maior conflito do reinado",
-        "A Lei Áurea e a perda de apoio da monarquia",
-        "A escravidão foi o motivo da queda?",
-        "O golpe de 15 de novembro de 1889",
-        "O exílio: o imperador que não quis lutar",
-        "A República trouxe progresso ou começou uma sequência de instabilidade?",
-        "E se Dom Pedro II não tivesse sido derrubado?",
-        "A maior injustiça talvez não tenha sido a queda do imperador",
-        "Balanço: Pedro II foi um bom imperador?",
-        "Uma última provocação"
-      ]
+      "caminho": "/personalidades-historicas/dom-pedro-ii"
     }
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);

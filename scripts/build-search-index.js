@@ -106,25 +106,30 @@ for (const page of pages) {
   });
 }
 
-// Páginas de história (/historia/<slug>), geradas por scripts/build-historia.js:
+// Páginas de história e de personalidades históricas, geradas por scripts/build-historia.js:
 // uma entrada por página, com título e resumo.
-const HISTORIA_DIR = path.join(PUBLIC, 'historias');
-const historiaEntries = fs.existsSync(HISTORIA_DIR)
-  ? fs.readdirSync(HISTORIA_DIR).filter(name => name.endsWith('.html')).sort().map(name => {
-    const html = fs.readFileSync(path.join(HISTORIA_DIR, name), 'utf8');
+const generatedEntries = (folder, base, group, icon) => {
+  const directory = path.join(PUBLIC, folder);
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory).filter(name => name.endsWith('.html')).sort().map(name => {
+    const html = fs.readFileSync(path.join(directory, name), 'utf8');
     const heading = html.match(/<h1>([\s\S]*?)<\/h1>/);
     const lead = html.match(/<p class="story-lead">([\s\S]*?)<\/p>/);
     return {
       k: 'page',
       p: clean(heading ? heading[1] : name),
-      g: 'História do Brasil',
-      i: 'fas fa-landmark',
+      g: group,
+      i: icon,
       s: '',
-      u: '/historia/' + name.replace(/\.html$/, ''),
+      u: base + '/' + name.replace(/\.html$/, ''),
       x: clip(clean(lead ? lead[1] : ''))
     };
-  })
-  : [];
+  });
+};
+const historiaEntries = [
+  ...generatedEntries('historias', '/historia', 'História do Brasil', 'fas fa-landmark'),
+  ...generatedEntries('perfis-historicos', '/personalidades-historicas', 'Personalidades históricas', 'fas fa-feather-pointed')
+];
 
 // Catálogo político: cada perfil abre pelo #id na página do catálogo.
 const core = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'catalog', 'core.json'), 'utf8'));

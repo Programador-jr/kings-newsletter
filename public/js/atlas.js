@@ -807,8 +807,8 @@
       slugs.map((slug) =>
         el(
           "a",
-          { href: "/historia/" + encodeURIComponent(slug) },
-          icon(HISTORIA[slug].tipo === "periodo" ? "fa-landmark" : "fa-clock-rotate-left"),
+          { href: HISTORIA[slug].caminho || "/historia/" + encodeURIComponent(slug) },
+          icon({ periodo: "fa-landmark", personalidade: "fa-user" }[HISTORIA[slug].tipo] || "fa-clock-rotate-left"),
           el("span", { text: HISTORIA[slug].titulo + (HISTORIA[slug].ano ? " (" + HISTORIA[slug].ano + ")" : "") })
         )
       )

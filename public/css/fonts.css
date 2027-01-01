@@ -111,14 +111,14 @@
   font-style: normal;
   font-weight: 900;
   font-display: block;
-  src: url("/fonts/fa-solid-900.618d751f8a.woff2") format("woff2"); }
+  src: url("/fonts/fa-solid-900.bbc9ea3250.woff2") format("woff2"); }
 
 @font-face {
   font-family: "Font Awesome 6 Free";
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url("/fonts/fa-regular-400.fb78cd2e21.woff2") format("woff2"); }
+  src: url("/fonts/fa-regular-400.7417fdb116.woff2") format("woff2"); }
 
 .fas,
 .fa-solid {
@@ -662,9 +662,6 @@ readers do not read off random characters that represent icons */
 .fa-circle-dot::before {
   content: "\f192"; }
 
-.fa-tree::before {
-  content: "\f1bb"; }
-
 .fa-users::before {
   content: "\f0c0"; }
 
@@ -707,12 +704,6 @@ readers do not read off random characters that represent icons */
 .fa-user-group::before {
   content: "\f500"; }
 
-.fa-chess-knight::before {
-  content: "\f441"; }
-
-.fa-fire::before {
-  content: "\f06d"; }
-
 .fa-city::before {
   content: "\f64f"; }
 
@@ -724,9 +715,6 @@ readers do not read off random characters that represent icons */
 
 .fa-rotate-left::before {
   content: "\f2ea"; }
-
-.fa-handshake::before {
-  content: "\f2b5"; }
 
 .fa-circle-check::before {
   content: "\f058"; }
@@ -751,6 +739,9 @@ readers do not read off random characters that represent icons */
 
 .fa-layer-group::before {
   content: "\f5fd"; }
+
+.fa-feather-pointed::before {
+  content: "\f56b"; }
 
 .fa-newspaper::before {
   content: "\f1ea"; }
@@ -814,9 +805,6 @@ readers do not read off random characters that represent icons */
 
 .fa-circle-info::before {
   content: "\f05a"; }
-
-.fa-camera::before {
-  content: "\f030"; }
 
 .fa-calendar-check::before {
   content: "\f274"; }
@@ -893,9 +881,6 @@ readers do not read off random characters that represent icons */
 .fa-gauge-high::before {
   content: "\f625"; }
 
-.fa-chess-rook::before {
-  content: "\f447"; }
-
 .fa-dharmachakra::before {
   content: "\f655"; }
 
@@ -955,9 +940,6 @@ readers do not read off random characters that represent icons */
 
 .fa-arrow-trend-up::before {
   content: "\e098"; }
-
-.fa-hammer::before {
-  content: "\f6e3"; }
 
 .fa-clock-rotate-left::before {
   content: "\f1da"; }

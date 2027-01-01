@@ -23,11 +23,11 @@ test('history timeline tells the story in chapters and finds milestones inside t
   await page.goto('/historia');
 
   const timelineItems = page.locator('#timeline a.timeline-item');
-  await expect(timelineItems).toHaveCount(11);
-  await expect(page.locator('#timeline-count')).toHaveText('10 capítulos e 1 artigo');
+  await expect(timelineItems).toHaveCount(10);
+  await expect(page.locator('#timeline-count')).toHaveText('10 capítulos');
   await expect(page.locator('.chronicle-era')).toHaveText(['Colônia', 'Império', 'República']);
   await expect(timelineItems.first()).toHaveAttribute('href', '/historia/colonial');
-  await expect(page.locator('#timeline a.is-article')).toHaveAttribute('href', '/historia/dom-pedro-ii-abolicao-e-queda-do-imperio');
+  await expect(page.locator('#timeline a.is-article')).toHaveCount(0);
   await expect(page.locator('#timeline a[href="/historia/segundo-reinado"] .chronicle-topics li').first()).toBeVisible();
 
   await page.locator('#search-field').fill('AI-5');
@@ -44,11 +44,12 @@ test('a period page has the deep article, leaders, books, sources and pager', as
   await expect(page.locator('.story-body h2').first()).toBeVisible();
   await expect(page.locator('.story-box').first()).toBeVisible();
   await expect(page.locator('.story-leader').first()).toBeVisible();
-  await expect(page.locator('.story-feature[href="/historia/dom-pedro-ii-abolicao-e-queda-do-imperio"]')).toBeVisible();
+  await expect(page.locator('.story-feature')).toHaveCount(0);
+  await expect(page.locator('.story-leader-profile')).toHaveAttribute('href', '/personalidades-historicas/dom-pedro-ii');
   expect(await page.locator('.story-book').count()).toBeGreaterThan(0);
   await expect(page.locator('.story-book a[href^="/livros#"]').first()).toBeVisible();
   await expect(page.locator('.story-sources .source-list a').first()).toBeVisible();
-  await expect(page.locator('.story-pager-prev')).toHaveAttribute('href', '/historia/regencias');
+  await expect(page.locator('.story-pager a')).toHaveCount(1);
   await expect(page.locator('.story-pager-next')).toHaveAttribute('href', '/historia/primeira-republica');
 
   await page.locator('.story-pager-next').click();
@@ -60,9 +61,23 @@ test('unknown history slugs return 404', async ({ page }) => {
   expect(response.status()).toBe(404);
 });
 
+test('historical figures have their own section, and the old address still works', async ({ page }) => {
+  await stubRemoteMedia(page);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/personalidades-historicas');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await expect(page.locator('.person-card[href="/personalidades#tiradentes"]')).toBeVisible();
+  await page.locator('.person-profile').first().click();
+  await expect(page).toHaveURL(/\/personalidades-historicas\/dom-pedro-ii$/);
+  await expect(page.locator('.story-breadcrumb a')).toHaveAttribute('href', '/personalidades-historicas');
+
+  await page.goto('/historia/dom-pedro-ii-abolicao-e-queda-do-imperio');
+  await expect(page).toHaveURL(/\/personalidades-historicas\/dom-pedro-ii$/);
+});
+
 test('mobile history article has no horizontal overflow', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/historia/dom-pedro-ii-abolicao-e-queda-do-imperio');
+  await page.goto('/personalidades-historicas/dom-pedro-ii');
   await expect(page.locator('h1')).toBeVisible();
   const dimensions = await page.evaluate(() => ({
     documentWidth: document.documentElement.scrollWidth,

@@ -7,7 +7,7 @@ imagem: https://commons.wikimedia.org/wiki/Special:FilePath/DomPedro_II.jpg?widt
 
 O Segundo Reinado foi o período mais longo da monarquia brasileira. Houve expansão da economia cafeeira, construção de ferrovias e telégrafos, crescimento urbano e fortalecimento de instituições. Mas a escravidão permaneceu como base da economia até 1888, a participação política era restrita a uma pequena parcela da população e o Império enfrentou uma grande guerra e conflitos que contribuíram para sua crise final.
 
-Para quem quer entender especificamente a relação entre o imperador, a abolição e a queda da monarquia, há um [artigo aprofundado sobre o tema](/historia/dom-pedro-ii-abolicao-e-queda-do-imperio). Aqui, o foco é o funcionamento do Império como um todo.
+Para quem quer entender especificamente a relação entre o imperador, a abolição e a queda da monarquia, há um [artigo aprofundado sobre o tema](/personalidades-historicas/dom-pedro-ii). Aqui, o foco é o funcionamento do Império como um todo.
 
 ## A consolidação da ordem (1840–1850)
 
@@ -84,7 +84,7 @@ O Império investiu na construção de uma identidade nacional. O Instituto Hist
 
 Nos anos 1870 e 1880 cresceram os conflitos entre governo e setores militares (a Questão Militar), a Igreja (a Questão Religiosa, de 1872–1875) e grupos republicanos, organizados a partir do Manifesto de 1870 e do Partido Republicano Paulista (1873). A abolição afastou parte dos proprietários escravistas, e a perspectiva de um Terceiro Reinado com a princesa Isabel e o conde d'Eu era impopular entre elites políticas e militares.
 
-Em 15 de novembro de 1889, um movimento militar liderado pelo marechal Deodoro da Fonseca derrubou o gabinete e, em seguida, a monarquia. A família imperial partiu para o exílio dois dias depois. A história detalhada desse desfecho — e das razões que vão além da abolição — está no [artigo sobre D. Pedro II e a queda do Império](/historia/dom-pedro-ii-abolicao-e-queda-do-imperio).
+Em 15 de novembro de 1889, um movimento militar liderado pelo marechal Deodoro da Fonseca derrubou o gabinete e, em seguida, a monarquia. A família imperial partiu para o exílio dois dias depois. A história detalhada desse desfecho — e das razões que vão além da abolição — está no [artigo sobre D. Pedro II e a queda do Império](/personalidades-historicas/dom-pedro-ii).
 
 ## O que fica deste período
 

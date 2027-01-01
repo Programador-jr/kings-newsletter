@@ -49,7 +49,7 @@
       resumo: "Narrativa de cinco séculos de história brasileira, da colonização à redemocratização, que acompanha instituições, conflitos, cultura e a longa permanência da desigualdade.",
       porque: "É a melhor porta de entrada para quem quer uma visão de conjunto escrita por historiadoras de referência. Use como mapa e aprofunde cada período com as obras específicas.",
       temas: ["síntese", "cidadania", "desigualdade"],
-      historias: ["colonial", "segundo-reinado", "regime-militar", "nova-republica", "dom-pedro-ii-abolicao-e-queda-do-imperio"],
+      historias: ["colonial", "segundo-reinado", "regime-militar", "nova-republica", "dom-pedro-ii"],
       link: ol("Brasil uma biografia Schwarcz Starling")
     },
     {
@@ -453,7 +453,7 @@
       resumo: "Estudo da construção da imagem de D. Pedro II e da monarquia brasileira: rituais, retratos, fotografia, ciência e símbolos de um império nos trópicos.",
       porque: "Mostra como a monarquia se legitimava por meio da cultura e da imagem, ajudando a explicar a memória positiva do imperador.",
       temas: ["D. Pedro II", "imagem do poder", "fotografia"],
-      historias: ["segundo-reinado", "dom-pedro-ii-abolicao-e-queda-do-imperio", "golpe-da-maioridade-1840"],
+      historias: ["segundo-reinado", "dom-pedro-ii", "golpe-da-maioridade-1840"],
       link: ol("As barbas do imperador Schwarcz")
     },
     {
@@ -466,7 +466,7 @@
       resumo: "Biografia concisa que acompanha o imperador da infância ao exílio, entre o dever do cargo e a vocação de homem de letras e ciências.",
       porque: "Curta, precisa e escrita por um dos maiores historiadores do Império. Ideal para quem quer conhecer o homem além do mito.",
       temas: ["biografia", "D. Pedro II", "monarquia"],
-      historias: ["segundo-reinado", "dom-pedro-ii-abolicao-e-queda-do-imperio"],
+      historias: ["segundo-reinado", "dom-pedro-ii"],
       link: ol("D. Pedro II José Murilo de Carvalho")
     },
     {
@@ -479,7 +479,7 @@
       resumo: "Estudo da elite política imperial, de sua formação em Coimbra e nas faculdades de Direito, e de como ela operou o Estado monárquico.",
       porque: "Explica o funcionamento real do sistema político do Império: gabinetes, Poder Moderador, eleições e a dependência mútua entre Coroa e grandes proprietários.",
       temas: ["elite política", "Poder Moderador", "Estado imperial"],
-      historias: ["segundo-reinado", "dom-pedro-ii-abolicao-e-queda-do-imperio", "constituicao-do-imperio-1824"],
+      historias: ["segundo-reinado", "dom-pedro-ii", "constituicao-do-imperio-1824"],
       link: ol("A construção da ordem José Murilo de Carvalho")
     },
     {
@@ -493,7 +493,7 @@
       porque: "A obra de referência sobre a guerra. Desmonta tanto a versão patriótica quanto a tese de que o conflito teria sido simplesmente obra do imperialismo britânico.",
       temas: ["Guerra do Paraguai", "diplomacia", "Exército"],
       eixos: ["diplomacia", "intervencao"],
-      historias: ["inicio-da-guerra-do-paraguai-1864", "segundo-reinado", "dom-pedro-ii-abolicao-e-queda-do-imperio"],
+      historias: ["inicio-da-guerra-do-paraguai-1864", "segundo-reinado", "dom-pedro-ii"],
       link: ol("Maldita Guerra Francisco Doratioto")
     },
     {
@@ -506,7 +506,7 @@
       resumo: "Manifesto escrito no exílio em Londres que expõe a escravidão como base de todo o atraso nacional e defende sua abolição pela via parlamentar.",
       porque: "Documento central da campanha abolicionista, escrito por um de seus líderes. Leia como argumento político de época, atento a seus limites de classe.",
       temas: ["abolicionismo", "Parlamento", "escravidão"],
-      historias: ["lei-aurea-1888", "segundo-reinado", "dom-pedro-ii-abolicao-e-queda-do-imperio"],
+      historias: ["lei-aurea-1888", "segundo-reinado", "dom-pedro-ii"],
       link: ol("O Abolicionismo Joaquim Nabuco")
     },
     {
@@ -519,7 +519,7 @@
       resumo: "História do abolicionismo como movimento social: conferências, teatro, imprensa, eleições e, no fim, apoio a fugas e confrontos diretos.",
       porque: "Mostra que a abolição foi conquistada por mobilização pública, e não concedida. Excelente para entender a radicalização dos anos 1880.",
       temas: ["movimento social", "abolição", "mobilização"],
-      historias: ["lei-aurea-1888", "lei-do-ventre-livre-1871", "dom-pedro-ii-abolicao-e-queda-do-imperio", "segundo-reinado"],
+      historias: ["lei-aurea-1888", "lei-do-ventre-livre-1871", "dom-pedro-ii", "segundo-reinado"],
       link: ol("Flores votos e balas Angela Alonso")
     },
     {
@@ -532,7 +532,7 @@
       resumo: "Needell examina o abolicionismo no Rio de Janeiro e a mobilização afro-brasileira que pressionou a política imperial até 1888 (em inglês).",
       porque: "Contribuição recente que liga mobilização negra, imprensa e crise da elite imperial, tema central do fim da monarquia.",
       temas: ["mobilização afro-brasileira", "abolicionismo", "Rio de Janeiro"],
-      historias: ["dom-pedro-ii-abolicao-e-queda-do-imperio", "lei-aurea-1888"],
+      historias: ["dom-pedro-ii", "lei-aurea-1888"],
       link: ol("The Sacred Cause Needell")
     },
     {
@@ -545,7 +545,7 @@
       resumo: "A partir de processos judiciais da Corte, Chalhoub mostra como pessoas escravizadas negociavam, resistiam e interpretavam a liberdade nas últimas décadas da escravidão.",
       porque: "Coloca os escravizados como sujeitos que pressionaram o fim do sistema, e não como beneficiários passivos da lei.",
       temas: ["escravidão urbana", "liberdade", "Justiça"],
-      historias: ["lei-do-ventre-livre-1871", "lei-aurea-1888", "dom-pedro-ii-abolicao-e-queda-do-imperio"],
+      historias: ["lei-do-ventre-livre-1871", "lei-aurea-1888", "dom-pedro-ii"],
       link: ol("Visões da Liberdade Sidney Chalhoub")
     },
     {
@@ -558,7 +558,7 @@
       resumo: "Biografia de Luiz Gama, que foi escravizado ilegalmente na infância e se tornou poeta, jornalista e advogado de centenas de pessoas em ações de liberdade.",
       porque: "Revela a luta jurídica contra a escravidão e o papel de intelectuais negros no abolicionismo.",
       temas: ["Luiz Gama", "ações de liberdade", "São Paulo"],
-      historias: ["dom-pedro-ii-abolicao-e-queda-do-imperio", "lei-aurea-1888"],
+      historias: ["dom-pedro-ii", "lei-aurea-1888"],
       link: ol("Orfeu de carapinha Elciene Azevedo")
     },
     {
@@ -585,7 +585,7 @@
       resumo: "Ensaios sobre a Independência, a Lei de Terras, a abolição e a Proclamação da República que relacionam transformações econômicas, sociais e políticas.",
       porque: "Excelente para compreender por que o Império se enfraqueceu: a análise vai além da escravidão e das biografias.",
       temas: ["crise do Império", "Lei de Terras", "República"],
-      historias: ["dom-pedro-ii-abolicao-e-queda-do-imperio", "proclamacao-da-republica-1889", "segundo-reinado"],
+      historias: ["dom-pedro-ii", "proclamacao-da-republica-1889", "segundo-reinado"],
       link: ol("Da Monarquia à República Emília Viotti da Costa")
     },
     {
@@ -598,7 +598,7 @@
       resumo: "Interpretação clássica da crise final da monarquia, atribuída à abolição, à questão militar, à questão religiosa e ao avanço das ideias republicanas.",
       porque: "Fonte importante para a historiografia da queda do Império. Deve ser lida criticamente: o autor tinha posições autoritárias e racistas, típicas de parte do pensamento de seu tempo.",
       temas: ["queda da monarquia", "questão militar", "pensamento conservador"],
-      historias: ["dom-pedro-ii-abolicao-e-queda-do-imperio", "proclamacao-da-republica-1889"],
+      historias: ["dom-pedro-ii", "proclamacao-da-republica-1889"],
       link: ol("O Ocaso do Império Oliveira Vianna")
     },
 
@@ -613,7 +613,7 @@
       resumo: "Análise da relação entre o novo regime e a população do Rio de Janeiro, excluída da política formal, mas ativa em revoltas e formas próprias de participação.",
       porque: "Clássico sobre os limites da cidadania na República nascente; inclui a Revolta da Vacina.",
       temas: ["cidadania", "Rio de Janeiro", "participação popular"],
-      historias: ["proclamacao-da-republica-1889", "revolta-da-vacina-1904", "primeira-republica", "dom-pedro-ii-abolicao-e-queda-do-imperio"],
+      historias: ["proclamacao-da-republica-1889", "revolta-da-vacina-1904", "primeira-republica", "dom-pedro-ii"],
       link: ol("Os Bestializados José Murilo de Carvalho")
     },
     {
@@ -687,7 +687,7 @@
       porque: "Mostra por que jovens oficiais aderiram à República e como o Exército passou a se ver como ator político.",
       temas: ["Exército", "positivismo", "15 de novembro"],
       eixos: ["diplomacia"],
-      historias: ["proclamacao-da-republica-1889", "dom-pedro-ii-abolicao-e-queda-do-imperio", "primeira-republica"],
+      historias: ["proclamacao-da-republica-1889", "dom-pedro-ii", "primeira-republica"],
       link: ol("Os militares e a República Celso Castro")
     },
     {
