@@ -6,7 +6,7 @@ vida: 1830–1882
 periodo: segundo-reinado
 linha_fina: Nasceu livre, foi escravizado ilegalmente e aprendeu a ler aos 17 anos. Depois usou as leis do Império para derrotar senhores de escravos nos tribunais deles.
 descricao: Quem foi Luiz Gama: vendido pelo pai, autodidata, poeta e advogado sem diploma que libertou mais de 500 pessoas escravizadas nos tribunais.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Luiz_Gama_by_Angelo_Agostini.png?width=500 | Desenho de Luiz Gama com barba e paletó | Luiz Gama em desenho de Angelo Agostini (1882). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Luiz_Gama_by_Angelo_Agostini.png)
+imagem: /images/personalidades/luiz-gama-agostini-1882.jpg | Desenho de Luiz Gama com barba e paletó | Luiz Gama em desenho de Angelo Agostini (1882). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Luiz_Gama_by_Angelo_Agostini.png)
 retrato: /images/personalidades/luiz-gama.webp
 relacionados: lei-eusebio-de-queiros-1850, lei-do-ventre-livre-1871, lei-aurea-1888
 livros: orfeu-de-carapinha, flores-votos-e-balas, visoes-da-liberdade, o-abolicionismo-nabuco
@@ -40,7 +40,7 @@ Foi soldado, escrivão e funcionário da polícia. Tentou frequentar a **Faculda
 
 ## O poeta que ria dos brancos
 
-![Retrato fotográfico de Luiz Gama de paletó e barba](https://commons.wikimedia.org/wiki/Special:FilePath/Luiz_Gama_c_1880.png?width=960 "Luiz Gama por volta de 1880. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Luiz_Gama_c_1880.png)")
+![Retrato fotográfico de Luiz Gama de paletó e barba](/images/personalidades/luiz-gama-1880.jpg "Luiz Gama por volta de 1880. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Luiz_Gama_c_1880.png)")
 
 Em 1859, lançou *Primeiras trovas burlescas de Getulino*. Zombava de nobres de título comprado e de mestiços que escondiam a avó africana. Ao se apresentar com orgulho como negro, fez o que a literatura brasileira quase não conhecia.
 
