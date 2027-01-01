@@ -2,7 +2,7 @@
 titulo: República de 1946 (1945–1964): a primeira experiência democrática de massas
 linha_fina: Entre a queda do Estado Novo e o golpe de 1964, o Brasil teve eleições competitivas, partidos nacionais e um eleitorado em expansão — mas também tentativas de golpe, um presidente que se matou no cargo, outro que renunciou e uma crise que terminou com os militares no poder.
 descricao: República de 1946 (1946–1964): Constituição de 1946, Dutra, segundo governo Vargas e o suicídio, JK e Brasília, Jânio, Jango, parlamentarismo, reformas de base e o golpe de 1964.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Juscelino_Kubitschek.jpg?width=1200 | Juscelino Kubitschek | Juscelino Kubitschek, presidente entre 1956 e 1961. | Autor desconhecido, CC BY 3.0 BR, via Wikimedia Commons
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/juscelino-kubitschek.jpg | Juscelino Kubitschek | Juscelino Kubitschek, presidente entre 1956 e 1961. | Autor desconhecido, CC BY 3.0 BR, via Wikimedia Commons
 ---
 
 O período entre 1946 e 1964 é frequentemente chamado de **República Populista** ou **Quarta República**. Foi a primeira vez que o Brasil combinou eleições regulares e competitivas, partidos de alcance nacional e um eleitorado que crescia com a urbanização. Também foi um período de instabilidade permanente: quase todos os presidentes enfrentaram tentativas de golpe ou ameaças de não posse.

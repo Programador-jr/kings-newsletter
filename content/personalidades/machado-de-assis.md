@@ -6,7 +6,7 @@ vida: 1839–1908
 periodo: segundo-reinado
 linha_fina: Sem diploma, gago e epiléptico, ele saiu de um morro do Rio para reinventar o romance. E escondeu, atrás da ironia, um retrato feroz da elite que o lia.
 descricao: Quem foi Machado de Assis: a origem no Livramento, a vida de tipógrafo, Brás Cubas e Dom Casmurro, a escravidão na obra e o embranquecimento da imagem.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Machado_de_Assis_by_Marc_Ferrez.jpg?width=960 | Retrato fotográfico de Machado de Assis com barba e óculos pincenê | Machado de Assis, em fotografia de Marc Ferrez (1890). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machado_de_Assis_by_Marc_Ferrez.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/machado-de-assis-by-marc-ferrez.jpg | Retrato fotográfico de Machado de Assis com barba e óculos pincenê | Machado de Assis, em fotografia de Marc Ferrez (1890). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machado_de_Assis_by_Marc_Ferrez.jpg)
 relacionados: lei-do-ventre-livre-1871, lei-aurea-1888, proclamacao-da-republica-1889
 livros: visoes-da-liberdade, as-barbas-do-imperador, os-bestializados, brasil-uma-biografia
 ---
@@ -33,7 +33,7 @@ Em 1869, casou-se com **Carolina Novais**, portuguesa culta, apesar da resistên
 
 ## O funcionário que escrevia à noite
 
-![Machado de Assis jovem, em pé, com a mão sobre um móvel](https://commons.wikimedia.org/wiki/Special:FilePath/Machado_de_Assis_25_anos.jpg?width=960 "Machado aos 25 anos, em fotografia de Joaquim Insley Pacheco (1864). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machado_de_Assis_25_anos.jpg)")
+![Machado de Assis jovem, em pé, com a mão sobre um móvel](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/machado-de-assis-25-anos.jpg "Machado aos 25 anos, em fotografia de Joaquim Insley Pacheco (1864). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machado_de_Assis_25_anos.jpg)")
 
 A estabilidade veio do serviço público. Por décadas, trabalhou no Ministério da Agricultura, e um detalhe desse emprego muda a leitura da obra: sua seção cuidava da aplicação da **Lei do Ventre Livre**. Ele conhecia, caso a caso, as manobras dos senhores para burlar a lei.
 
@@ -63,7 +63,7 @@ O historiador Sidney Chalhoub defende que Machado escreveu uma história políti
 
 ## Como embranqueceram Machado
 
-![Machado de Assis idoso, de barba branca, em foto de 1904](https://commons.wikimedia.org/wiki/Special:FilePath/Machado_de_Assis_1904.jpg?width=960 "Machado em 1904. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machado_de_Assis_1904.jpg)")
+![Machado de Assis idoso, de barba branca, em foto de 1904](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/machado-de-assis-1904.jpg "Machado em 1904. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machado_de_Assis_1904.jpg)")
 
 Seu atestado de óbito registrou "branco". Retratos foram clareados, e livros escolares evitaram por décadas falar de sua cor. A lógica era perversa: se era genial, não podia ser negro.
 

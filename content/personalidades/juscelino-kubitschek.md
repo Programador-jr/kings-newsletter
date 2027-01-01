@@ -7,7 +7,7 @@ governante: Juscelino Kubitschek
 periodo: republica-1946
 linha_fina: Levantou uma capital no meio do cerrado, encheu as ruas de carros nacionais e governou sem perseguir inimigos. A inflação e a dívida vieram no pacote.
 descricao: Quem foi Juscelino Kubitschek: o Plano de Metas, Brasília, a inflação, a cassação em 1964 e a morte que uma comissão oficial revisou em 2026.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Juscelino_Kubitschek_discursando_em_Goi%C3%A1s_1958.jpg?width=1280 | Juscelino Kubitschek discursa ao microfone diante do público | Juscelino Kubitschek discursa em Goiás, em 1958. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Juscelino_Kubitschek_discursando_em_Goi%C3%A1s_1958.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/juscelino-kubitschek-discursando-em-goias-1958.jpg | Juscelino Kubitschek discursa ao microfone diante do público | Juscelino Kubitschek discursa em Goiás, em 1958. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Juscelino_Kubitschek_discursando_em_Goi%C3%A1s_1958.jpg)
 relacionados: inicio-do-governo-juscelino-kubitschek-1956, inauguracao-de-brasilia-1960, ruptura-institucional-1964
 livros: o-governo-kubitschek, de-getulio-a-castelo, formacao-economica-do-brasil, 1964-a-conquista-do-estado
 ---
@@ -38,7 +38,7 @@ Foi outro militar que a garantiu. Em novembro, o general **Henrique Lott** pôs 
 
 ## Cinquenta anos em cinco
 
-![Juscelino em cerimônia de inauguração de fábrica de veículos](https://commons.wikimedia.org/wiki/Special:FilePath/Inaugura%C3%A7%C3%A3o_da_F%C3%A1brica_da_General_Motors_em_S%C3%A3o_Jos%C3%A9_dos_Campos_%28SP%29_pelo_Presidente_Juscelino_Kubitschek.tif?width=960 "JK inaugura a fábrica da General Motors em São José dos Campos, em 1959. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Inaugura%C3%A7%C3%A3o_da_F%C3%A1brica_da_General_Motors_em_S%C3%A3o_Jos%C3%A9_dos_Campos_%28SP%29_pelo_Presidente_Juscelino_Kubitschek.tif)")
+![Juscelino em cerimônia de inauguração de fábrica de veículos](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/inauguracao-da-fabrica-da-general-motors-em-sao-jose-dos-campos-sp-pelo-presiden.jpg "JK inaugura a fábrica da General Motors em São José dos Campos, em 1959. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Inaugura%C3%A7%C3%A3o_da_F%C3%A1brica_da_General_Motors_em_S%C3%A3o_Jos%C3%A9_dos_Campos_%28SP%29_pelo_Presidente_Juscelino_Kubitschek.tif)")
 
 O **Plano de Metas** listava objetivos em energia, transporte, alimentação, indústria de base e educação. A produção industrial cresceu cerca de 80% no período. Vieram a indústria automobilística, hidrelétricas e milhares de quilômetros de estradas.
 
@@ -67,7 +67,7 @@ Exilou-se, voltou e tentou formar a **Frente Ampla** com dois antigos adversári
 
 ## A morte em disputa
 
-![Multidão no velório de Juscelino Kubitschek](https://commons.wikimedia.org/wiki/Special:FilePath/Vel%C3%B3rio_do_presidente_Juscelino_Kubitschek_de_Oliveira.tif?width=500 "O velório de Juscelino Kubitschek, em 1976. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vel%C3%B3rio_do_presidente_Juscelino_Kubitschek_de_Oliveira.tif)")
+![Multidão no velório de Juscelino Kubitschek](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/velorio-do-presidente-juscelino-kubitschek-de-oliveira.jpg "O velório de Juscelino Kubitschek, em 1976. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vel%C3%B3rio_do_presidente_Juscelino_Kubitschek_de_Oliveira.tif)")
 
 Morreu em 22 de agosto de 1976, com o motorista **Geraldo Ribeiro**, quando o carro em que viajavam bateu em uma carreta na via Dutra. Multidões foram às ruas na despedida.
 

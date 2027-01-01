@@ -6,7 +6,7 @@ vida: 1894–1976
 periodo: vargas
 linha_fina: Estudava sapos no Museu Nacional e enfrentava parlamentares no intervalo. Em 1945, comprou uma briga com as grandes potências e venceu.
 descricao: Quem foi Bertha Lutz: a bióloga do Museu Nacional que liderou a luta pelo voto feminino, foi deputada e brigou pelas mulheres na Carta da ONU.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Bertha_Lutz_1925.jpg?width=960 | Retrato fotográfico de Bertha Lutz em 1925 | Bertha Lutz em 1925. Restauração de Adam Cuerden. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bertha_Lutz_1925.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/bertha-lutz-1925.jpg | Retrato fotográfico de Bertha Lutz em 1925 | Bertha Lutz em 1925. Restauração de Adam Cuerden. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bertha_Lutz_1925.jpg)
 relacionados: semana-de-arte-moderna-1922, revolucao-de-1930, constituicao-de-1934, estado-novo-1937
 livros: cidadania-no-brasil, a-invencao-do-trabalhismo, cidadania-e-justica, brasil-uma-biografia
 ---
@@ -31,7 +31,7 @@ De volta ao Brasil, prestou concurso para o **Museu Nacional**, em 1919, e passo
 
 ## A luta pelo voto
 
-![Participantes reunidas no Congresso Nacional Feminino](https://commons.wikimedia.org/wiki/Special:FilePath/Congresso_Nacional_Feminino_de_1936.jpg?width=960 "Congresso Nacional Feminino de 1936, organizado pela Federação Brasileira pelo Progresso Feminino. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Congresso_Nacional_Feminino_de_1936.jpg)")
+![Participantes reunidas no Congresso Nacional Feminino](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/congresso-nacional-feminino-de-1936.jpg "Congresso Nacional Feminino de 1936, organizado pela Federação Brasileira pelo Progresso Feminino. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Congresso_Nacional_Feminino_de_1936.jpg)")
 
 Em 1922, criou a **Federação Brasileira pelo Progresso Feminino**. A estratégia era de paciência e pressão: cartas a deputados, artigos em jornais, congressos, panfletos lançados de avião, alianças com políticos simpáticos.
 
@@ -45,7 +45,7 @@ A conquista teve muitas mãos. **Leolinda Daltro** havia fundado um partido femi
 
 ## Deputada por pouco tempo
 
-![Bertha Lutz no plenário da Câmara no dia da posse](https://commons.wikimedia.org/wiki/Special:FilePath/Posse_de_Bertha_Lutz_como_Deputada_na_C%C3%A2mara_Federal.jpg?width=1280 "A posse de Bertha Lutz na Câmara dos Deputados, em 28 de julho de 1936. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Posse_de_Bertha_Lutz_como_Deputada_na_C%C3%A2mara_Federal.jpg)")
+![Bertha Lutz no plenário da Câmara no dia da posse](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/posse-de-bertha-lutz-como-deputada-na-camara-federal.jpg "A posse de Bertha Lutz na Câmara dos Deputados, em 28 de julho de 1936. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Posse_de_Bertha_Lutz_como_Deputada_na_C%C3%A2mara_Federal.jpg)")
 
 Ficou como suplente nas eleições e assumiu em 1936, com a morte do titular. Propôs o **Estatuto da Mulher**, com licença-maternidade, igualdade salarial e mudanças nas leis que tratavam a esposa como incapaz.
 

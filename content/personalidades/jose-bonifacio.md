@@ -6,7 +6,7 @@ vida: 1763–1838
 periodo: primeiro-reinado
 linha_fina: Ele queria um país unido, sem escravidão e com universidades. Conseguiu a primeira parte. A segunda ajudou a derrubá-lo.
 descricao: Quem foi José Bonifácio: o mineralogista que articulou a Independência, propôs o fim da escravidão em 1823, foi exilado e voltou como tutor de Pedro II.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Jose_bonifacio_de_andrada.jpg?width=960 | Retrato de José Bonifácio em idade madura, com roupa escura | José Bonifácio, em pintura de Oscar Pereira da Silva. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jose_bonifacio_de_andrada.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/jose-bonifacio-de-andrada.jpg | Retrato de José Bonifácio em idade madura, com roupa escura | José Bonifácio, em pintura de Oscar Pereira da Silva. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jose_bonifacio_de_andrada.jpg)
 relacionados: independencia-do-brasil-1822, constituicao-do-imperio-1824, abdicacao-de-d-pedro-i-1831
 livros: independencia-historia-e-historiografia, 1822-laurentino-gomes, a-outra-independencia, insultos-impressos
 ---
@@ -31,7 +31,7 @@ Foi professor, chefe de minas e, quando Napoleão invadiu Portugal, pegou em arm
 
 ## O arquiteto da Independência
 
-![Carta manuscrita de José Bonifácio a Dom Pedro](https://commons.wikimedia.org/wiki/Special:FilePath/Carta_de_Jos%C3%A9_Bonif%C3%A1cio_a_Dom_Pedro.jpg?width=960 "Carta de José Bonifácio a Dom Pedro, de 1º de setembro de 1822, seis dias antes do Sete de Setembro. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carta_de_Jos%C3%A9_Bonif%C3%A1cio_a_Dom_Pedro.jpg)")
+![Carta manuscrita de José Bonifácio a Dom Pedro](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/carta-de-jose-bonifacio-a-dom-pedro.jpg "Carta de José Bonifácio a Dom Pedro, de 1º de setembro de 1822, seis dias antes do Sete de Setembro. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carta_de_Jos%C3%A9_Bonif%C3%A1cio_a_Dom_Pedro.jpg)")
 
 Em janeiro de 1822, logo depois do "Fico", Dom Pedro o chamou para o ministério. A tarefa era enorme: impedir que o território se partisse em vários países, como acontecia na América espanhola.
 

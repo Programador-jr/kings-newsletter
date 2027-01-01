@@ -2,7 +2,7 @@
 titulo: Era Vargas (1930–1945): do Governo Provisório ao Estado Novo
 linha_fina: Em quinze anos, Getúlio Vargas centralizou o poder, criou a legislação trabalhista, deu o voto às mulheres, industrializou o país — e governou boa parte do tempo como ditador, com censura, polícia política e perseguição a opositores.
 descricao: Era Vargas (1930–1945): Revolução de 1930, Revolução Constitucionalista, Constituição de 1934, Intentona Comunista, Estado Novo, CLT, Segunda Guerra e a deposição de 1945.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Getulio_Vargas_(1930).jpg?width=1200 | Getúlio Vargas em 1930 | Getúlio Vargas em 1930, ano em que chegou ao poder. | Domínio público, via Wikimedia Commons
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/getulio-vargas-1930.jpg | Getúlio Vargas em 1930 | Getúlio Vargas em 1930, ano em que chegou ao poder. | Domínio público, via Wikimedia Commons
 ---
 
 A Era Vargas começou com a Revolução de 1930 e terminou com a deposição de Getúlio Vargas em outubro de 1945. Em quinze anos, o Estado brasileiro mudou de tamanho e de função: centralizou poderes antes espalhados pelos estados, passou a regular o trabalho, a economia e a cultura, e se tornou o principal motor da industrialização.
@@ -11,7 +11,7 @@ O período reúne três fases bem diferentes — o **Governo Provisório** (1930
 
 ## A Revolução de 1930
 
-![Revolucionários de 1930 no Rio de Janeiro](https://commons.wikimedia.org/wiki/Special:FilePath/Revolução_de_1930.jpg?width=1000 "Tropas revolucionárias em 1930, em registro de Claro Jansson. | Domínio público, via Wikimedia Commons")
+![Revolucionários de 1930 no Rio de Janeiro](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/revolucao-de-1930.jpg "Tropas revolucionárias em 1930, em registro de Claro Jansson. | Domínio público, via Wikimedia Commons")
 
 O movimento que levou Vargas ao poder reuniu forças heterogêneas: oligarquias dissidentes de Minas Gerais, Rio Grande do Sul e Paraíba, tenentes que vinham contestando o regime desde 1922 e setores urbanos insatisfeitos com a fraude eleitoral. Em 3 de novembro de 1930, Vargas assumiu como chefe do Governo Provisório.
 

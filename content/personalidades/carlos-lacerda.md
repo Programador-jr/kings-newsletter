@@ -6,7 +6,7 @@ vida: 1914–1977
 periodo: republica-1946
 linha_fina: Nenhum adversário de Getúlio, JK, Jânio e Jango foi tão temido. Ele transformou a palavra em arma e descobriu tarde que ela também se voltava contra ele.
 descricao: Quem foi Carlos Lacerda: a Tribuna da Imprensa, o atentado de 1954, o governo da Guanabara, as remoções, o apoio ao golpe de 1964 e a Frente Ampla.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/President_John_F._Kennedy_Meets_with_Governor_Carlos_Lacerda_of_the_State_of_Guanabara,_Brazil_%2801%29.jpg?width=500 | Carlos Lacerda e John Kennedy conversam na Casa Branca | Lacerda com o presidente John Kennedy, em 1962. Fotografia de Abbie Rowe. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:President_John_F._Kennedy_Meets_with_Governor_Carlos_Lacerda_of_the_State_of_Guanabara,_Brazil_%2801%29.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/president-john-f-kennedy-meets-with-governor-carlos-lacerda-of-the-state-of-guan.jpg | Carlos Lacerda e John Kennedy conversam na Casa Branca | Lacerda com o presidente John Kennedy, em 1962. Fotografia de Abbie Rowe. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:President_John_F._Kennedy_Meets_with_Governor_Carlos_Lacerda_of_the_State_of_Guanabara,_Brazil_%2801%29.jpg)
 relacionados: criacao-da-petrobras-1953, renuncia-de-janio-quadros-1961, ruptura-institucional-1964, ai-5-1968
 livros: de-getulio-a-castelo, 1964-a-conquista-do-estado, sessenta-e-quatro-anatomia-da-crise, colecao-ditadura-gaspari
 ---
@@ -30,7 +30,7 @@ Neto e filho de políticos, recebeu o nome em homenagem a Karl Marx e Friedrich 
 
 ## Contra Getúlio
 
-![Retrato de Carlos Lacerda de óculos e terno em 1954](https://commons.wikimedia.org/wiki/Special:FilePath/Carlos_Lacerda,_1954.tif?width=960 "Carlos Lacerda em 1954. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carlos_Lacerda,_1954.tif)")
+![Retrato de Carlos Lacerda de óculos e terno em 1954](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/carlos-lacerda-1954.jpg "Carlos Lacerda em 1954. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carlos_Lacerda,_1954.tif)")
 
 Fundou a **Tribuna da Imprensa** e fez dela um canhão apontado para Vargas. Denunciava corrupção, favores e financiamento público de um jornal aliado do governo. Parte das acusações tinha base. O tom era de guerra: antes da eleição de 1950, defendeu que Vargas não poderia ser candidato, nem eleito, nem empossado, nem governar.
 

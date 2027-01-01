@@ -6,7 +6,7 @@ vida: 1746–1792
 periodo: colonial
 linha_fina: Ele não era o mais rico, nem o mais culto, nem o líder único da conspiração. Foi o único executado entre os condenados à morte. Um século depois, a República precisava de um herói e o encontrou.
 descricao: Quem foi Tiradentes: a vida de Joaquim José da Silva Xavier, a conspiração em Minas, a sentença de 1792 e como a República criou o herói de barba longa.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Resposta_de_Tiradentes.jpg?width=500 | Pintura que mostra Tiradentes diante de autoridades, depois da leitura da sentença | Resposta de Tiradentes, de Leopoldino de Faria. Pintada cerca de um século depois dos fatos. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Resposta_de_Tiradentes.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/resposta-de-tiradentes.jpg | Pintura que mostra Tiradentes diante de autoridades, depois da leitura da sentença | Resposta de Tiradentes, de Leopoldino de Faria. Pintada cerca de um século depois dos fatos. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Resposta_de_Tiradentes.jpg)
 relacionados: expansao-da-mineracao-1690s, reformas-pombalinas-1750s, inconfidencia-mineira-1789
 livros: a-devassa-da-devassa, a-formacao-das-almas, brasil-uma-biografia, historia-do-brasil-boris-fausto
 ---
@@ -37,7 +37,7 @@ Em uma licença no Rio, apresentou projetos para canalizar rios e abastecer a ci
 
 ## Por que Minas estava prestes a explodir
 
-![Vista de Vila Rica, atual Ouro Preto, em pintura de 1820](https://commons.wikimedia.org/wiki/Special:FilePath/Xd8w88sxkhwz.jpg?width=1280 "Vila Rica, atual Ouro Preto, em pintura de Arnaud Julien Pallière (1820). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Xd8w88sxkhwz.jpg)")
+![Vista de Vila Rica, atual Ouro Preto, em pintura de 1820](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/xd8w88sxkhwz.jpg "Vila Rica, atual Ouro Preto, em pintura de Arnaud Julien Pallière (1820). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Xd8w88sxkhwz.jpg)")
 
 O ouro estava acabando, mas o imposto não. A Coroa exigia da capitania uma cota anual de cem arrobas de ouro, cerca de 1.500 quilos. Quando a produção não alcançava o valor, a dívida se acumulava. E havia um mecanismo para cobrá-la de uma vez: a **derrama**, que obrigaria toda a população a completar o que faltava.
 
@@ -71,7 +71,7 @@ Tiradentes foi interrogado onze vezes ao longo do processo. No começo, negou. E
 
 ## A sentença de 1792
 
-![Página manuscrita da sentença de 18 de abril de 1792](https://commons.wikimedia.org/wiki/Special:FilePath/Senten%C3%A7a_proferida_contra_os_r%C3%A9us_do_levante_e_conjura%C3%A7%C3%A3o_de_Minas_Gerais._Autos_da_Devassa_da_Conjura%C3%A7%C3%A3o_Mineira.jpg?width=960 "Sentença contra os réus da conjuração, de 18 de abril de 1792. | Autos da Devassa · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Senten%C3%A7a_proferida_contra_os_r%C3%A9us_do_levante_e_conjura%C3%A7%C3%A3o_de_Minas_Gerais._Autos_da_Devassa_da_Conjura%C3%A7%C3%A3o_Mineira.jpg)")
+![Página manuscrita da sentença de 18 de abril de 1792](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/sentenca-proferida-contra-os-reus-do-levante-e-conjuracao-de-minas-gerais-autos.jpg "Sentença contra os réus da conjuração, de 18 de abril de 1792. | Autos da Devassa · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Senten%C3%A7a_proferida_contra_os_r%C3%A9us_do_levante_e_conjura%C3%A7%C3%A3o_de_Minas_Gerais._Autos_da_Devassa_da_Conjura%C3%A7%C3%A3o_Mineira.jpg)")
 
 O processo durou quase três anos. Em 18 de abril de 1792, onze homens foram condenados à morte, entre eles Cláudio Manuel da Costa, que já havia morrido. Logo depois veio o anúncio da clemência da rainha D. Maria I: **nove dos dez vivos** tiveram a pena trocada pelo degredo na África.
 
@@ -93,7 +93,7 @@ Foi enforcado no Rio de Janeiro em 21 de abril. A sentença mandava expor partes
 
 ## Como nasce um herói
 
-![Pintura de Aurélio de Figueiredo sobre o martírio de Tiradentes](https://commons.wikimedia.org/wiki/Special:FilePath/Figueiredo-MHN-Tiradentes.jpg "Martírio de Tiradentes, de Aurélio de Figueiredo (1893), já com a barba e os cabelos longos. | Museu Histórico Nacional · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Figueiredo-MHN-Tiradentes.jpg)")
+![Pintura de Aurélio de Figueiredo sobre o martírio de Tiradentes](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/figueiredo-mhn-tiradentes.jpg "Martírio de Tiradentes, de Aurélio de Figueiredo (1893), já com a barba e os cabelos longos. | Museu Histórico Nacional · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Figueiredo-MHN-Tiradentes.jpg)")
 
 Funcionou ao contrário, mas demorou. Durante boa parte do século XIX, Tiradentes foi um nome incômodo: havia conspirado contra a avó de Dom Pedro I. O Império não tinha motivo para celebrá-lo.
 

@@ -7,7 +7,7 @@ governante: Humberto Castelo Branco
 periodo: regime-militar
 linha_fina: Intelectual entre os militares e legalista na biografia, ele assumiu para entregar o poder em 1966. Deixou partidos extintos, eleições indiretas e um serviço secreto.
 descricao: Quem foi Castelo Branco: a FEB na Itália, o golpe de 1964, os atos institucionais, as reformas econômicas, as cassações e a morte em 1967.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Posse_de_Castelo_Branco_como_Presidente_da_Rep%C3%BAblica.tif?width=1280 | Castelo Branco na cerimônia de posse, cercado por autoridades | A posse de Castelo Branco, em 15 de abril de 1964. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Posse_de_Castelo_Branco_como_Presidente_da_Rep%C3%BAblica.tif)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/posse-de-castelo-branco-como-presidente-da-republica.jpg | Castelo Branco na cerimônia de posse, cercado por autoridades | A posse de Castelo Branco, em 15 de abril de 1964. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Posse_de_Castelo_Branco_como_Presidente_da_Rep%C3%BAblica.tif)
 relacionados: ruptura-institucional-1964, ai-5-1968, lei-da-anistia-1979
 livros: colecao-ditadura-gaspari, de-castelo-a-tancredo, estado-e-oposicao-no-brasil, relatorio-cnv
 ---
@@ -37,7 +37,7 @@ O Congresso o elegeu em 11 de abril, já sem dezenas de parlamentares cassados. 
 
 ## A demolição passo a passo
 
-![Castelo Branco posa com seus ministros](https://commons.wikimedia.org/wiki/Special:FilePath/Humberto_de_Alencar_Castelo_Branco,_e_seus_ministros.tif?width=960 "Castelo Branco e seus ministros, em 1964. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Humberto_de_Alencar_Castelo_Branco,_e_seus_ministros.tif)")
+![Castelo Branco posa com seus ministros](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/humberto-de-alencar-castelo-branco-e-seus-ministros.jpg "Castelo Branco e seus ministros, em 1964. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Humberto_de_Alencar_Castelo_Branco,_e_seus_ministros.tif)")
 
 Cada medida foi apresentada como a última:
 

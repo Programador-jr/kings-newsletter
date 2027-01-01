@@ -7,7 +7,7 @@ governante: D. Pedro II
 periodo: segundo-reinado
 linha_fina: A abolição abalou a monarquia, mas não a derrubou sozinha. Militares, Igreja, republicanos, a sucessão de Isabel e um sistema que não acomodava o país que surgia ajudam a explicar o 15 de novembro.
 descricao: Por que a monarquia caiu um ano depois da Lei Áurea? Militares, Igreja, republicanos, fazendeiros e a sucessão de Isabel na queda de D. Pedro II.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg?width=1280 | Pintura de Benedito Calixto que representa a Proclamação da República no Campo de Santana, Rio de Janeiro | Proclamação da República, de Benedito Calixto (1893). | Pinacoteca Municipal de São Paulo · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/proclamacao-da-republica-by-benedito-calixto-1893.jpg | Pintura de Benedito Calixto que representa a Proclamação da República no Campo de Santana, Rio de Janeiro | Proclamação da República, de Benedito Calixto (1893). | Pinacoteca Municipal de São Paulo · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg)
 relacionados: golpe-da-maioridade-1840, inicio-da-guerra-do-paraguai-1864, lei-do-ventre-livre-1871, lei-aurea-1888, proclamacao-da-republica-1889
 livros: d-pedro-ii-jose-murilo, as-barbas-do-imperador, da-monarquia-a-republica, flores-votos-e-balas, the-sacred-cause, o-ocaso-do-imperio, os-militares-e-a-republica, brasil-uma-biografia
 ---
@@ -22,7 +22,7 @@ Este texto percorre cinco temas — o homem, a escravidão, a reação das elite
 
 ## Quem foi Dom Pedro II, além do imperador
 
-![Dom Pedro II em retrato oficial de 1875](https://commons.wikimedia.org/wiki/Special:FilePath/Retrato_oficial_de_Dom_Pedro_II_em_1875.JPG?width=900 "Retrato oficial de D. Pedro II, 1875. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Retrato_oficial_de_Dom_Pedro_II_em_1875.JPG)")
+![Dom Pedro II em retrato oficial de 1875](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/retrato-oficial-de-dom-pedro-ii-em-1875.jpg "Retrato oficial de D. Pedro II, 1875. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Retrato_oficial_de_Dom_Pedro_II_em_1875.JPG)")
 
 :::fato Dom Pedro II em datas
 - **Nascimento:** 2 de dezembro de 1825, no Rio de Janeiro.
@@ -53,7 +53,7 @@ Um imperador interessado em ciência e modernização governava uma sociedade pr
 
 ## A escravidão: o maior conflito do reinado
 
-![Pessoas escravizadas trabalhando em uma fazenda de café, fotografia de Marc Ferrez](https://commons.wikimedia.org/wiki/Special:FilePath/Slaves_in_coffee_farm_by_marc_ferrez_1885.jpg?width=1100 "Pessoas escravizadas em uma fazenda de café do Vale do Paraíba, c. 1885. | Fotografia de Marc Ferrez · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Slaves_in_coffee_farm_by_marc_ferrez_1885.jpg)")
+![Pessoas escravizadas trabalhando em uma fazenda de café, fotografia de Marc Ferrez](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/slaves-in-coffee-farm-by-marc-ferrez-1885.jpg "Pessoas escravizadas em uma fazenda de café do Vale do Paraíba, c. 1885. | Fotografia de Marc Ferrez · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Slaves_in_coffee_farm_by_marc_ferrez_1885.jpg)")
 
 O Brasil foi o último país das Américas a abolir legalmente a escravidão. Em 1888, ainda havia centenas de milhares de pessoas escravizadas no país.
 
@@ -101,7 +101,7 @@ Essas leis não foram presentes do imperador. Resultaram de disputas parlamentar
 
 ## A Lei Áurea e a perda de apoio da monarquia
 
-![Retrato da princesa Isabel](https://commons.wikimedia.org/wiki/Special:FilePath/Princess_Isabel.jpg?width=600 "A princesa Isabel, regente do Império em 1888. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Princess_Isabel.jpg)")
+![Retrato da princesa Isabel](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/princess-isabel.jpg "A princesa Isabel, regente do Império em 1888. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Princess_Isabel.jpg)")
 
 Em maio de 1888, Pedro II estava na Europa, em tratamento de saúde. Sua filha, a **princesa Isabel**, exercia a regência pela terceira vez. Em março, ela havia substituído o gabinete conservador do barão de Cotegipe, contrário à abolição imediata, pelo de João Alfredo, que levou o projeto ao Parlamento.
 
@@ -123,7 +123,7 @@ Não sozinha. A monarquia enfrentava pelo menos quatro crises que se acumulavam 
 
 ### A Questão Militar
 
-![Oficiais do Exército brasileiro ao lado de um canhão, 1886](https://commons.wikimedia.org/wiki/Special:FilePath/Oficiais_brasileiros_canhao_1886.png?width=1000 "Oficiais do Exército brasileiro, 1886. | Fotografia de Marc Ferrez · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oficiais_brasileiros_canhao_1886.png)")
+![Oficiais do Exército brasileiro ao lado de um canhão, 1886](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/oficiais-brasileiros-canhao-1886.jpg "Oficiais do Exército brasileiro, 1886. | Fotografia de Marc Ferrez · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oficiais_brasileiros_canhao_1886.png)")
 
 Depois da Guerra do Paraguai (1864–1870), o Exército ganhou prestígio e passou a exigir reconhecimento político. Oficiais se ressentiam de punições impostas por ministros civis, de soldos baixos e da proibição de se manifestarem publicamente sobre política. Entre 1883 e 1887, uma série de incidentes disciplinares opôs oficiais e governo. Em 1887 foi fundado o Clube Militar, presidido por Deodoro da Fonseca. Na Escola Militar, jovens oficiais formados no positivismo de Benjamin Constant viam a República como etapa do progresso.
 
@@ -193,7 +193,7 @@ Não havia ausência total de republicanos ou de participação popular na polí
 
 ## O exílio: o imperador que não quis lutar
 
-![Retrato de D. Pedro II no fim da vida](https://commons.wikimedia.org/wiki/Special:FilePath/Retrato_do_Imperador_Dom_Pedro_II.jpg?width=700 "D. Pedro II em seus últimos anos. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Retrato_do_Imperador_Dom_Pedro_II.jpg)")
+![Retrato de D. Pedro II no fim da vida](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/retrato-do-imperador-dom-pedro-ii.jpg "D. Pedro II em seus últimos anos. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Retrato_do_Imperador_Dom_Pedro_II.jpg)")
 
 Depois do golpe, a família imperial recebeu a determinação de deixar o país. Pedro II poderia ter tentado organizar uma resistência, convocar apoiadores e arriscar uma guerra civil. Não fez isso. A família embarcou na madrugada de 17 de novembro; em dezembro, um decreto do Governo Provisório baniu a família imperial do território nacional.
 
