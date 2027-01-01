@@ -223,7 +223,7 @@
       resumo: "Maxwell situa a Inconfidência Mineira na crise do sistema colonial e nas reformas pombalinas, examinando os interesses econômicos dos conspiradores.",
       porque: "Obra de referência sobre 1789 que evita tanto o mito quanto o desprezo: mostra quem eram os inconfidentes e o que estava em jogo.",
       temas: ["Inconfidência", "reformas pombalinas", "crise colonial"],
-      historias: ["inconfidencia-mineira-1789", "reformas-pombalinas-1750s", "colonial"],
+      historias: ["tiradentes", "inconfidencia-mineira-1789", "reformas-pombalinas-1750s", "colonial"],
       link: ol("A Devassa da Devassa Kenneth Maxwell")
     },
     {
@@ -626,7 +626,7 @@
       resumo: "Estudo dos símbolos com que os republicanos tentaram legitimar o regime: heróis (como Tiradentes), bandeira, hino e alegorias.",
       porque: "Mostra a disputa pela memória da Proclamação e a construção de mitos nacionais que ainda usamos.",
       temas: ["símbolos", "Tiradentes", "memória"],
-      historias: ["proclamacao-da-republica-1889", "inconfidencia-mineira-1789", "primeira-republica"],
+      historias: ["tiradentes", "proclamacao-da-republica-1889", "inconfidencia-mineira-1789", "primeira-republica"],
       link: ol("A formação das almas José Murilo de Carvalho")
     },
     {
@@ -691,6 +691,34 @@
       link: ol("Os militares e a República Celso Castro")
     },
     {
+      id: "o-que-eu-vi-o-que-nos-veremos",
+      titulo: "O que eu vi, o que nós veremos",
+      autor: "Alberto Santos-Dumont",
+      ano: 1918,
+      area: "primeira-republica",
+      dificuldade: "introdutorio",
+      resumo: "Relato curto em que o próprio Santos Dumont conta seus experimentos com balões, dirigíveis e aviões e imagina o futuro da aviação.",
+      porque: "É a história contada por quem estava pilotando. Leia sabendo que é também a defesa da própria prioridade na disputa com os irmãos Wright.",
+      temas: ["Santos Dumont", "aviação", "memória"],
+      eixos: ["tecnologia"],
+      historias: ["santos-dumont"],
+      link: ol("O que eu vi, o que nós veremos Santos-Dumont")
+    },
+    {
+      id: "wings-of-madness",
+      titulo: "Wings of Madness: Alberto Santos-Dumont and the Invention of Flight",
+      autor: "Paul Hoffman",
+      ano: 2003,
+      area: "primeira-republica",
+      dificuldade: "intermediario",
+      resumo: "Biografia escrita por um jornalista de ciência americano, da fama em Paris à doença e à morte no Guarujá.",
+      porque: "Um olhar de fora do Brasil, que reconhece o pioneirismo de Santos Dumont sem transformar a disputa com os Wright em torcida.",
+      temas: ["Santos Dumont", "biografia", "aviação"],
+      eixos: ["tecnologia"],
+      historias: ["santos-dumont"],
+      link: ol("Wings of Madness Paul Hoffman")
+    },
+    {
       id: "messianismo-e-conflito-social",
       titulo: "Messianismo e Conflito Social: a guerra sertaneja do Contestado",
       autor: "Maurício Vinhas de Queiroz",
@@ -743,7 +771,7 @@
       porque: "A mais completa biografia de Vargas, de leitura fluente. Permite acompanhar a Revolução de 1930, o Estado Novo e o retorno ao poder em detalhe.",
       temas: ["Getúlio Vargas", "biografia", "Estado Novo"],
       eixos: ["intervencao", "controle"],
-      historias: ["vargas", "revolucao-de-1930", "estado-novo-1937", "republica-1946"],
+      historias: ["getulio-vargas", "vargas", "revolucao-de-1930", "estado-novo-1937", "republica-1946"],
       link: ol("Getúlio Lira Neto")
     },
     {
