@@ -7,7 +7,7 @@ periodo: segundo-reinado
 linha_fina: Governou o Brasil três vezes sem nunca ser coroada. Assinou o fim da escravidão, perdeu o trono um ano e meio depois e morreu sem voltar ao país.
 descricao: Quem foi a Princesa Isabel: as três regências, a Lei do Ventre Livre, a Lei Áurea, a queda da monarquia, o exílio e a disputa sobre sua memória.
 imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Acclamation_of_Princess_Isabel_1887.jpg?width=960 | Cena oficial com a princesa Isabel, a família imperial e autoridades | A princesa Isabel ao assumir a regência, em 1887. Fotografia de Marc Ferrez. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acclamation_of_Princess_Isabel_1887.jpg)
-retrato: https://commons.wikimedia.org/wiki/Special:FilePath/Princess_Isabel.jpg?width=500
+retrato: /images/personalidades/princesa-isabel.webp
 relacionados: lei-do-ventre-livre-1871, lei-aurea-1888, proclamacao-da-republica-1889
 livros: flores-votos-e-balas, the-sacred-cause, as-barbas-do-imperador, da-senzala-a-colonia
 ---

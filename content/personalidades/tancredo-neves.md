@@ -7,7 +7,7 @@ periodo: nova-republica
 linha_fina: Sobreviveu a todas as crises da República em meio século de política. Adoeceu na única noite em que não podia: a véspera da posse.
 descricao: Quem foi Tancredo Neves: ministro de Vargas, primeiro-ministro, líder da transição, eleito presidente em 1985 e morto antes de tomar posse.
 imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Tancredo_Neves_toma_posse_%284976953811%29.jpg?width=1280 | Tancredo Neves discursa no plenário da Câmara ao lado de José Sarney | Tancredo discursa na Câmara em janeiro de 1985, ao lado do vice, José Sarney. Fotografia de Célio Azevedo. | Célio Azevedo, Senado Federal · CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tancredo_Neves_toma_posse_%284976953811%29.jpg)
-retrato: https://commons.wikimedia.org/wiki/Special:FilePath/Senador_Tancredo_Neves.jpg?width=500
+retrato: /images/personalidades/tancredo-neves.webp
 relacionados: renuncia-de-janio-quadros-1961, ruptura-institucional-1964, diretas-ja-1983-1984, transicao-para-o-governo-civil-1985
 livros: de-castelo-a-tancredo, estado-e-oposicao-no-brasil, ditadura-e-democracia-no-brasil, cidadania-no-brasil
 ---
