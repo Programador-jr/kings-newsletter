@@ -335,6 +335,7 @@ function buildPages() {
       title: meta.titulo,
       shortTitle: meta.nome,
       role: meta.papel,
+      portrait: meta.retrato,
       leaderName: meta.governante,
       year: meta.vida,
       period,
@@ -650,9 +651,11 @@ function renderPeopleHub(pages) {
     .sort((a, b) => parseInt(a.year, 10) - parseInt(b.year, 10));
   const figures = new Map(JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8')).profiles.figures.map(item => [item.id, item]));
   const profileCard = page => {
-    const portrait = figures.get(page.slug)?.imagePath;
+    // Quem está no catálogo usa o retrato do R2; os demais indicam `retrato` no frontmatter.
+    const catalogImage = figures.get(page.slug)?.imagePath;
+    const portrait = catalogImage ? MEDIA_BASE + catalogImage : page.portrait;
     return '<a class="person-profile" href="' + escapeHtml(pagePath(page)) + '">' +
-      (portrait ? '<img src="' + escapeHtml(MEDIA_BASE + portrait) + '" alt="Retrato de ' + escapeHtml(page.shortTitle) + '" width="300" height="400" loading="lazy" decoding="async">' : '') +
+      (portrait ? '<img src="' + escapeHtml(portrait) + '" alt="Retrato de ' + escapeHtml(page.shortTitle) + '" width="300" height="400" loading="lazy" decoding="async">' : '') +
       '<span class="person-profile-body"><span class="eyebrow">' + escapeHtml(page.role) + ' · ' + escapeHtml(page.year) + '</span>' +
       '<strong>' + escapeHtml(page.shortTitle) + '</strong><span class="person-profile-title">' + escapeHtml(page.title) + '</span>' +
       '<span class="person-profile-cta">' + readingMinutes(plainText(page.body)) + ' min de leitura <i class="fas fa-arrow-right" aria-hidden="true"></i></span></span></a>';

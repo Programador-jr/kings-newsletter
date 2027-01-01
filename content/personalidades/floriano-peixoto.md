@@ -45,7 +45,7 @@ Em setembro, a **Marinha** se rebelou no Rio e bombardeou a cidade. Floriano com
 
 ### O massacre do Desterro
 
-A capital de Santa Catarina, chamada Nossa Senhora do Desterro, tinha sido ocupada pelos rebeldes. Retomada em 1894, tornou-se palco de vingança. Prisioneiros civis e militares foram fuzilados na fortaleza de Anhatomirim, sem julgamento. As estimativas chegam a 185 mortos.
+A capital de Santa Catarina, chamada Nossa Senhora do Desterro, tinha sido ocupada pelos rebeldes. Retomada em 1894, tornou-se palco de vingança. Prisioneiros civis e militares foram fuzilados na fortaleza de Anhatomirim, sem julgamento. As estimativas chegam a 185 mortos. Historiadores divergem se a ordem partiu de Floriano ou do coronel Moreira César, que comandava o estado.
 
 Meses depois, a cidade foi rebatizada em homenagem ao presidente: **Florianópolis**. O debate sobre o nome volta até hoje.
 

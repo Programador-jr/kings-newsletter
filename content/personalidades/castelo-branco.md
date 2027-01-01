@@ -69,7 +69,7 @@ Houve. Denúncias surgiram já em 1964, sobretudo no Nordeste. O presidente envi
 
 ## A economia
 
-Com os ministros **Roberto Campos** e **Octavio Gouvêa de Bulhões**, fez a reforma econômica mais ampla em décadas: criou o Banco Central, a correção monetária, o Banco Nacional da Habitação e o FGTS, e reorganizou os impostos. A inflação caiu de cerca de 90% para menos de 40% ao ano.
+Com os ministros **Roberto Campos** e **Octavio Gouvêa de Bulhões**, fez a reforma econômica mais ampla em décadas: criou o Banco Central, a correção monetária, o Banco Nacional da Habitação e o FGTS, e reorganizou os impostos. A inflação caiu de mais de 90% em 1964 para cerca de 25% em 1967.
 
 O custo recaiu sobre os salários, reajustados abaixo da inflação, com sindicatos sob intervenção e greves praticamente proibidas. O FGTS substituiu, na prática, a estabilidade no emprego.
 

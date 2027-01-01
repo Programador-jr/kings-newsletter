@@ -51,7 +51,7 @@ Quando a capital foi para Brasília, a cidade virou o estado da **Guanabara**, e
 
 Seu governo **removeu favelas à força** e levou moradores para conjuntos distantes, como Vila Kennedy e Cidade de Deus. As estimativas do total de removidos no período chegam a 140 mil pessoas. Famílias perderam vizinhos, trabalho e horas de transporte por dia.
 
-Houve ainda o escândalo dos **mendigos**: policiais do estado assassinaram pessoas em situação de rua e jogaram corpos no rio da Guarda. Agentes foram julgados. Lacerda negou ter conhecimento, e não se provou ordem dele, mas a marca ficou no governo.
+Houve ainda o escândalo dos **mendigos**: entre outubro de 1962 e janeiro de 1963, agentes do serviço estadual que recolhia pessoas das ruas atiraram cerca de vinte delas nos rios da Guarda e Guandu. Ao menos nove morreram. Uma sobrevivente nadou até a margem e denunciou o crime à imprensa. Lacerda negou ter conhecimento, e não se provou ordem dele, mas a marca ficou no governo.
 
 ## O golpe que ele queria, e o que veio
 

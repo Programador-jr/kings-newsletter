@@ -627,12 +627,26 @@
       "periodo": "vargas",
       "caminho": "/personalidades-historicas/luis-carlos-prestes"
     },
+    "luiz-gama": {
+      "titulo": "Luiz Gama",
+      "ano": "1830–1882",
+      "tipo": "personalidade",
+      "periodo": "segundo-reinado",
+      "caminho": "/personalidades-historicas/luiz-gama"
+    },
     "machado-de-assis": {
       "titulo": "Machado de Assis",
       "ano": "1839–1908",
       "tipo": "personalidade",
       "periodo": "segundo-reinado",
       "caminho": "/personalidades-historicas/machado-de-assis"
+    },
+    "princesa-isabel": {
+      "titulo": "Princesa Isabel",
+      "ano": "1846–1921",
+      "tipo": "personalidade",
+      "periodo": "segundo-reinado",
+      "caminho": "/personalidades-historicas/princesa-isabel"
     },
     "rui-barbosa": {
       "titulo": "Rui Barbosa",
@@ -647,6 +661,13 @@
       "tipo": "personalidade",
       "periodo": "primeira-republica",
       "caminho": "/personalidades-historicas/santos-dumont"
+    },
+    "tancredo-neves": {
+      "titulo": "Tancredo Neves",
+      "ano": "1910–1985",
+      "tipo": "personalidade",
+      "periodo": "nova-republica",
+      "caminho": "/personalidades-historicas/tancredo-neves"
     },
     "tiradentes": {
       "titulo": "Tiradentes",
