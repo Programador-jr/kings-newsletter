@@ -7,7 +7,7 @@ governante: D. Pedro I
 periodo: primeiro-reinado
 linha_fina: Impulsivo, liberal no discurso e autoritário na prática, ele rompeu com Portugal, perdeu o apoio dos brasileiros e morreu como herói do outro lado do oceano.
 descricao: Quem foi Dom Pedro I: o Fico, o Sete de Setembro, a Constituição imposta, Leopoldina e Domitila, a abdicação de 1831 e a guerra em Portugal.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/DpedroI-brasil-full.jpg?width=960 | Retrato oficial de Dom Pedro I em uniforme com condecorações | Dom Pedro I, em retrato de Simplício Rodrigues de Sá, c. 1830. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DpedroI-brasil-full.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/dpedroi-brasil-full.jpg | Retrato oficial de Dom Pedro I em uniforme com condecorações | Dom Pedro I, em retrato de Simplício Rodrigues de Sá, c. 1830. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DpedroI-brasil-full.jpg)
 relacionados: independencia-do-brasil-1822, constituicao-do-imperio-1824, confederacao-do-equador-1824, abdicacao-de-d-pedro-i-1831
 livros: d-pedro-i-lustosa, 1822-laurentino-gomes, insultos-impressos, a-outra-independencia
 ---
@@ -38,7 +38,7 @@ Ela não foi obra de um homem só. **José Bonifácio** costurou o apoio das pro
 
 ## O liberal que impôs a própria Constituição
 
-![Cerimônia de coroação em igreja cheia](https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Baptiste_Debret_-_Coroa%C3%A7%C3%A3o_de_D._Pedro_I,_1828.jpg?width=500 "Coroação de Dom Pedro I, de Jean-Baptiste Debret (1828). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Debret_-_Coroa%C3%A7%C3%A3o_de_D._Pedro_I,_1828.jpg)")
+![Cerimônia de coroação em igreja cheia](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/jean-baptiste-debret-coroacao-de-d-pedro-i-1828.jpg "Coroação de Dom Pedro I, de Jean-Baptiste Debret (1828). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Debret_-_Coroa%C3%A7%C3%A3o_de_D._Pedro_I,_1828.jpg)")
 
 Coroado em 1º de dezembro de 1822, Pedro dizia defender a liberdade. Quando os deputados eleitos começaram a limitar seus poderes, mandou tropas cercarem a Assembleia e a fechou, em novembro de 1823.
 
@@ -58,7 +58,7 @@ Leopoldina morreu em dezembro de 1826, aos 29 anos, depois de um aborto espontâ
 
 ## Por que ele foi embora
 
-![Dom Pedro I entrega o documento de abdicação, cercado pela família](https://commons.wikimedia.org/wiki/Special:FilePath/Abdicacao_Pedro_I_do_Brasil.jpg?width=960 "A abdicação de Dom Pedro I, de Aurélio de Figueiredo (1911). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Abdicacao_Pedro_I_do_Brasil.jpg)")
+![Dom Pedro I entrega o documento de abdicação, cercado pela família](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/abdicacao-pedro-i-do-brasil.jpg "A abdicação de Dom Pedro I, de Aurélio de Figueiredo (1911). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Abdicacao_Pedro_I_do_Brasil.jpg)")
 
 O desgaste se acumulou: a guerra perdida da Cisplatina, que resultou no Uruguai; dívidas; inflação; a suspeita de que ele se importava mais com o trono português que com o brasileiro; e o assassinato do jornalista de oposição Líbero Badaró, em 1830.
 

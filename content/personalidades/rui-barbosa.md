@@ -6,7 +6,7 @@ vida: 1849–1923
 periodo: primeira-republica
 linha_fina: Foi brilhante na tribuna e desastroso nas finanças. Defendeu a liberdade de quem o governo perseguia e mandou queimar papéis da escravidão.
 descricao: Quem foi Rui Barbosa: abolição, Encilhamento, a queima dos arquivos da escravidão, a Águia de Haia e as campanhas que mudaram a política brasileira.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Ruy_Barbosa_em_sua_biblioteca,_sem_data.tif?width=960 | Rui Barbosa sentado em meio a livros na sua biblioteca | Rui Barbosa em sua biblioteca, sem data. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ruy_Barbosa_em_sua_biblioteca,_sem_data.tif)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/ruy-barbosa-em-sua-biblioteca-sem-data.jpg | Rui Barbosa sentado em meio a livros na sua biblioteca | Rui Barbosa em sua biblioteca, sem data. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ruy_Barbosa_em_sua_biblioteca,_sem_data.tif)
 relacionados: lei-aurea-1888, proclamacao-da-republica-1889, constituicao-republicana-1891
 livros: os-bestializados, coronelismo-enxada-e-voto, da-monarquia-a-republica, o-federalista
 ---
@@ -37,7 +37,7 @@ Muito do que hoje parece natural nas instituições brasileiras passou pela mesa
 
 ## O ministro que estourou a bolha
 
-![Charge de Rui Barbosa tentando equilibrar as finanças](https://commons.wikimedia.org/wiki/Special:FilePath/Ruy_Barbosa_tentando_equilibrar_as_finan%C3%A7as.jpg?width=500 "Rui Barbosa tenta equilibrar as finanças, em charge de 1890. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ruy_Barbosa_tentando_equilibrar_as_finan%C3%A7as.jpg)")
+![Charge de Rui Barbosa tentando equilibrar as finanças](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/ruy-barbosa-tentando-equilibrar-as-financas.jpg "Rui Barbosa tenta equilibrar as finanças, em charge de 1890. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ruy_Barbosa_tentando_equilibrar_as_finan%C3%A7as.jpg)")
 
 Com o fim da escravidão, faltava dinheiro para pagar salários e crédito para abrir empresas. Rui autorizou bancos a emitir moeda e facilitou a criação de companhias.
 
@@ -59,7 +59,7 @@ Dali em diante, sua bandeira foi a mesma: o poder precisa obedecer à lei, inclu
 
 ## A Águia de Haia
 
-![Retrato de Rui Barbosa em 1907](https://commons.wikimedia.org/wiki/Special:FilePath/Ruy_Barbosa_1907.jpg?width=500 "Rui Barbosa em 1907, ano da Conferência de Haia. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ruy_Barbosa_1907.jpg)")
+![Retrato de Rui Barbosa em 1907](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/ruy-barbosa-1907.jpg "Rui Barbosa em 1907, ano da Conferência de Haia. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ruy_Barbosa_1907.jpg)")
 
 Em 1907, chefiou a delegação brasileira na Conferência da Paz, na Holanda. As potências queriam um tribunal internacional em que países fracos tivessem menos peso. Rui defendeu a **igualdade entre as nações** e ganhou a atenção do mundo e o apelido de Águia de Haia.
 

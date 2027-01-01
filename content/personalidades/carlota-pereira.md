@@ -6,7 +6,7 @@ vida: 1892–1982
 periodo: vargas
 linha_fina: Ela comandou centenas de mulheres em uma guerra, entrou sozinha no Parlamento e divergiu de quem abriu a porta para ela.
 descricao: Quem foi Carlota Pereira de Queirós: a médica que atuou em 1932, virou a primeira deputada federal do Brasil e assinou a Constituição de 1934.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Carlota_Pereira_de_Queiroz,_%C3%BAnica_mulher_da_Assembleia_Constituinte_de_1934.tif?width=1280 | Carlota Pereira de Queirós entre dezenas de deputados homens | Carlota Pereira de Queirós entre os constituintes, em 1934. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carlota_Pereira_de_Queiroz,_%C3%BAnica_mulher_da_Assembleia_Constituinte_de_1934.tif)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/carlota-pereira-de-queiroz-unica-mulher-da-assembleia-constituinte-de-1934.jpg | Carlota Pereira de Queirós entre dezenas de deputados homens | Carlota Pereira de Queirós entre os constituintes, em 1934. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carlota_Pereira_de_Queiroz,_%C3%BAnica_mulher_da_Assembleia_Constituinte_de_1934.tif)
 relacionados: revolucao-de-1930, constituicao-de-1934, estado-novo-1937
 livros: cidadania-no-brasil, cidadania-e-justica, a-revolucao-de-1930-fausto, brasil-uma-biografia
 ---
@@ -37,7 +37,7 @@ Foi eleita no segundo turno com mais de **176 mil votos**.
 
 ## Sozinha no plenário
 
-![Página da Constituição de 1934 com assinaturas](https://commons.wikimedia.org/wiki/Special:FilePath/Constitui%C3%A7%C3%A3o_da_Rep%C3%BAblica_dos_Estados_Unidos_do_Brasil_de_1934_p._51.jpg?width=960 "Página de assinaturas da Constituição de 1934. Carlota foi a única mulher a assinar o texto. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Constitui%C3%A7%C3%A3o_da_Rep%C3%BAblica_dos_Estados_Unidos_do_Brasil_de_1934_p._51.jpg)")
+![Página da Constituição de 1934 com assinaturas](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/constituicao-da-republica-dos-estados-unidos-do-brasil-de-1934-p-51.jpg "Página de assinaturas da Constituição de 1934. Carlota foi a única mulher a assinar o texto. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Constitui%C3%A7%C3%A3o_da_Rep%C3%BAblica_dos_Estados_Unidos_do_Brasil_de_1934_p._51.jpg)")
 
 Falou pela primeira vez em 13 de março de 1934. Nunca uma mulher havia discursado ali como deputada.
 

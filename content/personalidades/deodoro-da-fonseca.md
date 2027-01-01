@@ -7,7 +7,7 @@ governante: Deodoro da Fonseca
 periodo: primeira-republica
 linha_fina: Doente e monarquista até a véspera, ele saiu de casa para derrubar um ministério e acabou fundando um regime. Dois anos depois, tentou governar sem o Congresso e caiu.
 descricao: Quem foi Deodoro da Fonseca: a Questão Militar, o 15 de novembro de 1889, o governo provisório, o fechamento do Congresso e a renúncia de 1891.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg?width=1280 | Tropas reunidas no Campo de Santana durante a Proclamação da República | Proclamação da República, de Benedito Calixto (1893). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/proclamacao-da-republica-by-benedito-calixto-1893.jpg | Tropas reunidas no Campo de Santana durante a Proclamação da República | Proclamação da República, de Benedito Calixto (1893). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Proclama%C3%A7%C3%A3o_da_Rep%C3%BAblica_by_Benedito_Calixto_1893.jpg)
 relacionados: inicio-da-guerra-do-paraguai-1864, proclamacao-da-republica-1889, constituicao-republicana-1891
 livros: os-militares-e-a-republica, os-bestializados, da-monarquia-a-republica, a-formacao-das-almas
 ---
@@ -32,7 +32,7 @@ Não era republicano. Em carta a um sobrinho, no ano anterior, dizia que a Repú
 
 ## De protetor da tropa a líder do golpe
 
-![Deodoro a cavalo erguendo o quepe diante da tropa](https://commons.wikimedia.org/wiki/Special:FilePath/Deodoro_10_Henrique_Bernardelli.jpg?width=500 "Deodoro na Proclamação da República, de Henrique Bernardelli, c. 1890. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Deodoro_10_Henrique_Bernardelli.jpg)")
+![Deodoro a cavalo erguendo o quepe diante da tropa](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/deodoro-10-henrique-bernardelli.jpg "Deodoro na Proclamação da República, de Henrique Bernardelli, c. 1890. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Deodoro_10_Henrique_Bernardelli.jpg)")
 
 O que o afastou do governo foi a **Questão Militar**. Oficiais eram punidos por ministros civis ao falar de política, recebiam pouco e se sentiam descartados depois da guerra. Deodoro tomou o partido deles, perdeu cargos e, em 1887, assumiu a presidência do Clube Militar.
 
@@ -53,7 +53,7 @@ Houve também censura à imprensa de oposição e banimento da família imperial
 
 ## O presidente que fechou o Congresso
 
-![Charge sobre o fechamento do Congresso por Deodoro](https://commons.wikimedia.org/wiki/Special:FilePath/Fechamento_das_C%C3%A2maras_-_Au_revoir.jpg?width=960 "O fechamento do Congresso, em charge de Angelo Agostini. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fechamento_das_C%C3%A2maras_-_Au_revoir.jpg)")
+![Charge sobre o fechamento do Congresso por Deodoro](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/fechamento-das-camaras-au-revoir.jpg "O fechamento do Congresso, em charge de Angelo Agostini. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fechamento_das_C%C3%A2maras_-_Au_revoir.jpg)")
 
 Com a Constituição pronta, o Congresso elegeu Deodoro presidente, sob clara pressão dos quartéis. A vitória foi apertada, e o vice da chapa adversária, **Floriano Peixoto**, recebeu mais votos que ele. Não era um bom sinal.
 

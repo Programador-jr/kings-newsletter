@@ -7,7 +7,7 @@ governante: Getúlio Vargas
 periodo: vargas
 linha_fina: Chegou por uma revolução, ficou por um golpe, foi deposto pelos militares e voltou nos braços do povo. Ninguém governou a República por tanto tempo, e poucos dividem tanto o país até hoje.
 descricao: Quem foi Getúlio Vargas: de São Borja ao Catete, a ditadura do Estado Novo, os direitos trabalhistas, a volta pelo voto em 1950 e a crise de agosto de 1954.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/17_-_Get%C3%BAlio_Dorneles_Vargas_1951_derivative.jpg?width=500 | Retrato oficial de Getúlio Vargas com a faixa presidencial, em 1951 | Getúlio Vargas em 1951, de volta à Presidência pelo voto. | Presidência da República · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:17_-_Get%C3%BAlio_Dorneles_Vargas_1951_derivative.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/17-getulio-dorneles-vargas-1951-derivative.jpg | Retrato oficial de Getúlio Vargas com a faixa presidencial, em 1951 | Getúlio Vargas em 1951, de volta à Presidência pelo voto. | Presidência da República · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:17_-_Get%C3%BAlio_Dorneles_Vargas_1951_derivative.jpg)
 relacionados: revolucao-de-1930, constituicao-de-1934, estado-novo-1937, consolidacao-das-leis-do-trabalho-1943, criacao-da-petrobras-1953
 livros: getulio-lira-neto, a-invencao-do-trabalhismo, estado-novo-ideologia-e-poder, a-revolucao-de-1930-fausto, de-getulio-a-castelo, memorias-do-carcere, olga, cidadania-e-justica
 ---
@@ -20,7 +20,7 @@ Este é o perfil do personagem. Para o período em detalhe, leia o capítulo sob
 
 ## Quem foi Getúlio Dornelles Vargas
 
-![Getúlio Vargas na formatura em Direito, em 1907](https://commons.wikimedia.org/wiki/Special:FilePath/Formatura-de-Get%C3%BAlio-Vargas-1907.jpg?width=500 "Getúlio Vargas na formatura em Direito, em 1907. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Formatura-de-Get%C3%BAlio-Vargas-1907.jpg)")
+![Getúlio Vargas na formatura em Direito, em 1907](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/formatura-de-getulio-vargas-1907.jpg "Getúlio Vargas na formatura em Direito, em 1907. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Formatura-de-Get%C3%BAlio-Vargas-1907.jpg)")
 
 :::fato Getúlio Vargas em datas
 - **Nascimento:** 19 de abril de 1882, em São Borja, Rio Grande do Sul. Documentos alterados por ele mesmo traziam 1883, erro repetido até hoje.
@@ -41,7 +41,7 @@ Em julho, seu companheiro de chapa, João Pessoa, foi assassinado no Recife, por
 
 ## O ditador
 
-![Cartaz de propaganda do Estado Novo](https://commons.wikimedia.org/wiki/Special:FilePath/Propaganda_do_Estado_Novo_%28Brasil%29.jpg?width=628 "Propaganda do Estado Novo, c. 1938. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Propaganda_do_Estado_Novo_%28Brasil%29.jpg)")
+![Cartaz de propaganda do Estado Novo](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/propaganda-do-estado-novo-brasil.jpg "Propaganda do Estado Novo, c. 1938. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Propaganda_do_Estado_Novo_%28Brasil%29.jpg)")
 
 Eleito pela Assembleia Constituinte em 1934, Vargas deveria deixar o cargo em 1938. Em 10 de novembro de 1937, usou um plano comunista forjado como pretexto, fechou o Congresso, cancelou as eleições e impôs uma nova Constituição.
 
@@ -94,7 +94,7 @@ A inflação corroía os salários. Em fevereiro de 1954, o ministro do Trabalho
 
 ## Agosto de 1954
 
-![Multidão acompanha o traslado do corpo de Getúlio Vargas no Rio de Janeiro](https://commons.wikimedia.org/wiki/Special:FilePath/Traslado_do_corpo_de_Get%C3%BAlio_Vargas_do_Rio_de_Janeiro_para_o_enterro_em_S%C3%A3o_Borja.tif?width=1280 "O traslado do corpo de Getúlio Vargas para São Borja, em agosto de 1954. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Traslado_do_corpo_de_Get%C3%BAlio_Vargas_do_Rio_de_Janeiro_para_o_enterro_em_S%C3%A3o_Borja.tif)")
+![Multidão acompanha o traslado do corpo de Getúlio Vargas no Rio de Janeiro](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/traslado-do-corpo-de-getulio-vargas-do-rio-de-janeiro-para-o-enterro-em-sao-borj.jpg "O traslado do corpo de Getúlio Vargas para São Borja, em agosto de 1954. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Traslado_do_corpo_de_Get%C3%BAlio_Vargas_do_Rio_de_Janeiro_para_o_enterro_em_S%C3%A3o_Borja.tif)")
 
 Na madrugada de **5 de agosto**, pistoleiros atacaram o jornalista **Carlos Lacerda**, o mais duro adversário do presidente, na rua Tonelero, em Copacabana. Lacerda ficou ferido. O major da Aeronáutica Rubens Vaz, que o acompanhava, morreu.
 

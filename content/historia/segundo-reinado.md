@@ -2,7 +2,7 @@
 titulo: Segundo Reinado (1840–1889): o longo Império de D. Pedro II
 linha_fina: Quase meio século de monarquia constitucional, café, ferrovias e estabilidade relativa — sustentado pela escravidão até 1888. O período mais longo do Império terminou com a abolição, uma guerra devastadora no passado recente e um golpe militar.
 descricao: Segundo Reinado (1840–1889): parlamentarismo, Poder Moderador, café e ferrovias, Lei de Terras, Guerra do Paraguai, abolição gradual, crise da monarquia e Proclamação da República.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/DomPedro_II.jpg?width=1000 | Retrato de D. Pedro II | D. Pedro II, imperador do Brasil de 1831 a 1889. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DomPedro_II.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/dompedro-ii.jpg | Retrato de D. Pedro II | D. Pedro II, imperador do Brasil de 1831 a 1889. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DomPedro_II.jpg)
 ---
 
 O Segundo Reinado foi o período mais longo da monarquia brasileira. Houve expansão da economia cafeeira, construção de ferrovias e telégrafos, crescimento urbano e fortalecimento de instituições. Mas a escravidão permaneceu como base da economia até 1888, a participação política era restrita a uma pequena parcela da população e o Império enfrentou uma grande guerra e conflitos que contribuíram para sua crise final.
@@ -55,7 +55,7 @@ Com a Grã-Bretanha, além da questão do tráfico, houve a **Questão Christie*
 
 ## A Guerra do Paraguai (1864–1870)
 
-![Batalha do Avaí, pintura de Pedro Américo](https://commons.wikimedia.org/wiki/Special:FilePath/Pedro_Am%C3%A9rico_-_Batalha_do_Ava%C3%AD.jpg?width=1280 "Batalha do Avaí, de Pedro Américo (1872–1877), uma das grandes encomendas oficiais sobre a guerra. | Museu Nacional de Belas Artes · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pedro_Am%C3%A9rico_-_Batalha_do_Ava%C3%AD.jpg)")
+![Batalha do Avaí, pintura de Pedro Américo](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/pedro-americo-batalha-do-avai.jpg "Batalha do Avaí, de Pedro Américo (1872–1877), uma das grandes encomendas oficiais sobre a guerra. | Museu Nacional de Belas Artes · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pedro_Am%C3%A9rico_-_Batalha_do_Ava%C3%AD.jpg)")
 
 Em 1864, o Brasil interveio militarmente no Uruguai. O Paraguai de Francisco Solano López, que via na ação uma ameaça ao equilíbrio regional, apreendeu um navio brasileiro e invadiu o Mato Grosso e, depois, a província argentina de Corrientes e o Rio Grande do Sul. Em 1865, Brasil, Argentina e Uruguai formaram a Tríplice Aliança.
 

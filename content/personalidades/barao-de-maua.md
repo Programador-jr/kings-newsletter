@@ -6,7 +6,7 @@ vida: 1813–1889
 periodo: segundo-reinado
 linha_fina: Órfão aos cinco anos, ele fez navios, bancos, a iluminação do Rio e a primeira ferrovia do país. Depois perdeu quase tudo, e pagou os credores.
 descricao: Quem foi o Barão de Mauá: do balcão de loja ao estaleiro, a primeira ferrovia do Brasil, os bancos, o conflito com o Império e a falência de 1878.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Fragozo,_D%C3%A9barcad%C3%A8re_du_Chemin_de_Fer_Mau%C3%A1.jpg?width=500 | Estação à beira da baía, com trem e embarcação | Estação da Estrada de Ferro Mauá, em fotografia de Revert Henry Klumb (1860). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fragozo,_D%C3%A9barcad%C3%A8re_du_Chemin_de_Fer_Mau%C3%A1.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/fragozo-debarcadere-du-chemin-de-fer-maua.jpg | Estação à beira da baía, com trem e embarcação | Estação da Estrada de Ferro Mauá, em fotografia de Revert Henry Klumb (1860). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fragozo,_D%C3%A9barcad%C3%A8re_du_Chemin_de_Fer_Mau%C3%A1.jpg)
 relacionados: lei-eusebio-de-queiros-1850, inicio-da-guerra-do-paraguai-1864, lei-aurea-1888, proclamacao-da-republica-1889
 livros: formacao-economica-do-brasil, as-barbas-do-imperador, a-construcao-da-ordem, o-brasil-imperial
 ---
@@ -31,7 +31,7 @@ O patrão quebrou, e o maior credor, o escocês **Richard Carruthers**, contrato
 
 ## O homem que queria fábricas
 
-![Retrato fotográfico do Barão de Mauá sentado](https://commons.wikimedia.org/wiki/Special:FilePath/Maua_00.png?width=500 "Mauá em fotografia de Joaquim Insley Pacheco. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Maua_00.png)")
+![Retrato fotográfico do Barão de Mauá sentado](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/maua-00.jpg "Mauá em fotografia de Joaquim Insley Pacheco. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Maua_00.png)")
 
 Uma viagem à Inglaterra, em 1840, mudou seus planos: o futuro estava na indústria. Vendeu a firma de importação e comprou uma pequena fundição na **Ponta da Areia**, em Niterói. Em poucos anos, ela produzia navios, caldeiras e tubos e empregava centenas de trabalhadores.
 
@@ -73,7 +73,7 @@ Biógrafos mais simpáticos o retratam como um capitalista sufocado por uma elit
 
 ## O fim
 
-![Retrato a óleo do Visconde de Mauá com condecorações](https://commons.wikimedia.org/wiki/Special:FilePath/Irineu_evangelista_de_sousa_the_viscount_of_maua.png?width=960 "O visconde de Mauá, em pintura de Édouard Viénot, c. 1872. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Irineu_evangelista_de_sousa_the_viscount_of_maua.png)")
+![Retrato a óleo do Visconde de Mauá com condecorações](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/irineu-evangelista-de-sousa-the-viscount-of-maua.jpg "O visconde de Mauá, em pintura de Édouard Viénot, c. 1872. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Irineu_evangelista_de_sousa_the_viscount_of_maua.png)")
 
 Vendeu empresas, terras e objetos pessoais para pagar os credores e escreveu uma *Exposição* detalhando cada negócio. Recuperou o direito de atuar no comércio e voltou a trabalhar como corretor, já doente.
 

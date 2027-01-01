@@ -7,7 +7,7 @@ governante: Floriano Peixoto
 periodo: primeira-republica
 linha_fina: Calado, popular nas ruas e implacável com inimigos, ele governou sem o mandato que a Constituição previa e enfrentou duas guerras ao mesmo tempo.
 descricao: Quem foi Floriano Peixoto: a posse contestada, a Revolta da Armada, a Revolução Federalista, as execuções no Desterro e o nascimento do florianismo.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Floriano_Peixoto_%281891%29.jpg?width=960 | Retrato oficial de Floriano Peixoto em uniforme | Floriano Peixoto em retrato oficial, c. 1891. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Floriano_Peixoto_%281891%29.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/floriano-peixoto-1891.jpg | Retrato oficial de Floriano Peixoto em uniforme | Floriano Peixoto em retrato oficial, c. 1891. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Floriano_Peixoto_%281891%29.jpg)
 relacionados: proclamacao-da-republica-1889, constituicao-republicana-1891, guerra-de-canudos-1896-1897
 livros: os-militares-e-a-republica, a-formacao-das-almas, os-bestializados, messianismo-e-conflito-social
 ---
@@ -37,7 +37,7 @@ Ao mesmo tempo, ganhou as ruas: reabriu o Congresso, combateu especuladores e ba
 
 ## Duas guerras de uma vez
 
-![Ilustração de revista sobre Floriano Peixoto](https://commons.wikimedia.org/wiki/Special:FilePath/Floriano_Peixoto_na_revista_D._Quixote_1895.jpg?width=500 "Floriano na revista Don Quixote, de Angelo Agostini (1895). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Floriano_Peixoto_na_revista_D._Quixote_1895.jpg)")
+![Ilustração de revista sobre Floriano Peixoto](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/floriano-peixoto-na-revista-d-quixote-1895.jpg "Floriano na revista Don Quixote, de Angelo Agostini (1895). | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Floriano_Peixoto_na_revista_D._Quixote_1895.jpg)")
 
 Em 1893, o Rio Grande do Sul entrou em guerra civil. De um lado, os republicanos de Júlio de Castilhos, apoiados por Floriano. Do outro, os **federalistas**, que queriam limitar o poder do governo estadual. A violência foi extrema, com degolas praticadas pelos dois lados.
 

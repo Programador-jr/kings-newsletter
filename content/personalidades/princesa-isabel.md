@@ -6,8 +6,8 @@ vida: 1846–1921
 periodo: segundo-reinado
 linha_fina: Governou o Brasil três vezes sem nunca ser coroada. Assinou o fim da escravidão, perdeu o trono um ano e meio depois e morreu sem voltar ao país.
 descricao: Quem foi a Princesa Isabel: as três regências, a Lei do Ventre Livre, a Lei Áurea, a queda da monarquia, o exílio e a disputa sobre sua memória.
-imagem: /images/personalidades/princesa-isabel-regencia-1887.jpg | Cena oficial com a princesa Isabel, a família imperial e autoridades | A princesa Isabel ao assumir a regência, em 1887. Fotografia de Marc Ferrez. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acclamation_of_Princess_Isabel_1887.jpg)
-retrato: /images/personalidades/princesa-isabel.webp
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/princesa-isabel-regencia-1887.jpg | Cena oficial com a princesa Isabel, a família imperial e autoridades | A princesa Isabel ao assumir a regência, em 1887. Fotografia de Marc Ferrez. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Acclamation_of_Princess_Isabel_1887.jpg)
+retrato: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/retrato-princesa-isabel.webp
 relacionados: lei-do-ventre-livre-1871, lei-aurea-1888, proclamacao-da-republica-1889
 livros: flores-votos-e-balas, the-sacred-cause, as-barbas-do-imperador, da-senzala-a-colonia
 ---
@@ -32,7 +32,7 @@ Casou-se com um nobre francês, o **conde d'Eu**. Parte da elite temia que, com 
 
 ## Três vezes no comando
 
-![Princesa Isabel de corpo inteiro em trajes oficiais](/images/personalidades/princesa-isabel-1887.jpg "A princesa Isabel em trajes oficiais, em 1887. Fotografia de Marc Ferrez. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Princesa_Imperial_Dona_Isabel_de_Bragan%C3%A7a.jpg)")
+![Princesa Isabel de corpo inteiro em trajes oficiais](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/princesa-isabel-1887.jpg "A princesa Isabel em trajes oficiais, em 1887. Fotografia de Marc Ferrez. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Princesa_Imperial_Dona_Isabel_de_Bragan%C3%A7a.jpg)")
 
 Assumia quando o imperador viajava. Na primeira regência, aos 25 anos, assinou a **Lei do Ventre Livre**, conduzida pelo visconde do Rio Branco. Os filhos de mulheres escravizadas nasceriam livres, mas poderiam ficar sob controle dos senhores até os 21 anos.
 

@@ -6,7 +6,7 @@ vida: 1873–1932
 periodo: primeira-republica
 linha_fina: Ele contornou a Torre Eiffel, decolou com o 14-Bis diante de uma multidão e deixou que copiassem seus projetos. A disputa com os irmãos Wright é só uma parte da história.
 descricao: Quem foi Santos Dumont: da fazenda de café à Torre Eiffel, o voo do 14-Bis, a polêmica com os irmãos Wright, a doença e a morte que o governo escondeu.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/14-bis_de_Alberto_Santos_Dumont.jpg?width=1280 | O avião 14-Bis em voo baixo sobre o campo de Bagatelle, em Paris, com público ao fundo | O 14-Bis em Bagatelle, Paris, em novembro de 1906. | Fotografia de Jules Beau · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:14-bis_de_Alberto_Santos_Dumont.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/14-bis-de-alberto-santos-dumont.jpg | O avião 14-Bis em voo baixo sobre o campo de Bagatelle, em Paris, com público ao fundo | O 14-Bis em Bagatelle, Paris, em novembro de 1906. | Fotografia de Jules Beau · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:14-bis_de_Alberto_Santos_Dumont.jpg)
 relacionados: revolta-da-vacina-1904, semana-de-arte-moderna-1922, revolucao-de-1930
 livros: o-que-eu-vi-o-que-nos-veremos, wings-of-madness, brasil-uma-biografia
 ---
@@ -31,7 +31,7 @@ Depois de um acidente que o deixou com parte do corpo paralisada, o pai antecipo
 
 ## O homem que dobrou a Torre Eiffel
 
-![Dirigível de Santos Dumont contornando a Torre Eiffel em 1901](https://commons.wikimedia.org/wiki/Special:FilePath/Santos-Dumont_flight_around_the_Eiffel_Tower.jpg?width=960 "Santos Dumont em torno da Torre Eiffel, em julho de 1901, em uma das tentativas anteriores ao prêmio. | Internet Archive Book Images · sem restrições conhecidas, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Santos-Dumont_flight_around_the_Eiffel_Tower.jpg)")
+![Dirigível de Santos Dumont contornando a Torre Eiffel em 1901](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/santos-dumont-flight-around-the-eiffel-tower.jpg "Santos Dumont em torno da Torre Eiffel, em julho de 1901, em uma das tentativas anteriores ao prêmio. | Internet Archive Book Images · sem restrições conhecidas, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Santos-Dumont_flight_around_the_Eiffel_Tower.jpg)")
 
 Balões já voavam havia mais de um século, mas iam para onde o vento quisesse. O desafio era **dirigir**. Santos Dumont colocou um motor a gasolina, leve, debaixo de um balão cheio de hidrogênio, que é inflamável. Parecia loucura. Funcionou.
 
@@ -47,7 +47,7 @@ Não exatamente. Relógios de pulso já existiam, sobretudo como joia feminina. 
 
 ## 1906: o 14-Bis sai do chão
 
-![Santos Dumont em voo com o 14-Bis em 12 de novembro de 1906](https://commons.wikimedia.org/wiki/Special:FilePath/Santos_-_Nov12_1906.jpg?width=960 "O voo de 12 de novembro de 1906, em Bagatelle. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Santos_-_Nov12_1906.jpg)")
+![Santos Dumont em voo com o 14-Bis em 12 de novembro de 1906](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/santos-nov12-1906.jpg "O voo de 12 de novembro de 1906, em Bagatelle. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Santos_-_Nov12_1906.jpg)")
 
 Faltava voar com algo mais pesado que o ar. O aparelho que ele construiu foi testado primeiro preso ao balão nº 14. Por isso o nome: 14-Bis, ou "14 de novo".
 
@@ -70,7 +70,7 @@ O avião não teve um único inventor. Otto Lilienthal, Samuel Langley, os Wrigh
 
 ## A Demoiselle e a recusa da patente
 
-![Santos Dumont pilotando a Demoiselle](https://commons.wikimedia.org/wiki/Special:FilePath/Santos_Dumont_Demoiselle.jpg?width=450 "Santos Dumont na Demoiselle. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Santos_Dumont_Demoiselle.jpg)")
+![Santos Dumont pilotando a Demoiselle](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/santos-dumont-demoiselle.jpg "Santos Dumont na Demoiselle. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Santos_Dumont_Demoiselle.jpg)")
 
 Seu melhor avião veio depois. A **Demoiselle**, desenvolvida entre 1907 e 1909, era pequena, leve e rápida para a época, perto de 90 km/h. É considerada uma antecessora dos ultraleves.
 

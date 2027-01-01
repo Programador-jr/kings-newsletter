@@ -2,7 +2,7 @@
 titulo: Nova República (1985–atualidade): Constituição, Real, alternância e crises
 linha_fina: Desde 1985, o Brasil teve a democracia mais longa de sua história: uma Constituição que ampliou direitos, o fim da hiperinflação, eleições regulares com alternância no poder — e também dois impeachments, grandes escândalos de corrupção, polarização e uma tentativa de golpe julgada pelo Supremo.
 descricao: Nova República (1985–hoje): governo Sarney, Constituição de 1988, Collor e o impeachment, Plano Real, FHC, Lula, Dilma, Temer, Bolsonaro, pandemia, 8 de janeiro, reforma tributária e eleições de 2026.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Congresso_Nacional_Brasília.jpg?width=1200 | Congresso Nacional em Brasília | O Congresso Nacional, em Brasília, projeto de Oscar Niemeyer. | Domínio público, via Wikimedia Commons
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/congresso-nacional-brasilia.jpg | Congresso Nacional em Brasília | O Congresso Nacional, em Brasília, projeto de Oscar Niemeyer. | Domínio público, via Wikimedia Commons
 ---
 
 A Nova República começou com a posse de José Sarney, em 15 de março de 1985, e continua em andamento. É o mais longo período democrático da história do Brasil: desde 1989, todos os presidentes foram eleitos pelo voto direto, e o poder mudou de mãos entre partidos rivais sem ruptura do regime.

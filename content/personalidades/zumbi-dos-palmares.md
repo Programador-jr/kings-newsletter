@@ -6,7 +6,7 @@ vida: 1655–1695
 periodo: colonial
 linha_fina: Ele não deixou uma linha escrita, e quase tudo o que sabemos veio de quem queria derrotá-lo. Mesmo assim, o dia da sua morte virou feriado nacional.
 descricao: Quem foi Zumbi: a vida em Palmares, a ruptura com Ganga Zumba, a queda do quilombo em 1694, os debates entre historiadores e o feriado de 20 de novembro.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Ant%C3%B4nio_Parreiras_-_Zumbi_2.jpg?width=500 | Pintura de um guerreiro negro em pé, com uma arma nas mãos | Zumbi, de Antônio Parreiras, pintado no século XX. Não existe retrato feito em vida. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ant%C3%B4nio_Parreiras_-_Zumbi_2.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/antonio-parreiras-zumbi-2.jpg | Pintura de um guerreiro negro em pé, com uma arma nas mãos | Zumbi, de Antônio Parreiras, pintado no século XX. Não existe retrato feito em vida. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ant%C3%B4nio_Parreiras_-_Zumbi_2.jpg)
 relacionados: uniao-iberica-1580, expansao-da-mineracao-1690s, lei-aurea-1888
 livros: o-trato-dos-viventes, segredos-internos, rebeliao-escrava-no-brasil, brasil-uma-biografia
 ---
@@ -30,7 +30,7 @@ O que os papéis da época confirmam é o essencial: nas últimas décadas do s�
 
 ## O que era Palmares
 
-![Construção de madeira e palha no alto da Serra da Barriga](https://commons.wikimedia.org/wiki/Special:FilePath/Replica_da_sede_administrativa_do_Quilombo.jpg?width=1280 "Reconstituição de uma construção do quilombo, no parque da Serra da Barriga, em Alagoas. | Thalita Chargel · CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Replica_da_sede_administrativa_do_Quilombo.jpg)")
+![Construção de madeira e palha no alto da Serra da Barriga](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/replica-da-sede-administrativa-do-quilombo.jpg "Reconstituição de uma construção do quilombo, no parque da Serra da Barriga, em Alagoas. | Thalita Chargel · CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Replica_da_sede_administrativa_do_Quilombo.jpg)")
 
 Não era um esconderijo no mato. Era uma **rede de povoados** espalhada pela serra, entre os atuais estados de Alagoas e Pernambuco, formada por pessoas que fugiam dos engenhos de açúcar. Tinha roças, oficinas, comércio com vizinhos, chefes locais e uma capital fortificada, o Macaco, na Serra da Barriga.
 
@@ -62,7 +62,7 @@ Zumbi escapou e continuou lutando por mais de um ano, até ser denunciado por um
 
 ## Como o 20 de novembro virou feriado
 
-![Estátua de Zumbi dos Palmares ao ar livre](https://commons.wikimedia.org/wiki/Special:FilePath/ZumbiStatue.jpg?width=500 "Estátua de Zumbi dos Palmares. | RobSabino · CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ZumbiStatue.jpg)")
+![Estátua de Zumbi dos Palmares ao ar livre](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/zumbistatue.jpg "Estátua de Zumbi dos Palmares. | RobSabino · CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ZumbiStatue.jpg)")
 
 Durante séculos, os livros trataram Palmares como um problema resolvido. A virada começou em 1971, em Porto Alegre, quando o **Grupo Palmares**, com o poeta Oliveira Silveira, propôs celebrar o dia da morte de Zumbi em vez do 13 de maio.
 

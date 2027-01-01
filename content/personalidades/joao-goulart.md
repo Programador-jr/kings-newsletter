@@ -7,7 +7,7 @@ governante: João Goulart
 periodo: republica-1946
 linha_fina: Herdeiro de Vargas e dono de fazendas, Jango quis mexer na terra e nos salários. Assumiu pela metade, caiu sem resistir e morreu no exílio.
 descricao: Quem foi João Goulart: a crise de 1961, o parlamentarismo, as reformas de base, o comício da Central, o golpe de 1964 e a morte no exílio.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Jo%C3%A3o_Goulart_NYWTS.jpg?width=960 | Retrato fotográfico de João Goulart em 1962 | João Goulart em 1962. Fotografia de Dick DeMarsico, World Telegram. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Goulart_NYWTS.jpg)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/joao-goulart-nywts.jpg | Retrato fotográfico de João Goulart em 1962 | João Goulart em 1962. Fotografia de Dick DeMarsico, World Telegram. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Goulart_NYWTS.jpg)
 relacionados: renuncia-de-janio-quadros-1961, ruptura-institucional-1964, lei-da-anistia-1979
 livros: joao-goulart-uma-biografia, sessenta-e-quatro-anatomia-da-crise, 1964-a-conquista-do-estado, o-populismo-na-politica-brasileira
 ---
@@ -33,7 +33,7 @@ Foi eleito vice-presidente duas vezes, em 1955 e 1960. Na época, votava-se sepa
 
 ## Uma posse pela metade
 
-![João Goulart na cerimônia de posse](https://commons.wikimedia.org/wiki/Special:FilePath/Posse_de_Jo%C3%A3o_Goulart_como_Presidente_da_Rep%C3%BAblica.tif?width=960 "A posse de João Goulart, em setembro de 1961. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Posse_de_Jo%C3%A3o_Goulart_como_Presidente_da_Rep%C3%BAblica.tif)")
+![João Goulart na cerimônia de posse](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/posse-de-joao-goulart-como-presidente-da-republica.jpg "A posse de João Goulart, em setembro de 1961. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Posse_de_Jo%C3%A3o_Goulart_como_Presidente_da_Rep%C3%BAblica.tif)")
 
 Jânio Quadros renunciou em 25 de agosto de 1961. Jango estava em missão oficial na **China comunista**. Os ministros militares anunciaram que não o deixariam assumir.
 
@@ -68,7 +68,7 @@ Foi a principal justificativa do golpe. Havia radicalização à esquerda, retó
 
 ## O exílio e a dúvida
 
-![Militares carregam o caixão com os restos mortais de João Goulart](https://commons.wikimedia.org/wiki/Special:FilePath/Transporte_dos_despojos_do_ex-presidente_Jo%C3%A3o_Goulart_%2810858776605%29.jpg?width=1280 "Chegada dos restos mortais de João Goulart a Brasília, em novembro de 2013. | Ministério da Defesa · CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transporte_dos_despojos_do_ex-presidente_Jo%C3%A3o_Goulart_%2810858776605%29.jpg)")
+![Militares carregam o caixão com os restos mortais de João Goulart](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/transporte-dos-despojos-do-ex-presidente-joao-goulart-10858776605.jpg "Chegada dos restos mortais de João Goulart a Brasília, em novembro de 2013. | Ministério da Defesa · CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transporte_dos_despojos_do_ex-presidente_Jo%C3%A3o_Goulart_%2810858776605%29.jpg)")
 
 Viveu no Uruguai e na Argentina, vigiado. Morreu aos 57 anos, oficialmente de infarto, sem autópsia. A família suspeita de envenenamento, na época em que as ditaduras da região cooperavam para eliminar opositores.
 

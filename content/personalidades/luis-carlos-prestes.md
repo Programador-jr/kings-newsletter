@@ -6,7 +6,7 @@ vida: 1898–1990
 periodo: vargas
 linha_fina: Foi o Cavaleiro da Esperança antes de ser comunista. Perdeu a mulher para o nazismo e, anos depois, subiu ao palanque com quem a entregou.
 descricao: Quem foi Luís Carlos Prestes: a Coluna, o levante de 1935, Olga Benário, a prisão, o apoio a Vargas, o exílio e as controvérsias do líder comunista.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Coluna_Miguel_Costa-Prestes_chefes_revolucion%C3%A1rios.png?width=960 | Grupo de oficiais da Coluna Prestes posando para fotografia | Chefes da Coluna Miguel Costa-Prestes, em 1927. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coluna_Miguel_Costa-Prestes_chefes_revolucion%C3%A1rios.png)
+imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/coluna-miguel-costa-prestes-chefes-revolucionarios.jpg | Grupo de oficiais da Coluna Prestes posando para fotografia | Chefes da Coluna Miguel Costa-Prestes, em 1927. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coluna_Miguel_Costa-Prestes_chefes_revolucion%C3%A1rios.png)
 relacionados: revolucao-de-1930, estado-novo-1937, nova-constituicao-democratica-1946, ruptura-institucional-1964, lei-da-anistia-1979
 livros: olga, de-getulio-a-castelo, combate-nas-trevas, memorias-do-carcere
 ---
@@ -40,7 +40,7 @@ Em 1930, recusou o comando militar da revolução de Vargas. Meses depois, decla
 
 ## 1935
 
-![Prestes diante do tribunal, cercado por guardas](https://commons.wikimedia.org/wiki/Special:FilePath/Luiz_Carlos_Prestes_no_Tribunal_de_Seguran%C3%A7a,_1937.png?width=960 "Prestes no Tribunal de Segurança Nacional, em 1937. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Luiz_Carlos_Prestes_no_Tribunal_de_Seguran%C3%A7a,_1937.png)")
+![Prestes diante do tribunal, cercado por guardas](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/luiz-carlos-prestes-no-tribunal-de-seguranca-1937.jpg "Prestes no Tribunal de Segurança Nacional, em 1937. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Luiz_Carlos_Prestes_no_Tribunal_de_Seguran%C3%A7a,_1937.png)")
 
 Voltou de Moscou em segredo, no fim de 1934, com uma missão da Internacional Comunista e acompanhado de **Olga Benário**, militante alemã encarregada de sua segurança. Os dois se apaixonaram.
 
@@ -68,7 +68,7 @@ Admiradores veem no gesto de 1945 a prova de que ele punha a causa acima da dor 
 
 ## Os últimos anos
 
-![Prestes de terno em fotografia de 1959](https://commons.wikimedia.org/wiki/Special:FilePath/Bundesarchiv_Bild_183-69234-0003,_Luis_Carlos_Prestes.jpg?width=500 "Prestes em 1959. | Erich Schutt, Bundesarchiv · CC BY-SA 3.0 DE, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-69234-0003,_Luis_Carlos_Prestes.jpg)")
+![Prestes de terno em fotografia de 1959](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/bundesarchiv-bild-183-69234-0003-luis-carlos-prestes.jpg "Prestes em 1959. | Erich Schutt, Bundesarchiv · CC BY-SA 3.0 DE, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-69234-0003,_Luis_Carlos_Prestes.jpg)")
 
 Depois do golpe de 1964, voltou à clandestinidade. Foi contra a luta armada, e por isso perdeu militantes para grupos mais radicais. Exilou-se em Moscou nos anos 1970 e voltou com a anistia, em 1979.
 
