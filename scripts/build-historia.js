@@ -597,7 +597,7 @@ function renderPage(page, pages, pagesBySlug) {
   const fullTitle = titleText + " | King's Newsletter";
   const description = trimDescription(page.description);
   const imageSpec = page.image ? page.image.split('|')[0].trim() : '';
-  const ogImage = imageSpec || SITE + '/assets/og-image.png';
+  const ogImage = imageSpec ? new URL(imageSpec, SITE).href : SITE + '/assets/og-image.png';
   const kindLabel = { periodo: 'Período', marco: 'Marco histórico', artigo: 'Artigo aprofundado', personalidade: page.role }[page.kind];
   const minutes = readingMinutes(plainText(page.body));
   const toc = page.toc.length > 2

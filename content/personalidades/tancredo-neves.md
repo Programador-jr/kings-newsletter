@@ -6,7 +6,7 @@ vida: 1910–1985
 periodo: nova-republica
 linha_fina: Sobreviveu a todas as crises da República em meio século de política. Adoeceu na única noite em que não podia: a véspera da posse.
 descricao: Quem foi Tancredo Neves: ministro de Vargas, primeiro-ministro, líder da transição, eleito presidente em 1985 e morto antes de tomar posse.
-imagem: https://commons.wikimedia.org/wiki/Special:FilePath/Tancredo_Neves_toma_posse_%284976953811%29.jpg?width=1280 | Tancredo Neves discursa no plenário da Câmara ao lado de José Sarney | Tancredo discursa na Câmara em janeiro de 1985, ao lado do vice, José Sarney. Fotografia de Célio Azevedo. | Célio Azevedo, Senado Federal · CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tancredo_Neves_toma_posse_%284976953811%29.jpg)
+imagem: /images/personalidades/tancredo-sarney-1985.jpg | Tancredo Neves discursa no plenário da Câmara ao lado de José Sarney | Tancredo discursa na Câmara em janeiro de 1985, ao lado do vice, José Sarney. Fotografia de Célio Azevedo. | Célio Azevedo, Senado Federal · CC BY 2.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tancredo_Neves_toma_posse_%284976953811%29.jpg)
 retrato: /images/personalidades/tancredo-neves.webp
 relacionados: renuncia-de-janio-quadros-1961, ruptura-institucional-1964, diretas-ja-1983-1984, transicao-para-o-governo-civil-1985
 livros: de-castelo-a-tancredo, estado-e-oposicao-no-brasil, ditadura-e-democracia-no-brasil, cidadania-no-brasil
@@ -30,7 +30,7 @@ Advogado, começou como vereador em 1935. Falava baixo, ouvia muito e evitava br
 
 ## Sempre perto do incêndio
 
-![João Goulart e Tancredo Neves em cerimônia de posse](https://commons.wikimedia.org/wiki/Special:FilePath/Presidente_Jo%C3%A3o_Goulart_na_posse_de_Tancredo_Neves_como_Primeiro-Ministro.tif?width=1280 "João Goulart na posse de Tancredo como primeiro-ministro, em 1961. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidente_Jo%C3%A3o_Goulart_na_posse_de_Tancredo_Neves_como_Primeiro-Ministro.tif)")
+![João Goulart e Tancredo Neves em cerimônia de posse](/images/personalidades/tancredo-goulart-1961.jpg "João Goulart na posse de Tancredo como primeiro-ministro, em 1961. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Presidente_Jo%C3%A3o_Goulart_na_posse_de_Tancredo_Neves_como_Primeiro-Ministro.tif)")
 
 Poucos políticos estiveram em tantas crises:
 
@@ -65,7 +65,7 @@ Seguiram-se **sete cirurgias** e 38 dias de boletins médicos, transmitidos ao v
 
 ## O que ele teria feito?
 
-![Retrato de Tancredo Neves quando senador](https://commons.wikimedia.org/wiki/Special:FilePath/Senador_Tancredo_Neves.jpg?width=960 "Tancredo Neves quando senador. | Agência Senado, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Senador_Tancredo_Neves.jpg)")
+![Retrato de Tancredo Neves quando senador](/images/personalidades/tancredo-senador.jpg "Tancredo Neves quando senador. | Agência Senado, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Senador_Tancredo_Neves.jpg)")
 
 Tancredo prometia uma nova Constituição, e ela veio em 1988. Sobre economia, dera sinais de cautela com os gastos. O resto é imaginação, e a imaginação costuma ser generosa com quem não teve de governar. Quem enfrentou a inflação e o desgaste foi Sarney.
 
