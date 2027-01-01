@@ -36,6 +36,7 @@
 
   const acspMeter = new LiveMeter(document.getElementById('meter-acsp'), { onRender: value => updateLiveYear(value) });
   const orgMeter = new LiveMeter(document.getElementById('meter-org'));
+  const orgNote = document.getElementById('meter-org-note');
   let lastTopRefresh = 0;
   let currentYearTotal = null;
 
@@ -53,10 +54,14 @@
 
   const refreshTopMeters = async () => {
     lastTopRefresh = Date.now();
-    const [acsp] = await Promise.all([
+    const [acsp, org] = await Promise.all([
       loadTopMeter(acspMeter, { fonte: 'acsp' }),
       loadTopMeter(orgMeter, { fonte: 'org' })
     ]);
+    // Virada do ano: a fonte federal demora a abrir o contador do ano novo.
+    const waiting = Boolean(org && !org.emAndamento);
+    orgNote.hidden = !waiting;
+    if (waiting) orgNote.textContent = `Estimativa até 31/12/${org.periodo.ano}. A fonte ainda não abriu o contador de ${org.periodo.ano + 1}.`;
     if (acsp) {
       currentYearTotal = acsp;
       renderHistory();
@@ -233,7 +238,9 @@
     const rate = Number(data.incrementoPorSegundo) || 0;
     const reference = Date.parse(data.referencia);
     if (!rate || !Number.isFinite(reference)) return null;
-    const { end } = yearBounds(data.periodo.ano);
+    const { start, end } = yearBounds(data.periodo.ano);
+    // No começo do ano, poucos dias multiplicados por 365 dariam um total enganoso.
+    if ((reference - start) / (end - start) < 0.25) return null;
     return Number(data.valor) + rate * Math.max(0, (end - reference) / 1000);
   };
 
@@ -352,7 +359,7 @@
     if (liveRefs) {
       const note = document.createElement('p');
       note.className = 'tax-history-note';
-      note.textContent = `* ${currentYearTotal.periodo.ano}: acumulado parcial, atualizado ao vivo com o contador da ACSP. A área tracejada é uma projeção linear até o fim do ano, não um dado oficial.`;
+      note.textContent = `* ${currentYearTotal.periodo.ano}: acumulado parcial, atualizado ao vivo com o contador da ACSP.${projection ? ' A área tracejada é uma projeção linear até o fim do ano, não um dado oficial.' : ''}`;
       nodes.push(note);
     }
     historyEl.replaceChildren(...nodes);

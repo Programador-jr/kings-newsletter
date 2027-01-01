@@ -69,6 +69,28 @@ test('treats an ACSP zero counter as missing data', () => {
   );
 });
 
+test('keeps the ACSP counter running on January 1st, when nothing accumulated until midnight', () => {
+  const counter = normalizeAcspCounter({
+    Valor: 0, Incremento: 171156.8, Data: '2027-01-01T00:01:40', Midnight: '2027-01-01T00:00:00'
+  });
+  assert.equal(counter.valor, 17115680);
+  assert.equal(counter.incrementoPorSegundo, 171156.8);
+});
+
+test('stops the impostometro.org counter at year end until the source opens the new year', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-01T18:00:00Z') });
+  t.mock.method(globalThis, 'fetch', async () => ({ ok: true, status: 200, headers: new Headers(), text: async () => ORG_HTML }));
+  const response = createResponse();
+  await handler({ query: { fonte: 'org' } }, response);
+
+  const seconds = (Date.parse('2027-01-01T03:00:00Z') - Date.parse('2026-03-01T03:00:00Z')) / 1000;
+  assert.equal(response.body.valor, 547900000000 + seconds * 91800);
+  assert.equal(response.body.periodo.ano, 2026);
+  assert.equal(response.body.emAndamento, false);
+  assert.equal(response.body.incrementoPorSegundo, 0);
+  assert.doesNotMatch(response.headers['Cache-Control'], /s-maxage=43200/);
+});
+
 test('extracts and projects the impostometro.org inline counter', () => {
   const now = Date.parse('2026-03-01T03:00:10Z');
   const counter = parseOrgCounter(ORG_HTML, now);
@@ -201,6 +223,7 @@ test('serves the last good counter as stale when the network fails', async t => 
 });
 
 test('serves the impostometro.org counter and reuses the in-memory cache', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-11-08T12:00:00Z') });
   const fetchMock = t.mock.method(globalThis, 'fetch', async () => ({ ok: true, status: 200, headers: new Headers(), text: async () => ORG_HTML }));
 
   const first = createResponse();

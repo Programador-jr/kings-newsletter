@@ -44,7 +44,7 @@ O **Plano de Metas** listava objetivos em energia, transporte, alimentação, in
 
 O caminho foi aberto ao capital estrangeiro e à emissão de moeda. Funcionou rápido, com efeitos colaterais:
 
-- inflação em alta, que passou de 40% no fim da década, dependendo do índice;
+- inflação em alta, que chegou perto de 40% em 1959;
 - dívida externa maior;
 - ferrovias deixadas de lado em favor do automóvel;
 - educação e agricultura muito abaixo do prometido.
