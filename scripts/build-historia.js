@@ -15,7 +15,7 @@
 //
 // Personalidades ficam fora da linha do tempo: cada .md vira uma página em
 // /personalidades-historicas/<slug>, e a página /personalidades-historicas
-// reúne os perfis e as fichas do catálogo político (HISTORICAL_FIGURES).
+// reúne os perfis. Os retratos vêm do catálogo político.
 //
 // As sugestões de leitura só andam para a frente: um marco ou período nunca
 // indica, como próxima leitura, algo que aconteceu antes dele.
@@ -71,20 +71,6 @@ const SOURCE_IDS = {
   'regime-militar': ['archive', 'cpdoc', 'cnv', 'planalto'],
   'nova-republica': ['cpdoc', 'library', 'anPresidents', 'tse', 'senate', 'chamber', 'planalto']
 };
-// Brasileiros históricos que já têm ficha no catálogo político, por época.
-const HISTORICAL_FIGURES = [
-  { era: 'Colônia', ids: ['zumbi-dos-palmares', 'tiradentes'] },
-  { era: 'Império', ids: ['jose-bonifacio', 'dom-pedro-i', 'barao-de-maua', 'machado-de-assis'] },
-  {
-    era: 'República',
-    ids: [
-      'deodoro-da-fonseca', 'floriano-peixoto', 'rui-barbosa', 'santos-dumont', 'getulio-vargas', 'bertha-lutz',
-      'carlota-pereira', 'luis-carlos-prestes', 'juscelino-kubitschek', 'carlos-lacerda', 'joao-goulart', 'castelo-branco'
-    ]
-  }
-];
-// Datas que o catálogo ainda não traz.
-const FIGURE_YEARS = { 'bertha-lutz': '1894–1976', 'carlota-pereira': '1892–1982' };
 const DIFFICULTY = { introdutorio: 'Introdutório', intermediario: 'Intermediário', avancado: 'Avançado' };
 
 // ---------------------------------------------------------------- utilidades
@@ -655,11 +641,11 @@ ${page.body}
   });
 }
 
-// /personalidades-historicas: perfis completos primeiro, depois as fichas que já existem no catálogo.
+// /personalidades-historicas reúne os perfis completos, em ordem de nascimento.
 function renderPeopleHub(pages) {
   const url = SITE + PEOPLE_PATH;
   const title = 'Personalidades históricas do Brasil';
-  const description = 'Quem foram as pessoas que marcaram a História do Brasil: perfis aprofundados, com fatos separados de interpretações, e fichas com retrato por época.';
+  const description = 'Quem foram as pessoas que marcaram a História do Brasil: perfis aprofundados, com fatos separados de interpretações e leituras para continuar.';
   const profiles = pages.filter(page => page.kind === 'personalidade')
     .sort((a, b) => parseInt(a.year, 10) - parseInt(b.year, 10));
   const figures = new Map(JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8')).profiles.figures.map(item => [item.id, item]));
@@ -671,19 +657,6 @@ function renderPeopleHub(pages) {
       '<strong>' + escapeHtml(page.shortTitle) + '</strong><span class="person-profile-title">' + escapeHtml(page.title) + '</span>' +
       '<span class="person-profile-cta">' + readingMinutes(plainText(page.body)) + ' min de leitura <i class="fas fa-arrow-right" aria-hidden="true"></i></span></span></a>';
   }).join('');
-  // Quem já tem perfil completo não repete na lista de fichas.
-  const profiled = new Set(profiles.map(page => page.slug));
-  const groups = HISTORICAL_FIGURES.map(({ era, ids }) => ({ era, ids: ids.filter(id => !profiled.has(id)) })).filter(group => group.ids.length).map(({ era, ids }) =>
-    '<h3 class="person-era">' + escapeHtml(era) + '</h3><div class="person-grid">' + ids.map(id => {
-      const figure = figures.get(id);
-      if (!figure) throw new Error(`personalidade histórica sem ficha no catálogo: ${id}`);
-      return { id, figure, years: figure.periodo || FIGURE_YEARS[id] || '' };
-    }).sort((a, b) => parseInt(a.years, 10) - parseInt(b.years, 10)).map(({ id, figure, years }) => {
-      return '<a class="person-card" href="/personalidades#' + escapeHtml(id) + '">' +
-        '<img src="' + escapeHtml(MEDIA_BASE + figure.imagePath) + '" alt="" width="300" height="400" loading="lazy" decoding="async">' +
-        '<strong>' + escapeHtml(figure.nome) + '</strong><span>' + escapeHtml(String(figure.papel).replace(/^Brasil · (.)/, (_, first) => first.toUpperCase())) + '</span>' +
-        (years ? '<small>' + escapeHtml(years) + '</small>' : '') + '</a>';
-    }).join('') + '</div>').join('\n        ');
   const main = `    <main id="main" tabindex="-1">
       <section class="page-hero">
         <span class="eyebrow">Personalidades históricas</span>
@@ -693,10 +666,6 @@ function renderPeopleHub(pages) {
       <section class="story-section" id="perfis" aria-labelledby="perfis-title">
         <div class="story-section-heading"><span class="eyebrow">Leitura aprofundada</span><h2 id="perfis-title">Perfis completos</h2></div>
         <div class="person-profile-list">${profileCards}</div>
-      </section>
-      <section class="story-section" id="fichas" aria-labelledby="fichas-title">
-        <div class="story-section-heading"><span class="eyebrow">Por época</span><h2 id="fichas-title">Fichas para consulta</h2><p>Retrato, resumo da trajetória e posição nos 12 eixos. As fichas abrem no <a class="text-link" href="/personalidades">catálogo de personalidades</a>.</p></div>
-        ${groups}
       </section>
 `;
   return renderShell({
@@ -790,6 +759,6 @@ function main() {
   console.log(`${pages.length} páginas geradas (${stale.length} alteradas, ${orphans.length} removidas).`);
 }
 
-module.exports = { build, pageFile, pagePath, HISTORICAL_FIGURES, renderMarkdown, parseFrontmatter };
+module.exports = { build, pageFile, pagePath, renderMarkdown, parseFrontmatter };
 
 if (require.main === module) main();
