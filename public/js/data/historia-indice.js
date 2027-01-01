@@ -529,6 +529,55 @@
       "tipo": "marco",
       "periodo": "nova-republica"
     },
+    "barao-de-maua": {
+      "titulo": "Barão de Mauá",
+      "ano": "1813–1889",
+      "tipo": "personalidade",
+      "periodo": "segundo-reinado",
+      "caminho": "/personalidades-historicas/barao-de-maua"
+    },
+    "bertha-lutz": {
+      "titulo": "Bertha Lutz",
+      "ano": "1894–1976",
+      "tipo": "personalidade",
+      "periodo": "vargas",
+      "caminho": "/personalidades-historicas/bertha-lutz"
+    },
+    "carlos-lacerda": {
+      "titulo": "Carlos Lacerda",
+      "ano": "1914–1977",
+      "tipo": "personalidade",
+      "periodo": "republica-1946",
+      "caminho": "/personalidades-historicas/carlos-lacerda"
+    },
+    "carlota-pereira": {
+      "titulo": "Carlota Pereira de Queirós",
+      "ano": "1892–1982",
+      "tipo": "personalidade",
+      "periodo": "vargas",
+      "caminho": "/personalidades-historicas/carlota-pereira"
+    },
+    "castelo-branco": {
+      "titulo": "Castelo Branco",
+      "ano": "1897–1967",
+      "tipo": "personalidade",
+      "periodo": "regime-militar",
+      "caminho": "/personalidades-historicas/castelo-branco"
+    },
+    "deodoro-da-fonseca": {
+      "titulo": "Deodoro da Fonseca",
+      "ano": "1827–1892",
+      "tipo": "personalidade",
+      "periodo": "primeira-republica",
+      "caminho": "/personalidades-historicas/deodoro-da-fonseca"
+    },
+    "dom-pedro-i": {
+      "titulo": "Dom Pedro I",
+      "ano": "1798–1834",
+      "tipo": "personalidade",
+      "periodo": "primeiro-reinado",
+      "caminho": "/personalidades-historicas/dom-pedro-i"
+    },
     "dom-pedro-ii": {
       "titulo": "Dom Pedro II",
       "ano": "1825–1891",
@@ -536,12 +585,61 @@
       "periodo": "segundo-reinado",
       "caminho": "/personalidades-historicas/dom-pedro-ii"
     },
+    "floriano-peixoto": {
+      "titulo": "Floriano Peixoto",
+      "ano": "1839–1895",
+      "tipo": "personalidade",
+      "periodo": "primeira-republica",
+      "caminho": "/personalidades-historicas/floriano-peixoto"
+    },
     "getulio-vargas": {
       "titulo": "Getúlio Vargas",
       "ano": "1882–1954",
       "tipo": "personalidade",
       "periodo": "vargas",
       "caminho": "/personalidades-historicas/getulio-vargas"
+    },
+    "joao-goulart": {
+      "titulo": "João Goulart",
+      "ano": "1919–1976",
+      "tipo": "personalidade",
+      "periodo": "republica-1946",
+      "caminho": "/personalidades-historicas/joao-goulart"
+    },
+    "jose-bonifacio": {
+      "titulo": "José Bonifácio",
+      "ano": "1763–1838",
+      "tipo": "personalidade",
+      "periodo": "primeiro-reinado",
+      "caminho": "/personalidades-historicas/jose-bonifacio"
+    },
+    "juscelino-kubitschek": {
+      "titulo": "Juscelino Kubitschek",
+      "ano": "1902–1976",
+      "tipo": "personalidade",
+      "periodo": "republica-1946",
+      "caminho": "/personalidades-historicas/juscelino-kubitschek"
+    },
+    "luis-carlos-prestes": {
+      "titulo": "Luís Carlos Prestes",
+      "ano": "1898–1990",
+      "tipo": "personalidade",
+      "periodo": "vargas",
+      "caminho": "/personalidades-historicas/luis-carlos-prestes"
+    },
+    "machado-de-assis": {
+      "titulo": "Machado de Assis",
+      "ano": "1839–1908",
+      "tipo": "personalidade",
+      "periodo": "segundo-reinado",
+      "caminho": "/personalidades-historicas/machado-de-assis"
+    },
+    "rui-barbosa": {
+      "titulo": "Rui Barbosa",
+      "ano": "1849–1923",
+      "tipo": "personalidade",
+      "periodo": "primeira-republica",
+      "caminho": "/personalidades-historicas/rui-barbosa"
     },
     "santos-dumont": {
       "titulo": "Santos Dumont",
@@ -556,6 +654,13 @@
       "tipo": "personalidade",
       "periodo": "colonial",
       "caminho": "/personalidades-historicas/tiradentes"
+    },
+    "zumbi-dos-palmares": {
+      "titulo": "Zumbi dos Palmares",
+      "ano": "1655–1695",
+      "tipo": "personalidade",
+      "periodo": "colonial",
+      "caminho": "/personalidades-historicas/zumbi-dos-palmares"
     }
   };
 })(typeof globalThis !== "undefined" ? globalThis : this);

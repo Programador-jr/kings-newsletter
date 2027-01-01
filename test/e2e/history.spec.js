@@ -66,7 +66,8 @@ test('historical figures have their own section, and the old address still works
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/personalidades-historicas');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  await expect(page.locator('.person-profile')).toHaveCount(4);
+  expect(await page.locator('.person-profile').count()).toBeGreaterThanOrEqual(19);
+  await expect(page.locator('.person-eras a')).toHaveText(['Colônia', 'Império', 'República']);
   await page.locator('.person-profile[href$="/dom-pedro-ii"]').click();
   await expect(page).toHaveURL(/\/personalidades-historicas\/dom-pedro-ii$/);
   await expect(page.locator('.story-breadcrumb a')).toHaveAttribute('href', '/personalidades-historicas');
