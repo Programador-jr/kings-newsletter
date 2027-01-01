@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const fs = require('node:fs');
 const path = require('node:path');
-const { build, pageFile, pagePath, HISTORICAL_FIGURES, renderMarkdown, parseFrontmatter } = require('../scripts/build-historia');
+const { build, pageFile, pagePath, renderMarkdown, parseFrontmatter } = require('../scripts/build-historia');
 const HistoriaData = require('../public/js/data/historia-data');
 const { livros, areas } = require('../public/js/data/livros-historia');
 
@@ -73,9 +73,8 @@ test('historical figures live outside the timeline and the old address redirects
   assert.ok(people.some((page) => page.slug === 'dom-pedro-ii'));
   const hub = files.get(path.join(ROOT, 'public', 'personalidades-historicas.html'));
   people.forEach((page) => assert.ok(hub.includes(`href="${pagePath(page)}"`), `${page.slug} fora da página de personalidades`));
-  const profiled = new Set(people.map((page) => page.slug));
-  HISTORICAL_FIGURES.flatMap((group) => group.ids).forEach((id) =>
-    assert.equal(hub.includes(`href="/personalidades#${id}"`), !profiled.has(id), `${id}: ou perfil completo, ou ficha`));
+  // A página reúne só perfis próprios, sem fichas dos 12 eixos.
+  assert.doesNotMatch(hub.match(/<main[\s\S]*<\/main>/)[0], /\/personalidades["#]|12 eixos/);
   // Blocos da página de história: links apontam para páginas que existem.
   const paths = new Set(pages.map(pagePath));
   const historia = fs.readFileSync(path.join(ROOT, 'public', 'historia.html'), 'utf8');
