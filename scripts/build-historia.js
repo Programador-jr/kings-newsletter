@@ -649,24 +649,31 @@ function renderPeopleHub(pages) {
   const profiles = pages.filter(page => page.kind === 'personalidade')
     .sort((a, b) => parseInt(a.year, 10) - parseInt(b.year, 10));
   const figures = new Map(JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8')).profiles.figures.map(item => [item.id, item]));
-  const profileCards = profiles.map(page => {
+  const profileCard = page => {
     const portrait = figures.get(page.slug)?.imagePath;
     return '<a class="person-profile" href="' + escapeHtml(pagePath(page)) + '">' +
-      (portrait ? '<img src="' + escapeHtml(MEDIA_BASE + portrait) + '" alt="Retrato de ' + escapeHtml(page.shortTitle) + '" width="300" height="400" decoding="async">' : '') +
+      (portrait ? '<img src="' + escapeHtml(MEDIA_BASE + portrait) + '" alt="Retrato de ' + escapeHtml(page.shortTitle) + '" width="300" height="400" loading="lazy" decoding="async">' : '') +
       '<span class="person-profile-body"><span class="eyebrow">' + escapeHtml(page.role) + ' · ' + escapeHtml(page.year) + '</span>' +
       '<strong>' + escapeHtml(page.shortTitle) + '</strong><span class="person-profile-title">' + escapeHtml(page.title) + '</span>' +
       '<span class="person-profile-cta">' + readingMinutes(plainText(page.body)) + ' min de leitura <i class="fas fa-arrow-right" aria-hidden="true"></i></span></span></a>';
-  }).join('');
+  };
+  const eras = [...new Set(periods.map(period => period.era))]
+    .map(era => ({ era, id: slugify(era), people: profiles.filter(page => page.period.era === era) }))
+    .filter(group => group.people.length);
+  const sections = eras.map(({ era, id, people }) =>
+    '<section class="story-section" id="' + id + '" aria-labelledby="' + id + '-title">' +
+    '<div class="story-section-heading"><span class="eyebrow">' + people.length + (people.length === 1 ? ' perfil' : ' perfis') + '</span><h2 id="' + id + '-title">' + escapeHtml(era) + '</h2></div>' +
+    '<div class="person-profile-list">' + people.map(profileCard).join('') + '</div></section>'
+  ).join('\n      ');
+  const eraLinks = '<nav class="person-eras" aria-label="Épocas">' + eras.map(({ era, id }) => '<a href="#' + id + '">' + escapeHtml(era) + '</a>').join('') + '</nav>';
   const main = `    <main id="main" tabindex="-1">
       <section class="page-hero">
         <span class="eyebrow">Personalidades históricas</span>
         <h1>As pessoas por trás da História do Brasil.</h1>
         <p>Quem foram, o que fizeram e por que ainda são discutidas. Cada perfil separa fatos documentados de interpretações. Para acompanhar os acontecimentos em ordem, siga a <a class="text-link" href="/historia">linha do tempo</a>.</p>
+        ${eraLinks}
       </section>
-      <section class="story-section" id="perfis" aria-labelledby="perfis-title">
-        <div class="story-section-heading"><span class="eyebrow">Leitura aprofundada</span><h2 id="perfis-title">Perfis completos</h2></div>
-        <div class="person-profile-list">${profileCards}</div>
-      </section>
+      ${sections}
 `;
   return renderShell({
     url, description, main, kind: 'personalidades', ogType: 'website',

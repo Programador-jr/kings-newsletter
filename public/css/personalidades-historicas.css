@@ -1,14 +1,45 @@
 /* PERSONALIDADES HISTÓRICAS — página gerada por scripts/build-historia.js.
    As páginas de cada perfil usam historia-artigo.css. */
 
+.person-eras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.person-eras a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.person-eras a:hover,
+.person-eras a:focus-visible {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.story-section[id] {
+  scroll-margin-top: 5rem;
+}
+
 .person-profile-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
   gap: 1rem;
 }
 
 .person-profile {
   display: grid;
-  grid-template-columns: clamp(7rem, 22vw, 12rem) minmax(0, 1fr);
+  grid-template-columns: clamp(7rem, 22vw, 10rem) minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--card-border));
   border-radius: var(--radius-card);
@@ -38,7 +69,7 @@
 
 .person-profile strong {
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
   line-height: 1.15;
 }
 
