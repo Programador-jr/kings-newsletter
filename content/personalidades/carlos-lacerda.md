@@ -50,7 +50,7 @@ Quando a capital foi para Brasília, a cidade virou o estado da **Guanabara**, e
 
 ### O outro lado das obras
 
-Seu governo **removeu favelas à força** e levou moradores para conjuntos distantes, como Vila Kennedy e Cidade de Deus. Até 1965, cerca de 30 mil pessoas foram removidas, e a política continuou depois dele: de 1963 a 1975, passaram de 175 mil no Rio. Famílias perderam vizinhos, trabalho e horas de transporte por dia.
+Seu governo **removeu favelas à força** e levou moradores para conjuntos distantes, como Vila Kennedy e Cidade de Deus. Até 1965, cerca de 30 mil pessoas foram removidas. A política continuou nos governos seguintes: de 1963 a 1975, mais de 175 mil moradores de favelas foram removidos no Rio. Famílias perderam vizinhos, trabalho e horas de transporte por dia.
 
 Houve ainda o escândalo dos **mendigos**: entre outubro de 1962 e janeiro de 1963, agentes do serviço estadual que recolhia pessoas das ruas atiraram cerca de vinte delas nos rios da Guarda e Guandu. Ao menos nove morreram. Uma sobrevivente nadou até a margem e denunciou o crime à imprensa. Cinco agentes acabaram condenados pelo júri, entre 1967 e 1970. Lacerda negou ter conhecimento, e não se provou ordem dele, mas a marca ficou no governo.
 

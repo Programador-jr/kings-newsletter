@@ -74,7 +74,7 @@ Tiradentes foi interrogado onze vezes ao longo do processo. No começo, negou. E
 
 ![Página manuscrita da sentença de 18 de abril de 1792](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/sentenca-proferida-contra-os-reus-do-levante-e-conjuracao-de-minas-gerais-autos.jpg "Sentença contra os réus da conjuração, de 18 de abril de 1792. | Autos da Devassa · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Senten%C3%A7a_proferida_contra_os_r%C3%A9us_do_levante_e_conjura%C3%A7%C3%A3o_de_Minas_Gerais._Autos_da_Devassa_da_Conjura%C3%A7%C3%A3o_Mineira.jpg)")
 
-O processo durou quase três anos. Em 18 de abril de 1792, onze réus foram condenados à morte na forca. Cláudio Manuel da Costa, que já havia morrido, teve a memória declarada infame. Logo depois veio o anúncio da clemência da rainha D. Maria I: **dez dos onze** tiveram a pena trocada pelo degredo na África.
+O processo durou quase três anos. Em 18 de abril de 1792, onze réus vivos foram condenados à morte na forca. Cláudio Manuel da Costa, que havia morrido na prisão, não estava entre eles: a sentença declarou infame a sua memória. Logo depois veio o anúncio da clemência da rainha D. Maria I: **dez dos onze** tiveram a pena trocada pelo degredo na África.
 
 Só um ficou de fora.
 

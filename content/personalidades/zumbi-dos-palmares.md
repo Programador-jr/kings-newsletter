@@ -53,7 +53,7 @@ Em 1678, depois de ataques violentos, o chefe **Ganga Zumba** aceitou um acordo 
 
 Para muita gente, aquilo significava salvar alguns e entregar os demais. Zumbi rompeu com o acordo. Ganga Zumba morreu pouco depois, provavelmente envenenado, e Zumbi assumiu o comando.
 
-A guerra durou mais dezessete anos.
+A guerra seguiu até 1695, dezessete anos depois do acordo.
 
 ## A queda
 
