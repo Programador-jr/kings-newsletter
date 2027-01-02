@@ -43,6 +43,8 @@ const SITE = 'https://kingsnewsletter.com';
 const SITEMAP_START = '  <!-- historia:start -->';
 const SITEMAP_END = '  <!-- historia:end -->';
 const LASTMOD = '2026-12-31';
+// Um perfil pode informar `atualizado: AAAA-MM-DD` quando o texto muda depois de LASTMOD.
+const modifiedOf = page => (page.updated && page.updated > LASTMOD ? page.updated : LASTMOD);
 const UPCOMING_LIMIT = 3;
 
 const { periods, chapters, milestoneEntries } = HistoriaData;
@@ -337,6 +339,7 @@ function buildPages() {
       role: meta.papel,
       portrait: meta.retrato,
       leaderName: meta.governante,
+      updated: meta.atualizado,
       year: meta.vida,
       period,
       lead: meta.linha_fina,
@@ -451,10 +454,16 @@ function booksSection(page) {
       (book.capa ? '<img src="' + escapeHtml(capaLivro(book)) + '" alt="" loading="lazy" decoding="async" width="180" height="270">' : '') + '<span>' + escapeHtml(book.ano) + '</span><strong>' + escapeHtml(book.titulo) + '</strong><small>' + escapeHtml(book.autor) + '</small></div>' +
       '<div class="story-book-body"><span class="story-book-meta">' + escapeHtml(areaLabel(book.area)) + ' · ' + escapeHtml(DIFFICULTY[book.dificuldade] || '') + '</span>' +
       '<p>' + escapeHtml(book.porque) + '</p>' +
-      '<div class="story-book-actions"><a href="/livros#' + encodeURIComponent(book.id) + '">Ficha do livro</a><a href="' + escapeHtml(book.link) + '" target="_blank" rel="noopener noreferrer">Open Library <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></div>' +
+      '<div class="story-book-actions"><a href="/livros#' + encodeURIComponent(book.id) + '">Ficha do livro</a><a href="' + escapeHtml(book.link) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(bookLinkLabel(book.link)) + ' <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div></div>' +
       '</article>'
     ).join('') + '</div>' +
     '<a class="story-more-books" href="/livros">Ver toda a biblioteca <i class="fas fa-arrow-right" aria-hidden="true"></i></a></section>';
+}
+
+// O botão externo diz para onde leva: a busca da Open Library ou o site do próprio documento.
+function bookLinkLabel(link) {
+  const host = (() => { try { return new URL(link).hostname; } catch { return ''; } })();
+  return host === 'openlibrary.org' || host.endsWith('.openlibrary.org') ? 'Open Library' : 'Site oficial';
 }
 
 function sourcesSection(page) {
@@ -500,7 +509,7 @@ function jsonLd(page, url, description, image) {
         author: { '@type': 'Organization', name: "King's Newsletter", url: SITE + '/' },
         publisher: { '@id': SITE + '/#organization' },
         isPartOf: { '@id': SITE + (page.kind === 'personalidade' ? PEOPLE_PATH : '/historia') + '#webpage' },
-        dateModified: LASTMOD,
+        dateModified: modifiedOf(page),
         isAccessibleForFree: true
       },
       {
@@ -569,7 +578,7 @@ function renderShell({ url, fullTitle, description, ogImage, ogImageAlt = "King'
         <div class="header-nav-actions"><button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menu de navegação" aria-controls="site-sidebar" aria-expanded="false" title="Abrir menu"><span class="hamburger-icon" aria-hidden="true"><span></span><span></span><span></span></span></button></div>
       </nav>
     </header>
-    <aside class="site-sidebar" id="site-sidebar" aria-label="Navegação principal" aria-hidden="true">
+    <aside class="site-sidebar" id="site-sidebar" aria-label="Menu lateral" aria-hidden="true">
       <div class="site-sidebar-header"><div><span class="eyebrow">King's Newsletter</span><strong>Navegação</strong></div><button class="site-sidebar-close" id="site-sidebar-close" type="button" aria-label="Fechar navegação"><i class="fas fa-xmark" aria-hidden="true"></i></button></div>
       <nav class="site-sidebar-nav" aria-label="Páginas principais"></nav>
       <div class="site-sidebar-preferences"><span class="site-sidebar-label">Preferências</span><button class="sidebar-theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema escuro" title="Ativar tema escuro" aria-pressed="false"><span class="theme-switch-track" aria-hidden="true"><i class="fas fa-moon" id="theme-icon"></i></span><span>Tema</span></button></div>
@@ -686,7 +695,7 @@ function renderPeopleHub(pages) {
     structuredData: JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'CollectionPage', '@id': url + '#webpage', url, name: title, description, inLanguage: 'pt-BR', dateModified: LASTMOD },
+        { '@type': 'CollectionPage', '@id': url + '#webpage', url, name: title, description, inLanguage: 'pt-BR', dateModified: peopleModified(pages) },
         {
           '@type': 'BreadcrumbList',
           '@id': url + '#breadcrumb',
@@ -698,6 +707,11 @@ function renderPeopleHub(pages) {
       ]
     })
   });
+}
+
+// A página que reúne os perfis muda quando qualquer um deles muda.
+function peopleModified(pages) {
+  return pages.filter(page => page.kind === 'personalidade').map(modifiedOf).reduce((latest, date) => (date > latest ? date : latest), LASTMOD);
 }
 
 function renderIndex(pages) {
@@ -720,8 +734,9 @@ function renderIndex(pages) {
 }
 
 function renderSitemap(current, pages) {
-  const block = SITEMAP_START + '\n' + [PEOPLE_PATH, ...pages.map(pagePath)].map(location =>
-    '  <url>\n    <loc>' + SITE + location + '</loc>\n    <lastmod>' + LASTMOD + '</lastmod>\n  </url>'
+  const entries = [[PEOPLE_PATH, peopleModified(pages)], ...pages.map(page => [pagePath(page), modifiedOf(page)])];
+  const block = SITEMAP_START + '\n' + entries.map(([location, lastmod]) =>
+    '  <url>\n    <loc>' + SITE + location + '</loc>\n    <lastmod>' + lastmod + '</lastmod>\n  </url>'
   ).join('\n') + '\n' + SITEMAP_END;
   const text = current.replace(/\r\n/g, '\n');
   if (text.includes(SITEMAP_START)) {

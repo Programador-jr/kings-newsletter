@@ -5,6 +5,7 @@ papel: 1º presidente do regime militar
 vida: 1897–1967
 governante: Humberto Castelo Branco
 periodo: regime-militar
+atualizado: 2027-01-02
 linha_fina: Intelectual entre os militares e legalista na biografia, ele assumiu para entregar o poder em 1966. Deixou partidos extintos, eleições indiretas e um serviço secreto.
 descricao: Quem foi Castelo Branco: a FEB na Itália, o golpe de 1964, os atos institucionais, as reformas econômicas, as cassações e a morte em 1967.
 imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/posse-de-castelo-branco-como-presidente-da-republica.jpg | Castelo Branco na cerimônia de posse, cercado por autoridades | A posse de Castelo Branco, em 15 de abril de 1964. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Posse_de_Castelo_Branco_como_Presidente_da_Rep%C3%BAblica.tif)

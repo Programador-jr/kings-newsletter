@@ -4,6 +4,7 @@ nome: Tiradentes
 papel: Alferes e conspirador da Inconfidência Mineira
 vida: 1746–1792
 periodo: colonial
+atualizado: 2027-01-02
 linha_fina: Ele não era o mais rico, nem o mais culto, nem o líder único da conspiração. Foi o único executado entre os condenados à morte. Um século depois, a República precisava de um herói e o encontrou.
 descricao: Quem foi Tiradentes: a vida de Joaquim José da Silva Xavier, a conspiração em Minas, a sentença de 1792 e como a República criou o herói de barba longa.
 imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/resposta-de-tiradentes.jpg | Pintura que mostra Tiradentes diante de autoridades, depois da leitura da sentença | Resposta de Tiradentes, de Leopoldino de Faria. Pintada cerca de um século depois dos fatos. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Resposta_de_Tiradentes.jpg)
@@ -73,7 +74,7 @@ Tiradentes foi interrogado onze vezes ao longo do processo. No começo, negou. E
 
 ![Página manuscrita da sentença de 18 de abril de 1792](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/sentenca-proferida-contra-os-reus-do-levante-e-conjuracao-de-minas-gerais-autos.jpg "Sentença contra os réus da conjuração, de 18 de abril de 1792. | Autos da Devassa · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Senten%C3%A7a_proferida_contra_os_r%C3%A9us_do_levante_e_conjura%C3%A7%C3%A3o_de_Minas_Gerais._Autos_da_Devassa_da_Conjura%C3%A7%C3%A3o_Mineira.jpg)")
 
-O processo durou quase três anos. Em 18 de abril de 1792, onze homens foram condenados à morte, entre eles Cláudio Manuel da Costa, que já havia morrido. Logo depois veio o anúncio da clemência da rainha D. Maria I: **nove dos dez vivos** tiveram a pena trocada pelo degredo na África.
+O processo durou quase três anos. Em 18 de abril de 1792, onze réus foram condenados à morte na forca. Cláudio Manuel da Costa, que já havia morrido, teve a memória declarada infame. Logo depois veio o anúncio da clemência da rainha D. Maria I: **dez dos onze** tiveram a pena trocada pelo degredo na África.
 
 Só um ficou de fora.
 

@@ -4,6 +4,7 @@ nome: Luís Carlos Prestes
 papel: Líder da Coluna Prestes e dirigente comunista
 vida: 1898–1990
 periodo: vargas
+atualizado: 2027-01-02
 linha_fina: Foi o Cavaleiro da Esperança antes de ser comunista. Perdeu a mulher para o nazismo e, anos depois, subiu ao palanque com quem a entregou.
 descricao: Quem foi Luís Carlos Prestes: a Coluna, o levante de 1935, Olga Benário, a prisão, o apoio a Vargas, o exílio e as controvérsias do líder comunista.
 imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/coluna-miguel-costa-prestes-chefes-revolucionarios.jpg | Grupo de oficiais da Coluna Prestes posando para fotografia | Chefes da Coluna Miguel Costa-Prestes, em 1927. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coluna_Miguel_Costa-Prestes_chefes_revolucion%C3%A1rios.png)
@@ -36,13 +37,13 @@ Esperavam que o povo se levantasse. Não aconteceu. Em muitos lugares, sertanejo
 
 O que os soldados viram mudou Prestes: miséria, doença e coronéis mandando em tudo. Trocar o presidente, concluiu, não resolveria. Exilado, estudou marxismo.
 
-Em 1930, recusou o comando militar da revolução de Vargas. Meses depois, declarou-se comunista.
+Em 1930, recusou o comando militar da revolução de Vargas e, no Manifesto de Maio, rompeu com os antigos companheiros tenentes. Entrou para o Partido Comunista em 1934.
 
 ## 1935
 
 ![Prestes diante do tribunal, cercado por guardas](https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/luiz-carlos-prestes-no-tribunal-de-seguranca-1937.jpg "Prestes no Tribunal de Segurança Nacional, em 1937. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Luiz_Carlos_Prestes_no_Tribunal_de_Seguran%C3%A7a,_1937.png)")
 
-Voltou de Moscou em segredo, no fim de 1934, com uma missão da Internacional Comunista e acompanhado de **Olga Benário**, militante alemã encarregada de sua segurança. Os dois se apaixonaram.
+Partiu de Moscou no fim de 1934 e chegou ao Brasil em segredo, em abril de 1935, com uma missão da Internacional Comunista e acompanhado de **Olga Benário**, militante alemã encarregada de sua segurança. Os dois se apaixonaram.
 
 Foi aclamado presidente de honra da Aliança Nacional Libertadora, frente que reunia setores da esquerda. Depois que o governo a fechou, militares comunistas se levantaram em Natal, Recife e Rio, em novembro de 1935. Foram derrotados em poucos dias. Dezenas de pessoas morreram.
 

@@ -4,6 +4,7 @@ nome: Carlos Lacerda
 papel: Jornalista e governador da Guanabara
 vida: 1914–1977
 periodo: republica-1946
+atualizado: 2027-01-02
 linha_fina: Nenhum adversário de Getúlio, JK, Jânio e Jango foi tão temido. Ele transformou a palavra em arma e descobriu tarde que ela também se voltava contra ele.
 descricao: Quem foi Carlos Lacerda: a Tribuna da Imprensa, o atentado de 1954, o governo da Guanabara, as remoções, o apoio ao golpe de 1964 e a Frente Ampla.
 imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/president-john-f-kennedy-meets-with-governor-carlos-lacerda-of-the-state-of-guan.jpg | Carlos Lacerda e John Kennedy conversam na Casa Branca | Lacerda com o presidente John Kennedy, em 1962. Fotografia de Abbie Rowe. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:President_John_F._Kennedy_Meets_with_Governor_Carlos_Lacerda_of_the_State_of_Guanabara,_Brazil_%2801%29.jpg)
@@ -34,7 +35,7 @@ Neto e filho de políticos, recebeu o nome em homenagem a Karl Marx e Friedrich 
 
 Fundou a **Tribuna da Imprensa** e fez dela um canhão apontado para Vargas. Denunciava corrupção, favores e financiamento público de um jornal aliado do governo. Parte das acusações tinha base. O tom era de guerra: antes da eleição de 1950, defendeu que Vargas não poderia ser candidato, nem eleito, nem empossado, nem governar.
 
-Em 5 de agosto de 1954, sofreu o atentado que matou o major **Rubens Vaz**. A crise terminou no suicídio do presidente. A multidão que chorava Vargas foi atrás de Lacerda, que precisou sair do país por um tempo.
+Em 5 de agosto de 1954, sofreu o atentado que matou o major **Rubens Vaz**. A crise terminou no suicídio do presidente. A multidão que chorava Vargas foi atrás de Lacerda, que teve de se esconder. Em outubro, mesmo assim, elegeu-se deputado federal.
 
 Depois, combateu a posse de JK e ajudou a eleger Jânio Quadros, com quem rompeu. Na véspera da renúncia, em agosto de 1961, foi à televisão acusá-lo de preparar um golpe.
 
@@ -43,15 +44,15 @@ Depois, combateu a posse de JK e ajudou a eleger Jânio Quadros, com quem rompeu
 Quando a capital foi para Brasília, a cidade virou o estado da **Guanabara**, e Lacerda, seu primeiro governador eleito. Até adversários reconhecem a capacidade de fazer:
 
 - a adutora do Guandu, que aliviou a falta crônica de água;
-- a abertura do túnel Rebouças;
+- o início das obras do túnel Rebouças, inaugurado em 1967;
 - o parque do Flamengo, conduzido por **Lota de Macedo Soares**;
 - centenas de escolas e contratação de professores por concurso.
 
 ### O outro lado das obras
 
-Seu governo **removeu favelas à força** e levou moradores para conjuntos distantes, como Vila Kennedy e Cidade de Deus. As estimativas do total de removidos no período chegam a 140 mil pessoas. Famílias perderam vizinhos, trabalho e horas de transporte por dia.
+Seu governo **removeu favelas à força** e levou moradores para conjuntos distantes, como Vila Kennedy e Cidade de Deus. Até 1965, cerca de 30 mil pessoas foram removidas, e a política continuou depois dele: de 1963 a 1975, passaram de 175 mil no Rio. Famílias perderam vizinhos, trabalho e horas de transporte por dia.
 
-Houve ainda o escândalo dos **mendigos**: entre outubro de 1962 e janeiro de 1963, agentes do serviço estadual que recolhia pessoas das ruas atiraram cerca de vinte delas nos rios da Guarda e Guandu. Ao menos nove morreram. Uma sobrevivente nadou até a margem e denunciou o crime à imprensa. Lacerda negou ter conhecimento, e não se provou ordem dele, mas a marca ficou no governo.
+Houve ainda o escândalo dos **mendigos**: entre outubro de 1962 e janeiro de 1963, agentes do serviço estadual que recolhia pessoas das ruas atiraram cerca de vinte delas nos rios da Guarda e Guandu. Ao menos nove morreram. Uma sobrevivente nadou até a margem e denunciou o crime à imprensa. Cinco agentes acabaram condenados pelo júri, entre 1967 e 1970. Lacerda negou ter conhecimento, e não se provou ordem dele, mas a marca ficou no governo.
 
 ## O golpe que ele queria, e o que veio
 

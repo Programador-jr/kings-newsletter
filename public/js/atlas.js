@@ -923,7 +923,7 @@
           el(
             "a",
             { class: "atlas-readmore", href: item.link, target: "_blank", rel: "noopener noreferrer" },
-            el("span", { text: "Consultar no Open Library" }),
+            el("span", { text: /(^|\.)openlibrary\.org$/.test(new URL(item.link, location.href).hostname) ? "Consultar no Open Library" : "Consultar no site oficial" }),
             icon("fa-arrow-up-right-from-square")
           )
         );

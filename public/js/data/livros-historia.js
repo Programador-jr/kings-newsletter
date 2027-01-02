@@ -878,7 +878,7 @@
       area: "republica-1946",
       dificuldade: "avancado",
       resumo: "Análise de como JK combinou crescimento econômico acelerado, Plano de Metas e estabilidade política com apoio de PSD, PTB e Forças Armadas.",
-      porque: "Explica por que o governo JK foi o único do período a terminar o mandato sem ruptura.",
+      porque: "Explica como o governo JK manteve a estabilidade política e chegou ao fim do mandato, algo que no período só Dutra também conseguiu.",
       temas: ["Plano de Metas", "JK", "estabilidade política"],
       eixos: ["controle"],
       historias: ["inicio-do-governo-juscelino-kubitschek-1956", "inauguracao-de-brasilia-1960", "republica-1946"],

@@ -4,6 +4,7 @@ nome: Santos Dumont
 papel: Inventor e pioneiro da aviação
 vida: 1873–1932
 periodo: primeira-republica
+atualizado: 2027-01-02
 linha_fina: Ele contornou a Torre Eiffel, decolou com o 14-Bis diante de uma multidão e deixou que copiassem seus projetos. A disputa com os irmãos Wright é só uma parte da história.
 descricao: Quem foi Santos Dumont: da fazenda de café à Torre Eiffel, o voo do 14-Bis, a polêmica com os irmãos Wright, a doença e a morte que o governo escondeu.
 imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/14-bis-de-alberto-santos-dumont.jpg | O avião 14-Bis em voo baixo sobre o campo de Bagatelle, em Paris, com público ao fundo | O 14-Bis em Bagatelle, Paris, em novembro de 1906. | Fotografia de Jules Beau · domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:14-bis_de_Alberto_Santos_Dumont.jpg)
@@ -27,7 +28,7 @@ Ele ia a restaurantes de dirigível e o deixava amarrado na porta. Ganhou um pr�
 
 Era o sexto de oito filhos do engenheiro Henrique Dumont, que fez fortuna com café na região de Ribeirão Preto. A fazenda tinha máquinas a vapor e uma ferrovia própria, e o menino cresceu entre engrenagens, lendo Júlio Verne. Aos sete anos já conduzia máquinas a vapor da propriedade.
 
-Depois de um acidente que o deixou com parte do corpo paralisada, o pai antecipou a herança do filho e o aconselhou a estudar mecânica em Paris. O dinheiro explica muita coisa: Santos Dumont pôde inventar sem patrão, sem investidor e sem pressa de vender.
+O pai sofreu um acidente que o deixou com parte do corpo paralisada. Depois disso, antecipou a herança do filho e o aconselhou a estudar mecânica em Paris. O dinheiro explica muita coisa: Santos Dumont pôde inventar sem patrão, sem investidor e sem pressa de vender.
 
 ## O homem que dobrou a Torre Eiffel
 
