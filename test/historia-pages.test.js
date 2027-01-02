@@ -119,3 +119,26 @@ test('markdown renderer handles boxes, figures and escapes HTML', () => {
   assert.match(html, /class="story-box story-box-fato"/);
   assert.match(html, /<figure class="story-figure"><img src="https:\/\/example.com\/a.jpg" alt="Legenda alt"/);
 });
+
+// Revisão de 02/01/2027: data de alteração por perfil, botão externo dos
+// livros e nomes distintos para o cabeçalho e o menu lateral.
+test('profiles report their own modification date in JSON-LD and the sitemap', () => {
+  const sitemap = files.get(path.join(ROOT, 'public', 'sitemap-newsletter.xml'));
+  for (const page of pages.filter((item) => item.kind === 'personalidade')) {
+    const html = files.get(pageFile(page));
+    const expected = page.updated || '2026-12-31';
+    assert.match(html, new RegExp(`"dateModified":"${expected}"`), `${page.slug}: dateModified`);
+    assert.match(sitemap, new RegExp(`${pagePath(page)}</loc>\\n    <lastmod>${expected}</lastmod>`), `${page.slug}: lastmod`);
+  }
+});
+
+test('book buttons name where they lead and landmarks have distinct names', () => {
+  for (const page of pages) {
+    const html = files.get(pageFile(page));
+    for (const [, href, label] of html.matchAll(/<a href="([^"]+)" target="_blank" rel="noopener noreferrer">(Open Library|Site oficial) </g)) {
+      assert.equal(label === 'Open Library', new URL(href.replace(/&amp;/g, '&')).hostname === 'openlibrary.org', `${page.slug}: ${href} rotulado como ${label}`);
+    }
+    const names = [...html.matchAll(/<(?:nav|aside)[^>]*aria-label="([^"]+)"/g)].map(([, name]) => name);
+    assert.equal(new Set(names).size, names.length, `${page.slug}: marcos de navegação com o mesmo nome`);
+  }
+});

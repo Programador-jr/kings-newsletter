@@ -4,6 +4,7 @@ nome: Zumbi dos Palmares
 papel: Líder do Quilombo dos Palmares
 vida: 1655–1695
 periodo: colonial
+atualizado: 2027-01-02
 linha_fina: Ele não deixou uma linha escrita, e quase tudo o que sabemos veio de quem queria derrotá-lo. Mesmo assim, o dia da sua morte virou feriado nacional.
 descricao: Quem foi Zumbi: a vida em Palmares, a ruptura com Ganga Zumba, a queda do quilombo em 1694, os debates entre historiadores e o feriado de 20 de novembro.
 imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/antonio-parreiras-zumbi-2.jpg | Pintura de um guerreiro negro em pé, com uma arma nas mãos | Zumbi, de Antônio Parreiras, pintado no século XX. Não existe retrato feito em vida. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ant%C3%B4nio_Parreiras_-_Zumbi_2.jpg)
@@ -52,7 +53,7 @@ Em 1678, depois de ataques violentos, o chefe **Ganga Zumba** aceitou um acordo 
 
 Para muita gente, aquilo significava salvar alguns e entregar os demais. Zumbi rompeu com o acordo. Ganga Zumba morreu pouco depois, provavelmente envenenado, e Zumbi assumiu o comando.
 
-Foram mais quinze anos de guerra.
+A guerra seguiu até 1695, dezessete anos depois do acordo.
 
 ## A queda
 

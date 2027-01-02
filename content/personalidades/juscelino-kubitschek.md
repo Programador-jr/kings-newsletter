@@ -5,6 +5,7 @@ papel: Presidente e construtor de Brasília
 vida: 1902–1976
 governante: Juscelino Kubitschek
 periodo: republica-1946
+atualizado: 2027-01-02
 linha_fina: Levantou uma capital no meio do cerrado, encheu as ruas de carros nacionais e governou sem perseguir inimigos. A inflação e a dívida vieram no pacote.
 descricao: Quem foi Juscelino Kubitschek: o Plano de Metas, Brasília, a inflação, a cassação em 1964 e a morte que uma comissão oficial revisou em 2026.
 imagem: https://pub-fcf4bc76fe3b4643b8c8b2c76bc61ad1.r2.dev/historia/juscelino-kubitschek-discursando-em-goias-1958.jpg | Juscelino Kubitschek discursa ao microfone diante do público | Juscelino Kubitschek discursa em Goiás, em 1958. | Domínio público, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Juscelino_Kubitschek_discursando_em_Goi%C3%A1s_1958.jpg)
